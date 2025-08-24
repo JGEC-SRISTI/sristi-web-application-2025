@@ -9,9 +9,9 @@ app.use(cors());
 app.use(express.json());
 
 app.get('/', (req, res) => {
-  res.json({ message: 'Hello from Express backend!' });
+    res.json({ message: 'Hello from Express backend!' });
 });
 
 app.listen(PORT, () => {
-  console.log(`🚀 Backend running at http://localhost:${PORT}`);
+    console.log(`🚀 Backend running at http://localhost:${PORT}`);
 });

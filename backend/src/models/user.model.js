@@ -1,75 +1,75 @@
-import mongoose from "mongoose";
+import mongoose from 'mongoose';
 
 const userSchema = new mongoose.Schema(
-  {
-    username: {
-      type: String,
-      required: true,
-      unique: true,
-      trim: true,
+    {
+        username: {
+            type: String,
+            required: true,
+            unique: true,
+            trim: true,
+        },
+        first_name: {
+            type: String,
+            required: true,
+            trim: true,
+        },
+        last_name: {
+            type: String,
+            required: true,
+            trim: true,
+        },
+        email: {
+            type: String,
+            required: true,
+            trim: true,
+            lowercase: true,
+        },
+        mobile_no: {
+            type: String,
+            required: true,
+            trim: true,
+        },
+        year: {
+            type: String,
+            required: true,
+        },
+        college: {
+            type: String,
+            required: true,
+        },
+        department: {
+            type: String,
+            required: true,
+        },
+        billing_id: {
+            type: String,
+            default: null,
+        },
+        razorpay_response: {
+            type: mongoose.Schema.Types.Mixed, // can be Boolean, Array, Object
+            default: null,
+        },
+        events: [
+            {
+                type: String,
+            },
+        ],
+        teams: [
+            {
+                type: String,
+            },
+        ],
+        earned_points: {
+            type: Number,
+            required: true,
+            default: 0,
+        },
     },
-    first_name: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    last_name: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    email: {
-      type: String,
-      required: true,
-      trim: true,
-      lowercase: true,
-    },
-    mobile_no: {
-      type: String,
-      required: true,
-      trim: true,
-    },
-    year: {
-      type: String,
-      required: true,
-    },
-    college: {
-      type: String,
-      required: true,
-    },
-    department: {
-      type: String,
-      required: true,
-    },
-    billing_id: {
-      type: String,
-      default: null,
-    },
-    razorpay_response: {
-      type: mongoose.Schema.Types.Mixed, // can be Boolean, Array, Object
-      default: null,
-    },
-    events: [
-      {
-        type: String, 
-      }
-    ],
-    teams: [
-      {
-        type: String,
-      }
-    ],
-    earned_points: {
-      type: Number,
-      required: true,
-      default: 0,
-    },
-  },
-  {
-    timestamps: true
-  }
+    {
+        timestamps: true,
+    }
 );
 
-const User = mongoose.model("User", userSchema);
+const User = mongoose.model('User', userSchema);
 
 export default User;
