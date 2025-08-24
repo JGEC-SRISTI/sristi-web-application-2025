@@ -35,6 +35,8 @@ const userSchema = new mongoose.Schema(
         },
         college: {
             type: String,
+            enum: ['JGEC', 'Other'],
+            default: 'JGEC',
             required: true,
         },
         department: {
