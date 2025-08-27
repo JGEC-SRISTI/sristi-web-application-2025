@@ -21,12 +21,14 @@ const userSchema = new mongoose.Schema(
         email: {
             type: String,
             required: true,
+            // unique: true,
             trim: true,
             lowercase: true,
         },
         mobile_no: {
             type: String,
             required: true,
+            // unique: true,
             trim: true,
         },
         year: {
@@ -48,7 +50,7 @@ const userSchema = new mongoose.Schema(
             default: null,
         },
         razorpay_response: {
-            type: mongoose.Schema.Types.Mixed, // can be Boolean, Array, Object
+            type: mongoose.Schema.Types.Mixed,
             default: null,
         },
         events: [
