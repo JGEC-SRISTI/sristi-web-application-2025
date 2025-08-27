@@ -1,5 +1,7 @@
 import User from '../../models/user.model';
 
+// checks if the student is from jolu or other clg
+
 const collegeMiddleware = async (req, res, next) => {
     const { userId } = req.params;
     if (!userId) {
