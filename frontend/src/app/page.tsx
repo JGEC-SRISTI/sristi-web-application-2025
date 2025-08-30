@@ -1,7 +1,7 @@
 import React from "react";
 
-const page = () => {
-	return <div className="min-h-screen bg-slate-800 text-white">This is my homepage</div>;
+const Homepage: React.FC = () => {
+    return <div>This is the Home page</div>;
 };
 
-export default page;
+export default Homepage;
