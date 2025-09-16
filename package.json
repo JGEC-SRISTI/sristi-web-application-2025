@@ -3,5 +3,11 @@
     "workspaces": [
         "frontend",
         "backend"
-    ]
+    ],
+    "dependencies": {
+        "appwrite": "^20.0.0",
+        "clsx": "^2.1.1",
+        "framer-motion": "^12.23.12",
+        "tailwind-merge": "^3.3.1"
+    }
 }
