@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar, Footer } from "../Components/index";
+import Background from "@/components/background/background";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -25,11 +26,15 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
-			<body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-				<Navbar />
-				{children}
-				<Footer />
+		<html lang="en" className="min-h-screen grid-cols-1 scroll-smooth">
+			<body
+				className={`${geistSans.variable} ${geistMono.variable} bg-gradient-to-br from-gray-900 via-black to-gray-950 antialiased`}
+			>
+				<Background>
+					<Navbar />
+					{children}
+					<Footer />
+				</Background>
 			</body>
 		</html>
 	);
