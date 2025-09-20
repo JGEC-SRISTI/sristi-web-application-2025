@@ -1,2 +1,6 @@
 node_modules/
 .env.local
+
+# these two are for testing the email validation via google oauth
+backend\src\googleAuth
+backend\src\config

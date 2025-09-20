@@ -1,6 +1,10 @@
 // import Event from '../../models/events.model.js';
 import mongoose from 'mongoose';
 
+// checks if the events exsts to prevent DRY in multiple contorlleers
+// ! needed event model to make it functionla and test it 
+
+
 const eventMiddleware = async (req, res, next) => {
     const { eventId } = req.params;
     if (!eventId) {

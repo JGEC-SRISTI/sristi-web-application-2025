@@ -11,7 +11,7 @@ const studentProfile = async (req, res) => {
     if (studentId !== req.student.id.toString()) {
         return res.status(403).json({
             success: false,
-            message: 'Bhag bsdk!',
+            message: 'Wrong ID provided',
         });
     }
     try {
@@ -19,12 +19,12 @@ const studentProfile = async (req, res) => {
         if (!findUser) {
             return res.succes(404).json({
                 success: false,
-                message: 'Toke to ami  DB te khuje pacchi na',
+                message: 'User not found',
             });
         }
         res.status(200).json({
             succes: true,
-            message: `Welcome user ${findUser.username}, ai ne tr data`,
+            message: `Welcome user ${findUser.profile.username}`,
             data: {
                 id: findUser.id,
                 username: findUser.username,

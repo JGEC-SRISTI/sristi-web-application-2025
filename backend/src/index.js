@@ -9,7 +9,11 @@ import eventRoutes from './routes/user/event/userEventRouter.js';
 import cookieParser from 'cookie-parser';
 
 dotenv.config({ path: '.env.local' });
-
+console.log('Cloudinary Config:', {
+    name: process.env.CLOUDINARY_CLOUD_NAME,
+    key: process.env.CLOUDINARY_API_KEY ? '✅ Loaded' : '❌ Missing',
+    secret: process.env.CLOUDINARY_API_SECRET ? '✅ Loaded' : '❌ Missing',
+});
 const app = express();
 const PORT = env.PORT;
 connectToDB();

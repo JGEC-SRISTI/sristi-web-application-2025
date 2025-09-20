@@ -1,32 +1,15 @@
+//? this is for testing the logic, will be rm after google o auth completion
+
 import User from '../../models/user.model.js';
 
 import jwt from 'jsonwebtoken';
 
-const registerStudent = async (req, res) => {
-    const {
-        username,
-        first_name,
-        last_name,
-        email,
-        mobile_no,
-        year,
-        college,
-        department,
-        billing_id,
-    } = req.body;
-    if (
-        !username ||
-        !first_name ||
-        !last_name ||
-        !email ||
-        !mobile_no ||
-        !year ||
-        !college ||
-        !department
-    ) {
+const studentRegister = async (req, res) => {
+    const { email } = req.body;
+    if (!email) {
         return res.status(400).json({
             success: false,
-            message: 'Thik thak kore form fill up kr',
+            message: 'Please prvovide your email',
         });
     }
 
@@ -39,37 +22,31 @@ const registerStudent = async (req, res) => {
 
     try {
         const existingUser = await User.findOne({
-            username,
+            email,
         });
         if (existingUser) {
             return res.status(409).json({
                 success: false,
-                message:
-                    'Ai naame e akta baccha register kore ache ar akta naam thakle de',
+                message: 'Alredy registered',
             });
         }
+
+        // validating email
+
         const newUser = await User.create({
-            username,
-            first_name,
-            last_name,
             email: email.toLowerCase(),
-            mobile_no,
-            year,
-            college,
-            department,
-            billing_id: billing_id || null,
+            isEmailVerified: true,
         });
 
         if (!newUser) {
             return res.status(400).json({
                 success: false,
-                message:
-                    'Kichu Somosha hocche ki hocche seta ami to bhujte prchi na ',
+                message: 'Error creating user',
             });
         }
 
         const token = jwt.sign(
-            { id: newUser._id, username: newUser.username },
+            { id: newUser._id, email: newUser.email },
             process.env.SECRET,
             { expiresIn: '7d' }
         );
@@ -84,15 +61,10 @@ const registerStudent = async (req, res) => {
         res.status(201).json({
             success: true,
             message: 'User Created Successfully',
+            redirectUrl: `${process.env.FRONTEND_URL}/completeProfile`,
             user: {
                 id: newUser._id,
-                username: newUser.username,
                 email: newUser.email,
-                mobile_no: newUser.mobile_no,
-                year: newUser.year,
-                college: newUser.college,
-                department: newUser.department,
-                billing_id: newUser.billing_id,
             },
         });
     } catch (error) {
@@ -105,4 +77,4 @@ const registerStudent = async (req, res) => {
     }
 };
 
-export default registerStudent;
+export default studentRegister;

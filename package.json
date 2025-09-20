@@ -1,7 +1,7 @@
 {
-    "private": true,
-    "workspaces": [
-        "frontend",
-        "backend"
-    ]
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ]
 }

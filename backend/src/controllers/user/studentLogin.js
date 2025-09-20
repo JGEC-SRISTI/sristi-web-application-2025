@@ -2,12 +2,12 @@ import User from '../../models/user.model.js';
 import jwt from 'jsonwebtoken';
 
 const studentLogin = async (req, res) => {
-    const { username } = req.body;
+    const { email } = req.body;
 
-    if (!username) {
+    if (!email) {
         return res.status(400).json({
             success: false,
-            message: 'Username ta ke debe ?',
+            message: 'Provide an email',
         });
     }
 
@@ -19,15 +19,15 @@ const studentLogin = async (req, res) => {
     }
 
     try {
-        const user = await User.findOne({ username });
+        const user = await User.findOne({ email });
         if (!user) {
             return res.status(404).json({
                 success: false,
-                message: 'Age register kr',
+                message: 'Email not registered',
             });
         }
         const token = jwt.sign(
-            { id: user._id, username: user.username },
+            { id: user._id, email: user.email },
             process.env.SECRET,
             { expiresIn: '7d' }
         );
@@ -44,13 +44,8 @@ const studentLogin = async (req, res) => {
             message: 'Login successful.',
             user: {
                 id: user._id,
-                username: user.username,
+
                 email: user.email,
-                mobile_no: user.mobile_no,
-                year: user.year,
-                college: user.college,
-                department: user.department,
-                billing_id: user.billing_id,
             },
         });
     } catch (error) {
