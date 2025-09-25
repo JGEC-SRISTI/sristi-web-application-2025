@@ -1,0 +1,18 @@
+# Ignore build artifacts
+node_modules
+.next
+dist
+build
+
+#Ignore images
+public/Events
+
+# Ignore environment files
+.env
+.env.local
+.env.*.local
+
+# Ignore generated files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import { Navbar } from "@/Components/Common/Navbar";
+import { Footer } from "@/Components/Common/Footer";
+import classNames from "classnames";
+import { SessionProvider } from "@/contexts/SessionContext";
+
+const geistSans = Geist({
+	variable: "--font-geist-sans",
+	subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+	variable: "--font-geist-mono",
+	subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+	title: "SRISTI | The Techfest of JGEC",
+	description:
+		"SRISTI is the annual tech festival of JGEC showcasing innovation, workshops, and competitions.",
+};
+
+export default function RootLayout({ children }: { children: Readonly<React.ReactNode> }) {
+	return (
+		<html lang="en" data-scroll-behavior="smooth">
+			<body
+				className={classNames(
+					`${geistSans.variable} ${geistMono.variable} bg-gradient-to-br from-gray-900 via-black to-gray-950 antialiased`,
+					"grid min-h-screen grid-cols-1 grid-rows-[auto_1fr_auto]"
+				)}
+			>
+				<SessionProvider>
+					<Navbar />
+					{children}
+					<Footer />
+				</SessionProvider>
+			</body>
+		</html>
+	);
+}
