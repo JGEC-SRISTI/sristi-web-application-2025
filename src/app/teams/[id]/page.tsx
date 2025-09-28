@@ -4,7 +4,7 @@ import { validateTeamId } from "@/lib/teams/validate-id";
 import classNames from "classnames";
 import { useParams } from "next/navigation";
 import React from "react";
-import { TeamDetails } from "@/components/teams/team-details";
+import { TeamDetails } from "@/Components/teams/team-details";
 import { supabase } from "@/lib/supabase/client";
 import { db } from "@/constatnts/db-details";
 

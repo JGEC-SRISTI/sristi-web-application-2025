@@ -3,10 +3,10 @@
 import { v4 as uuid } from "uuid";
 import { useSession } from "@/contexts/SessionContext";
 import { supabase } from "@/lib/supabase/client";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { User } from "../../../types/UserTypes";
 
-import { Input } from "@/components/ui/input";
+import { Input } from "@/Components/ui/input";
 import {
 	Select,
 	SelectContent,
@@ -15,11 +15,8 @@ import {
 	SelectValue,
 } from "@/Components/ui/select";
 import { Button } from "@/Components/ui/button";
-import { id } from "zod/locales";
-import { email } from "zod";
-import { register } from "module";
 
-const page = () => {
+const UserPaymentPage = () => {
 	const [regsiteredUser, setRegsiteredUser] = useState<User | null>(null);
 	const [loadingUser, setLoadingUser] = useState(true);
 	const [paymentType, setPaymentType] = useState<string | null>(null);
@@ -48,7 +45,7 @@ const page = () => {
 	//PROCESS THE PAYMENT HERE
 	const handleClick = () => {
 		if (!paymentType || !amount) return;
-		let randomPaymentId = uuid();
+		const randomPaymentId = uuid();
 		let newPaymentType = paymentType;
 		if (paymentType && amount) {
 			console.log(`Processing ${paymentType} payment of amount ${amount}`);
@@ -67,26 +64,24 @@ const page = () => {
 			}
 
 			const updatePaymentType = async () => {
-				const { data: paymentData, error: paymnetError } = await supabase
-					.from("payments")
-					.insert([
-						{
-							// id: randomPaymentId,
-							user_id: user?.id,
-							payment_id: randomPaymentId,
-							amount: regsiteredUser?.package_type === "half" ? 500 : 1000,
-							payment_status: "captured",
-							email: user?.email,
-							contact: regsiteredUser?.mobile_no,
-							vpa: null,
-							mode: paymentType.startsWith("online") ? "online" : "offline",
-						},
-					]);
+				const { error: paymnetError } = await supabase.from("payments").insert([
+					{
+						// id: randomPaymentId,
+						user_id: user?.id,
+						payment_id: randomPaymentId,
+						amount: regsiteredUser?.package_type === "half" ? 500 : 1000,
+						payment_status: "captured",
+						email: user?.email,
+						contact: regsiteredUser?.mobile_no,
+						vpa: null,
+						mode: paymentType.startsWith("online") ? "online" : "offline",
+					},
+				]);
 				if (paymnetError) {
 					console.log(paymnetError);
 					return;
 				}
-				const { data, error } = await supabase
+				const { error } = await supabase
 					.from("saved_user_data")
 					.update({
 						payment_type: newPaymentType,
@@ -149,4 +144,4 @@ const page = () => {
 	);
 };
 
-export default page;
+export default UserPaymentPage;

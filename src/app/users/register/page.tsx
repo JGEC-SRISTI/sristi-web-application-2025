@@ -1,10 +1,9 @@
 "use client";
 import React, { useState } from "react";
-import { Input } from "@/components/ui/input";
+import { Input } from "@/Components/ui/input";
 import { supabase } from "@/lib/supabase/client";
 import { Timeline } from "@/Components/ui/timeline";
 import { Button } from "@/Components/ui/button";
-import { sup } from "framer-motion/client";
 import { useSession } from "@/contexts/SessionContext";
 import {
 	Select,
@@ -13,26 +12,13 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/Components/ui/select";
-import { title } from "process";
+
 import { redirect } from "next/navigation";
 
-const page = () => {
+const UserRegisterPage = () => {
 	// !Check if user is logged in
 	const { user, loading } = useSession();
 
-	// const conflictCheck = async () => {
-	// 	const { data: UserData, error } = await supabase.auth.getSession();
-
-	// 	if (!UserData?.session) {
-	// 		console.log("User not logged in");
-	// 		return false;
-	// 	}
-
-	// 	if (error) {
-	// 		console.error("Error fetching user session:", error.message);
-	// 		return false;
-	// 	}
-	// };
 	const [packageType, setPackageType] = useState("");
 
 	const [formData, setFormData] = useState({
@@ -243,4 +229,4 @@ const page = () => {
 	);
 };
 
-export default page;
+export default UserRegisterPage;
