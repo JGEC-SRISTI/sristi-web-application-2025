@@ -6,9 +6,19 @@ import { Timeline } from "@/Components/ui/timeline";
 import { Button } from "@/Components/ui/button";
 import { sup } from "framer-motion/client";
 import { useSession } from "@/contexts/SessionContext";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@/Components/ui/select";
+import { title } from "process";
+import { redirect } from "next/navigation";
 
 const page = () => {
 	// !Check if user is logged in
+	const { user, loading } = useSession();
 
 	// const conflictCheck = async () => {
 	// 	const { data: UserData, error } = await supabase.auth.getSession();
@@ -23,6 +33,7 @@ const page = () => {
 	// 		return false;
 	// 	}
 	// };
+	const [packageType, setPackageType] = useState("");
 
 	const [formData, setFormData] = useState({
 		username: "",
@@ -34,11 +45,11 @@ const page = () => {
 		collegeName: "",
 		package: "",
 	});
-	const { user } = useSession();
+	if (loading) return <div className="text-white">Loading...</div>;
 	if (!user) return <div className="text-white">Please login to register</div>;
 	console.log(user);
 	const handleRegister = async () => {
-		// console.log(formData);
+		console.log(formData);
 		// return new Promise((resolve) => {
 		// 	// alert("Registered Successfully!");
 		// 	setTimeout(resolve, 4000);
@@ -58,7 +69,7 @@ const page = () => {
 				department: formData.department,
 				year: formData.yearOfStudy,
 				college: formData.collegeName,
-				package: formData.package,
+				package_type: formData.package,
 			},
 		]);
 
@@ -79,6 +90,7 @@ const page = () => {
 			collegeName: "",
 			package: "",
 		});
+		redirect("/payments");
 	};
 
 	const data = [
@@ -161,37 +173,54 @@ const page = () => {
 			),
 		},
 		{
-			title: "Package Details",
+			title: "Package Selection",
 			content: (
 				<form>
 					<div className="grid grid-cols-1 gap-8">
-						<Input
-							type="text"
-							placeholder="Package"
-							name="package"
-							value={formData.department}
-							onChange={(e) =>
-								setFormData({ ...formData, department: e.target.value })
-							}
-						/>
-						<Input
-							type="text"
-							placeholder="Year of Study"
-							name="yearOfStudy"
-							value={formData.yearOfStudy}
-							onChange={(e) =>
-								setFormData({ ...formData, yearOfStudy: e.target.value })
-							}
-						/>
-						<Input
-							type="text"
-							placeholder="College Name"
-							name="collegeName"
-							value={formData.collegeName}
-							onChange={(e) =>
-								setFormData({ ...formData, collegeName: e.target.value })
-							}
-						/>
+						<Select
+							onValueChange={(val) => {
+								setPackageType(val);
+								setFormData({
+									...formData,
+									package: val,
+								});
+							}}
+						>
+							<SelectTrigger className="w-[180px]">
+								<SelectValue placeholder="Select Package" />
+							</SelectTrigger>
+							<SelectContent>
+								<SelectItem value="half">Half Package</SelectItem>
+								<SelectItem value="full">Full Package</SelectItem>
+							</SelectContent>
+						</Select>
+						{packageType === "half" && (
+							<div className="text-md text-white">
+								<Input
+									type="text"
+									disabled
+									value="₹500"
+									// className="bg-gray-800 text-white"
+								/>
+								<span className="text-md mr-1 rounded px-1 text-black">
+									Half Package: Access to workshops and seminars.
+								</span>
+							</div>
+						)}
+						{packageType === "full" && (
+							<div className="text-md text-white">
+								<Input
+									type="text"
+									disabled
+									value="₹1000"
+									// className="bg-gray-800 text-white"
+								/>
+								<span className="text-md mr-1 rounded px-1 text-black">
+									Full Package: Access to all events, workshops, seminars, and
+									networking sessions.
+								</span>
+							</div>
+						)}
 					</div>
 				</form>
 			),
