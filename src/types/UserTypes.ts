@@ -1,4 +1,4 @@
-type PackageType = "half" | "full" | "notJGEC";
+export type PackageType = "full" | "notJGEC";
 type PaymentType =
 	| "online-conmplete"
 	| "offline-complete"
@@ -16,4 +16,16 @@ export interface User {
 	college: string;
 	package_type: PackageType;
 	payment_type?: PaymentType;
+}
+export interface userForm {
+	username: string;
+	firstName: string;
+	lastName: string;
+	// email: string;
+	mobileNumber: string;
+	department: string;
+	yearOfStudy: string;
+	collegeName: string;
+	package: PackageType;
+	// payment_type?: PaymentType;
 }

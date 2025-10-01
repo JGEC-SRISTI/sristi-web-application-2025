@@ -4,7 +4,7 @@ import { v4 as uuid } from "uuid";
 import { useSession } from "@/contexts/SessionContext";
 import { supabase } from "@/lib/supabase/client";
 import { useEffect, useState } from "react";
-import { User } from "../../../types/UserTypes";
+import { User } from "../../types/UserTypes";
 
 import { Input } from "@/components/ui/input";
 import {
@@ -50,13 +50,13 @@ const UserPaymentPage = () => {
 		if (paymentType && amount) {
 			console.log(`Processing ${paymentType} payment of amount ${amount}`);
 			if (paymentType === "online") {
-				if (regsiteredUser?.package_type === "half" && amount < 500) {
+				if (amount < 1000) {
 					newPaymentType = "online-incomplete";
 				} else {
 					newPaymentType = "online-complete";
 				}
 			} else {
-				if (regsiteredUser?.package_type === "half" && amount < 500) {
+				if (amount < 1000) {
 					newPaymentType = "offline-incomplete";
 				} else {
 					newPaymentType = "offline-complete";
@@ -69,7 +69,7 @@ const UserPaymentPage = () => {
 						// id: randomPaymentId,
 						user_id: user?.id,
 						payment_id: randomPaymentId,
-						amount: regsiteredUser?.package_type === "half" ? 500 : 1000,
+						amount: 1000,
 						payment_status: "captured",
 						email: user?.email,
 						contact: regsiteredUser?.mobile_no,
