@@ -4,7 +4,7 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { registerUser } from "@/services/userService";
 import { Timeline } from "../ui/timeline";
-import { userForm } from "../../../Types/UserTypes";
+import { userForm } from "../../types/UserTypes";
 import { User } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 

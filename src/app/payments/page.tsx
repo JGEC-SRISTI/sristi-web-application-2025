@@ -4,7 +4,7 @@ import { v4 as uuid } from "uuid";
 import { useSession } from "@/contexts/SessionContext";
 import { supabase } from "@/lib/supabase/client";
 import { useEffect, useState } from "react";
-import { User } from "../../../Types/UserTypes";
+import { User } from "../../types/UserTypes";
 
 import { Input } from "@/Components/ui/input";
 import {

@@ -1,5 +1,5 @@
 import { supabase } from "@/lib/supabase/client";
-import { userForm } from "../../Types/UserTypes";
+import { userForm } from "../types/UserTypes";
 import { User } from "@supabase/supabase-js";
 
 export async function checkForAlreadyRegisteredUser(id: string) {
