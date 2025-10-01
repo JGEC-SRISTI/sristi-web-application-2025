@@ -3,6 +3,7 @@ import React from "react";
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase/client";
 import { env } from "@/constatnts/env";
+import { useRouter } from "next/navigation";
 
 // Types for session management
 export interface SessionContextType {
@@ -26,6 +27,8 @@ interface SessionProviderProps {
 
 // Session Provider Component
 const SessionProvider: React.FC<SessionProviderProps> = ({ children }) => {
+	const router = useRouter();
+
 	const _manage_session_state = (
 		state: {
 			user: User | null;
@@ -183,6 +186,7 @@ const SessionProvider: React.FC<SessionProviderProps> = ({ children }) => {
 			throw new Error(message);
 		} finally {
 			dispatchSession({ type: "loading", value: false });
+			router.refresh();
 		}
 	};
 
