@@ -2,7 +2,7 @@
 
 import React from "react";
 import classNames from "classnames";
-import { UniqueForm } from "@/components/ui/creat-account-form";
+import { UniqueForm } from "@/Components/ui/creat-account-form";
 import { useSession } from "@/contexts/SessionContext";
 
 function CreateTeamPage() {
