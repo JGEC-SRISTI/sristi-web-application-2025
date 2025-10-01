@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Event, EventCard } from "@/Components/Common/EventCard";
+import { Event, EventCard } from "@/components/common/EventCard";
 import { Animated } from "@/Utils/Animation";
 
 function EventsClient() {

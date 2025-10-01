@@ -1,9 +1,9 @@
 "use client";
 import React, { useState } from "react";
-import { Input } from "@/Components/ui/input";
+import { Input } from "@/components/ui/input";
 import { supabase } from "@/lib/supabase/client";
-import { Timeline } from "@/Components/ui/timeline";
-import { Button } from "@/Components/ui/button";
+import { Timeline } from "@/components/ui/timeline";
+import { Button } from "@/components/ui/button";
 import { useSession } from "@/contexts/SessionContext";
 import {
 	Select,
@@ -11,7 +11,7 @@ import {
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@/Components/ui/select";
+} from "@/components/ui/select";
 
 import { redirect } from "next/navigation";
 

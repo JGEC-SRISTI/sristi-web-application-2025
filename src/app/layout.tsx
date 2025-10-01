@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/Components/Common/Navbar";
-import { Footer } from "@/Components/Common/Footer";
+import { Navbar } from "@/components/common/Navbar";
+import { Footer } from "@/components/common/Footer";
 import classNames from "classnames";
 import { SessionProvider } from "@/contexts/SessionContext";
 

@@ -6,15 +6,15 @@ import { supabase } from "@/lib/supabase/client";
 import { useEffect, useState } from "react";
 import { User } from "../../../types/UserTypes";
 
-import { Input } from "@/Components/ui/input";
+import { Input } from "@/components/ui/input";
 import {
 	Select,
 	SelectContent,
 	SelectItem,
 	SelectTrigger,
 	SelectValue,
-} from "@/Components/ui/select";
-import { Button } from "@/Components/ui/button";
+} from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
 
 const UserPaymentPage = () => {
 	const [regsiteredUser, setRegsiteredUser] = useState<User | null>(null);
