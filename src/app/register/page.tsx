@@ -135,8 +135,14 @@ function RegisterPage() {
 	const { signIn } = useSession();
 
 	return (
-		<div className="justify-content-center h-full w-full grid-cols-1 grid-rows-1 place-content-center text-white">
-			<button type="button" className="hover:cursor-pointer" onClick={() => signIn("google")}>
+		<div
+			className={`grid h-full w-[calc(100%+${2 * 40}px)] place-items-center bg-black/50 text-white`}
+		>
+			<button
+				type="button"
+				className="rounded-md bg-amber-200 p-5 text-black hover:cursor-pointer"
+				onClick={() => signIn("google")}
+			>
 				register
 			</button>
 		</div>
