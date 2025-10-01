@@ -1,11 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
 
-import { userUserCheck } from "@/hooks/userUserCheck";
-import RegisterPage from "@/Components/User/RegisterPage";
+import { useUserCheck } from "@/hooks/userUserCheck";
+import RegisterPage from "@/components/User/RegisterPage";
 
 const UserRegisterPage = () => {
-	const { user, loading, checking } = userUserCheck();
+	const { user, loading, checking } = useUserCheck();
 	if (loading || checking) {
 		return <div className="text-white">Loading...</div>;
 	}

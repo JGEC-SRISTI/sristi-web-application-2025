@@ -3,7 +3,7 @@ import { checkForAlreadyRegisteredUser } from "@/services/userService";
 import { redirect } from "next/navigation";
 import { useEffect, useState } from "react";
 
-export function userUserCheck() {
+export function useUserCheck() {
 	const { user, loading } = useSession();
 	const [checking, setChecking] = useState(true);
 	useEffect(() => {

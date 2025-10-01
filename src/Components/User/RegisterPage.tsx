@@ -1,12 +1,15 @@
 "use client";
 import React, { useState } from "react";
-import { Button } from "../ui/button";
-import { Input } from "../ui/input";
+// import { Button } from "/ui/button";
+// import { Input } from "../ui/input";
 import { registerUser } from "@/services/userService";
-import { Timeline } from "../ui/timeline";
+// import { Timeline } from "../ui/timeline";
 import { userForm } from "../../types/UserTypes";
 import { User } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
+import { Button } from "../ui/button";
+import { Input } from "../ui/input";
+import { Timeline } from "../ui/timeline";
 
 const RegisterPage = ({ user }: { user: User | null }) => {
 	const router = useRouter();
