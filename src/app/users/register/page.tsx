@@ -180,33 +180,6 @@ const UserRegisterPage = () => {
 								<SelectItem value="full">Full Package</SelectItem>
 							</SelectContent>
 						</Select>
-						{packageType === "half" && (
-							<div className="text-md text-white">
-								<Input
-									type="text"
-									disabled
-									value="₹500"
-									// className="bg-gray-800 text-white"
-								/>
-								<span className="text-md mr-1 rounded px-1 text-black">
-									Half Package: Access to workshops and seminars.
-								</span>
-							</div>
-						)}
-						{packageType === "full" && (
-							<div className="text-md text-white">
-								<Input
-									type="text"
-									disabled
-									value="₹1000"
-									// className="bg-gray-800 text-white"
-								/>
-								<span className="text-md mr-1 rounded px-1 text-black">
-									Full Package: Access to all events, workshops, seminars, and
-									networking sessions.
-								</span>
-							</div>
-						)}
 					</div>
 				</form>
 			),
