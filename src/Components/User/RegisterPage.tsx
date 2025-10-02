@@ -36,6 +36,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			return;
 		}
 		try {
+			console.log("Register calleeds");
 			await registerUser(user, formData);
 			router.push("/payments");
 		} catch (error) {
