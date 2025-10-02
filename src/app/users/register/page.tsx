@@ -1,8 +1,8 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React from "react";
 
-import { useUserCheck } from "@/hooks/userUserCheck";
 import RegisterPage from "@/components/User/RegisterPage";
+import { useUserCheck } from "@/hooks/useUserCheck";
 
 const UserRegisterPage = () => {
 	const { user, loading, checking } = useUserCheck();

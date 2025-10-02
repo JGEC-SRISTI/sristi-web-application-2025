@@ -15,7 +15,6 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
-import { useSafeUser } from "@/contexts/UserContext";
 
 const UserPaymentPage = () => {
 	const [regsiteredUser, setRegsiteredUser] = useState<User | null>(null);
@@ -24,12 +23,6 @@ const UserPaymentPage = () => {
 	const [amount, setAmount] = useState<number | null>(null);
 	const { user, loading } = useSession();
 
-	const {
-		isRegistered,
-		user: ContextUser,
-		packageType,
-		paymentType: contextPaymentType,
-	} = useSafeUser();
 	// fetch user details from supabase
 	useEffect(() => {
 		const getUser = async () => {
@@ -145,35 +138,6 @@ const UserPaymentPage = () => {
 				<div>
 					<h1 className="mb-4 text-2xl font-bold">No User Data Found</h1>
 					<p>Please register to see your details.</p>
-				</div>
-			)}
-			{isRegistered && ContextUser && (
-				<div className="mt-8">
-					<h2 className="mb-4 text-2xl font-bold">Your Details</h2>
-					<p>
-						<strong>Name:</strong> {ContextUser.first_name} {ContextUser.last_name}
-					</p>
-					<p>
-						<strong>Email:</strong> {ContextUser.email}
-					</p>
-					<p>
-						<strong>Mobile No:</strong> {ContextUser.mobile_no}
-					</p>
-					<p>
-						<strong>Department:</strong> {ContextUser.department}
-					</p>
-					<p>
-						<strong>Year:</strong> {ContextUser.year}
-					</p>
-					<p>
-						<strong>College:</strong> {ContextUser.college}
-					</p>
-					<p>
-						<strong>Package Type:</strong> {packageType}
-					</p>
-					<p>
-						<strong>Payment Status:</strong> {contextPaymentType ?? "Not Paid"}
-					</p>
 				</div>
 			)}
 		</div>
