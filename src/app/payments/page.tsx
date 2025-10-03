@@ -1,12 +1,10 @@
 "use client";
 
-import { v4 as uuid } from "uuid";
 import { useSession } from "@/contexts/SessionContext";
 import { supabase } from "@/lib/supabase/client";
 import { useEffect, useState } from "react";
 import { User } from "../../types/UserTypes";
 
-import { Input } from "@/components/ui/input";
 import {
 	Select,
 	SelectContent,
@@ -14,14 +12,15 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
+import PurchaseButton from "@/components/Payment/CheckOutButton";
+import { useSafeUser } from "@/contexts/UserContext";
 
 const UserPaymentPage = () => {
 	const [regsiteredUser, setRegsiteredUser] = useState<User | null>(null);
 	const [loadingUser, setLoadingUser] = useState(true);
 	const [paymentType, setPaymentType] = useState<string | null>(null);
-	const [amount, setAmount] = useState<number | null>(null);
 	const { user, loading } = useSession();
+	const { user: RegisteredUser } = useSafeUser();
 
 	// fetch user details from supabase
 	useEffect(() => {
@@ -42,61 +41,6 @@ const UserPaymentPage = () => {
 	}, [user]);
 	console.log(regsiteredUser);
 
-	//PROCESS THE PAYMENT HERE
-	const handleClick = () => {
-		if (!paymentType || !amount) return;
-		const randomPaymentId = uuid();
-		let newPaymentType = paymentType;
-		if (paymentType && amount) {
-			console.log(`Processing ${paymentType} payment of amount ${amount}`);
-			if (paymentType === "online") {
-				if (amount < 1000) {
-					newPaymentType = "online-incomplete";
-				} else {
-					newPaymentType = "online-complete";
-				}
-			} else {
-				if (amount < 1000) {
-					newPaymentType = "offline-incomplete";
-				} else {
-					newPaymentType = "offline-complete";
-				}
-			}
-
-			const updatePaymentType = async () => {
-				const { error: paymnetError } = await supabase.from("payments").insert([
-					{
-						// id: randomPaymentId,
-						user_id: user?.id,
-						payment_id: randomPaymentId,
-						amount: 1000,
-						payment_status: "captured",
-						email: user?.email,
-						contact: regsiteredUser?.mobile_no,
-						vpa: null,
-						mode: paymentType.startsWith("online") ? "online" : "offline",
-					},
-				]);
-				if (paymnetError) {
-					console.log(paymnetError);
-					return;
-				}
-				const { error } = await supabase
-					.from("saved_user_data")
-					.update({
-						payment_type: newPaymentType,
-						payment_id: randomPaymentId,
-					})
-					.eq("id", user?.id);
-				if (error) {
-					console.log(error);
-					return;
-				}
-			};
-			updatePaymentType();
-		}
-	};
-
 	if (loading || loadingUser) return <div className="text-white">Loading...</div>;
 
 	return (
@@ -104,16 +48,7 @@ const UserPaymentPage = () => {
 			{regsiteredUser ? (
 				<div>
 					<h1 className="mb-4 text-2xl font-bold">Enter the amount you want to pay</h1>
-					<div className="mb-4">
-						<label className="mb-2 block">Amount:</label>
-						<Input
-							type="number"
-							value={amount || ""}
-							onChange={(e) => setAmount(parseFloat(e.target.value))}
-							placeholder="Enter amount"
-							className="w-full rounded border border-gray-700 bg-gray-800 p-2 text-white"
-						/>
-					</div>
+
 					<div className="mb-4">
 						<label className="mb-2 block">Payment Type:</label>
 						<Select onValueChange={(val) => setPaymentType(val)}>
@@ -126,13 +61,13 @@ const UserPaymentPage = () => {
 							</SelectContent>
 						</Select>
 					</div>
-					<Button
-						disabled={!amount || !paymentType}
-						onClick={handleClick}
-						className="mt-4"
-					>
-						Pay {amount ? `₹${amount}` : ""}
-					</Button>
+
+					<PurchaseButton
+						amount={1000}
+						name={RegisteredUser?.username}
+						email={RegisteredUser?.email}
+						paymentType={paymentType ?? ""}
+					/>
 				</div>
 			) : (
 				<div>
