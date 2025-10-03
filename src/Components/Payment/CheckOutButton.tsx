@@ -31,15 +31,15 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 	const { user: RegisterdUser } = useSafeUser();
 	const handlePayment = async (): Promise<void> => {
 		setIsLoading(true);
-		const price = amount; // Replace with dynamic price
+		const price = amount;
 		try {
 			const orderId: string = await createOrderId(price, "INR");
 			const options: RazorpayOptions = {
 				key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
 				amount: price * 100,
 				currency: "INR",
-				name: "SRISTI", // Replace with dynamic company name
-				description: "Payment for your order", // Replace with dynamic order description
+				name: "SRISTI",
+				description: "Payment for your order",
 				order_id: orderId,
 				handler: async function (response: RazorpaySuccessResponse): Promise<void> {
 					try {
@@ -88,8 +88,8 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 					}
 				},
 				prefill: {
-					name: { name }, // Replace with dynamic user data
-					email: { email }, // Replace with dynamic user data
+					name: { name },
+					email: { email },
 				},
 				theme: {
 					color: "#3399cc",
