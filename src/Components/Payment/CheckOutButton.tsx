@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import { RazorpayErrorResponse, RazorpayOptions, RazorpaySuccessResponse } from "@/types/Razorpay";
+import { useRouter } from "next/navigation";
 
 interface PaymentProps {
 	amount: number;
@@ -26,6 +27,7 @@ interface PaymentProps {
 export default function PurchaseButton({ amount, email, name, paymentType }: PaymentProps) {
 	const [isLoading, setIsLoading] = React.useState(false);
 	const { user: AuthUser } = useSession();
+	const router = useRouter();
 	const { user: RegisterdUser } = useSafeUser();
 	const handlePayment = async (): Promise<void> => {
 		setIsLoading(true);
@@ -67,11 +69,21 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 							console.log("Error in PaYMENTS TABLe");
 							console.log(PaymentError);
 						}
+						const { error: UserError } = await supabase
+							.from("saved_user_data")
+							.update({
+								payment_type: paymentType,
+							})
+							.eq("id", AuthUser?.id);
+						if (UserError) {
+							console.log(UserError);
+						}
 
-						alert("Payment Successful!");
-						console.log(paymentResponse.data);
+						router.push("/users/me");
+						// alert("Payment Successful!");
+						// console.log(paymentResponse.data);
 					} catch (error) {
-						alert("Payment verification failed. Please contact support.");
+						// alert("Payment verification failed. Please contact support.");
 						console.error(error);
 					}
 				},

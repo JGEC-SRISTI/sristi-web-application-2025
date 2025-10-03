@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/select";
 import PurchaseButton from "@/components/Payment/CheckOutButton";
 import { useSafeUser } from "@/contexts/UserContext";
+import { useRouter } from "next/navigation";
 
 const UserPaymentPage = () => {
 	const [regsiteredUser, setRegsiteredUser] = useState<User | null>(null);
@@ -21,6 +22,13 @@ const UserPaymentPage = () => {
 	const [paymentType, setPaymentType] = useState<string | null>(null);
 	const { user, loading } = useSession();
 	const { user: RegisteredUser } = useSafeUser();
+	const router = useRouter();
+
+	useEffect(() => {
+		if (RegisteredUser?.payment_type) {
+			router.push("/users/me");
+		}
+	}, [RegisteredUser, router]);
 
 	// fetch user details from supabase
 	useEffect(() => {
