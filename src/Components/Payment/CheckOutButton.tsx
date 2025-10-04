@@ -1,15 +1,17 @@
 "use client";
 
 import axios from "axios";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Script from "next/script";
 import { createOrderId } from "@/Utils/CreateOrderId";
 import { supabase } from "@/lib/supabase/client";
 import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import { RazorpayErrorResponse, RazorpayOptions, RazorpaySuccessResponse } from "@/types/Razorpay";
+import { useRouter } from "next/navigation";
 
 interface PaymentProps {
+	PaymentLoading?: boolean;
 	amount: number;
 	paymentType: string | null;
 	name?: string;
@@ -24,20 +26,25 @@ interface PaymentProps {
  */
 
 export default function PurchaseButton({ amount, email, name, paymentType }: PaymentProps) {
-	const [isLoading, setIsLoading] = React.useState(false);
+	const [isLoading, setIsLoading] = useState(false);
 	const { user: AuthUser } = useSession();
-	const { user: RegisterdUser } = useSafeUser();
+	const [paymentInitiation, setPaymentInitiantion] = useState(false);
+
+	const router = useRouter();
+	const { user: RegisterdUser, refetchUser } = useSafeUser();
+
 	const handlePayment = async (): Promise<void> => {
 		setIsLoading(true);
-		const price = amount; // Replace with dynamic price
+		const price = amount;
 		try {
+			setPaymentInitiantion(true);
 			const orderId: string = await createOrderId(price, "INR");
 			const options: RazorpayOptions = {
 				key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
 				amount: price * 100,
 				currency: "INR",
-				name: "SRISTI", // Replace with dynamic company name
-				description: "Payment for your order", // Replace with dynamic order description
+				name: "SRISTI",
+				description: "Payment for your order",
 				order_id: orderId,
 				handler: async function (response: RazorpaySuccessResponse): Promise<void> {
 					try {
@@ -67,17 +74,33 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 							console.log("Error in PaYMENTS TABLe");
 							console.log(PaymentError);
 						}
-
-						alert("Payment Successful!");
-						console.log(paymentResponse.data);
+						const { error: UserError } = await supabase
+							.from("saved_user_data")
+							.update({
+								payment_type: paymentType,
+								paid: true,
+							})
+							.eq("id", AuthUser?.id);
+						if (UserError) {
+							console.log(UserError);
+						}
+						// setIsRedirecting(true);
+						await refetchUser();
+						// redirect("/users/me");
+						router.push("/users/me");
+						// alert("Payment Successful!");
+						// console.log(paymentResponse.data);
+						setTimeout(() => {
+							router.push("/users/me");
+						}, 500);
 					} catch (error) {
-						alert("Payment verification failed. Please contact support.");
+						// alert("Payment verification failed. Please contact support.");
 						console.error(error);
 					}
 				},
 				prefill: {
-					name: { name }, // Replace with dynamic user data
-					email: { email }, // Replace with dynamic user data
+					name: { name },
+					email: { email },
 				},
 				theme: {
 					color: "#3399cc",
@@ -87,23 +110,29 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 			const razorpay = new (window as Window).Razorpay(options);
 			razorpay.on("payment.failed", function (response: RazorpayErrorResponse): void {
 				alert("Payment failed");
+				setPaymentInitiantion(false);
 				console.error(response.error);
 			});
 			razorpay.open();
 		} catch (error) {
 			alert("Payment failed. Please try again.");
+			setPaymentInitiantion(false);
 			console.error(error);
 		} finally {
 			setIsLoading(false);
 		}
 	};
-
+	// console.log(isRedirecting);
 	return (
 		<div>
 			<button
-				className="rounded-xl bg-emerald-700 px-4 py-2 font-semibold text-white transition-all duration-300 hover:scale-105 hover:bg-emerald-600 hover:shadow-lg"
+				className={`rounded-xl bg-emerald-700 px-4 py-2 font-semibold text-white transition-all duration-300 ${
+					isLoading || paymentInitiation
+						? "cursor-progress bg-amber-800 opacity-50"
+						: "hover:scale-105 hover:bg-emerald-600 hover:shadow-lg"
+				}`}
 				onClick={handlePayment}
-				disabled={isLoading || !amount || !paymentType}
+				disabled={isLoading || !amount || !paymentType || paymentInitiation}
 			>
 				{isLoading ? "Processing..." : `Pay ${amount}`}
 			</button>

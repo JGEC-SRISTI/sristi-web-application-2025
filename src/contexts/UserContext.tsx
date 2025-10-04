@@ -17,6 +17,7 @@ const initialState: UserState = {
 	loading: false,
 	error: null,
 	paymentType: null,
+
 	isRegistered: false,
 	packageType: null,
 	refetchUser: async () => {
@@ -92,6 +93,7 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 				.select("*")
 				.eq("id", user.id)
 				.single();
+			// console.log("context data", data.paid);
 			if (error) {
 				throw error;
 			}
@@ -115,6 +117,7 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 						type: "SET_IS_REGISTERED",
 						payload: true,
 					});
+					// safeData.paid = data.paid;
 				} else {
 					throw new Error("Invalid user data format");
 				}
@@ -192,6 +195,7 @@ export const useSafeUser = () => {
 				college: state.user.college ?? "",
 				package_type: state.user.package_type ?? "notJGEC",
 				payment_type: state.user.payment_type ?? null,
+				paid: state.user.paid,
 			}
 		: null;
 

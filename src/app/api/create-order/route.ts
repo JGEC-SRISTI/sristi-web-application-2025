@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import Razorpay from "razorpay";
 
-const key_id = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID as string;
+const key_id = process.env.RAZORPAY_KEY_ID as string;
 const key_secret = process.env.RAZORPAY_KEY_SECRET as string;
 
 if (!key_id || !key_secret) {

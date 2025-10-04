@@ -1,10 +1,6 @@
 "use client";
 
-import { useSession } from "@/contexts/SessionContext";
-import { supabase } from "@/lib/supabase/client";
-import { useEffect, useState } from "react";
-import { User } from "../../types/UserTypes";
-
+import React, { useEffect, useState } from "react";
 import {
 	Select,
 	SelectContent,
@@ -12,71 +8,97 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import PurchaseButton from "@/components/Payment/CheckOutButton";
+import { Button } from "@/components/ui/button";
 import { useSafeUser } from "@/contexts/UserContext";
+import { useRouter } from "next/navigation";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { motion } from "framer-motion";
+import Loading from "../loading";
 
-const UserPaymentPage = () => {
-	const [regsiteredUser, setRegsiteredUser] = useState<User | null>(null);
-	const [loadingUser, setLoadingUser] = useState(true);
+const PaymentPage = () => {
 	const [paymentType, setPaymentType] = useState<string | null>(null);
-	const { user, loading } = useSession();
-	const { user: RegisteredUser } = useSafeUser();
+	const [isRedirecting, setIsRedirecting] = useState(false);
+	const router = useRouter();
+	const { user: safeUser, loading: userContextLoading } = useSafeUser();
+	const { isRegistered } = useSafeUser();
 
-	// fetch user details from supabase
 	useEffect(() => {
-		const getUser = async () => {
-			const { data, error } = await supabase
-				.from("saved_user_data")
-				.select("*")
-				.eq("id", user?.id);
-			console.log(data);
-			if (error) {
-				console.log(error);
-				return;
-			}
-			setRegsiteredUser(data[0]);
-			setLoadingUser(false);
-		};
-		getUser();
-	}, [user]);
-	console.log(regsiteredUser);
+		if (safeUser?.paid) {
+			setIsRedirecting(true);
+			router.push("/users/me");
+		}
+	}, [safeUser, router]);
 
-	if (loading || loadingUser) return <div className="text-white">Loading...</div>;
+	function handleValueChange() {
+		if (paymentType === "online") {
+			router.push("/payments/online");
+		} else if (paymentType === "offline") {
+			router.push("/payments/offline");
+		}
+	}
 
+	useEffect(() => {
+		console.log("from payment page :", isRegistered);
+		handleValueChange();
+	}, [setPaymentType]);
+
+	const isLoading = userContextLoading || isRedirecting;
+
+	if (isLoading) return <Loading />;
 	return (
-		<div className="text-white">
-			{regsiteredUser ? (
-				<div>
-					<h1 className="mb-4 text-2xl font-bold">Enter the amount you want to pay</h1>
+		<div className="flex min-h-[70vh] items-center justify-center px-4">
+			<motion.div
+				initial={{ opacity: 0, y: 20 }}
+				animate={{ opacity: 1, y: 0 }}
+				transition={{ duration: 0.4 }}
+				className="w-full max-w-md"
+			>
+				<Card className="rounded-2xl border-gray-800 bg-gradient-to-br from-gray-900 via-black to-gray-950 text-white shadow-xl">
+					<CardHeader className="space-y-2 text-center">
+						<CardTitle className="text-2xl font-bold tracking-tight text-white">
+							Select Payment Method
+						</CardTitle>
+						<p className="text-sm text-gray-400">
+							Choose your preferred payment option to proceed
+						</p>
+					</CardHeader>
+					<CardContent>
+						<div className="space-y-6">
+							<div>
+								<label className="mb-2 block text-sm font-medium text-gray-300">
+									Payment Type
+								</label>
+								<Select onValueChange={(val) => setPaymentType(val)}>
+									<SelectTrigger className="w-full border-gray-700 bg-gray-900/60 text-white focus:ring-gray-600">
+										<SelectValue placeholder="Select payment type" />
+									</SelectTrigger>
+									<SelectContent className="border-gray-700 bg-gray-900 text-white">
+										<SelectItem value="online">Online Payment</SelectItem>
+										<SelectItem value="offline">Offline Payment</SelectItem>
+									</SelectContent>
+								</Select>
+							</div>
+							{paymentType === "offline" && (
+								<div className="mt-3 rounded-lg border border-gray-700 bg-gray-900/60 px-4 py-3 text-sm text-gray-300">
+									⚠️ <span className="font-medium text-gray-200">Note:</span>{" "}
+									Offline payments may take additional time for processing and
+									verification.
+								</div>
+							)}
 
-					<div className="mb-4">
-						<label className="mb-2 block">Payment Type:</label>
-						<Select onValueChange={(val) => setPaymentType(val)}>
-							<SelectTrigger>
-								<SelectValue placeholder="Select payment type" />
-							</SelectTrigger>
-							<SelectContent>
-								<SelectItem value="online">Online</SelectItem>
-								<SelectItem value="offline">Offline</SelectItem>
-							</SelectContent>
-						</Select>
-					</div>
-
-					<PurchaseButton
-						amount={1000}
-						name={RegisteredUser?.username}
-						email={RegisteredUser?.email}
-						paymentType={paymentType ?? ""}
-					/>
-				</div>
-			) : (
-				<div>
-					<h1 className="mb-4 text-2xl font-bold">No User Data Found</h1>
-					<p>Please register to see your details.</p>
-				</div>
-			)}
+							<Button
+								className="w-full rounded-xl bg-blue-600 py-2 font-medium text-white shadow-md transition-all hover:bg-blue-700"
+								disabled={!paymentType}
+								onClick={handleValueChange}
+							>
+								Proceed
+							</Button>
+						</div>
+					</CardContent>
+				</Card>
+			</motion.div>
 		</div>
 	);
 };
 
-export default UserPaymentPage;
+export default PaymentPage;
