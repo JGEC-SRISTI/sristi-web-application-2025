@@ -1,13 +1,14 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React from "react";
 
-import { useUserCheck } from "@/hooks/userUserCheck";
 import RegisterPage from "@/components/User/RegisterPage";
+import { useUserCheck } from "@/hooks/useUserCheck";
+import Loading from "@/app/loading";
 
 const UserRegisterPage = () => {
 	const { user, loading, checking } = useUserCheck();
 	if (loading || checking) {
-		return <div className="text-white">Loading...</div>;
+		return <Loading />;
 	}
 	// !Check if user is logged in
 	if (!user) {

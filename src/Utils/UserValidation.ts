@@ -1,0 +1,45 @@
+import { PaymentType, User } from "@/types/UserTypes";
+
+interface RawUserData {
+	id: string;
+	username?: string | null;
+	first_name?: string | null;
+	last_name?: string | null;
+	email?: string | null;
+	mobile_no?: string | null;
+	department?: string | null;
+	year?: string | null;
+	college?: string | null;
+	package_type?: "full" | "notJGEC" | null;
+	payment_type?: PaymentType;
+	paid: boolean;
+}
+
+export const validateUserData = (data: unknown): data is RawUserData => {
+	return (
+		typeof data === "object" &&
+		data !== null &&
+		"id" in data &&
+		typeof (data as RawUserData).id === "string"
+	);
+};
+
+export const safeUserData = (data: unknown): User | null => {
+	if (!validateUserData(data)) {
+		return null;
+	}
+
+	return {
+		username: data.username ?? "",
+		first_name: data.first_name ?? "",
+		last_name: data.last_name ?? "",
+		email: data.email ?? "",
+		mobile_no: data.mobile_no ?? "",
+		department: data.department ?? "",
+		year: data.year ?? "",
+		college: data.college ?? "",
+		package_type: data.package_type ?? "notJGEC",
+		payment_type: data.payment_type,
+		paid: data.paid,
+	};
+};
