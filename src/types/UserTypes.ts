@@ -16,6 +16,7 @@ export interface User {
 	college: string;
 	package_type: PackageType;
 	payment_type?: PaymentType;
+	paid: boolean;
 }
 export interface userForm {
 	username: string;
@@ -35,6 +36,7 @@ export interface UserState {
 	loading: boolean;
 	error: string | null;
 	paymentType: PaymentType | null;
+	// paid: false;
 	isRegistered: boolean;
 	packageType: PackageType | null;
 	refetchUser: () => Promise<void>;

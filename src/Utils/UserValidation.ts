@@ -12,6 +12,7 @@ interface RawUserData {
 	college?: string | null;
 	package_type?: "full" | "notJGEC" | null;
 	payment_type?: PaymentType;
+	paid: boolean;
 }
 
 export const validateUserData = (data: unknown): data is RawUserData => {
@@ -39,5 +40,6 @@ export const safeUserData = (data: unknown): User | null => {
 		college: data.college ?? "",
 		package_type: data.package_type ?? "notJGEC",
 		payment_type: data.payment_type,
+		paid: data.paid,
 	};
 };

@@ -6,6 +6,7 @@ import { Footer } from "@/components/common/Footer";
 import classNames from "classnames";
 import { SessionProvider } from "@/contexts/SessionContext";
 import { UserProvider } from "@/contexts/UserContext";
+import { Providers } from "@/components/Providers";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -32,13 +33,11 @@ export default function RootLayout({ children }: { children: Readonly<React.Reac
 					"grid min-h-screen grid-cols-1 grid-rows-[auto_1fr_auto]"
 				)}
 			>
-				<SessionProvider>
-					<UserProvider>
-						<Navbar />
-						{children}
-						<Footer />
-					</UserProvider>
-				</SessionProvider>
+				<Providers>
+					<Navbar />
+					{children}
+					<Footer />
+				</Providers>
 			</body>
 		</html>
 	);

@@ -2,10 +2,13 @@
 import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 function MePage() {
-	const { user, loading, isRegistered, error } = useSafeUser();
+	const { user, loading, isRegistered, error, refetchUser } = useSafeUser();
 	const { loading: AuthLoading } = useSession();
+	const router = useRouter();
 
 	if (loading || AuthLoading) {
 		return (
@@ -14,7 +17,6 @@ function MePage() {
 			</div>
 		);
 	}
-
 	if (error) {
 		return (
 			<div className="mx-auto mt-8 max-w-md rounded-lg border border-red-200 bg-red-50 p-6">
@@ -100,14 +102,14 @@ function MePage() {
 
 			<div className="mt-6 border-t border-gray-200 pt-6">
 				<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-					<div>
+					{/* <div>
 						<label className="block text-sm font-medium text-gray-600">
 							Package Type
 						</label>
 						<p className="mt-1 text-lg font-semibold text-green-600 capitalize">
-							{user.package_type}
+							{user.paid === false ? "false" : "trye"}
 						</p>
-					</div>
+					</div> */}
 
 					<div>
 						<label className="block text-sm font-medium text-gray-600">
@@ -133,12 +135,20 @@ function MePage() {
 				>
 					Edit Profile
 				</Link>
-				<button
-					onClick={() => window.location.reload()}
-					className="rounded bg-gray-600 px-4 py-2 text-white transition-colors hover:bg-gray-700"
+				{!user.paid && (
+					<button
+						onClick={() => router.push("/payments")}
+						className="rounded bg-gray-600 px-4 py-2 text-white transition-colors hover:bg-gray-700"
+					>
+						Pay Now
+					</button>
+				)}
+				{/* <button
+					onClick={() => refetchUser()}
+					className="rounded bg-red-600 px-4 py-2 text-white hover:bg-red-700"
 				>
-					Refresh
-				</button>
+					Reload
+				</button> */}
 			</div>
 		</div>
 	);
