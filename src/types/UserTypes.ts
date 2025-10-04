@@ -1,3 +1,5 @@
+import { number } from "zod";
+
 export type PackageType = "full" | "notJGEC";
 export type PaymentType =
 	| "online-conmplete"
@@ -17,6 +19,7 @@ export interface User {
 	package_type: PackageType;
 	payment_type?: PaymentType;
 	paid: boolean;
+	amount_to_be_paid: number;
 }
 export interface userForm {
 	username: string;

@@ -13,6 +13,7 @@ interface RawUserData {
 	package_type?: "full" | "notJGEC" | null;
 	payment_type?: PaymentType;
 	paid: boolean;
+	amount_to_be_paid: number | 1000;
 }
 
 export const validateUserData = (data: unknown): data is RawUserData => {
@@ -41,5 +42,6 @@ export const safeUserData = (data: unknown): User | null => {
 		package_type: data.package_type ?? "notJGEC",
 		payment_type: data.payment_type,
 		paid: data.paid,
+		amount_to_be_paid: data.amount_to_be_paid,
 	};
 };

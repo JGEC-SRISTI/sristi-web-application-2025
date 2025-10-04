@@ -102,14 +102,16 @@ function MePage() {
 
 			<div className="mt-6 border-t border-gray-200 pt-6">
 				<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-					{/* <div>
-						<label className="block text-sm font-medium text-gray-600">
-							Package Type
-						</label>
-						<p className="mt-1 text-lg font-semibold text-green-600 capitalize">
-							{user.paid === false ? "false" : "trye"}
-						</p>
-					</div> */}
+					{user.amount_to_be_paid > 0 && (
+						<div>
+							<label className="block text-sm font-medium text-gray-600">
+								Paybale Amount
+							</label>
+							<p className="mt-1 text-lg font-semibold text-green-600 capitalize">
+								{user.amount_to_be_paid}
+							</p>
+						</div>
+					)}
 
 					<div>
 						<label className="block text-sm font-medium text-gray-600">
@@ -135,20 +137,28 @@ function MePage() {
 				>
 					Edit Profile
 				</Link>
-				{!user.paid && (
+				{user.amount_to_be_paid > 0 ? (
 					<button
 						onClick={() => router.push("/payments")}
 						className="rounded bg-gray-600 px-4 py-2 text-white transition-colors hover:bg-gray-700"
 					>
 						Pay Now
 					</button>
+				) : user.paid ? (
+					<span className="rounded bg-green-600 px-4 py-2 text-white transition-colors hover:bg-gray-700">
+						Verified
+					</span>
+				) : (
+					<span className="rounded bg-gray-600 px-4 py-2 text-white transition-colors hover:bg-gray-700">
+						Verification in Progress
+					</span>
 				)}
-				{/* <button
+				<button
 					onClick={() => refetchUser()}
 					className="rounded bg-red-600 px-4 py-2 text-white hover:bg-red-700"
 				>
 					Reload
-				</button> */}
+				</button>
 			</div>
 		</div>
 	);
