@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 
-import RegisterPage from "@/components/User/RegisterPage";
+import RegisterPage from "@/components/users/RegisterPage";
 import { useUserCheck } from "@/hooks/useUserCheck";
 import Loading from "@/app/loading";
 
