@@ -48,6 +48,9 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 				order_id: orderId,
 				handler: async function (response: RazorpaySuccessResponse): Promise<void> {
 					try {
+						// if (amount > (RegisterdUser?.amount_to_be_paid ?? 1000)) {
+						// 	alert(`your payable amount is ${RegisterdUser?.amount_to_be_paid}`);
+						// }
 						const paymentResponse = await axios.post("/api/verify-payment", {
 							razorpay_order_id: orderId,
 							razorpay_payment_id: response.razorpay_payment_id,
@@ -77,8 +80,11 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 						const { error: UserError } = await supabase
 							.from("saved_user_data")
 							.update({
-								payment_type: paymentType,
-								paid: true,
+								paid:
+									(RegisterdUser?.payment_type as string) === "online" &&
+									RegisterdUser?.amount_to_be_paid === price,
+								amount_to_be_paid:
+									(RegisterdUser?.amount_to_be_paid ?? 1000) - price,
 							})
 							.eq("id", AuthUser?.id);
 						if (UserError) {
@@ -126,16 +132,29 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 	return (
 		<div>
 			<button
-				className={`rounded-xl bg-emerald-700 px-4 py-2 font-semibold text-white transition-all duration-300 ${
+				className={`rounded-xl px-4 py-2 font-semibold text-white transition-all duration-300 ${
 					isLoading || paymentInitiation
 						? "cursor-progress bg-amber-800 opacity-50"
-						: "hover:scale-105 hover:bg-emerald-600 hover:shadow-lg"
-				}`}
+						: "bg-emerald-700 hover:scale-105 hover:bg-emerald-600 hover:shadow-lg"
+				} `}
 				onClick={handlePayment}
-				disabled={isLoading || !amount || !paymentType || paymentInitiation}
+				disabled={
+					isLoading ||
+					!amount ||
+					!paymentType ||
+					paymentInitiation ||
+					amount > (RegisterdUser?.amount_to_be_paid ?? 1000)
+				}
 			>
-				{isLoading ? "Processing..." : `Pay ${amount}`}
+				{isLoading ? "Processing..." : `Pay ₹${amount || 0}`}
 			</button>
+
+			{amount > (RegisterdUser?.amount_to_be_paid ?? 1000) && (
+				<p className="mt-2 text-sm text-red-500">
+					⚠️ You cannot pay more than ₹{RegisterdUser?.amount_to_be_paid ?? 1000}.
+				</p>
+			)}
+
 			<Script id="razorpay-checkout-js" src="https://checkout.razorpay.com/v1/checkout.js" />
 		</div>
 	);
