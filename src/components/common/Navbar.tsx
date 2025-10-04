@@ -10,6 +10,7 @@ const navItems = [
 	{ name: "Home", path: "/" },
 	{ name: "About", path: "/about" },
 	{ name: "Events", path: "/events" },
+	{ name: "Teams", path: "/teams" },
 	{ name: "Contact", path: "/contact" },
 ] as const;
 
