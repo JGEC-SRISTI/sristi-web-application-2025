@@ -6,7 +6,7 @@ import { Footer } from "@/components/common/Footer";
 import classNames from "classnames";
 import { SessionProvider } from "@/contexts/SessionContext";
 import { UserProvider } from "@/contexts/UserContext";
-import { Providers } from "@/components/Providers";
+import { Providers } from "@/components/common/Providers";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",

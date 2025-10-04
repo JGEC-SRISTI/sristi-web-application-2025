@@ -4,7 +4,7 @@ import { useSession } from "@/contexts/SessionContext";
 import { supabase } from "@/lib/supabase/client";
 import { useEffect, useState } from "react";
 import { User } from "../../../types/UserTypes";
-import PurchaseButton from "@/components/Payment/CheckOutButton";
+import PurchaseButton from "@/components/payment/CheckOutButton";
 import { useSafeUser } from "@/contexts/UserContext";
 import { useRouter } from "next/navigation";
 import Loading from "@/app/loading";
