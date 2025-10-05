@@ -13,6 +13,7 @@ import React, { useEffect, useState } from "react";
 const OfflinePaymentPage = () => {
 	const [isRedirecting, setIsRedirecting] = useState(false);
 	const [loading, setLoading] = useState(false);
+	const [file, setFile] = useState<File | null>(null);
 	const [formData, setFormData] = useState<OfflinePayment>({
 		receiptNumber: "",
 		receiptURL: "",
@@ -33,14 +34,59 @@ const OfflinePaymentPage = () => {
 		}
 	}, [registerdUser, router]);
 
+	async function isUniquereciptNumber() {
+		if (!formData.receiptNumber) {
+			throw new Error("No recipt number provided");
+		}
+		const { data, error: fetchError } = await supabase
+			.from("payments_offline")
+			.select("*")
+			.eq("recipt_number", formData.receiptNumber);
+		if (fetchError) {
+			throw fetchError;
+		}
+
+		return data.length === 0;
+	}
+
+	async function uploadFile() {
+		if (!file) {
+			return null;
+		}
+		const filePath = `sristi-offline-payments/${registerdUser?.email}-${formData.receiptNumber}.png`;
+		const { error } = await supabase.storage
+			.from("recipt_images")
+			.upload(filePath, file, { upsert: true });
+		if (error) {
+			console.log("Error uploading images", error);
+			throw error;
+		}
+		const { data } = await supabase.storage.from("recipt_images").getPublicUrl(filePath);
+		return data.publicUrl || null;
+	}
 	async function handleSubmit(e: React.FormEvent) {
 		e.preventDefault();
 		setLoading(true);
 		try {
+			if (!formData.amountPaid || !formData.receiptNumber || !file) {
+				alert("Please Provide the details ");
+				return;
+			}
+			const PUBLIC_URL = await uploadFile();
+			if (!PUBLIC_URL) {
+				alert("Failed to upload receipt image.");
+				throw new Error("Error Uplaoding image");
+			}
+			const checkNull = await isUniquereciptNumber();
+			if (!checkNull) {
+				alert("Recipt Number already exist contact admun");
+				return;
+				// throw new Error("Recipt Number Already Exists Contact Admin");
+			}
 			const { error } = await supabase.from("payments_offline").insert([
 				{
 					user_id: AuthUser?.id,
-					recipt_url: formData.receiptURL,
+					recipt_url: PUBLIC_URL,
 					recipt_number: formData.receiptNumber,
 					amount_paid: formData.amountPaid,
 				},
@@ -63,6 +109,7 @@ const OfflinePaymentPage = () => {
 				receiptURL: "",
 				amountPaid: 0,
 			});
+			setFile(null);
 		} catch (error) {
 			console.error(error);
 		} finally {
@@ -97,24 +144,28 @@ const OfflinePaymentPage = () => {
 						}
 						placeholder="Enter receipt number"
 						disabled={loading}
+						required
 						className="border-gray-700 bg-gray-800 text-white focus-visible:ring-emerald-500"
 					/>
 				</div>
 
 				{/* Receipt URL */}
 				<div className="mt-4 space-y-2">
-					<label className="text-sm font-medium text-gray-300">Receipt Image URL</label>
+					<label className="text-sm font-medium text-gray-300">Receipt Image</label>
+					{/* <label className="text-sm font-medium text-gray-300">Receipt Image URL</label> */}
 					<Input
-						type="url"
-						value={formData.receiptURL}
-						onChange={(e) => setFormData({ ...formData, receiptURL: e.target.value })}
-						placeholder="Enter receipt image link"
+						type="file"
+						accept="image/*"
+						onChange={(e) => setFile(e.target.files?.[0] || null)}
 						disabled={loading}
+						required
 						className="border-gray-700 bg-gray-800 text-white focus-visible:ring-emerald-500"
 					/>
-					<p className="text-xs text-gray-500">
-						Upload your receipt to any cloud drive and paste the public link.
-					</p>
+					{file && (
+						<p className="text-xs text-gray-400">
+							Selected: {file.name} ({(file.size / 1024).toFixed(1)} KB)
+						</p>
+					)}
 				</div>
 
 				{/* Amount */}
@@ -133,10 +184,17 @@ const OfflinePaymentPage = () => {
 						max={registerdUser?.amount_to_be_paid}
 						placeholder="Enter amount paid"
 						disabled={loading}
+						required
 						className="border-gray-700 bg-gray-800 text-white focus-visible:ring-emerald-500"
 					/>
 					{registerdUser?.amount_to_be_paid !== undefined && (
-						<p className="text-xs text-gray-400">
+						<p
+							className={`text-xs ${
+								formData.amountPaid > (registerdUser?.amount_to_be_paid ?? 0)
+									? "text-red-400"
+									: "text-gray-400"
+							}`}
+						>
 							Remaining: ₹{registerdUser?.amount_to_be_paid}
 						</p>
 					)}
