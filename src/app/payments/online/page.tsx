@@ -38,7 +38,7 @@ const OnlinePaymentPage = () => {
 				.single();
 
 			if (error) {
-				console.error("Error fetching user:", error);
+				console.error("Error fetching user in payments:", error);
 				setLoadingUser(false);
 				return;
 			}

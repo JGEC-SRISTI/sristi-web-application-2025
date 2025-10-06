@@ -28,6 +28,7 @@ export const validateUserData = (data: unknown): data is RawUserData => {
 
 export const safeUserData = (data: unknown): User | null => {
 	if (!validateUserData(data)) {
+		console.log("Error at User Validation returing null");
 		return null;
 	}
 

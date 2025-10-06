@@ -62,7 +62,7 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 							},
 						]);
 						if (PaymentError) {
-							console.log("Error in PaYMENTS TABLe");
+							console.log("Error in PaYMENTS TABLe Section 2");
 							console.log(PaymentError);
 						}
 						const { error: UserError } = await supabase
@@ -76,7 +76,7 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 							})
 							.eq("id", AuthUser?.id);
 						if (UserError) {
-							console.log(UserError);
+							console.log("Section 2 user erroir", UserError);
 						}
 						const { error: InsertionError } = await supabase
 							.from("possible_events_users_pair")
@@ -100,7 +100,10 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 						// }, 500);
 					} catch (error) {
 						// alert("Payment verification failed. Please contact support.");
-						console.error(error);
+						console.error(
+							"error occured during payment initiation on section 2",
+							error
+						);
 					}
 				},
 				prefill: {

@@ -87,7 +87,7 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 							})
 							.eq("id", AuthUser?.id);
 						if (UserError) {
-							console.log(UserError);
+							console.log("Paymnet Error (UserError)", UserError);
 						}
 						// setIsRedirecting(true);
 						await refetchUser();
@@ -100,7 +100,10 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 						}, 500);
 					} catch (error) {
 						// alert("Payment verification failed. Please contact support.");
-						console.error(error);
+						console.error(
+							"Error occiured during payments initiation pls look into the checkout component",
+							error
+						);
 					}
 				},
 				prefill: {

@@ -10,7 +10,6 @@ import { useSafeUser } from "@/contexts/UserContext";
 import { useEffect, useState } from "react";
 import { useSession } from "@/contexts/SessionContext";
 import Loading from "@/app/loading";
-import IndividualPayment from "../payment/IndividualPayment";
 import { redirect } from "next/navigation";
 
 export interface Event {
@@ -70,7 +69,7 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 			setLoadPay(() => validateThatTheUserisNotJolite());
 		} catch (error) {
 			setLoadPay(false);
-			console.error(error);
+			console.error("Error occured loadinfg pay in section 2", error);
 		} finally {
 			setLoading(false);
 		}
