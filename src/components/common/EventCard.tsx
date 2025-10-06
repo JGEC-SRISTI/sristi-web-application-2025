@@ -120,7 +120,7 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 					</Link>
 				)}
 			</div>
-			{isRegistered ? (
+			{isRegistered || SafeUser?.paid ? (
 				<div className="m-4 rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 px-6 py-2 text-center font-semibold text-white shadow-md transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg active:scale-95">
 					Enter
 				</div>

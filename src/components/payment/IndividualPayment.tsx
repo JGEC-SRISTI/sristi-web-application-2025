@@ -7,6 +7,7 @@ import { useSafeUser } from "@/contexts/UserContext";
 import { useSession } from "@/contexts/SessionContext";
 import { supabase } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
+
 interface PaymentProps {
 	PaymentLoading?: boolean;
 	amount: number;
@@ -19,6 +20,7 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 	const [isLoading, setIsLoading] = useState(false);
 	const { user: AuthUser } = useSession();
 	const [paymentInitiation, setPaymentInitiantion] = useState(false);
+	const [isRedirecting, setIsRedirecting] = useState(false);
 
 	const router = useRouter();
 	const { user: RegisterdUser, refetchUser } = useSafeUser();
@@ -27,6 +29,11 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 		setIsLoading(true);
 		const price = amount;
 		try {
+			if (typeof window === "undefined" || !(window as Window).Razorpay) {
+				alert("Payment system not ready. Please try again in a few seconds.");
+				setIsLoading(false);
+				return;
+			}
 			setPaymentInitiantion(true);
 			const orderId: string = await createOrderId(price, "INR");
 			const options: RazorpayOptions = {
@@ -46,7 +53,12 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 							razorpay_payment_id: response.razorpay_payment_id,
 							razorpay_signature: response.razorpay_signature,
 						});
-						console.log(response);
+						if (!paymentResponse.data.success) {
+							alert("Payment verification failed.");
+							setIsLoading(false);
+							setPaymentInitiantion(false);
+							return;
+						}
 						const { error: PaymentError } = await supabase.from("payments").insert([
 							{
 								user_id: AuthUser?.id,
@@ -61,10 +73,8 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 								razorpay_signature: response.razorpay_signature,
 							},
 						]);
-						if (PaymentError) {
-							console.log("Error in PaYMENTS TABLe Section 2");
-							console.log(PaymentError);
-						}
+						if (PaymentError) console.error("Payment insert error:", PaymentError);
+
 						const { error: UserError } = await supabase
 							.from("saved_user_data")
 							.update({
@@ -86,13 +96,13 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 									event_id: event_id,
 								},
 							]);
-						if (InsertionError) {
-							console.log(InsertionError);
+						if (InsertionError && InsertionError.code !== "23505") {
+							console.error("Error linking user to event:", InsertionError);
 						}
-						// setIsRedirecting(true);
+
+						setIsRedirecting(true);
 						await refetchUser();
-						// redirect("/users/me");
-						router.push("/users/me");
+						router.replace("/users/me");
 						// alert("Payment Successful!");
 						// console.log(paymentResponse.data);
 						// setTimeout(() => {
@@ -104,6 +114,12 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 							"error occured during payment initiation on section 2",
 							error
 						);
+						alert("Payment verification failed.");
+					} finally {
+						if (!isRedirecting) {
+							setIsLoading(false);
+							setPaymentInitiantion(false);
+						}
 					}
 				},
 				prefill: {
@@ -112,37 +128,40 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 				},
 
 				theme: {
-					color: "#3399cc",
+					color: "#10B981",
 				},
 			};
 
 			const razorpay = new (window as Window).Razorpay(options);
-			razorpay.on("payment.failed", function (response: RazorpayErrorResponse): void {
-				alert("Payment failed");
+			razorpay.on("payment.failed", (response: RazorpayErrorResponse) => {
+				alert("Payment failed. Please try again.");
+				setIsLoading(false);
 				setPaymentInitiantion(false);
 				console.error(response.error);
 			});
 			razorpay.open();
 		} catch (error) {
-			alert("Payment failed. Please try again.");
+			console.error("Error initiating payment:", error);
+			alert("Payment initiation failed.");
 			setPaymentInitiantion(false);
-			console.error(error);
-		} finally {
 			setIsLoading(false);
 		}
 	};
+
 	return (
 		<div>
 			<button
 				className={`rounded-xl px-4 py-2 font-semibold text-white transition-all duration-300 ${
-					isLoading || paymentInitiation
+					isLoading || paymentInitiation || isRedirecting
 						? "cursor-progress bg-amber-800 opacity-50"
 						: "bg-emerald-700 hover:scale-105 hover:bg-emerald-600 hover:shadow-lg"
-				} `}
+				}`}
 				onClick={handlePayment}
-				disabled={isLoading || !amount || paymentInitiation}
+				disabled={isLoading || !amount || paymentInitiation || isRedirecting}
 			>
-				{isLoading ? "Processing..." : `Pay ₹${amount || 0}`}
+				{isLoading || paymentInitiation || isRedirecting
+					? "Processing..."
+					: `Pay ₹${amount || 0}`}
 			</button>
 
 			{/* {amount > (RegisterdUser?.amount_to_be_paid ?? 1000) && (

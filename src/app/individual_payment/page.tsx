@@ -8,10 +8,14 @@ import { useSafeUser } from "@/contexts/UserContext";
 import { useRouter, useSearchParams } from "next/navigation";
 import Loading from "@/app/loading";
 import IndividualPayment from "@/components/payment/IndividualPayment";
+import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
+
+type eventIdType = string;
 
 const OnlinePaymentPage = () => {
 	const [registeredUser, setRegisteredUser] = useState<User | null>(null);
 	const [loadingUser, setLoadingUser] = useState(true);
+	const [hasPaid, setHasPaid] = useState<boolean>(false);
 	const [isRedirecting, setIsRedirecting] = useState(false);
 	const [amount, setAmount] = useState<number>(0);
 	const eventId = useSearchParams().get("eventId");
@@ -19,16 +23,26 @@ const OnlinePaymentPage = () => {
 	const { user, loading: sessionLoading } = useSession();
 	const { user: safeUser, loading: userContextLoading } = useSafeUser();
 	const router = useRouter();
-	if (!eventId) {
-		router.push("/events");
-	}
-	// Redirect if already paid
+
 	useEffect(() => {
+		if (isRedirecting) return;
 		if (safeUser?.paid) {
 			setIsRedirecting(true);
 			router.push("/users/me");
+		} else if (hasPaid) {
+			setIsRedirecting(true);
+			router.push("/events");
 		}
-	}, [safeUser, router]);
+	}, [safeUser, hasPaid, router, isRedirecting]);
+
+	useEffect(() => {
+		const checkForPaymnet = async () => {
+			if (!eventId || !user?.id) return;
+			const res = await alreadyPaidForEvent(eventId, user?.id);
+			setHasPaid(res);
+		};
+		checkForPaymnet();
+	}, [eventId, user]);
 
 	useEffect(() => {
 		const getUser = async () => {
@@ -40,8 +54,9 @@ const OnlinePaymentPage = () => {
 				.eq("id", user.id)
 				.single();
 
-			if (error) {
-				console.error("Error fetching user:", error);
+			if (error || !data) {
+				console.warn("User not found in saved_user_data");
+				setRegisteredUser(null);
 				setLoadingUser(false);
 				return;
 			}
@@ -53,9 +68,10 @@ const OnlinePaymentPage = () => {
 		getUser();
 	}, [user]);
 
-	const isLoading = sessionLoading || loadingUser || userContextLoading || isRedirecting;
+	const isLoading =
+		sessionLoading || loadingUser || userContextLoading || isRedirecting || !safeUser;
 
-	if (isLoading) return <Loading />;
+	if (isLoading || !eventId) return <Loading />;
 
 	return (
 		<div className="flex min-h-[70vh] items-center justify-center px-4">
