@@ -22,16 +22,20 @@ const PaymentPage = () => {
 	const [clicked, setClicked] = useState(false);
 	const router = useRouter();
 	const { user: safeUser, loading: userContextLoading } = useSafeUser();
-	const { isRegistered } = useSafeUser();
 	const { distance, error, coords } = useCheckLocation();
 	const isLoading = userContextLoading || isRedirecting || !distance;
 
+	// router.push("/payments/online");
 	useEffect(() => {
-		if (safeUser?.paid) {
-			setIsRedirecting(true);
-			router.push("/users/me");
-		}
-	}, [safeUser, router]);
+		setIsRedirecting(true);
+		router.push("/payments/online");
+	}, [router]);
+	// useEffect(() => {
+	// 	if (safeUser?.paid) {
+	// 		setIsRedirecting(true);
+	// 		router.push("/users/me");
+	// 	}
+	// }, [safeUser, router]);
 
 	useEffect(() => {
 		if (distance !== null && distance / 1000 > 3 && paymentType === "offline") {
@@ -52,7 +56,7 @@ const PaymentPage = () => {
 	if (error) return <p>Error fetching location: {error}</p>;
 	if (!coords) return <p>Fetching location...</p>;
 
-	const limitDistance = (distance! / 1000).toFixed(2);
+	// const limitDistance = (distance! / 1000).toFixed(2);
 
 	return (
 		<div className="flex min-h-[70vh] items-center justify-center px-4">
@@ -71,7 +75,7 @@ const PaymentPage = () => {
 							Choose your preferred payment option to proceed
 						</p>
 					</CardHeader>
-					<CardContent>
+					{/* <CardContent>
 						<div className="space-y-6">
 							<div>
 								<label className="mb-2 block text-sm font-medium text-gray-300">
@@ -105,7 +109,8 @@ const PaymentPage = () => {
 								Proceed
 							</Button>
 						</div>
-					</CardContent>
+					</CardContent> */}
+					{/* <CardContent>Online</CardContent> */}
 				</Card>
 			</motion.div>
 		</div>

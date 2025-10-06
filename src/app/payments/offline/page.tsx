@@ -24,6 +24,7 @@ const OfflinePaymentPage = () => {
 	const { user: registerdUser } = useSafeUser();
 	const { user: AuthUser } = useSession();
 
+	router.push("/payments/online");
 	useEffect(() => {
 		if (registerdUser?.paid) {
 			setIsRedirecting(true);
@@ -169,7 +170,7 @@ const OfflinePaymentPage = () => {
 				</div>
 
 				{/* Amount */}
-				<div className="mt-4 space-y-2">
+				{/* <div className="mt-4 space-y-2">
 					<label className="text-sm font-medium text-gray-300">Amount Paid (₹)</label>
 					<Input
 						type="number"
@@ -198,7 +199,7 @@ const OfflinePaymentPage = () => {
 							Remaining: ₹{registerdUser?.amount_to_be_paid}
 						</p>
 					)}
-				</div>
+				</div> */}
 
 				{/* Button */}
 				<Button

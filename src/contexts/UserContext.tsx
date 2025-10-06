@@ -197,6 +197,7 @@ export const useSafeUser = () => {
 				payment_type: state.user.payment_type ?? null,
 				paid: state.user.paid,
 				amount_to_be_paid: state.user.amount_to_be_paid,
+				token: state.user.token,
 			}
 		: null;
 

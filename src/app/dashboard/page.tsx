@@ -108,8 +108,13 @@ function Dashboard() {
 					<div className="rounded-lg border border-gray-700 bg-gray-800/30 p-6 text-center">
 						<h3 className="mb-2 text-lg font-semibold text-white">Profile</h3>
 						<p className="mb-4 text-gray-400">Update your profile settings</p>
-						<button className="w-full rounded bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-700">
-							Edit Profile
+						<button
+							onClick={() => {
+								window.location.href = "/users/me";
+							}}
+							className="w-full rounded bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-700"
+						>
+							View Profile
 						</button>
 					</div>
 

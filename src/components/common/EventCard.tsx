@@ -4,6 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { MoveRight } from "lucide-react";
 import { Animated } from "../../Utils/Animation";
+import { Button } from "../ui/button";
+import { useEventUtilities } from "../../hooks/useEventUtilities";
+import { useSafeUser } from "@/contexts/UserContext";
+import { useEffect, useState } from "react";
+import { useSession } from "@/contexts/SessionContext";
+import Loading from "@/app/loading";
+import { redirect } from "next/navigation";
 
 export interface Event {
 	id: string;
@@ -21,6 +28,53 @@ interface EventCardProps {
 }
 
 const EventCard: React.FC<EventCardProps> = ({ event }) => {
+	const { validateThatTheUserisNotJolite, alreadyRegistered } = useEventUtilities();
+	const [loading, setLoading] = useState(false);
+	const [loadpay, setLoadPay] = useState(false);
+	const { user: SafeUser } = useSafeUser();
+	const { user: AutheicatedUser } = useSession();
+	const [isRegistered, setIsRegistered] = useState<boolean>(false);
+
+	const handleClick = async () => {
+		// console.log(event.id);
+		// const isRegistered = await alreadyRegistered(event.id);
+		// if (isRegistered) {
+		// 	alert("Already Registyeted");
+		// } else {
+		// 	alert("Error");
+		// }
+		redirect(`/individual_payment?eventId=${event.id}`);
+	};
+
+	useEffect(() => {
+		const checkIfRegisteredForEvent = async () => {
+			if (!AutheicatedUser) return;
+			try {
+				const res = await alreadyRegistered(event.id);
+				setIsRegistered(res);
+			} catch (error) {
+				setIsRegistered(false);
+				console.error("Error checking registration:", error);
+			}
+		};
+		checkIfRegisteredForEvent();
+	}, [AutheicatedUser, alreadyRegistered, SafeUser, event.id]);
+
+	useEffect(() => {
+		if (!SafeUser || !AutheicatedUser) return;
+		if (!SafeUser.college || !AutheicatedUser.email) return;
+
+		try {
+			setLoading(true);
+			setLoadPay(() => validateThatTheUserisNotJolite());
+		} catch (error) {
+			setLoadPay(false);
+			console.error("Error occured loadinfg pay in section 2", error);
+		} finally {
+			setLoading(false);
+		}
+	}, [SafeUser, AutheicatedUser]);
+	if (loading || isRegistered === null) return <Loading />;
 	return (
 		<Animated
 			type="scale"
@@ -66,6 +120,25 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 					</Link>
 				)}
 			</div>
+			{isRegistered || SafeUser?.paid ? (
+				<div className="m-4 rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 px-6 py-2 text-center font-semibold text-white shadow-md transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg active:scale-95">
+					Enter
+				</div>
+			) : (
+				loadpay && (
+					<div className="m-4 flex justify-center">
+						<Button
+							onClick={handleClick}
+							disabled={loading}
+							className={`rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-2 font-semibold text-white shadow-md transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg active:scale-95 ${
+								loading ? "cursor-not-allowed opacity-70" : ""
+							}`}
+						>
+							{loading ? "Loading..." : "Pay Now"}
+						</Button>
+					</div>
+				)
+			)}
 		</Animated>
 	);
 };

@@ -3,7 +3,7 @@ import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+// import { useEffect, useState } from "react";
 
 function MePage() {
 	const { user, loading, isRegistered, error, refetchUser } = useSafeUser();
@@ -139,7 +139,7 @@ function MePage() {
 				</Link>
 				{user.amount_to_be_paid > 0 ? (
 					<button
-						onClick={() => router.push("/payments")}
+						onClick={() => router.push("/payments/online")}
 						className="rounded bg-gray-600 px-4 py-2 text-white transition-colors hover:bg-gray-700"
 					>
 						Pay Now
