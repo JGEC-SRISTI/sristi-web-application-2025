@@ -9,7 +9,6 @@ import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import { RazorpayErrorResponse, RazorpayOptions, RazorpaySuccessResponse } from "@/types/Razorpay";
 import { useRouter } from "next/navigation";
-
 interface PaymentProps {
 	PaymentLoading?: boolean;
 	amount: number;
@@ -149,11 +148,11 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 				{isLoading ? "Processing..." : `Pay ₹${amount || 0}`}
 			</button>
 
-			{amount > (RegisterdUser?.amount_to_be_paid ?? 1000) && (
+			{/* {amount > (RegisterdUser?.amount_to_be_paid ?? 1000) && (
 				<p className="mt-2 text-sm text-red-500">
 					⚠️ You cannot pay more than ₹{RegisterdUser?.amount_to_be_paid ?? 1000}.
 				</p>
-			)}
+			)} */}
 
 			<Script id="razorpay-checkout-js" src="https://checkout.razorpay.com/v1/checkout.js" />
 		</div>

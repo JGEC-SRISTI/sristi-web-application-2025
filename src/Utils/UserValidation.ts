@@ -14,6 +14,7 @@ interface RawUserData {
 	payment_type?: PaymentType;
 	paid: boolean;
 	amount_to_be_paid: number | 1000;
+	token: string;
 }
 
 export const validateUserData = (data: unknown): data is RawUserData => {
@@ -43,5 +44,6 @@ export const safeUserData = (data: unknown): User | null => {
 		payment_type: data.payment_type,
 		paid: data.paid,
 		amount_to_be_paid: data.amount_to_be_paid,
+		token: data.token,
 	};
 };
