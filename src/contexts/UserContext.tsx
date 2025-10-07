@@ -11,6 +11,7 @@ import React, {
 import { useSession } from "./SessionContext";
 import { supabase } from "@/lib/supabase/client";
 import { safeUserData, validateUserData } from "@/Utils/UserValidation";
+import { db } from "@/constatnts/db-details";
 
 const initialState: UserState = {
 	user: null,
@@ -89,7 +90,7 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 				payload: true,
 			});
 			const { data, error } = await supabase
-				.from("saved_user_data")
+				.from(db.tables.SAVED_USER_TABLE)
 				.select("*")
 				.eq("id", user.id)
 				.single();
@@ -197,6 +198,7 @@ export const useSafeUser = () => {
 				payment_type: state.user.payment_type ?? null,
 				paid: state.user.paid,
 				amount_to_be_paid: state.user.amount_to_be_paid,
+				token: state.user.token,
 			}
 		: null;
 

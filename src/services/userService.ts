@@ -1,9 +1,13 @@
 import { supabase } from "@/lib/supabase/client";
 import { userForm } from "../types/UserTypes";
 import { User } from "@supabase/supabase-js";
+import { db } from "@/constatnts/db-details";
 
 export async function checkForAlreadyRegisteredUser(id: string) {
-	const { data, error } = await supabase.from("saved_user_data").select("*").eq("id", id);
+	const { data, error } = await supabase
+		.from(db.tables.SAVED_USER_TABLE)
+		.select("*")
+		.eq("id", id);
 	if (error) {
 		throw error;
 	}
@@ -14,7 +18,7 @@ export async function checkForAlreadyRegisteredUser(id: string) {
 }
 
 export async function registerUser(user: User, formData: userForm) {
-	const { error } = await supabase.from("saved_user_data").insert([
+	const { error } = await supabase.from(db.tables.SAVED_USER_TABLE).insert([
 		{
 			username: formData.username,
 			first_name: formData.firstName,
@@ -29,6 +33,6 @@ export async function registerUser(user: User, formData: userForm) {
 	]);
 
 	if (error) {
-		throw error;
+		throw new Error("Error Occured in Register Service", error);
 	}
 }

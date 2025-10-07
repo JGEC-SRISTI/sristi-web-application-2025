@@ -14,37 +14,50 @@ import { useRouter } from "next/navigation";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import Loading from "../loading";
+import useCheckLocation from "@/hooks/useCheckLocation";
 
 const PaymentPage = () => {
 	const [paymentType, setPaymentType] = useState<string | null>(null);
 	const [isRedirecting, setIsRedirecting] = useState(false);
+	const [clicked, setClicked] = useState(false);
 	const router = useRouter();
 	const { user: safeUser, loading: userContextLoading } = useSafeUser();
-	const { isRegistered } = useSafeUser();
+	const { distance, error, coords } = useCheckLocation();
+	const isLoading = userContextLoading || isRedirecting || !distance;
+
+	// router.push("/payments/online");
+	useEffect(() => {
+		setIsRedirecting(true);
+		router.push("/payments/online");
+	}, [router]);
+	// useEffect(() => {
+	// 	if (safeUser?.paid) {
+	// 		setIsRedirecting(true);
+	// 		router.push("/users/me");
+	// 	}
+	// }, [safeUser, router]);
 
 	useEffect(() => {
-		if (safeUser?.paid) {
-			setIsRedirecting(true);
-			router.push("/users/me");
+		if (distance !== null && distance / 1000 > 3 && paymentType === "offline") {
+			alert("Offline payments are allowed only within 3 km radius.");
+			setPaymentType(null);
 		}
-	}, [safeUser, router]);
-
-	function handleValueChange() {
-		if (paymentType === "online") {
-			router.push("/payments/online");
-		} else if (paymentType === "offline") {
-			router.push("/payments/offline");
-		}
-	}
+	}, [distance, paymentType]);
 
 	useEffect(() => {
-		console.log("from payment page :", isRegistered);
-		handleValueChange();
-	}, [setPaymentType]);
-
-	const isLoading = userContextLoading || isRedirecting;
+		if (!paymentType) return;
+		if (clicked) {
+			if (paymentType === "online") router.push("/payments/online");
+			else if (paymentType === "offline") router.push("/payments/offline");
+		}
+	}, [paymentType, router, clicked, setClicked]);
 
 	if (isLoading) return <Loading />;
+	if (error) return <p>Error fetching location: {error}</p>;
+	if (!coords) return <p>Fetching location...</p>;
+
+	// const limitDistance = (distance! / 1000).toFixed(2);
+
 	return (
 		<div className="flex min-h-[70vh] items-center justify-center px-4">
 			<motion.div
@@ -62,7 +75,7 @@ const PaymentPage = () => {
 							Choose your preferred payment option to proceed
 						</p>
 					</CardHeader>
-					<CardContent>
+					{/* <CardContent>
 						<div className="space-y-6">
 							<div>
 								<label className="mb-2 block text-sm font-medium text-gray-300">
@@ -74,7 +87,9 @@ const PaymentPage = () => {
 									</SelectTrigger>
 									<SelectContent className="border-gray-700 bg-gray-900 text-white">
 										<SelectItem value="online">Online Payment</SelectItem>
-										<SelectItem value="offline">Offline Payment</SelectItem>
+										{Number(limitDistance) <= 3 && (
+											<SelectItem value="offline">Offline Payment</SelectItem>
+										)}
 									</SelectContent>
 								</Select>
 							</div>
@@ -89,12 +104,13 @@ const PaymentPage = () => {
 							<Button
 								className="w-full rounded-xl bg-blue-600 py-2 font-medium text-white shadow-md transition-all hover:bg-blue-700"
 								disabled={!paymentType}
-								onClick={handleValueChange}
+								onClick={() => setClicked(true)}
 							>
 								Proceed
 							</Button>
 						</div>
-					</CardContent>
+					</CardContent> */}
+					{/* <CardContent>Online</CardContent> */}
 				</Card>
 			</motion.div>
 		</div>

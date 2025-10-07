@@ -8,7 +8,7 @@ import PurchaseButton from "@/components/payment/CheckOutButton";
 import { useSafeUser } from "@/contexts/UserContext";
 import { useRouter } from "next/navigation";
 import Loading from "@/app/loading";
-import { Input } from "@/components/ui/input";
+import { db } from "@/constatnts/db-details";
 
 const OnlinePaymentPage = () => {
 	const [registeredUser, setRegisteredUser] = useState<User | null>(null);
@@ -22,7 +22,7 @@ const OnlinePaymentPage = () => {
 
 	// Redirect if already paid
 	useEffect(() => {
-		if (safeUser?.paid) {
+		if (safeUser?.paid || safeUser?.amount_to_be_paid === 0) {
 			setIsRedirecting(true);
 			router.push("/users/me");
 		}
@@ -33,13 +33,13 @@ const OnlinePaymentPage = () => {
 			if (!user?.id) return;
 
 			const { data, error } = await supabase
-				.from("saved_user_data")
+				.from(db.tables.SAVED_USER_TABLE)
 				.select("*")
 				.eq("id", user.id)
 				.single();
 
 			if (error) {
-				console.error("Error fetching user:", error);
+				console.error("Error fetching user in payments:", error);
 				setLoadingUser(false);
 				return;
 			}
@@ -77,7 +77,7 @@ const OnlinePaymentPage = () => {
 							</p>
 						</div>
 
-						<div className="space-y-2">
+						{/* <div className="space-y-2">
 							<label className="text-sm text-gray-400">Enter amount to pay (₹)</label>
 							<Input
 								type="number"
@@ -98,12 +98,12 @@ const OnlinePaymentPage = () => {
 									{safeUser?.amount_to_be_paid ?? 1000}.
 								</p>
 							)}
-						</div>
+						</div> */}
 
 						{!isRedirecting && (
 							<div className="mt-6">
 								<PurchaseButton
-									amount={amount}
+									amount={safeUser?.amount_to_be_paid ?? 0}
 									name={safeUser?.username}
 									email={safeUser?.email}
 									paymentType="online"

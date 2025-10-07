@@ -3,6 +3,10 @@ export interface OfflinePayment {
 	receiptURL: string;
 	amountPaid: number;
 }
+export interface Coordinates {
+	lat: number;
+	lng: number;
+}
 
 /**
  *
