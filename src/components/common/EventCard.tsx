@@ -36,6 +36,16 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 	const [isRegistered, setIsRegistered] = useState<boolean>(false);
 
 	const handleClick = async () => {
+		if (!SafeUser?.amount_to_be_paid) {
+			return;
+		}
+		if (SafeUser?.amount_to_be_paid <= 200) {
+			//might need to fetch the evntid and get the amount for the event ionstead oif hradcoding 200
+			alert(
+				"You'r total amount is ecceding the Full-Package amouunt thus we are Upgrading you to full package. Enjoy Sristi"
+			);
+			redirect("/payments/online");
+		}
 		// console.log(event.id);
 		// const isRegistered = await alreadyRegistered(event.id);
 		// if (isRegistered) {

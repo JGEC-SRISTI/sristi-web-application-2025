@@ -9,47 +9,54 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Loading from "@/app/loading";
 import IndividualPayment from "@/components/payment/IndividualPayment";
 import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
-
-type eventIdType = string;
+import { db } from "@/constatnts/db-details";
 
 const OnlinePaymentPage = () => {
 	const [registeredUser, setRegisteredUser] = useState<User | null>(null);
 	const [loadingUser, setLoadingUser] = useState(true);
+	const [checkingPayment, setCheckingPaymnet] = useState(true);
 	const [hasPaid, setHasPaid] = useState<boolean>(false);
 	const [isRedirecting, setIsRedirecting] = useState(false);
-	const [amount, setAmount] = useState<number>(0);
 	const eventId = useSearchParams().get("eventId");
-
+	const [amount, setAmount] = useState(0);
 	const { user, loading: sessionLoading } = useSession();
 	const { user: safeUser, loading: userContextLoading } = useSafeUser();
 	const router = useRouter();
 
 	useEffect(() => {
-		if (isRedirecting) return;
-		if (safeUser?.paid) {
-			setIsRedirecting(true);
-			router.push("/users/me");
-		} else if (hasPaid) {
+		// if (isRedirecting) return;
+		if (hasPaid) {
 			setIsRedirecting(true);
 			router.push("/events");
 		}
-	}, [safeUser, hasPaid, router, isRedirecting]);
+		// if (safeUser?.paid) {
+		// 	setIsRedirecting(true);
+		// 	router.push("/users/me");
+		// }
+	}, [safeUser, hasPaid, router]);
+
+	// useEffect(() => {
+	// 	const checkForPaymnet = async () => {
+	// 		if (!eventId || !user?.id) return;
+	// 		const res = await alreadyPaidForEvent(eventId, user?.id);
+	// 		setHasPaid(res);
+	// 		setLoadingUser(false);
+	// 	};
+	// 	checkForPaymnet();
+	// }, [eventId, user]);
 
 	useEffect(() => {
 		const checkForPaymnet = async () => {
 			if (!eventId || !user?.id) return;
 			const res = await alreadyPaidForEvent(eventId, user?.id);
 			setHasPaid(res);
+			setCheckingPaymnet(false);
 		};
-		checkForPaymnet();
-	}, [eventId, user]);
-
-	useEffect(() => {
 		const getUser = async () => {
 			if (!user?.id) return;
 
 			const { data, error } = await supabase
-				.from("saved_user_data")
+				.from(db.tables.SAVED_USER_TABLE)
 				.select("*")
 				.eq("id", user.id)
 				.single();
@@ -65,11 +72,18 @@ const OnlinePaymentPage = () => {
 			setLoadingUser(false);
 		};
 
+		checkForPaymnet();
 		getUser();
-	}, [user]);
+	}, [user, eventId]);
+	console.log("Indivual poayment");
 
 	const isLoading =
-		sessionLoading || loadingUser || userContextLoading || isRedirecting || !safeUser;
+		sessionLoading ||
+		loadingUser ||
+		checkingPayment ||
+		userContextLoading ||
+		isRedirecting ||
+		!safeUser;
 
 	if (isLoading || !eventId) return <Loading />;
 

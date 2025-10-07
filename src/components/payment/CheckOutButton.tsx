@@ -9,6 +9,7 @@ import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import { RazorpayErrorResponse, RazorpayOptions, RazorpaySuccessResponse } from "@/types/Razorpay";
 import { useRouter } from "next/navigation";
+import { db } from "@/constatnts/db-details";
 interface PaymentProps {
 	PaymentLoading?: boolean;
 	amount: number;
@@ -36,6 +37,11 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 		setIsLoading(true);
 		const price = amount;
 		try {
+			if (typeof window === "undefined" || !(window as Window).Razorpay) {
+				alert("Payment system not ready. Please try again in a few seconds.");
+				setIsLoading(false);
+				return;
+			}
 			setPaymentInitiantion(true);
 			const orderId: string = await createOrderId(price, "INR");
 			const options: RazorpayOptions = {
@@ -55,29 +61,37 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 							razorpay_payment_id: response.razorpay_payment_id,
 							razorpay_signature: response.razorpay_signature,
 						});
-						console.log(response);
-						const { error: PaymentError } = await supabase.from("payments").insert([
-							{
-								user_id: AuthUser?.id,
-								email: AuthUser?.email,
-								contact: RegisterdUser?.mobile_no,
-								vpa: null,
-								mode:
-									paymentType && paymentType.startsWith("online")
-										? "online"
-										: "offline",
-								amount,
-								payment_id: response.razorpay_payment_id,
-								order_id: orderId,
-								razorpay_signature: response.razorpay_signature,
-							},
-						]);
+						if (!paymentResponse.data.success) {
+							alert("Payment verification failed.");
+							setIsLoading(false);
+							setPaymentInitiantion(false);
+							return;
+						}
+						// console.log(response);
+						const { error: PaymentError } = await supabase
+							.from(db.tables.ONLINE_PAYMENTS)
+							.insert([
+								{
+									user_id: AuthUser?.id,
+									email: AuthUser?.email,
+									contact: RegisterdUser?.mobile_no,
+									vpa: null,
+									mode:
+										paymentType && paymentType.startsWith("online")
+											? "online"
+											: "offline",
+									amount,
+									payment_id: response.razorpay_payment_id,
+									order_id: orderId,
+									razorpay_signature: response.razorpay_signature,
+								},
+							]);
 						if (PaymentError) {
 							console.log("Error in PaYMENTS TABLe");
 							console.log(PaymentError);
 						}
 						const { error: UserError } = await supabase
-							.from("saved_user_data")
+							.from(db.tables.SAVED_USER_TABLE)
 							.update({
 								paid:
 									(RegisterdUser?.payment_type as string) === "online" &&

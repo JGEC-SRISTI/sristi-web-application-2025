@@ -8,6 +8,7 @@ import PurchaseButton from "@/components/payment/CheckOutButton";
 import { useSafeUser } from "@/contexts/UserContext";
 import { useRouter } from "next/navigation";
 import Loading from "@/app/loading";
+import { db } from "@/constatnts/db-details";
 
 const OnlinePaymentPage = () => {
 	const [registeredUser, setRegisteredUser] = useState<User | null>(null);
@@ -32,7 +33,7 @@ const OnlinePaymentPage = () => {
 			if (!user?.id) return;
 
 			const { data, error } = await supabase
-				.from("saved_user_data")
+				.from(db.tables.SAVED_USER_TABLE)
 				.select("*")
 				.eq("id", user.id)
 				.single();

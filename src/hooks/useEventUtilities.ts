@@ -1,5 +1,6 @@
 type typeOfCall = "Check" | "Update" | "Insert";
 
+import { db } from "@/constatnts/db-details";
 import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import useCheckLocation from "@/hooks/useCheckLocation";
@@ -53,7 +54,7 @@ export const useEventUtilities = () => {
 				const newToken = currentToken.join("-");
 
 				const { data, error } = await supabase
-					.from("saved_user_data")
+					.from(db.tables.SAVED_USER_TABLE)
 					.update({ token: newToken })
 					.eq("id", AutheicatedUser?.id)
 					.select()
@@ -138,7 +139,7 @@ export const useEventUtilities = () => {
 			}
 
 			const { data, error } = await supabase
-				.from("possible_events_users_pair")
+				.from(db.tables.USER_EVENT_PAIRS)
 				.select("*")
 				.eq("user_id", AutheicatedUser.id)
 				.eq("event_id", eventId);
