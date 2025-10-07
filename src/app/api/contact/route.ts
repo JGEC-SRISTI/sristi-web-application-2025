@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { google } from "googleapis";
 import { z } from "zod";
-import { Phone } from "lucide-react";
 
 // Validation schema for contact form data
 const contactSchema = z.object({
