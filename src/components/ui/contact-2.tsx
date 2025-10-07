@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/lib/supabase/client";
+import { useToast } from "./toast-1";
 
 interface Contact2Props {
 	title?: string;
@@ -19,8 +20,8 @@ interface Contact2Props {
 export const Contact2 = ({
 	title = "Contact Us",
 	description = "We are available for questions, feedback and any kind of support we can provide. Let us know how we can help!",
-	phone = "8509768930",
-	email = "help@sristi.tech",
+	// phone = "8509768930",
+	email = "support@sristi.tech",
 	web = { label: "sristi.tech", url: "https://www.sristi.tech" },
 }: Contact2Props) => {
 	const [userEmail, setUserEmail] = React.useState<string | undefined>("");
@@ -28,37 +29,40 @@ export const Contact2 = ({
 		firstName: "",
 		lastName: "",
 		email: "",
+		phone: "",
 		subject: "",
 		message: "",
 	});
 	const [isSubmitting, setIsSubmitting] = React.useState(false);
-	const [submitStatus, setSubmitStatus] = React.useState<'idle' | 'success' | 'error'>('idle');
+	const [submitStatus, setSubmitStatus] = React.useState<"idle" | "success" | "error">("idle");
+
+	const showToast = useToast().showToast;
 
 	React.useEffect(() => {
 		supabase.auth.getSession().then(({ data: { session } }) => {
 			const email = session?.user.email;
 			setUserEmail(email);
 			if (email) {
-				setFormData(prev => ({ ...prev, email }));
+				setFormData((prev) => ({ ...prev, email }));
 			}
 		});
 	}, []);
 
 	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
 		const { id, value } = e.target;
-		setFormData(prev => ({ ...prev, [id]: value }));
+		setFormData((prev) => ({ ...prev, [id]: value }));
 	};
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 		setIsSubmitting(true);
-		setSubmitStatus('idle');
+		setSubmitStatus("idle");
 
 		try {
-			const response = await fetch('/api/contact', {
-				method: 'POST',
+			const response = await fetch("/api/contact", {
+				method: "POST",
 				headers: {
-					'Content-Type': 'application/json',
+					"Content-Type": "application/json",
 				},
 				body: JSON.stringify(formData),
 			});
@@ -66,22 +70,26 @@ export const Contact2 = ({
 			const result = await response.json();
 
 			if (result.success) {
-				setSubmitStatus('success');
+				setSubmitStatus("success");
+				showToast("Message sent successfully!", "success");
 				// Reset form
 				setFormData({
 					firstName: "",
 					lastName: "",
 					email: userEmail || "",
+					phone: "",
 					subject: "",
 					message: "",
 				});
 			} else {
-				setSubmitStatus('error');
-				console.error('Form submission failed:', result.error);
+				setSubmitStatus("error");
+				console.error("Form submission failed:", result.error);
+				showToast("Failed to send message. Please try again.", "error");
 			}
 		} catch (error) {
-			setSubmitStatus('error');
-			console.error('Error submitting form:', error);
+			setSubmitStatus("error");
+			console.error("Error submitting form:", error);
+			showToast("Failed to send message. Please try again.", "error");
 		} finally {
 			setIsSubmitting(false);
 		}
@@ -100,10 +108,10 @@ export const Contact2 = ({
 							Contact Details
 						</h3>
 						<ul className="ml-4 list-disc">
-							<li>
+							{/* <li>
 								<span className="font-bold">Phone: </span>
 								{phone}
-							</li>
+							</li> */}
 							<li>
 								<span className="font-bold">Email: </span>
 								<a href={`mailto:${email}`} className="underline">
@@ -119,24 +127,27 @@ export const Contact2 = ({
 						</ul>
 					</div>
 				</div>
-				<form onSubmit={handleSubmit} className="mx-auto flex max-w-screen-md flex-col gap-6 rounded-lg border p-10">
-					{submitStatus === 'success' && (
-						<div className="rounded-lg bg-green-900/20 border border-green-500/20 p-4 text-green-400">
+				<form
+					onSubmit={handleSubmit}
+					className="mx-auto flex max-w-screen-md flex-col gap-6 rounded-lg border p-10"
+				>
+					{submitStatus === "success" && (
+						<div className="rounded-lg border border-green-500/20 bg-green-900/20 p-4 text-green-400">
 							Thank you! Your message has been sent successfully.
 						</div>
 					)}
-					{submitStatus === 'error' && (
-						<div className="rounded-lg bg-red-900/20 border border-red-500/20 p-4 text-red-400">
+					{submitStatus === "error" && (
+						<div className="rounded-lg border border-red-500/20 bg-red-900/20 p-4 text-red-400">
 							Sorry, there was an error sending your message. Please try again.
 						</div>
 					)}
 					<div className="flex gap-4">
 						<div className="grid w-full items-center gap-1.5">
 							<Label htmlFor="firstName">First Name</Label>
-							<Input 
-								type="text" 
-								id="firstName" 
-								placeholder="First Name" 
+							<Input
+								type="text"
+								id="firstName"
+								placeholder="First Name"
 								value={formData.firstName}
 								onChange={handleInputChange}
 								required
@@ -144,10 +155,10 @@ export const Contact2 = ({
 						</div>
 						<div className="grid w-full items-center gap-1.5">
 							<Label htmlFor="lastName">Last Name</Label>
-							<Input 
-								type="text" 
-								id="lastName" 
-								placeholder="Last Name" 
+							<Input
+								type="text"
+								id="lastName"
+								placeholder="Last Name"
 								value={formData.lastName}
 								onChange={handleInputChange}
 								required
@@ -167,11 +178,22 @@ export const Contact2 = ({
 						/>
 					</div>
 					<div className="grid w-full items-center gap-1.5">
+						<Label htmlFor="phone">Phone</Label>
+						<Input
+							type="tel"
+							id="phone"
+							placeholder="Phone"
+							value={formData.phone}
+							onChange={handleInputChange}
+							required
+						/>
+					</div>
+					<div className="grid w-full items-center gap-1.5">
 						<Label htmlFor="subject">Subject</Label>
-						<Input 
-							type="text" 
-							id="subject" 
-							placeholder="Subject" 
+						<Input
+							type="text"
+							id="subject"
+							placeholder="Subject"
 							value={formData.subject}
 							onChange={handleInputChange}
 							required
@@ -179,20 +201,16 @@ export const Contact2 = ({
 					</div>
 					<div className="grid w-full gap-1.5">
 						<Label htmlFor="message">Message</Label>
-						<Textarea 
-							placeholder="Type your message here." 
-							id="message" 
+						<Textarea
+							placeholder="Type your message here."
+							id="message"
 							value={formData.message}
 							onChange={handleInputChange}
 							required
 							minLength={10}
 						/>
 					</div>
-					<Button 
-						type="submit" 
-						className="w-full" 
-						disabled={isSubmitting}
-					>
+					<Button type="submit" className="w-full" disabled={isSubmitting}>
 						{isSubmitting ? "Sending..." : "Send Message"}
 					</Button>
 				</form>

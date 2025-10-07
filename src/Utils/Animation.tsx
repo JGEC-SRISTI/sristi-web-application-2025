@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode } from "react";
-import { motion, HTMLMotionProps, Variants } from "framer-motion";
+import { motion, HTMLMotionProps, Variants, AnimatePresence } from "framer-motion";
 
 type AnimationType = "slideUp" | "slideDown" | "scale" | "slideLeft" | "slideRight";
 
@@ -54,17 +54,19 @@ export const Animated: React.FC<AnimatedProps> = ({
 	const variants = variantsMap[type];
 
 	return (
-		<motion.div
-			{...props}
-			initial="hidden"
-			animate={animateOnView ? undefined : "visible"}
-			whileHover={hover ? "hover" : undefined}
-			whileInView={animateOnView ? "visible" : undefined}
-			viewport={{ once: viewportOnce, amount: 0.2 }}
-			variants={variants}
-			transition={{ duration: 0.6, delay: initialDelay }}
-		>
-			{children}
-		</motion.div>
+		<AnimatePresence>
+			<motion.div
+				{...props}
+				initial="hidden"
+				animate={animateOnView ? undefined : "visible"}
+				whileHover={hover ? "hover" : undefined}
+				whileInView={animateOnView ? "visible" : undefined}
+				viewport={{ once: viewportOnce, amount: 0.2 }}
+				variants={variants}
+				transition={{ duration: 0.6, delay: initialDelay, ease: "easeInOut" }}
+			>
+				{children}
+			</motion.div>
+		</AnimatePresence>
 	);
 };

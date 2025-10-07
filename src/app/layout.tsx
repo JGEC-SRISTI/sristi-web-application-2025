@@ -31,20 +31,23 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: Readonly<React.ReactNode> }) {
 	return (
-		<html lang="en" data-scroll-behavior="smooth" className="dark">
+		<html lang="en" data-scroll-behavior="smooth" className="dark h-full w-full">
 			<body
 				className={classNames(
 					`${geistSans.variable} ${geistMono.variable} bg-gradient-to-br from-gray-900 via-black to-gray-950 antialiased`,
 					"grid min-h-screen grid-cols-1 grid-rows-[auto_1fr_auto]"
 				)}
 			>
-				<ToastProvider>
-					<Providers>
+				<Providers>
+					<ToastProvider>
 						<Navbar />
-						{children}
+
+						{/* Main content fills middle row */}
+						<main className="h-full w-full">{children}</main>
+
 						<Footer7 />
-					</Providers>
-				</ToastProvider>
+					</ToastProvider>
+				</Providers>
 			</body>
 		</html>
 	);

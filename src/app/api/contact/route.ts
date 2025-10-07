@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
 import { google } from "googleapis";
 import { z } from "zod";
+import { Phone } from "lucide-react";
 
 // Validation schema for contact form data
 const contactSchema = z.object({
     firstName: z.string().min(1, 'First name is required'),
     lastName: z.string().min(1, 'Last name is required'),
     email: z.string().email('Valid email is required'),
+    phone: z.string().min(10, 'Phone number must be at least 10 characters long'),
     subject: z.string().min(1, 'Subject is required'),
     message: z.string().min(10, 'Message must be at least 10 characters long'),
 });
@@ -46,7 +48,7 @@ export async function POST(req: Request) {
             );
         }
 
-        const { firstName, lastName, email, subject, message } = result.data;
+        const { firstName, lastName, email, phone, subject, message } = result.data;
         const timestamp = new Date().toISOString();
         const fullName = `${firstName} ${lastName}`;
 
@@ -56,7 +58,7 @@ export async function POST(req: Request) {
             range: "Sheet1!A:Z", // Updated range to include more columns
             valueInputOption: "USER_ENTERED",
             requestBody: {
-                values: [[timestamp, fullName, email, subject, message]],
+                values: [[timestamp, fullName, email, phone, subject, message]],
             },
         });
 

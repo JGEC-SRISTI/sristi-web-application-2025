@@ -3,47 +3,70 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
+import { useToast } from "@/components/ui/toast-1";
 
 function AuthCallbackPage() {
 	const router = useRouter();
+	const showToast = useToast().showToast;
 	const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
 	const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
 	useEffect(() => {
 		const handleAuthCallback = async () => {
 			try {
-				// Get the session from the URL parameters
-				const { data, error } = await supabase.auth.getSession();
+				// Check if we have auth parameters in the URL
+				const urlParams = new URLSearchParams(window.location.search);
+				console.log("URL params:", Object.fromEntries(urlParams));
 
-				if (error) {
-					console.error("Auth callback error:", error);
-					setErrorMessage(error.message);
-					setStatus("error");
+				// Try to get the current session first
+				const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+
+				if (sessionData.session) {
+					console.log("Existing session found:", sessionData.session.user.email);
+					setStatus("success");
+
+					// Redirect to register page
+					setTimeout(() => {
+						router.push("/users/register");
+					}, 1500);
 					return;
 				}
 
-				if (data.session) {
-					console.log("Authentication successful:", data.session.user.email);
-					setStatus("success");
+				// If no session, check for auth code/tokens in URL
+				if (urlParams.has("code") || window.location.hash) {
+					console.log("Processing auth callback...");
 
-					// Redirect to dashboard after a short delay
-					setTimeout(() => {
-						router.push("/dashboard");
-					}, 1500);
-				} else {
-					// If no session, try to handle the OAuth callback
-					const { error: authError } = await supabase.auth.getUser();
+					// Let Supabase handle the callback automatically
+					const { data, error } = await supabase.auth.getUser();
 
-					if (authError) {
-						console.error("No session found:", authError);
-						setErrorMessage("Authentication failed. Please try again.");
+					if (error) {
+						console.error("Auth callback error:", error);
+						setErrorMessage(error.message);
 						setStatus("error");
 
-						// Redirect back to home after error
 						setTimeout(() => {
 							router.push("/");
 						}, 3000);
+						return;
 					}
+
+					if (data.user) {
+						console.log("Authentication successful:", data.user.email);
+						setStatus("success");
+
+						// Redirect to register page after a short delay
+						setTimeout(() => {
+							router.push("/users/register");
+						}, 1500);
+					} else {
+						throw new Error("No user data received");
+					}
+				} else {
+					// No auth parameters, redirect to home
+					console.log("No auth parameters found, redirecting to home");
+					setTimeout(() => {
+						router.push("/");
+					}, 1000);
 				}
 			} catch (err) {
 				console.error("Callback handling error:", err);
@@ -96,7 +119,7 @@ function AuthCallbackPage() {
 					</div>
 					<h1 className="mb-4 text-2xl font-bold text-green-400">Success!</h1>
 					<p className="mb-2 text-green-300">Authentication completed successfully.</p>
-					<p className="text-sm text-green-300/70">Redirecting to dashboard...</p>
+					<p className="text-sm text-green-300/70">Redirecting to registration...</p>
 				</div>
 			</div>
 		);
