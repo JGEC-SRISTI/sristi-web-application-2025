@@ -1,12 +1,13 @@
 import { RazorpayErrorResponse, RazorpayOptions, RazorpaySuccessResponse } from "@/types/Razorpay";
 import { createOrderId } from "@/Utils/CreateOrderId";
 import Script from "next/script";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useSafeUser } from "@/contexts/UserContext";
 import { useSession } from "@/contexts/SessionContext";
 import { supabase } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
+import { db } from "@/constatnts/db-details";
 
 interface PaymentProps {
 	PaymentLoading?: boolean;
@@ -21,9 +22,21 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 	const { user: AuthUser } = useSession();
 	const [paymentInitiation, setPaymentInitiantion] = useState(false);
 	const [isRedirecting, setIsRedirecting] = useState(false);
-
+	const [hasPaid, setHasPaid] = useState<boolean>(false);
 	const router = useRouter();
 	const { user: RegisterdUser, refetchUser } = useSafeUser();
+
+	useEffect(() => {
+		// if (isRedirecting) return;
+		if (RegisterdUser?.paid) {
+			setIsRedirecting(true);
+			router.push("/users/me");
+		} else if (hasPaid) {
+			setIsRedirecting(true);
+			router.push("/events");
+		}
+	}, [RegisterdUser, hasPaid, router]);
+	console.log("Indsiwqhbduhi");
 
 	const handlePayment = async (): Promise<void> => {
 		setIsLoading(true);
@@ -59,24 +72,26 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 							setPaymentInitiantion(false);
 							return;
 						}
-						const { error: PaymentError } = await supabase.from("payments").insert([
-							{
-								user_id: AuthUser?.id,
-								email: AuthUser?.email,
-								contact: RegisterdUser?.mobile_no,
-								vpa: null,
-								mode: "online",
+						const { error: PaymentError } = await supabase
+							.from(db.tables.ONLINE_PAYMENTS)
+							.insert([
+								{
+									user_id: AuthUser?.id,
+									email: AuthUser?.email,
+									contact: RegisterdUser?.mobile_no,
+									vpa: null,
+									mode: "online",
 
-								amount,
-								payment_id: response.razorpay_payment_id,
-								order_id: orderId,
-								razorpay_signature: response.razorpay_signature,
-							},
-						]);
+									amount,
+									payment_id: response.razorpay_payment_id,
+									order_id: orderId,
+									razorpay_signature: response.razorpay_signature,
+								},
+							]);
 						if (PaymentError) console.error("Payment insert error:", PaymentError);
 
 						const { error: UserError } = await supabase
-							.from("saved_user_data")
+							.from(db.tables.SAVED_USER_TABLE)
 							.update({
 								paid:
 									(RegisterdUser?.payment_type as string) === "online" &&
@@ -89,7 +104,7 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 							console.log("Section 2 user erroir", UserError);
 						}
 						const { error: InsertionError } = await supabase
-							.from("possible_events_users_pair")
+							.from(db.tables.USER_EVENT_PAIRS)
 							.insert([
 								{
 									user_id: AuthUser?.id,
@@ -100,11 +115,11 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 							console.error("Error linking user to event:", InsertionError);
 						}
 
-						setIsRedirecting(true);
-						await refetchUser();
-						router.replace("/users/me");
-						// alert("Payment Successful!");
-						// console.log(paymentResponse.data);
+						// setIsRedirecting(true);
+						// await refetchUser();
+						router.push("/events");
+						// alert("Pa""yment Successful!");
+						console.log("individual payment", paymentResponse.data);
 						// setTimeout(() => {
 						// 	router.push("/users/me");
 						// }, 500);
@@ -115,11 +130,6 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 							error
 						);
 						alert("Payment verification failed.");
-					} finally {
-						if (!isRedirecting) {
-							setIsLoading(false);
-							setPaymentInitiantion(false);
-						}
 					}
 				},
 				prefill: {
@@ -135,7 +145,7 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 			const razorpay = new (window as Window).Razorpay(options);
 			razorpay.on("payment.failed", (response: RazorpayErrorResponse) => {
 				alert("Payment failed. Please try again.");
-				setIsLoading(false);
+				// setIsLoading(false);
 				setPaymentInitiantion(false);
 				console.error(response.error);
 			});
@@ -144,6 +154,8 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 			console.error("Error initiating payment:", error);
 			alert("Payment initiation failed.");
 			setPaymentInitiantion(false);
+			// setIsLoading(false);
+		} finally {
 			setIsLoading(false);
 		}
 	};
@@ -157,11 +169,9 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 						: "bg-emerald-700 hover:scale-105 hover:bg-emerald-600 hover:shadow-lg"
 				}`}
 				onClick={handlePayment}
-				disabled={isLoading || !amount || paymentInitiation || isRedirecting}
+				disabled={isLoading || !amount || paymentInitiation || hasPaid}
 			>
-				{isLoading || paymentInitiation || isRedirecting
-					? "Processing..."
-					: `Pay ₹${amount || 0}`}
+				{isLoading || paymentInitiation ? "Processing..." : `Pay ₹${amount || 0}`}
 			</button>
 
 			{/* {amount > (RegisterdUser?.amount_to_be_paid ?? 1000) && (
