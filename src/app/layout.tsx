@@ -2,11 +2,16 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/common/Navbar";
-import { Footer } from "@/components/common/Footer";
+// import { Footer } from "@/components/common/Footer";
 import classNames from "classnames";
 import { SessionProvider } from "@/contexts/SessionContext";
 import { UserProvider } from "@/contexts/UserContext";
 import { Providers } from "@/components/common/Providers";
+import { Footer7 } from "@/components/common/minimal-footer";
+import Logo from "@/icons/google-logo.png";
+import Image from "next/image";
+import { FacebookIcon, TwitterIcon } from "lucide-react";
+import { ToastProvider } from "@/components/ui/toast-1";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -26,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: Readonly<React.ReactNode> }) {
 	return (
-		<html lang="en" data-scroll-behavior="smooth">
+		<html lang="en" data-scroll-behavior="smooth" className="dark h-full w-full">
 			<body
 				className={classNames(
 					`${geistSans.variable} ${geistMono.variable} bg-gradient-to-br from-gray-900 via-black to-gray-950 antialiased`,
@@ -34,9 +39,14 @@ export default function RootLayout({ children }: { children: Readonly<React.Reac
 				)}
 			>
 				<Providers>
-					<Navbar />
-					{children}
-					<Footer />
+					<ToastProvider>
+						<Navbar />
+
+						{/* Main content fills middle row */}
+						<main className="h-full w-full">{children}</main>
+
+						<Footer7 />
+					</ToastProvider>
 				</Providers>
 			</body>
 		</html>

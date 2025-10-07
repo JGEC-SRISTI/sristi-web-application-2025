@@ -7,6 +7,7 @@ import RotatingBorder from "../ui/rotating-border";
 import GoogleLogo from "@/icons/google-logo.png";
 import Image from "next/image";
 import { env } from "@/constatnts/env";
+import { useRouter } from "next/navigation";
 
 // Pre-compute static values outside component to avoid recreation
 const STATIC_CLASSES = {
@@ -114,6 +115,7 @@ const ModalContent = memo(
 ModalContent.displayName = "ModalContent";
 
 const RegisterButton = () => {
+	const router = useRouter();
 	const [isOpen, setIsOpen] = React.useState(false);
 	const { signIn } = useSession();
 
@@ -122,11 +124,14 @@ const RegisterButton = () => {
 	const handleClose = useCallback(() => setIsOpen(false), []);
 	const handleSignIn = useCallback(async () => {
 		try {
+			setIsOpen(false); // Close modal before sign in
 			await signIn();
-			setIsOpen(false); // Close modal after successful sign in
+			// Note: OAuth will redirect to callback page, which should then redirect to register
+			console.log("Sign in initiated - OAuth will handle redirect");
 		} catch (error) {
 			console.error("Sign in failed:", error);
 			// Modal stays open to show error state if needed
+			setIsOpen(true);
 		}
 	}, [signIn]);
 

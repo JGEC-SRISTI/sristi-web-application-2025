@@ -165,12 +165,14 @@ const SessionProvider: React.FC<SessionProviderProps> = ({ children }) => {
 			const { data, error: signInError } = await supabase.auth.signInWithOAuth({
 				provider,
 				options: {
-					redirectTo: `${env.SUPABASE_URL}/auth/callback`,
+					redirectTo: `${env.BASE_URL}/auth/callback`,
 					queryParams: {
 						access_type: "offline",
 						prompt: "consent",
 					},
+					// Additional options can be added here
 				},
+				// Additional headers can be added here
 			});
 
 			if (signInError) {

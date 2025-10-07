@@ -91,7 +91,7 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 			hover
 			animateOnView
 			initialDelay={0}
-			viewportOnce={true}
+			// viewportOnce={true}
 			className="group relative overflow-hidden rounded-2xl border border-gray-700 bg-gradient-to-br from-gray-900 via-gray-800 to-black shadow-lg transition"
 		>
 			{/* Event Image */}
@@ -100,10 +100,10 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 					src={event.image}
 					alt={event.title}
 					fill
-					className="object-cover transition-transform duration-500 group-hover:scale-110"
+					className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
 				/>
 				{/* Overlay effect */}
-				<div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+				<div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent ease-in-out group-hover:scale-105" />
 			</div>
 
 			{/* Event Content */}
