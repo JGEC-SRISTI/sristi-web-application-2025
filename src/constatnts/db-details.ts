@@ -9,6 +9,7 @@ const env_schema = zod.object({
 		TEAMS_TABLE: zod.string().min(1),
 		TEAMS_USERS_TABLE: zod.string().min(1),
 		EVENT_IMAGES: zod.string().min(1),
+		EVENT_BROCHURE: zod.string().min(1),
 	}),
 });
 
@@ -21,6 +22,7 @@ const _env = env_schema.safeParse({
 		TEAMS_TABLE: process.env.NEXT_PUBLIC_TEAMS_TABLE,
 		TEAMS_USERS_TABLE: process.env.NEXT_PUBLIC_TEAMS_USERS_TABLE,
 		EVENT_IMAGES: process.env.NEXT_PUBLIC_EVENT_IMAGES,
+		EVENT_BROCHURE: process.env.NEXT_PUBLIC_EVENT_BROCHURE,
 	},
 });
 

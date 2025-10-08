@@ -1,11 +1,13 @@
-export type EventCategory = "solo" | "team";
+export type TeamCategory = "solo" | "team";
+export type EventCategory = "miscellaneous" | "dev" | "hackathon" | "coding" | "robotics";
 
 export interface EventRegister {
 	title: string;
 	time: string;
 	description: string;
 	image: string;
-	category: EventCategory | "";
+	team_category: TeamCategory | "";
+	event_category: EventCategory | "miscellaneous";
 	// slug: string;
 	date: string;
 	event_lead: string;
@@ -20,7 +22,8 @@ export interface Events {
 	time: string;
 	description: string;
 	image: string;
-	category: EventCategory | "";
+	team_category: TeamCategory | "";
+	event_category: EventCategory | "miscellaneous";
 	slug: string;
 	date: string;
 	event_lead: string;
