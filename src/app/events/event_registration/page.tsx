@@ -11,22 +11,10 @@ import {
 } from "@/components/ui/select";
 import { db } from "@/constatnts/db-details";
 import { supabase } from "@/lib/supabase/client";
+import { EventCategory } from "@/types/EventTypes";
+import type { EventRegister } from "@/types/EventTypes";
 import { Loader2 } from "lucide-react";
 import React, { useState } from "react";
-
-type EventCategory = "solo" | "team";
-
-interface EventRegister {
-	title: string;
-	time: string;
-	description: string;
-	image: string;
-	category: EventCategory | "";
-	// slug: string;
-	event_lead: string;
-	event_lead_contact: string;
-	cost: number;
-}
 
 const EventRegister = () => {
 	const [formData, setFormData] = useState<EventRegister>({
@@ -39,9 +27,12 @@ const EventRegister = () => {
 		event_lead: "",
 		event_lead_contact: "",
 		cost: 0,
+		brochure: "",
+		date: "",
 	});
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [file, setFile] = useState<File | null>(null);
+	const [brochure, setBrochure] = useState<File | null>(null);
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
 		const { name, value, type } = e.target;
 		setFormData((prev) => ({
@@ -49,20 +40,60 @@ const EventRegister = () => {
 			[name]: type === "number" ? Number(value) : value,
 		}));
 	};
+
 	async function uploadFile() {
+		console.log("FILE:", file);
+		console.log("BROCHURE:", brochure);
+
 		if (!file) {
-			return null;
+			alert("Please upload an event image!");
+			return;
 		}
-		const filePath = `sristi-event/event_image-${formData.title}.png`;
-		const { error } = await supabase.storage
-			.from("recipt_images")
+		if (!brochure) {
+			alert("Please upload a brochure (PDF)!");
+			return;
+		}
+
+		if (file && file.size > 5 * 1024 * 1024) {
+			// 5 MB
+			alert("Image file too large!");
+			return;
+		}
+		if (brochure && (!brochure.name.endsWith(".pdf") || brochure.size > 10 * 1024 * 1024)) {
+			alert("Brochure must be a PDF file under 10MB!");
+			return;
+		}
+		const safeTitle = formData.title
+			.trim()
+			.replace(/\s+/g, "_")
+			.replace(/[^\w\-]/g, "");
+		const filePath = `event-images/event_image-${safeTitle}.png`;
+		const brochurePath = `event-brochures/event_brochure-${safeTitle}.pdf`;
+		const { error: ImageUploadErr } = await supabase.storage
+			.from(db.tables.EVENT_IMAGES)
 			.upload(filePath, file, { upsert: true });
-		if (error) {
-			console.log("Error uploading images", error);
-			throw error;
+		if (ImageUploadErr) {
+			console.log("Error uploading images", ImageUploadErr);
+			throw ImageUploadErr;
 		}
-		const { data } = supabase.storage.from(db.tables.EVENT_IMAGES).getPublicUrl(filePath);
-		return data.publicUrl || null;
+		const { error: BrochureUploadErr } = await supabase.storage
+			.from("brochure_bucket")
+			.upload(brochurePath, brochure, { upsert: true });
+
+		if (BrochureUploadErr) {
+			console.log("Error uploading Brochure", BrochureUploadErr);
+			throw BrochureUploadErr;
+		}
+		const { data: ImageData } = supabase.storage
+			.from(db.tables.EVENT_IMAGES)
+			.getPublicUrl(filePath);
+		const { data: BrochureData } = supabase.storage
+			.from("brochure_bucket")
+			.getPublicUrl(brochurePath);
+		return {
+			imageUrl: ImageData?.publicUrl ?? null,
+			brochure: BrochureData?.publicUrl ?? null,
+		};
 	}
 	const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
@@ -71,20 +102,23 @@ const EventRegister = () => {
 		try {
 			const PUBLIC_URL = await uploadFile();
 			if (!PUBLIC_URL) {
-				alert("Failed to upload receipt image.");
-				throw new Error("Error Uplaoding image");
+				console.log(PUBLIC_URL);
+				alert("Failed to upload ");
+				throw new Error("Error Uplaoding Info to Bucket");
 			}
 			const { error } = await supabase.from(db.tables.EVENT_TABLE).insert([
 				{
 					title: formData.title,
 					time: formData.time,
 					description: formData.description,
-					image: PUBLIC_URL,
+					image: PUBLIC_URL.imageUrl,
 					category: formData.category,
 					// slug: formData.slug,
 					event_lead: formData.event_lead,
 					event_lead_contact: formData.event_lead_contact,
 					cost: formData.cost,
+					date: formData.date,
+					brochure: PUBLIC_URL.brochure,
 				},
 			]);
 			if (error) {
@@ -101,6 +135,8 @@ const EventRegister = () => {
 				event_lead: "",
 				event_lead_contact: "",
 				cost: 0,
+				brochure: "",
+				date: "",
 			});
 			setFile(null);
 		} catch (error) {
@@ -117,7 +153,8 @@ const EventRegister = () => {
 		placeholder: string;
 	}[] = [
 		{ type: "text", name: "title", placeholder: "Enter the Event Title" },
-		{ type: "datetime-local", name: "time", placeholder: "Select Date and Time" },
+		{ type: "time", name: "date", placeholder: "Select Date " },
+		{ type: "date", name: "time", placeholder: "Select Time" },
 		{ type: "text", name: "description", placeholder: "Enter the Event Description" },
 		{ type: "file", name: "image", placeholder: "Upload an Event Image" },
 		// { type: "text", name: "slug", placeholder: "Enter the Slug (unique identifier)" },
@@ -128,6 +165,11 @@ const EventRegister = () => {
 			placeholder: "Enter the Event Lead Contact Number",
 		},
 		{ type: "number", name: "cost", placeholder: "Enter the Participation Cost" },
+		{
+			type: "file",
+			name: "brochure",
+			placeholder: "Upload an Event Brochure(Only PDF of Size<= 10MB)",
+		},
 	];
 
 	return (
@@ -145,24 +187,30 @@ const EventRegister = () => {
 						>
 							{item.name.replaceAll("_", " ")}
 						</label>
-						<Input
-							id={item.name}
-							type={item.type}
-							name={item.name}
-							placeholder={item.placeholder}
-							value={
-								item.type === "file"
-									? undefined
-									: (formData[item.name]?.toString() ?? "")
-							}
-							onChange={
-								item.name === "image"
-									? (e) => setFile(e.target.files?.[0] || null)
-									: handleChange
-							}
-							// required
-							className="focus-visible:ring-primary focus-visible:ring-2"
-						/>
+						{item.type === "file" ? (
+							<input
+								id={item.name}
+								type="file"
+								accept={item.name === "brochure" ? "application/pdf" : "image/*"}
+								name={item.name}
+								onChange={(e) => {
+									const selectedFile = e.target.files?.[0] || null;
+									if (item.name === "image") setFile(selectedFile);
+									else if (item.name === "brochure") setBrochure(selectedFile);
+								}}
+								className="focus-visible:ring-primary rounded-md border px-3 py-2 focus-visible:ring-2"
+							/>
+						) : (
+							<Input
+								id={item.name}
+								type={item.type}
+								name={item.name}
+								placeholder={item.placeholder}
+								value={formData[item.name]?.toString() ?? ""}
+								onChange={handleChange}
+								className="focus-visible:ring-primary focus-visible:ring-2"
+							/>
+						)}
 					</div>
 				))}
 				<div className="flex flex-col space-y-2">
