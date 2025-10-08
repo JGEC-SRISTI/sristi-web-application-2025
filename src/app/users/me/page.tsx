@@ -10,7 +10,7 @@ function MePage() {
 	const { loading: AuthLoading } = useSession();
 	const router = useRouter();
 
-	if (loading || AuthLoading) {
+	if (loading || AuthLoading || !user) {
 		return (
 			<div className="flex min-h-64 items-center justify-center">
 				<div className="text-lg">Loading your profile...</div>

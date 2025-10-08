@@ -10,7 +10,8 @@ import { useSafeUser } from "@/contexts/UserContext";
 import { useEffect, useState } from "react";
 import { useSession } from "@/contexts/SessionContext";
 import Loading from "@/app/loading";
-import { redirect } from "next/navigation";
+import { redirect, useRouter } from "next/navigation";
+import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
 
 export interface Event {
 	id: string;
@@ -34,6 +35,10 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 	const { user: SafeUser } = useSafeUser();
 	const { user: AutheicatedUser } = useSession();
 	const [isRegistered, setIsRegistered] = useState<boolean>(false);
+	const [allowed, setAllowed] = useState(false);
+	const [shouldCheck, setShouldCheck] = useState(false);
+
+	const router = useRouter();
 
 	const handleClick = async () => {
 		if (!SafeUser?.amount_to_be_paid) {
@@ -54,6 +59,28 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 		// 	alert("Error");
 		// }
 		redirect(`/individual_payment?eventId=${event.id}`);
+	};
+	useEffect(() => {
+		if (!AutheicatedUser?.id) {
+			return;
+		}
+
+		const isAllowed = async () => {
+			const res = await alreadyPaidForEvent(event.id, AutheicatedUser?.id);
+			setAllowed(res);
+		};
+		isAllowed();
+	}, [shouldCheck, event.id, AutheicatedUser]);
+	const handleEnter = () => {
+		// if (!isAllowed) {
+		// 	redirect(`/individual_payment?eventId=${event.id}`);
+		// }
+		setShouldCheck(true);
+		if (allowed || SafeUser?.paid) {
+			router.push(`/events/${event.id}`);
+		} else {
+			router.push(`/individual_payment?eventId=${event.id}`);
+		}
 	};
 
 	useEffect(() => {
@@ -131,7 +158,10 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 				)}
 			</div>
 			{isRegistered || SafeUser?.paid ? (
-				<div className="m-4 rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 px-6 py-2 text-center font-semibold text-white shadow-md transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg active:scale-95">
+				<div
+					className="m-4 rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 px-6 py-2 text-center font-semibold text-white shadow-md transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg active:scale-95"
+					onClick={handleEnter}
+				>
 					Enter
 				</div>
 			) : (
