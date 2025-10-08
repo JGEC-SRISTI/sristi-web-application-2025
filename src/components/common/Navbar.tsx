@@ -21,7 +21,7 @@ const Navbar: React.FC = () => {
 	const toggleMenu = () => setIsMenuOpen((prev) => !prev);
 
 	return (
-		<nav className="sticky top-0 z-50 max-h-20 bg-slate-900/80 shadow-lg backdrop-blur-md">
+		<nav className="sticky top-0 z-50 h-fit max-h-20 bg-slate-900/80 shadow-lg backdrop-blur-md">
 			<div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 				{/* Logo */}
 				<Link

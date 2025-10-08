@@ -349,7 +349,6 @@ export default function VaporizeTextCycle({
 			particlesRef,
 			globalDpr,
 			currentTextIndex,
-			transformedDensity,
 		});
 
 		const currentFont = font.fontFamily || "sans-serif";
@@ -361,7 +360,6 @@ export default function VaporizeTextCycle({
 			particlesRef,
 			globalDpr,
 			currentTextIndex,
-			transformedDensity,
 			framerProps: {
 				texts,
 				font,
@@ -403,7 +401,6 @@ export default function VaporizeTextCycle({
 				particlesRef,
 				globalDpr,
 				currentTextIndex,
-				transformedDensity,
 			});
 		});
 
@@ -411,7 +408,7 @@ export default function VaporizeTextCycle({
 		return () => {
 			resizeObserver.disconnect();
 		};
-	}, [wrapperRef.current]);
+	}, [texts, font, color, alignment, globalDpr, currentTextIndex]);
 
 	// Initial size detection
 	useEffect(() => {
@@ -454,6 +451,8 @@ const SeoElement = memo(({ tag = Tag.P, texts }: { tag: Tag; texts: string[] }) 
 	return createElement(safeTag, { style }, texts?.join(" ") ?? "");
 });
 
+SeoElement.displayName = "SeoElement";
+
 // ------------------------------------------------------------ //
 // FONT HANDLING
 // ------------------------------------------------------------ //
@@ -465,7 +464,6 @@ const handleFontChange = ({
 	particlesRef,
 	globalDpr,
 	currentTextIndex,
-	transformedDensity,
 	framerProps,
 }: {
 	currentFont: string;
@@ -475,7 +473,6 @@ const handleFontChange = ({
 	particlesRef: React.MutableRefObject<Particle[]>;
 	globalDpr: number;
 	currentTextIndex: number;
-	transformedDensity: number;
 	framerProps: VaporizeTextCycleProps;
 }) => {
 	if (currentFont !== lastFontRef.current) {
@@ -491,7 +488,6 @@ const handleFontChange = ({
 				particlesRef,
 				globalDpr,
 				currentTextIndex,
-				transformedDensity,
 			});
 		}, 1000);
 
@@ -538,7 +534,6 @@ const renderCanvas = ({
 	particlesRef,
 	globalDpr,
 	currentTextIndex,
-	transformedDensity,
 }: {
 	framerProps: VaporizeTextCycleProps;
 	canvasRef: React.RefObject<HTMLCanvasElement>;
@@ -546,7 +541,6 @@ const renderCanvas = ({
 	particlesRef: React.MutableRefObject<Particle[]>;
 	globalDpr: number;
 	currentTextIndex: number;
-	transformedDensity: number;
 }) => {
 	const canvas = canvasRef.current;
 	if (!canvas || !wrapperSize.width || !wrapperSize.height) return;
@@ -624,11 +618,12 @@ const createParticles = (
 	ctx.imageSmoothingEnabled = true;
 
 	if ("fontKerning" in ctx) {
-		(ctx as any).fontKerning = "normal";
+		(ctx as CanvasRenderingContext2D & { fontKerning: string }).fontKerning = "normal";
 	}
 
 	if ("textRendering" in ctx) {
-		(ctx as any).textRendering = "geometricPrecision";
+		(ctx as CanvasRenderingContext2D & { textRendering: string }).textRendering =
+			"geometricPrecision";
 	}
 
 	// Calculate text boundaries
@@ -872,11 +867,11 @@ const parseColor = (color: string) => {
 
 	if (rgbaMatch) {
 		// If RGBA format
-		const [_, r, g, b, a] = rgbaMatch;
+		const [, r, g, b, a] = rgbaMatch;
 		return `rgba(${r}, ${g}, ${b}, ${a})`;
 	} else if (rgbMatch) {
 		// If RGB format
-		const [_, r, g, b] = rgbMatch;
+		const [, r, g, b] = rgbMatch;
 		return `rgba(${r}, ${g}, ${b}, 1)`;
 	}
 

@@ -36,3 +36,4 @@ export async function registerUser(user: User, formData: userForm) {
 		throw new Error("Error Occured in Register Service", error);
 	}
 }
+ 

@@ -1,6 +1,6 @@
 import { useSession } from "@/contexts/SessionContext";
 import classNames from "classnames";
-import { X } from "lucide-react";
+import { Loader, X } from "lucide-react";
 import React, { useCallback, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import RotatingBorder from "../ui/rotating-border";
@@ -117,7 +117,7 @@ ModalContent.displayName = "ModalContent";
 const RegisterButton = () => {
 	const router = useRouter();
 	const [isOpen, setIsOpen] = React.useState(false);
-	const { signIn } = useSession();
+	const { signIn, loading } = useSession();
 
 	// Memoize event handlers with stable references
 	const handleOpen = useCallback(() => setIsOpen(true), []);
@@ -134,6 +134,8 @@ const RegisterButton = () => {
 			setIsOpen(true);
 		}
 	}, [signIn]);
+
+	if (loading) return <Loader />;
 
 	return (
 		<>

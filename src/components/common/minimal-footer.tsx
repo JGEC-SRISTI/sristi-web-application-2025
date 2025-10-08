@@ -30,36 +30,6 @@ interface Footer7Props {
 	}>;
 }
 
-const defaultSections = [
-	{
-		title: "Product",
-		links: [
-			{ name: "Overview", href: "#" },
-			{ name: "Pricing", href: "#" },
-			{ name: "Marketplace", href: "#" },
-			{ name: "Features", href: "#" },
-		],
-	},
-	{
-		title: "Company",
-		links: [
-			{ name: "About", href: "#" },
-			{ name: "Team", href: "#" },
-			{ name: "Blog", href: "#" },
-			{ name: "Careers", href: "#" },
-		],
-	},
-	{
-		title: "Resources",
-		links: [
-			{ name: "Help", href: "#" },
-			{ name: "Sales", href: "#" },
-			{ name: "Advertise", href: "#" },
-			{ name: "Privacy", href: "#" },
-		],
-	},
-];
-
 const defaultSocialLinks = [
 	{ icon: <FaInstagram className="size-5" />, href: "#", label: "Instagram" },
 	{ icon: <FaFacebook className="size-5" />, href: "#", label: "Facebook" },

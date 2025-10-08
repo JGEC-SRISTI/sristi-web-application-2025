@@ -12,12 +12,10 @@ function Homepage() {
 	}
 	console.log(user);
 	return (
-		<>
-			<div className="grid h-full w-full place-content-center text-center text-white">
-				This is the Home page
-				{!user && <RegisterButton />}
-			</div>
-		</>
+		<div className="grid h-full w-full text-white">
+			This is the Home page
+			<RegisterButton />
+		</div>
 	);
 }
 
