@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TextPlugin } from "gsap/TextPlugin";
 import PixelBlast from "../custom/PixelBlast";
+import Cubes from "../custom/Cubes";
 
 // Register the GSAP plugins
 gsap.registerPlugin(ScrollTrigger, TextPlugin);
@@ -48,17 +49,19 @@ const AboutSection = () => {
 
 			// 3. Fade in the paragraph text line-by-line
 			// We target the direct children (spans) of the bodyRef element
-			tl.from(
-				gsap.utils.toArray(bodyRef.current.children),
-				{
-					duration: 1,
-					opacity: 0,
-					y: 20,
-					ease: "power3.out",
-					stagger: 0.4, // Time between each line's animation
-				},
-				"-=2"
-			); // Start this animation 2s before the timeline ends
+			if (bodyRef.current) {
+				tl.from(
+					gsap.utils.toArray(bodyRef.current.children),
+					{
+						duration: 1,
+						opacity: 0,
+						y: 20,
+						ease: "power3.out",
+						stagger: 0.4, // Time between each line's animation
+					},
+					"-=2"
+				); // Start this animation 2s before the timeline ends
+			}
 		}, sectionRef); // Scope the context to the main section element
 
 		// Cleanup function to revert all GSAP animations
@@ -72,6 +75,7 @@ const AboutSection = () => {
 			className="bg-background relative flex w-full items-center justify-center text-center text-white overflow-hidden py-20 px-4 font-[sharemono]"
 		>
 			{/* Background scanline effect (no changes here) */}
+			<Cubes rippleColor="#F4EE65" borderStyle="1px dashed #F4EE65" />
 			<div className="z-10 container mx-auto flex  max-w-4xl flex-col items-center justify-center px-4 text-center">
 				{/* Heading will be populated by GSAP */}
 				<h2
