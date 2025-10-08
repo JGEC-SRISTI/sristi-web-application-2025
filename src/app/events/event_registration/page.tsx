@@ -11,10 +11,12 @@ import {
 } from "@/components/ui/select";
 import { db } from "@/constatnts/db-details";
 import { supabase } from "@/lib/supabase/client";
-import { EventCategory } from "@/types/EventTypes";
+import { TeamCategory, EventCategory } from "@/types/EventTypes";
 import type { EventRegister } from "@/types/EventTypes";
 import { Loader2 } from "lucide-react";
 import React, { useState } from "react";
+
+const eventCategoryArr = ["miscellaneous", "dev", "coding", "hackathon", "robotics"];
 
 const EventRegister = () => {
 	const [formData, setFormData] = useState<EventRegister>({
@@ -22,13 +24,14 @@ const EventRegister = () => {
 		time: "",
 		description: "",
 		image: "",
-		category: "",
+		team_category: "",
 		// slug: "",
 		event_lead: "",
 		event_lead_contact: "",
 		cost: 0,
 		brochure: "",
 		date: "",
+		event_category: "miscellaneous",
 	});
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [file, setFile] = useState<File | null>(null);
@@ -76,6 +79,7 @@ const EventRegister = () => {
 			console.log("Error uploading images", ImageUploadErr);
 			throw ImageUploadErr;
 		}
+
 		const { error: BrochureUploadErr } = await supabase.storage
 			.from(db.tables.EVENT_BROCHURE)
 			.upload(brochurePath, brochure, { upsert: true });
@@ -112,8 +116,9 @@ const EventRegister = () => {
 					time: formData.time,
 					description: formData.description,
 					image: PUBLIC_URL.imageUrl,
-					category: formData.category,
+					team_category: formData.team_category,
 					// slug: formData.slug,
+					event_category: formData.event_category,
 					event_lead: formData.event_lead,
 					event_lead_contact: formData.event_lead_contact,
 					cost: formData.cost,
@@ -130,15 +135,17 @@ const EventRegister = () => {
 				time: "",
 				description: "",
 				image: "",
-				category: "",
+				team_category: "",
 				// slug: "",
 				event_lead: "",
 				event_lead_contact: "",
 				cost: 0,
 				brochure: "",
 				date: "",
+				event_category: "miscellaneous",
 			});
 			setFile(null);
+			setBrochure(null);
 		} catch (error) {
 			alert("AN Errore oCCURED");
 			console.log("error occured: ", error);
@@ -216,14 +223,14 @@ const EventRegister = () => {
 				))}
 				<div className="flex flex-col space-y-2">
 					<label className="text-foreground/80 text-sm font-medium capitalize">
-						category
+						Team Category
 					</label>
 					<Select
-						value={formData.category}
+						value={formData.team_category}
 						onValueChange={(val) =>
 							setFormData((prev) => ({
 								...prev,
-								category: val as EventCategory,
+								team_category: val as TeamCategory,
 							}))
 						}
 					>
@@ -236,9 +243,34 @@ const EventRegister = () => {
 						</SelectContent>
 					</Select>
 				</div>
+				<div className="flex flex-col space-y-2">
+					<label className="text-foreground/80 text-sm font-medium capitalize">
+						Event Category
+					</label>
+					<Select
+						value={formData.event_category}
+						onValueChange={(val) =>
+							setFormData((prev) => ({
+								...prev,
+								event_category: val as EventCategory,
+							}))
+						}
+					>
+						<SelectTrigger className="focus-visible:ring-primary focus-visible:ring-2">
+							<SelectValue placeholder="Select the Category" />
+						</SelectTrigger>
+						<SelectContent>
+							{eventCategoryArr.map((item, i) => (
+								<SelectItem key={i} value={item}>
+									{item}
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
+				</div>
 				<Button
 					type="submit"
-					className="bg-primary hover:bg-primary/90 mt-4 w-full text-white transition-all"
+					className="bg-primary hover:bg-primary/90 mt-4 w-full text-black transition-all"
 					disabled={isLoading}
 				>
 					{isLoading ? (

@@ -18,7 +18,6 @@ const initialState: UserState = {
 	loading: false,
 	error: null,
 	paymentType: null,
-
 	isRegistered: false,
 	packageType: null,
 	refetchUser: async () => {

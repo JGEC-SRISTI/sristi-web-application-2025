@@ -115,9 +115,14 @@ const EventIdPage = () => {
 
 					{/* Details Section */}
 					<div className="flex flex-col p-6 md:p-8">
-						{eventData.category && (
+						{eventData.team_category && (
 							<span className="mb-3 inline-block self-start rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-800">
-								{eventData.category}
+								{eventData.team_category}
+							</span>
+						)}
+						{eventData.event_category && (
+							<span className="mb-3 inline-block self-start rounded-full bg-blue-100 px-3 py-1 text-sm font-semibold text-blue-800">
+								{eventData.event_category}
 							</span>
 						)}
 						<h1 className="mb-4 text-3xl font-extrabold text-gray-900 md:text-4xl">
