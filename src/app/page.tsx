@@ -10,6 +10,7 @@ import MatrixCountdown from "@/components/custom/MatrixCountdown";
 import AboutSection from "@/components/common/About";
 import PixelBlast from "@/components/custom/PixelBlast";
 import Events from "@/components/common/Events";
+import MagicBento from "@/components/custom/MagicBento";
 
 function Homepage() {
 	const { user, loading } = useSession();
@@ -25,6 +26,7 @@ function Homepage() {
 				className="relative flex h-screen w-full justify-center text-center text-white"
 			>
 				<div className="to-background absolute top-0 left-0 -z-1 h-full w-full bg-gradient-to-b from-transparent"></div>
+				<div className="absolute top-0 left-0 -z-1 h-full w-full bg-background/20 overflow-hidden"></div>
 				<div className="flex w-full max-w-6xl flex-col items-center justify-center gap-8 px-4 py-10 lg:items-start lg:gap-16 lg:px-0">
 					<div className="flex flex-col lg:items-start">
 						<h1 className="text-center font-[neo] text-6xl font-bold tracking-wider text-lime-300 md:text-8xl lg:text-left">
@@ -47,19 +49,6 @@ function Homepage() {
 				</div>
 			</div>
 			<AboutSection />
-			<section
-				id="events"
-				className="relative flex w-full items-center justify-center overflow-hidden px-4 py-20 text-center font-[sharemono] text-white"
-			>
-				<div className="z-10 container mx-auto flex max-w-6xl flex-col items-center justify-center px-4 text-center">
-					<h2 className="mb-6 text-3xl font-bold tracking-widest uppercase md:text-5xl">
-						Upcoming Events
-					</h2>
-					<div className="text-lg leading-relaxed">
-						<p>Stay tuned for our exciting events happening soon!</p>
-					</div>
-				</div>
-			</section>
 			<Events />
 		</>
 	);

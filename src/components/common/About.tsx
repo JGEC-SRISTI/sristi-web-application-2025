@@ -4,7 +4,6 @@ import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TextPlugin } from "gsap/TextPlugin";
-import PixelBlast from "../custom/PixelBlast";
 import Cubes from "../custom/Cubes";
 
 // Register the GSAP plugins
@@ -75,7 +74,7 @@ const AboutSection = () => {
 			className="bg-background relative flex w-full items-center justify-center text-center text-white overflow-hidden py-20 px-4 font-[sharemono]"
 		>
 			{/* Background scanline effect (no changes here) */}
-			<Cubes rippleColor="#F4EE65" borderStyle="1px dashed #F4EE65" />
+			<Cubes rippleColor="#05fd42" borderStyle="1px dashed #0f0" />
 			<div className="z-10 container mx-auto flex  max-w-4xl flex-col items-center justify-center px-4 text-center">
 				{/* Heading will be populated by GSAP */}
 				<h2
