@@ -77,7 +77,7 @@ const EventRegister = () => {
 			throw ImageUploadErr;
 		}
 		const { error: BrochureUploadErr } = await supabase.storage
-			.from("brochure_bucket")
+			.from(db.tables.EVENT_BROCHURE)
 			.upload(brochurePath, brochure, { upsert: true });
 
 		if (BrochureUploadErr) {
@@ -88,7 +88,7 @@ const EventRegister = () => {
 			.from(db.tables.EVENT_IMAGES)
 			.getPublicUrl(filePath);
 		const { data: BrochureData } = supabase.storage
-			.from("brochure_bucket")
+			.from(db.tables.EVENT_BROCHURE)
 			.getPublicUrl(brochurePath);
 		return {
 			imageUrl: ImageData?.publicUrl ?? null,
@@ -153,8 +153,9 @@ const EventRegister = () => {
 		placeholder: string;
 	}[] = [
 		{ type: "text", name: "title", placeholder: "Enter the Event Title" },
-		{ type: "time", name: "date", placeholder: "Select Date " },
-		{ type: "date", name: "time", placeholder: "Select Time" },
+		{ type: "date", name: "date", placeholder: "Select Date" },
+		{ type: "time", name: "time", placeholder: "Select Time" },
+
 		{ type: "text", name: "description", placeholder: "Enter the Event Description" },
 		{ type: "file", name: "image", placeholder: "Upload an Event Image" },
 		// { type: "text", name: "slug", placeholder: "Enter the Slug (unique identifier)" },
@@ -208,7 +209,7 @@ const EventRegister = () => {
 								placeholder={item.placeholder}
 								value={formData[item.name]?.toString() ?? ""}
 								onChange={handleChange}
-								className="focus-visible:ring-primary focus-visible:ring-2"
+								className="focus-visible:ring-primary bg-gray-600 focus-visible:ring-2"
 							/>
 						)}
 					</div>
