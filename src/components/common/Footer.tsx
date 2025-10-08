@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const Footer: React.FC = () => {
 	return (
-		<footer className="mt-10 bg-gray-900 py-6 text-gray-300">
+		<footer className="mt-10 w-full bg-background py-6 text-gray-300">
 			<div className="mx-auto flex max-w-7xl flex-col items-center justify-between px-6 md:flex-row">
 				{/* Left side - Brand */}
 				<p className="text-sm">
