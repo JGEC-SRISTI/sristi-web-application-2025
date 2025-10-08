@@ -23,7 +23,7 @@ import Link from "next/link";
 import { redirect, useParams, useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
-const page = () => {
+const EventIdPage = () => {
 	// const router = useRouter();
 	const [eventData, setEventData] = useState<Events>();
 	const params = useParams();
@@ -172,4 +172,4 @@ const page = () => {
 	);
 };
 
-export default page;
+export default EventIdPage;
