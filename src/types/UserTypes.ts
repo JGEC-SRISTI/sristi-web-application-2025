@@ -12,7 +12,8 @@ export interface User {
 	email: string;
 	mobile_no: string;
 	department: string;
-	year: string;
+	yearOfStudy: number;
+	year_of_passing: number;
 	college: string;
 	package_type: PackageType;
 	payment_type?: PaymentType;
@@ -27,7 +28,8 @@ export interface userForm {
 	// email: string;
 	mobileNumber: string;
 	department: string;
-	yearOfStudy: string;
+	yearOfStudy: number;
+	yearOfPassing: number;
 	collegeName: string;
 	package: PackageType;
 	// payment_type?: PaymentType;
