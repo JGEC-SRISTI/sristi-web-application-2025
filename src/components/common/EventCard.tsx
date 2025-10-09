@@ -13,6 +13,7 @@ import Loading from "@/app/loading";
 import { redirect, useRouter } from "next/navigation";
 import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
 import { Events } from "@/types/EventTypes";
+import RotatingBorder from "../ui/rotating-border";
 
 interface EventCardProps {
 	event: Events;
