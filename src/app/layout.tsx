@@ -14,7 +14,6 @@ import Image from "next/image";
 import { ToastProvider } from "@/components/ui/toast-1";
 import MatrixRainLetters from "@/components/common/MatrixRainLetters";
 import Background from "@/components/common/bg-data-transfer";
-import CanvasResizer from "@/components/common/CanvasResizer";
 import Footer from "@/components/common/Footer";
 
 // const geistSans = Geist({
@@ -46,7 +45,8 @@ export default function RootLayout({ children }: { children: Readonly<React.Reac
 			>
 				<Providers>
 					<ToastProvider>
-						{/* <Background /> */}
+						<Background />
+						{/* <MatrixRainLetters /> */}
 						<Navbar />
 						<main className="h-full w-full">{children}</main>
 						<Footer />

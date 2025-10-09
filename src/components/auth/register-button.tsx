@@ -8,6 +8,7 @@ import GoogleLogo from "@/icons/google-logo.png";
 import Image from "next/image";
 import { env } from "@/constatnts/env";
 import { createPortal } from "react-dom";
+import Loader from "@/app/loading";
 
 // Pre-compute static values outside component to avoid recreation
 const STATIC_CLASSES = {
@@ -117,7 +118,7 @@ ModalContent.displayName = "ModalContent";
 const RegisterButton = memo(() => {
 	const [isOpen, setIsOpen] = React.useState(false);
 	const [mounted, setMounted] = useState(false);
-	const { signIn } = useSession();
+	const { signIn, loading } = useSession();
 
 	// Ensure component is mounted before using portal
 	useEffect(() => {
