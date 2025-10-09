@@ -103,6 +103,7 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 						if (UserError) {
 							console.log("Paymnet Error (UserError)", UserError);
 						}
+
 						// setIsRedirecting(true);
 						await refetchUser();
 						// redirect("/users/me");
