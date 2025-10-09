@@ -11,8 +11,7 @@ function Homepage() {
 	if (loading) {
 		return <Loading />;
 	}
-	console.log(user);
-	console.log(db.tables.EVENT_BROCHURE);
+
 	return (
 		<>
 			<div className="grid h-full w-full place-content-center text-center text-white">
