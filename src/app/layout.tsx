@@ -12,6 +12,8 @@ import Logo from "@/icons/google-logo.png";
 import Image from "next/image";
 import { FacebookIcon, TwitterIcon } from "lucide-react";
 import { ToastProvider } from "@/components/ui/toast-1";
+import Footer from "@/components/common/Footer";
+import MatrixRainLetters from "@/components/common/MatrixRainLetters";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -40,12 +42,13 @@ export default function RootLayout({ children }: { children: Readonly<React.Reac
 			>
 				<Providers>
 					<ToastProvider>
+						<MatrixRainLetters />
 						<Navbar />
 
 						{/* Main content fills middle row */}
 						<main className="h-full w-full">{children}</main>
 
-						<Footer7 />
+						<Footer />
 					</ToastProvider>
 				</Providers>
 			</body>
