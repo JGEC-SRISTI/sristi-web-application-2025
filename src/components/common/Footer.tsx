@@ -6,6 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaWhatsapp } from "react-icons/fa";
 import useGetLocation from "@/hooks/useCheckLocation";
+import SristiLogo from "@/icons/sristi-logo.png";
+import Image from "next/image";
 
 // Re-using the same navigation items from your Navbar for consistency
 const navItems = [
@@ -35,15 +37,22 @@ const Footer: React.FC = () => {
 	return (
 		<footer
 			// Main container: black bg, mono font, green text, and a scanline effect
-			className="relative overflow-hidden border-t border-green-900/50 bg-black font-mono text-green-400 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)]"
+			className="relative overflow-hidden bg-gradient-to-b from-transparent via-black to-black font-mono text-green-400 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)]"
 		>
 			<div className="relative z-10 container mx-auto px-6 py-12">
 				<div className="grid grid-cols-1 gap-12 text-center md:grid-cols-3 md:text-left">
 					{/* Section 1: Logo and Brand */}
-					<div>
-						<h3 className="text-2xl font-bold text-white [text-shadow:0_0_8px_#34d399,0_0_12px_#34d399]">
+					<div className="grid justify-items-center">
+						{/* <h3 className="text-2xl font-bold text-white [text-shadow:0_0_8px_#34d399,0_0_12px_#34d399]">
 							SRISTI
-						</h3>
+						</h3> */}
+						<Image
+							src={SristiLogo}
+							priority
+							alt="Sristi Logo"
+							className="drop-shadow-xl drop-shadow-green-800"
+							height={100}
+						/>
 						<p className="mt-2 text-sm opacity-60">
 							{"//"} System Status: ONLINE
 							<br />

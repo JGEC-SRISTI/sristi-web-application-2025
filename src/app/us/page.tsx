@@ -11,30 +11,30 @@ function TeamMembers() {
 
 	const teachers: Team[] = [
 		// Row 1
-		{ name: "Teacher", designation: "Member", image: "/Teams/teacher.jpg" },
-		{ name: "Teacher", designation: "Member", image: "/Teams/teacher.jpg" },
-		{ name: "Teacher", designation: "Member", image: "/Teams/teacher.jpg" },
-		{ name: "Teacher", designation: "Member", image: "/Teams/teacher.jpg" },
-		{ name: "Teacher", designation: "Member", image: "/Teams/teacher.jpg" },
+		{ name: "Teacher", designation: "Member", image: "/Teams/anish.jpg" },
+		{ name: "Teacher", designation: "Member", image: "/Teams/anish.jpg" },
+		{ name: "Teacher", designation: "Member", image: "/Teams/anish.jpg" },
+		{ name: "Teacher", designation: "Member", image: "/Teams/anish.jpg" },
+		{ name: "Teacher", designation: "Member", image: "/Teams/anish.jpg" },
 
 		// Row 2
-		{ name: "Teacher", designation: "Member", image: "/Teams/teacher.jpg" },
-		{ name: "Teacher", designation: "Member", image: "/Teams/teacher.jpg" },
+		{ name: "Teacher", designation: "Member", image: "/Teams/anish.jpg" },
+		{ name: "Teacher", designation: "Member", image: "/Teams/anish.jpg" },
 	];
 
 	const students: Team[] = [
 		// Row 1
 		{ name: "Anish Dey", designation: "Nothing", image: "/Teams/anish.jpg" },
-		{ name: "Student", designation: "Member", image: "/Teams/student.jpg" },
-		{ name: "Student", designation: "Member", image: "/Teams/student.jpg" },
-		{ name: "Student", designation: "Member", image: "/Teams/student.jpg" },
-		{ name: "Student", designation: "Member", image: "/Teams/student.jpg" },
+		{ name: "Student", designation: "Member", image: "/Teams/anish.jpg" },
+		{ name: "Student", designation: "Member", image: "/Teams/anish.jpg" },
+		{ name: "Student", designation: "Member", image: "/Teams/anish.jpg" },
+		{ name: "Student", designation: "Member", image: "/Teams/anish.jpg" },
 
 		// Row 2
-		{ name: "Student", designation: "Member", image: "/Teams/student.jpg" },
-		{ name: "Student", designation: "Member", image: "/Teams/student.jpg" },
-		{ name: "Student", designation: "Member", image: "/Teams/student.jpg" },
-		{ name: "Student", designation: "Member", image: "/Teams/student.jpg" },
+		{ name: "Student", designation: "Member", image: "/Teams/anish.jpg" },
+		{ name: "Student", designation: "Member", image: "/Teams/anish.jpg" },
+		{ name: "Student", designation: "Member", image: "/Teams/anish.jpg" },
+		{ name: "Student", designation: "Member", image: "/Teams/anish.jpg" },
 	];
 
 	const categories = ["All", "Teachers Team", "Students Team"];
@@ -132,6 +132,7 @@ function TeamMembers() {
 												type: "spring",
 												stiffness: 120,
 											}}
+											type="slideUp"
 											viewport={{ once: true, amount: 0.3 }}
 										>
 											<TeamCard team={team} />
