@@ -16,7 +16,7 @@ const MatrixRainLetters = () => {
 		let height = (canvas.height = window.innerHeight);
 		let columns = Math.floor(width / 20); // Number of columns based on character width
 		const characters =
-			"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789abcdefghijklmnopqrstuvwxyz@#$%^&*()*&^%";
+			"アァイィウヴエェオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモヤユヨラリルレロワヲンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789कखगघङचछजझञठडढणतथदधनअआइईउऊॠऌयर";
 		const charArray = characters.split("");
 		let drops: number[] = [];
 

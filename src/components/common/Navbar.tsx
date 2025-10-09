@@ -133,7 +133,7 @@ import Image from "next/image";
 // The navigation items are defined as a constant array of objects.
 const navItems = [
 	{ name: "Home", path: "/" },
-	{ name: "About", path: "/about" },
+	{ name: "About", path: "/#about" },
 	{ name: "Events", path: "/events" },
 	{ name: "Teams", path: "/teams" },
 	{ name: "Contact", path: "/contact" },
@@ -145,7 +145,7 @@ export function Navbar() {
 
 	return (
 		<header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 flex w-full items-center justify-center border-b shadow-sm backdrop-blur">
-			<div className="container flex w-full max-w-6xl items-center space-x-4 sm:space-x-6 md:space-x-10 lg:space-x-12">
+			<div className="flex w-full max-w-6xl items-center space-x-4 sm:space-x-6 md:space-x-10 lg:space-x-12">
 				{/* Logo and site name */}
 				<div className="hidden items-center gap-4 md:flex">
 					<div className="flex items-center justify-center rounded-full object-cover">
@@ -205,7 +205,7 @@ export function Navbar() {
 				<div className="flex flex-1 justify-center md:justify-start">
 					<NavigationMenu className="hidden md:flex">
 						<NavigationMenuList>
-							{/* {navItems.map((item) => (
+							{navItems.map((item) => (
 								<NavigationMenuItem key={item.path}>
 									<Link href={item.path} legacyBehavior passHref>
 										<NavigationMenuLink
@@ -216,7 +216,7 @@ export function Navbar() {
 										</NavigationMenuLink>
 									</Link>
 								</NavigationMenuItem>
-							))} */}
+							))}
 						</NavigationMenuList>
 					</NavigationMenu>
 				</div>

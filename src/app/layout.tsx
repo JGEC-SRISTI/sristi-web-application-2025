@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+// import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/common/Navbar";
 // import { Footer } from "@/components/common/Footer";
@@ -10,21 +10,22 @@ import { Providers } from "@/components/common/Providers";
 import { Footer7 } from "@/components/common/minimal-footer";
 import Logo from "@/icons/google-logo.png";
 import Image from "next/image";
-import { FacebookIcon, TwitterIcon } from "lucide-react";
+// import { FacebookIcon, TwitterIcon } from "lucide-react";
 import { ToastProvider } from "@/components/ui/toast-1";
 import MatrixRainLetters from "@/components/common/MatrixRainLetters";
 import Background from "@/components/common/bg-data-transfer";
 import CanvasResizer from "@/components/common/CanvasResizer";
+import Footer from "@/components/common/Footer";
 
-const geistSans = Geist({
-	variable: "--font-geist-sans",
-	subsets: ["latin"],
-});
+// const geistSans = Geist({
+// 	variable: "--font-geist-sans",
+// 	subsets: ["latin"],
+// });
 
-const geistMono = Geist_Mono({
-	variable: "--font-geist-mono",
-	subsets: ["latin"],
-});
+// const geistMono = Geist_Mono({
+// 	variable: "--font-geist-mono",
+// 	subsets: ["latin"],
+// });
 
 export const metadata: Metadata = {
 	title: "SRISTI | The Techfest of JGEC",
@@ -36,21 +37,19 @@ export default function RootLayout({ children }: { children: Readonly<React.Reac
 	return (
 		<html lang="en" data-scroll-behavior="smooth" className="dark h-full w-full">
 			<body
+				id="root"
 				className={classNames(
-					`${geistSans.variable} ${geistMono.variable} bg-gradient-to-br from-gray-900 via-black to-gray-950 antialiased`,
+					// `${geistSans.variable} ${geistMono.variable}`,
+					`bg-gradient-to-br from-gray-900 via-black to-gray-950 antialiased`,
 					"grid min-h-screen grid-cols-1 grid-rows-[auto_auto_1fr_auto]"
 				)}
 			>
 				<Providers>
 					<ToastProvider>
-						<Background />
+						{/* <Background /> */}
 						<Navbar />
-
-						{/* Main content fills middle row */}
 						<main className="h-full w-full">{children}</main>
-
-						<Footer7 />
-						<CanvasResizer />
+						<Footer />
 					</ToastProvider>
 				</Providers>
 			</body>

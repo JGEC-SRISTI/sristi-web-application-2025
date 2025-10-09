@@ -1,19 +1,19 @@
 import { useSession } from "@/contexts/SessionContext";
 import classNames from "classnames";
 import { X } from "lucide-react";
-import React, { useCallback, memo } from "react";
+import React, { useCallback, memo, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import RotatingBorder from "../ui/rotating-border";
 import GoogleLogo from "@/icons/google-logo.png";
 import Image from "next/image";
 import { env } from "@/constatnts/env";
-import { useRouter } from "next/navigation";
+import { createPortal } from "react-dom";
 
 // Pre-compute static values outside component to avoid recreation
 const STATIC_CLASSES = {
 	backdrop: classNames(
-		"fixed top-0 z-[999]",
-		"h-full w-dvw",
+		"fixed inset-0 z-50",
+		"h-screen w-screen",
 		"bg-white/10 backdrop-blur-lg",
 		"grid items-center justify-center"
 	),
@@ -29,7 +29,7 @@ const STATIC_CLASSES = {
 		"relative grid grid-cols-[auto_1fr] place-items-center gap-2 rounded-md border-4 border-transparent bg-black px-4 py-2 text-white transition hover:scale-[1.02] hover:border-white/10 hover:shadow-lg",
 	googleIcon: "mr-2 inline h-5 w-5",
 	logoContainer: "grid h-24 w-24 place-items-center rounded-full bg-white",
-	title: "p-4 text-2xl font-bold text-white",
+	title: "p-4 text-2xl font-bold text-white text-center",
 } as const;
 
 // Pre-compute animation variants as constants
@@ -114,10 +114,16 @@ const ModalContent = memo(
 );
 ModalContent.displayName = "ModalContent";
 
-const RegisterButton = () => {
-	const router = useRouter();
+const RegisterButton = memo(() => {
 	const [isOpen, setIsOpen] = React.useState(false);
+	const [mounted, setMounted] = useState(false);
 	const { signIn } = useSession();
+
+	// Ensure component is mounted before using portal
+	useEffect(() => {
+		setMounted(true);
+		return () => setMounted(false);
+	}, [isOpen]);
 
 	// Memoize event handlers with stable references
 	const handleOpen = useCallback(() => setIsOpen(true), []);
@@ -138,11 +144,21 @@ const RegisterButton = () => {
 	return (
 		<>
 			<BasicRegisterButton onClick={handleOpen} />
-			<AnimatePresence mode="wait">
-				{isOpen && <ModalContent onClose={handleClose} onSignIn={handleSignIn} />}
-			</AnimatePresence>
+			{isOpen &&
+				mounted &&
+				typeof document !== "undefined" &&
+				createPortal(
+					<>
+						<AnimatePresence mode="wait">
+							<ModalContent onClose={handleClose} onSignIn={handleSignIn} />,
+						</AnimatePresence>
+					</>,
+					document.body
+				)}
 		</>
 	);
-};
+});
+
+RegisterButton.displayName = "RegisterButton";
 
 export default RegisterButton;
