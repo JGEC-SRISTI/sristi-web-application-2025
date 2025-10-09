@@ -19,7 +19,7 @@ function Homepage() {
 	console.log(user);
 	return (
 		<>
-			<MatrixRainLetters />
+			{/* <MatrixRainLetters /> */}
 			<div
 				id="hero"
 				className="relative flex h-screen w-full justify-center text-center text-white"

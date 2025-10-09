@@ -205,7 +205,7 @@ export function Navbar() {
 				<div className="flex flex-1 justify-center md:justify-start">
 					<NavigationMenu className="hidden md:flex">
 						<NavigationMenuList>
-							{navItems.map((item) => (
+							{/* {navItems.map((item) => (
 								<NavigationMenuItem key={item.path}>
 									<Link href={item.path} legacyBehavior passHref>
 										<NavigationMenuLink
@@ -216,7 +216,7 @@ export function Navbar() {
 										</NavigationMenuLink>
 									</Link>
 								</NavigationMenuItem>
-							))}
+							))} */}
 						</NavigationMenuList>
 					</NavigationMenu>
 				</div>
@@ -227,7 +227,10 @@ export function Navbar() {
 						<RegisterButton />
 					) : (
 						<div className="button-borders">
-							<button onClick={signOut} className="primary-button"> logout</button>
+							<button onClick={signOut} className="primary-button">
+								{" "}
+								logout
+							</button>
 						</div>
 					)}
 				</div>
