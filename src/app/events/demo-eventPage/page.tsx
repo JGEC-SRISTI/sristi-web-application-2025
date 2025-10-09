@@ -6,9 +6,22 @@ import { supabase } from "@/lib/supabase/client";
 import { db } from "@/constatnts/db-details";
 import { useEffect, useState } from "react";
 import { EventCard } from "@/components/common/EventCard copy";
+import { useSession } from "@/contexts/SessionContext";
+import Loading from "@/app/loading";
+import { useRouter } from "next/navigation";
 
 function EventsClient() {
 	const [events, setEvents] = useState<Events[]>([]);
+	const [redirecting, setRedirecting] = useState(false);
+	const { user: AutheicatedUser, loading } = useSession();
+	const router = useRouter();
+	useEffect(() => {
+		if (!(AutheicatedUser?.email === "ayanangshudutta1@gmail.com")) {
+			setRedirecting(true);
+			router.push("/events");
+		}
+		setRedirecting(false);
+	}, [AutheicatedUser, router]);
 	// 🎯 Event Data
 	useEffect(() => {
 		const fetchEvents = async () => {
@@ -33,7 +46,9 @@ function EventsClient() {
 		selectedCategory === "All"
 			? events
 			: events.filter((e) => e.event_category === selectedCategory);
-
+	if (loading || redirecting) {
+		return <Loading />;
+	}
 	return (
 		<main className="min-h-screen px-6 py-16">
 			<div className="mx-auto max-w-7xl text-center">

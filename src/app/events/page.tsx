@@ -1,71 +1,44 @@
 "use client";
 
-import { useState } from "react";
-import { Event, EventCard } from "@/components/common/EventCard";
 import { Animated } from "@/Utils/Animation";
+import { Events } from "@/types/EventTypes";
+import { supabase } from "@/lib/supabase/client";
+import { db } from "@/constatnts/db-details";
+import { useEffect, useState } from "react";
+import { EventCard } from "@/components/common/EventCard copy";
+import useGetLocation from "@/hooks/useCheckLocation";
 
 function EventsClient() {
+	const [events, setEvents] = useState<Events[]>([]);
 	// 🎯 Event Data
-	const events: Event[] = [
-		{
-			id: "1",
-			title: "Hackathon 2025",
-			date: "March 15, 2025",
-			location: "Main Auditorium",
-			description: "A 24-hour coding challenge where innovators solve real-world problems.",
-			image: "/Events/coding.jpg",
-			href: "/events/hackathon-2025",
-			category: "Coding",
-		},
-		{
-			id: "6c0265a6-91d6-4ad1-9282-ae3f3a34a8e0",
-			title: "Robotics Challenge",
-			date: "March 16, 2025",
-			location: "Tech Park Arena",
-			description:
-				"Showcase your robotics skills in an intense battle of innovation and speed.",
-			image: "/Events/robotics.webp",
-			href: "/events/robotics-challenge",
-			category: "Robotics",
-		},
-		{
-			id: "3",
-			title: "Tech Talks",
-			date: "March 17, 2025",
-			location: "Seminar Hall",
-			description: "Industry experts share insights on AI, Blockchain, and Cybersecurity.",
-			image: "/Events/TEDxJGEC.png",
-			href: "/events/tech-talks",
-			category: "Seminars",
-		},
-		{
-			id: "4",
-			title: "Workshop on AI",
-			date: "March 18, 2025",
-			location: "Lab 3",
-			description: "Hands-on workshop exploring AI and ML applications.",
-			image: "/Events/robotics.webp",
-			href: "/events/ai-workshop",
-			category: "Workshops",
-		},
-		{
-			id: "5",
-			title: "Workshop on AI",
-			date: "March 18, 2025",
-			location: "Lab 3",
-			description: "Hands-on workshop exploring AI and ML applications.",
-			image: "/Events/robotics.webp",
-			href: "/events/ai-workshop",
-			category: "Roteliar",
-		},
-	];
 
-	const categories = ["All", ...new Set(events.map((e) => e.category))];
+	const { coords, location } = useGetLocation();
 
+	console.log(coords);
+	console.log(location);
+	useEffect(() => {
+		const fetchEvents = async () => {
+			const { data, error } = await supabase.from(db.tables.EVENT_TABLE).select("*");
+			if (error) {
+				console.log(error);
+				return;
+			}
+			if (!data || data[0] === 0) {
+				return [];
+			}
+			setEvents(data);
+		};
+		fetchEvents();
+	}, []);
+	console.log(events);
+	const categories = ["All", ...new Set(events.map((e) => e.event_category))];
+	console.log(categories);
 	const [selectedCategory, setSelectedCategory] = useState<string>("All");
-
+	console.log(selectedCategory);
 	const filteredEvents =
-		selectedCategory === "All" ? events : events.filter((e) => e.category === selectedCategory);
+		selectedCategory === "All"
+			? events
+			: events.filter((e) => e.event_category === selectedCategory);
 
 	return (
 		<main className="min-h-screen px-6 py-16">
@@ -78,7 +51,6 @@ function EventsClient() {
 					<span className="font-semibold text-indigo-400">SRISTI Techfest</span>.
 				</p>
 			</div>
-
 			{/* 🔹 Category Filter */}
 			<div className="mt-10 flex flex-wrap justify-center gap-3">
 				{categories.map((cat) => (
@@ -95,7 +67,6 @@ function EventsClient() {
 					</button>
 				))}
 			</div>
-
 			{/* 🔹 Events Grid */}
 			<div className="mx-auto mt-14 grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
 				{filteredEvents.length > 0 ? (

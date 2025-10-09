@@ -1,4 +1,5 @@
 "use client";
+import Loading from "@/app/loading";
 import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import Link from "next/link";
@@ -13,7 +14,7 @@ function MePage() {
 	if (loading || AuthLoading || !user) {
 		return (
 			<div className="flex min-h-64 items-center justify-center">
-				<div className="text-lg">Loading your profile...</div>
+				<Loading />
 			</div>
 		);
 	}
