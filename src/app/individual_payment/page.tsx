@@ -10,6 +10,7 @@ import Loading from "@/app/loading";
 import IndividualPayment from "@/components/payment/IndividualPayment";
 import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
 import { db } from "@/constatnts/db-details";
+import { Events } from "@/types/EventTypes";
 
 const OnlinePaymentPage = () => {
 	const [registeredUser, setRegisteredUser] = useState<User | null>(null);
@@ -21,6 +22,7 @@ const OnlinePaymentPage = () => {
 	const [amount, setAmount] = useState(0);
 	const { user, loading: sessionLoading } = useSession();
 	const { user: safeUser, loading: userContextLoading } = useSafeUser();
+	const [cost, setCost] = useState(0);
 	const router = useRouter();
 
 	useEffect(() => {
@@ -44,6 +46,25 @@ const OnlinePaymentPage = () => {
 	// 	};
 	// 	checkForPaymnet();
 	// }, [eventId, user]);
+
+	useEffect(() => {
+		const fetchCost = async () => {
+			const { data, error } = await supabase
+				.from(db.tables.EVENT_TABLE)
+				.select("*")
+				.eq("id", eventId);
+			if (error) {
+				console.log(error);
+			}
+			if (!data || data[0] === 0) {
+				router.push("/events");
+			}
+			setCost(data?.[0].cost);
+			// setCost(data);
+			// setEventDetail(data[);
+		};
+		fetchCost();
+	}, [eventId, registeredUser, user, safeUser]);
 
 	useEffect(() => {
 		const checkForPaymnet = async () => {
@@ -135,7 +156,7 @@ const OnlinePaymentPage = () => {
 						{!isRedirecting && (
 							<div className="mt-6">
 								<IndividualPayment
-									amount={200}
+									amount={cost}
 									name={safeUser?.username}
 									email={safeUser?.email}
 									event_id={eventId || ""}

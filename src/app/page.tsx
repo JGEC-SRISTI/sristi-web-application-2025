@@ -23,6 +23,7 @@ function Homepage() {
 		return <Loading />;
 	}
 	console.log(user);
+	console.log(db.tables.EVENT_BROCHURE);
 	return (
 		<>
 			{/* <MatrixRainLetters /> */}

@@ -2065,6 +2065,11 @@ haversine-distance@^1.2.4:
   resolved "https://registry.npmjs.org/haversine-distance/-/haversine-distance-1.2.4.tgz"
   integrity sha512-8MHQBQXR7GXZJIvitCf/ux+gwLtWOxmXNNz5dReG+jJbuvaEoj6QIXlaIO3cPr433BFWM4jececJaLYpwxnZhg==
 
+haversine-distance@^1.2.4:
+  version "1.2.4"
+  resolved "https://registry.npmjs.org/haversine-distance/-/haversine-distance-1.2.4.tgz"
+  integrity sha512-8MHQBQXR7GXZJIvitCf/ux+gwLtWOxmXNNz5dReG+jJbuvaEoj6QIXlaIO3cPr433BFWM4jececJaLYpwxnZhg==
+
 https-proxy-agent@^7.0.1:
   version "7.0.6"
   resolved "https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz"
@@ -2072,6 +2077,7 @@ https-proxy-agent@^7.0.1:
   dependencies:
     agent-base "^7.1.2"
     debug "4"
+
 
 ignore@^5.2.0:
   version "5.3.2"
