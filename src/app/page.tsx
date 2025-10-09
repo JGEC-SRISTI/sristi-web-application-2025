@@ -22,7 +22,7 @@ function Homepage() {
 				className="relative flex h-screen w-full justify-center text-center text-white"
 			>
 				<div className="to-background absolute top-0 left-0 -z-1 h-full w-full bg-gradient-to-b from-transparent"></div>
-				<div className="absolute top-0 left-0 -z-1 h-full w-full bg-background/20 overflow-hidden"></div>
+				<div className="bg-background/20 absolute top-0 left-0 -z-1 h-full w-full overflow-hidden"></div>
 				<div className="flex w-full max-w-6xl flex-col items-center justify-center gap-8 px-4 py-10 lg:items-start lg:gap-16 lg:px-0">
 					<div className="flex flex-col lg:items-start">
 						<h1 className="text-center font-[neo] text-6xl font-bold tracking-wider text-lime-300 md:text-8xl lg:text-left">
