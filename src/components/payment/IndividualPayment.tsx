@@ -109,6 +109,7 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 								{
 									user_id: AuthUser?.id,
 									event_id: event_id,
+									isParticipating: true,
 								},
 							]);
 						if (InsertionError && InsertionError.code !== "23505") {
