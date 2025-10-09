@@ -56,7 +56,7 @@ export const Footer7 = ({
 	legalLinks = defaultLegalLinks,
 }: Footer7Props) => {
 	return (
-		<section className="p-8 pt-20 pb-2">
+		<section className="p-8 pt-20 pb-2 bg-background">
 			<div className="container mx-auto text-green-600">
 				<div className="flex w-full flex-col justify-between gap-10 lg:flex-row lg:items-start lg:text-left">
 					<div className="flex w-full flex-col justify-between gap-6 lg:items-start">

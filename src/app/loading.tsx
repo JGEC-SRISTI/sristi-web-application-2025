@@ -55,5 +55,7 @@ const LoadingMemo = React.memo(() => (
 		<Component />
 	</div>
 ));
+LoadingMemo.displayName = "Loading";
+
 const Loader = () => ReactDOM.createPortal(<LoadingMemo />, document.body);
 export default Loader;
