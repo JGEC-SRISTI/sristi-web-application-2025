@@ -1,6 +1,5 @@
 "use client";
 
-import RegisterButton from "@/components/auth/register-button";
 import { useSession } from "@/contexts/SessionContext";
 import React, { memo } from "react";
 import Loading from "./loading";
@@ -8,7 +7,6 @@ import MatrixRainLetters from "@/components/common/MatrixRainLetters";
 import DecryptedText from "@/components/custom/DecryptedText";
 import MatrixCountdown from "@/components/custom/MatrixCountdown";
 import AboutSection from "@/components/common/About";
-import PixelBlast from "@/components/custom/PixelBlast";
 import Events from "@/components/common/Events";
 import MagicBento from "@/components/custom/MagicBento";
 import { motion, AnimatePresence } from "framer-motion";
@@ -22,8 +20,7 @@ function Homepage() {
 	if (loading) {
 		return <Loading />;
 	}
-	console.log(user);
-	console.log(db.tables.EVENT_BROCHURE);
+
 	return (
 		<>
 			{/* <MatrixRainLetters /> */}

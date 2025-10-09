@@ -5,6 +5,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaWhatsapp } from "react-icons/fa";
+import useGetLocation from "@/hooks/useCheckLocation";
 
 // Re-using the same navigation items from your Navbar for consistency
 const navItems = [
@@ -30,11 +31,11 @@ const SocialIcon = ({ href, children }: { href: string; children: React.ReactNod
 const Footer: React.FC = () => {
 	const pathname = usePathname();
 	const currentYear = new Date().getFullYear();
-
+	const { location } = useGetLocation();
 	return (
 		<footer
 			// Main container: black bg, mono font, green text, and a scanline effect
-			className="relative overflow-hidden bg-gradient-to-b from-transparent via-black to-black font-mono text-green-400 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)]"
+			className="relative overflow-hidden border-t border-green-900/50 bg-black font-mono text-green-400 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)]"
 		>
 			<div className="relative z-10 container mx-auto px-6 py-12">
 				<div className="grid grid-cols-1 gap-12 text-center md:grid-cols-3 md:text-left">
@@ -46,7 +47,7 @@ const Footer: React.FC = () => {
 						<p className="mt-2 text-sm opacity-60">
 							{"//"} System Status: ONLINE
 							<br />
-							{"//"} Location: Berhampore, WB
+							{"//"} {!location ? `Location: Loading...` : `Location: ${location}`}
 						</p>
 					</div>
 

@@ -127,13 +127,13 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 			<div className="p-5">
 				<h3 className="text-xl font-semibold text-white transition group-hover:text-cyan-400">
 					{event.brochure ? (
-						<Link href={event.brochure}>{event.title}</Link>
+						<Link href={`/events/${event.id}`}>{event.title}</Link>
 					) : (
 						event.title
 					)}
 				</h3>
 				<p className="mt-2 text-sm text-gray-400">
-					📅 {event.date} | {event.time}
+					📅 {event.date} | ⌛ {event.time}
 				</p>
 				<p className="mt-3 line-clamp-3 text-gray-300">{event.description}</p>
 
