@@ -5,7 +5,7 @@ import { Events } from "@/types/EventTypes";
 import { supabase } from "@/lib/supabase/client";
 import { db } from "@/constatnts/db-details";
 import { useEffect, useState } from "react";
-import { EventCard } from "@/components/common/EventCard copy";
+import { EventCard } from "@/components/common/EventCard";
 import useGetLocation from "@/hooks/useCheckLocation";
 
 function EventsClient() {
