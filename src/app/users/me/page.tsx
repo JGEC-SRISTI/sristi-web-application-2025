@@ -200,7 +200,7 @@ function MePage() {
 							className="text-glow matrix-type mt-1 font-mono text-lg text-green-400"
 							style={{ animationDelay: "1.0s" }}
 						>
-							{user.year}
+							{user.yearOfStudy}
 						</p>
 					</div>
 

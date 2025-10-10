@@ -27,12 +27,13 @@ export async function registerUser(user: User, formData: userForm) {
 			mobile_no: formData.mobileNumber,
 			department: formData.department,
 			yearOfStudy: formData.yearOfStudy,
+			year_of_passing: formData.yearOfPassing,
 			college: formData.collegeName,
 			package_type: "full",
 		},
 	]);
 
 	if (error) {
-		throw new Error("Error Occured in Register Service", error);
+		throw new Error("Error Occurred in Register Service: " + error.message); // Fixed error construction
 	}
 }
