@@ -8,13 +8,13 @@ import DecryptedText from "@/components/custom/DecryptedText";
 import MatrixCountdown from "@/components/custom/MatrixCountdown";
 import AboutSection from "@/components/common/About";
 import Events from "@/components/common/Events";
-import { useSafeUser } from "@/contexts/UserContext";
 
 function Homepage() {
 	const { user, loading } = useSession();
 	if (loading) {
 		return <Loading />;
 	}
+
 	useEffect(() => {
 		console.log(
 			"%c                                                                               ",
