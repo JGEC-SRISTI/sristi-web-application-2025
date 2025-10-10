@@ -34,6 +34,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: Readonly<React.ReactNode> }) {
 	return (
 		<html lang="en" data-scroll-behavior="smooth" className="dark h-full w-full">
+			<head>
+				<link rel="icon" href="/logo/sristi-logo.png" />
+			</head>
 			<body
 				className={classNames(
 					`${geistSans.variable} ${geistMono.variable} bg-gradient-to-br from-gray-900 via-black to-gray-950 antialiased`,
