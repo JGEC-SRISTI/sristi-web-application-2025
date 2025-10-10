@@ -1,6 +1,5 @@
 import React, { useRef, useEffect, useState, useCallback } from 'react';
 import { gsap } from 'gsap';
-import { url } from 'inspector';
 
 export interface BentoCardProps {
   color?: string;
@@ -36,25 +35,29 @@ const cardData: BentoCardProps[] = [
     color: '#060010',
     title: 'Technical Events',
     description: 'Engage in workshops, competitions, and seminars.',
-    label: 'Skill-Up'
+    label: 'Skill-Up',
+    image: '/events/tech-event-bg.png'
   },
   {
     color: '#060010',
     title: 'Robotics',
     description: 'Design, build, and program the machines of the future.',
     label: 'Automation',
+    image: '/events/robotics-event-bg.png'
   },
   {
     color: '#060010',
     title: 'Civilized',
     description: 'Construct and design the infrastructure of tomorrow.',
-    label: 'Infrastructure'
+    label: 'Infrastructure',
+    image: '/events/civilized-event-bg.png'
   },
   {
     color: '#060010',
     title: 'Aeronautical',
     description: 'Explore the future of flight and aerospace technology.',
-    label: 'Aerospace'
+    label: 'Aerospace',
+    image: '/events/aeronautical-event-bg.png'
   },
   {
     color: '#060010',
@@ -683,6 +686,7 @@ const MagicBento: React.FC<BentoProps> = ({
             const cardStyle = {
               backgroundColor: card.color || 'var(--background-dark)',
               borderColor: 'var(--border-color)',
+              borderWidth: '2px',
               color: 'var(--white)',
               '--glow-x': '50%',
               '--glow-y': '50%',
@@ -690,6 +694,7 @@ const MagicBento: React.FC<BentoProps> = ({
               '--glow-radius': '200px',
               backgroundImage: card.image ? `url(${card.image})` : 'none',
               backgroundSize: 'cover',
+              
             } as React.CSSProperties;
 
             if (enableStars) {
@@ -705,6 +710,7 @@ const MagicBento: React.FC<BentoProps> = ({
                   clickEffect={clickEffect}
                   enableMagnetism={enableMagnetism}
                 >
+                  <div className="particle-container absolute inset-0 z-[-1] overflow-hidden rounded-[inherit] bg-background/40"></div>
                   <div className="card__header flex justify-between gap-3 relative text-white">
                     <span className="card__label text-base">{card.label}</span>
                   </div>

@@ -39,7 +39,7 @@ export default function RootLayout({ children }: { children: Readonly<React.Reac
 			</head>
 			<body
 				className={classNames(
-					`${geistSans.variable} ${geistMono.variable} bg-gradient-to-br from-gray-900 via-black to-gray-950 antialiased`,
+					`${geistSans.variable} ${geistMono.variable} antialiased`,
 					"grid min-h-screen grid-cols-1 grid-rows-[auto_1fr_auto]"
 				)}
 			>

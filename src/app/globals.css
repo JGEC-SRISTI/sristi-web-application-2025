@@ -152,6 +152,13 @@
 	}
 }
 
+.progress-bar-indicator {
+  @apply bg-green-500;
+}
+.progress-bar-background {
+  @apply bg-green-900/50; /* A darker, semi-transparent green */
+}
+
 @layer components {
 	/** matrix button */
 	.primary-button {
