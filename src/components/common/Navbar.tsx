@@ -16,7 +16,18 @@ import {
 } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { Calendar, Handshake, Home, Info, Mail, UserCheck, Users } from "lucide-react";
+import {
+	Calendar,
+	Handshake,
+	Home,
+	Info,
+	Mail,
+	User,
+	UserCheck,
+	Users,
+	LogOut,
+	Settings,
+} from "lucide-react";
 import RegisterButton from "../auth/register-button";
 import { useSession } from "@/contexts/SessionContext";
 import Image from "next/image";
@@ -24,7 +35,9 @@ import { Dock, DockIcon } from "../ui/dock";
 import { FaTeamspeak } from "react-icons/fa";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 
-// The navigation items are defined as a constant array of objects.
+import Loading from "@/app/loading";
+import { ProfileButton } from "./ProfileMenu";
+
 const navItems = [
 	{ name: "Home", path: "/", icon: Home },
 	{ name: "About", path: "/about", icon: Info },
@@ -39,7 +52,8 @@ export type IconProps = React.HTMLAttributes<SVGElement>;
 
 export function Navbar() {
 	const pathname = usePathname();
-	const { user, signOut } = useSession();
+	const { user } = useSession();
+	console.log(user);
 
 	return (
 		<>
@@ -101,18 +115,8 @@ export function Navbar() {
 						</NavigationMenu>
 					</div>
 
-					{/* Auth buttons */}
 					<div className="flex items-center justify-end space-x-4">
-						{!user ? (
-							<RegisterButton />
-						) : (
-							<div className="button-borders">
-								<button onClick={signOut} className="primary-button">
-									{" "}
-									logout
-								</button>
-							</div>
-						)}
+						{!user ? <RegisterButton /> : <ProfileButton />}
 					</div>
 				</div>
 			</header>

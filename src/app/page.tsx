@@ -11,23 +11,44 @@ import Events from "@/components/common/Events";
 
 function Homepage() {
 	const { user, loading } = useSession();
-	if (loading) {
-		return <Loading />;
-	}
 
 	useEffect(() => {
 		console.log(
 			"%c                                                                               ",
 			"background: #000; color:#000; padding: 5px 0"
 		);
-		console.log(
-			"%c  S R I S T I   T E C H   E V E N T  ",
-			"background: #00ff00; color: #000; font-size: 18px; font-weight: bold; padding: 10px; font-family: monospace;"
-		);
-		console.log(
-			"%c                                                                                ",
-			"background: #000; color:#000; padding: 5px 0"
-		);
+		// --- ASCII ART FOR SRISTI 2K25 ---
+
+		// Color codes for the terminal
+		const green = "\x1b[32m";
+		const orange = "\x1b[38;5;208m"; // A true orange for modern terminals
+		const reset = "\x1b[0m"; // Resets the color back to default
+
+		// The ASCII art for "SRISTI"
+		const sristiArt = `
+███████╗ ██████╗  ██╗ ███████╗ ████████╗ ██╗
+██╔════╝ ██╔══██╗ ██║ ██╔════╝ ╚══██╔══╝ ██║
+███████╗ ██████╔╝ ██║ ███████╗    ██║    ██║
+╚════██║ ██╔══██╗ ██║ ╚════██║    ██║    ██║
+███████║ ██║  ██║ ██║ ███████║    ██║    ██║
+╚══════╝ ╚═╝  ╚═╝ ╚═╝ ╚══════╝    ╚═╝    ╚═╝`;
+
+		// The ASCII art for "2K25"
+		const _2k25Art = `
+ ██████╗  ██╗  ██╗  ██████╗  ███████╗
+██╔═══██╗ ██║ ██╔╝ ██╔═══██╗ ██╔════╝
+╚════██╔╝ █████╔╝  ╚════██╔╝ ██████╗ 
+ █████╔╝  ██╔═██╗   █████╔╝  ╚════██╗
+██╔═══╝   ██║  ██╗ ██╔═══╝   ██████╔╝
+████████╗ ╚═╝  ╚═╝ ████████╗ ╚═════╝ `;
+
+		// Print the colored art to the console
+		console.log(green + sristiArt + reset);
+		console.log(orange + _2k25Art + reset);
+		// console.log(
+		// 	"%c                                                                                ",
+		// 	"background: #000; color:#000; padding: 5px 0"
+		// );
 		console.log("%c [SYSTEM] Initializing ...", "color: #00ff00; font-family: monospace;");
 		console.log("%c [JP] ウ エ ル カ ム", "color: #00cc00; font-family: monospace;");
 		console.log("%c [DEC] 84 79", "color: #00cc00; font-family: monospace;");
@@ -53,7 +74,9 @@ function Homepage() {
 			"background: #000; color:#000; padding: 5px 0"
 		);
 	}, []);
-
+	if (loading) {
+		return <Loading />;
+	}
 	return (
 		<>
 			<div
