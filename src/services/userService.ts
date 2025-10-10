@@ -26,7 +26,7 @@ export async function registerUser(user: User, formData: userForm) {
 			email: user.email,
 			mobile_no: formData.mobileNumber,
 			department: formData.department,
-			year: formData.yearOfStudy,
+			yearOfStudy: formData.yearOfStudy,
 			college: formData.collegeName,
 			package_type: "full",
 		},

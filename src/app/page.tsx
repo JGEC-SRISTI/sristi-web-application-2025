@@ -1,7 +1,7 @@
 "use client";
 
 import { useSession } from "@/contexts/SessionContext";
-import React from "react";
+import React, { useEffect } from "react";
 import Loading from "./loading";
 import { db } from "@/constatnts/db-details";
 import DecryptedText from "@/components/custom/DecryptedText";
@@ -14,6 +14,44 @@ function Homepage() {
 	if (loading) {
 		return <Loading />;
 	}
+	useEffect(() => {
+		console.log(
+			"%c                                                                               ",
+			"background: #000; color:#000; padding: 5px 0"
+		);
+		console.log(
+			"%c  S R I S T I   T E C H   E V E N T  ",
+			"background: #00ff00; color: #000; font-size: 18px; font-weight: bold; padding: 10px; font-family: monospace;"
+		);
+		console.log(
+			"%c                                                                                ",
+			"background: #000; color:#000; padding: 5px 0"
+		);
+		console.log("%c [SYSTEM] Initializing ...", "color: #00ff00; font-family: monospace;");
+		console.log("%c [JP] ウ エ ル カ ム", "color: #00cc00; font-family: monospace;");
+		console.log("%c [DEC] 84 79", "color: #00cc00; font-family: monospace;");
+		console.log(
+			"%c [BIN] 01010011 01010010 01001001 01010011 01010100 01001001",
+			"color: #00cc00; font-family: monospace;"
+		);
+		// console.log("%c [DECODE] S R I S T I", "color: #00ff00; font-family: monospace;");
+		console.log(
+			"%c [STATUS] System Online | Event Active | Matrix Connected",
+			"color: #00ff00; font-family: monospace;"
+		);
+		// console.log(
+		// 	"%c [ACCESS] Welcome to the SRISTI Mainframe",
+		// 	"color: #00ff00; font-family: monospace; font-weight: bold;"
+		// );
+		console.log(
+			"%c [ALERT] Choose your path: Red pill or Blue pill?",
+			"color: #ffff00; font-family: monospace;"
+		);
+		console.log(
+			"%c                         UTF-8                                                  ",
+			"background: #000; color:#000; padding: 5px 0"
+		);
+	}, []);
 
 	return (
 		<>
