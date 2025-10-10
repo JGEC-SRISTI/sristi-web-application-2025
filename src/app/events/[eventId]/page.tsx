@@ -1,13 +1,13 @@
 "use client";
 
 import Loading from "@/app/loading";
-import { Button } from "@/components/ui/button";
+// import { Button } from "@/components/ui/button";
 import { db } from "@/constatnts/db-details";
 import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import { supabase } from "@/lib/supabase/client";
 import { Events } from "@/types/EventTypes";
-import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
+// import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
 import {
 	ArrowLeft,
 	Calendar,

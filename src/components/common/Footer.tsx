@@ -47,7 +47,8 @@ const Footer: React.FC = () => {
 						<p className="mt-2 text-sm opacity-60">
 							{"//"} System Status: ONLINE
 							<br />
-							{"//"} {!location ? `Location: Loading...` : `Location: ${location}`}
+							{/* {"//"} {!location ? `Location: Loading...` : `Location: ${location}`} */}
+							{"//"} Location: Jalpaiguri, WB
 						</p>
 					</div>
 
