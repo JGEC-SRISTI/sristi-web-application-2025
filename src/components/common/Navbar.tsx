@@ -229,7 +229,10 @@ export function Navbar() {
 						<RegisterButton />
 					) : (
 						<div className="button-borders">
-							<button onClick={signOut} className="primary-button"> logout</button>
+							<button onClick={signOut} className="primary-button">
+								{" "}
+								logout
+							</button>
 						</div>
 					)}
 				</div>
