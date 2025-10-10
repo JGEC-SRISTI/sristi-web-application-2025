@@ -1,5 +1,7 @@
 import React from "react";
 import MagicBento from "../custom/MagicBento";
+import MtxButton from "../custom/MtxButton";
+import { Link } from "lucide-react";
 
 const Events = () => {
 	return (
@@ -11,7 +13,10 @@ const Events = () => {
 				<div className="text-lg leading-relaxed">
 					<p>Stay tuned for our exciting events happening soon!</p>
 				</div>
-      <MagicBento glowColor="0, 255, 65"/>
+				<MagicBento glowColor="0, 255, 65" />
+				<MtxButton>
+					<Link href="/events">View All Events</Link>
+				</MtxButton>
 			</div>
 		</section>
 	);
