@@ -1,13 +1,13 @@
 "use client";
 
 import Loading from "@/app/loading";
-import { Button } from "@/components/ui/button";
+// import { Button } from "@/components/ui/button";
 import { db } from "@/constatnts/db-details";
 import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import { supabase } from "@/lib/supabase/client";
 import { Events } from "@/types/EventTypes";
-import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
+// import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
 import {
 	ArrowLeft,
 	Calendar,
@@ -35,26 +35,26 @@ const EventIdPage = () => {
 
 	const eventId = Array.isArray(params.eventId) ? params.eventId[0] : params.eventId;
 
-	useEffect(() => {
-		if (!AuthenticatedUser?.id || !eventId) {
-			return;
-		}
+	// useEffect(() => {
+	// 	if (!AuthenticatedUser?.id || !eventId) {
+	// 		return;
+	// 	}
 
-		const isAllowed = async () => {
-			setLoading(true);
-			const res = await alreadyPaidForEvent(eventId, AuthenticatedUser?.id);
-			if (!SafeUser?.paid) {
-				//has not paid in full
+	// 	const isAllowed = async () => {
+	// 		setLoading(true);
+	// 		const res = await alreadyPaidForEvent(eventId, AuthenticatedUser?.id);
+	// 		if (!SafeUser?.paid) {
+	// 			//has not paid in full
 
-				if (!res) {
-					router.push("/events");
-					return;
-				}
-			}
-			setLoading(false);
-		};
-		isAllowed();
-	}, [eventId, AuthenticatedUser]);
+	// 			if (!res) {
+	// 				router.push("/events");
+	// 				return;
+	// 			}
+	// 		}
+	// 		setLoading(false);
+	// 	};
+	// 	isAllowed();
+	// }, [eventId, AuthenticatedUser]);
 	useEffect(() => {
 		if (!eventId) return;
 		const fetchUser = async () => {

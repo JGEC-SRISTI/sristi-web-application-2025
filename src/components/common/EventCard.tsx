@@ -12,20 +12,11 @@ import { useSession } from "@/contexts/SessionContext";
 import Loading from "@/app/loading";
 import { redirect, useRouter } from "next/navigation";
 import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
-
-export interface Event {
-	id: string;
-	title: string;
-	date: string;
-	location: string;
-	description: string;
-	image: string;
-	href?: string;
-	category: string;
-}
+import { Events } from "@/types/EventTypes";
+import RotatingBorder from "../ui/rotating-border";
 
 interface EventCardProps {
-	event: Event;
+	event: Events;
 }
 
 const EventCard: React.FC<EventCardProps> = ({ event }) => {
@@ -49,7 +40,7 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 			alert(
 				"You'r total amount is ecceding the Full-Package amouunt thus we are Upgrading you to full package. Enjoy Sristi"
 			);
-			redirect("/payments/online");
+			router.push("/payments/online");
 		}
 		// console.log(event.id);
 		// const isRegistered = await alreadyRegistered(event.id);
@@ -58,7 +49,8 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 		// } else {
 		// 	alert("Error");
 		// }
-		redirect(`/individual_payment?eventId=${event.id}`);
+		console.log(event.id);
+		router.push(`/individual_payment?eventId=${event.id}`);
 	};
 	useEffect(() => {
 		if (!AutheicatedUser?.id) {
@@ -136,16 +128,20 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 			{/* Event Content */}
 			<div className="p-5">
 				<h3 className="text-xl font-semibold text-white transition group-hover:text-cyan-400">
-					{event.href ? <Link href={event.href}>{event.title}</Link> : event.title}
+					{event.brochure ? (
+						<Link href={`/events/${event.id}`}>{event.title}</Link>
+					) : (
+						event.title
+					)}
 				</h3>
 				<p className="mt-2 text-sm text-gray-400">
-					📅 {event.date} | 📍 {event.location}
+					📅 {event.date} | ⌛ {event.time}
 				</p>
 				<p className="mt-3 line-clamp-3 text-gray-300">{event.description}</p>
 
-				{event.href && (
+				{event.id && (
 					<Link
-						href={event.href}
+						href={`/events/${event.id}`}
 						className="mt-4 inline-block text-sm font-medium text-cyan-400 transition hover:text-purple-400"
 					>
 						<p className="flex cursor-pointer items-center justify-center gap-1.5 text-sm font-medium text-cyan-400 transition-all duration-300 hover:gap-2 hover:text-purple-400">

@@ -66,7 +66,6 @@ const RegisterPage = ({ user }: { user: User | null }) => {
     return <div className="text-white">Please log in to register</div>;
   }
 
-  // Fetch all colleges from database on component mount
   const fetchAllColleges = useCallback(async () => {
     setIsLoadingColleges(true);
     try {
@@ -81,7 +80,6 @@ const RegisterPage = ({ user }: { user: User | null }) => {
         return;
       }
 
-      // Extract unique college names and normalize them
       const map = new Map<string, string>();
       data
         .map((item) => item.college)
@@ -106,11 +104,9 @@ const RegisterPage = ({ user }: { user: User | null }) => {
     fetchAllColleges();
   }, [fetchAllColleges]);
 
-  // Filter colleges based on search input from allColleges
   const filterCollegeSuggestions = useCallback(
     debounce((query: string) => {
       if (query.length < 2) {
-        // Show some popular colleges when query is short
         const popularColleges = allColleges
           .filter(college => college !== "Jalpaiguri Government Engineering College")
           .slice(0, 8);

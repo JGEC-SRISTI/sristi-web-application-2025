@@ -91,8 +91,9 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 			const { data, error } = await supabase
 				.from(db.tables.SAVED_USER_TABLE)
 				.select("*")
-				.eq("id", user.id);
-
+				.eq("id", user.id)
+				.single();
+				
 			if (error) {
 				throw error;
 			}
@@ -147,16 +148,17 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 				});
 			}
 		} catch (error) {
+			const errorMessage =
+				error instanceof Error
+					? error.message
+					: typeof error === "string"
+						? error
+						: "Unknown error occurred while fetching user data";
+			dispatch({
+				type: "SET_ERROR",
+				payload: (error as Error).message,
+			});
 			console.error("Error fetching user data:", error);
-			// Don't set error state for "user not found" scenario, just mark as not registered
-			dispatch({
-				type: "SET_IS_REGISTERED",
-				payload: false,
-			});
-			dispatch({
-				type: "SET_USER",
-				payload: null,
-			});
 		} finally {
 			dispatch({
 				type: "SET_LOADING",
