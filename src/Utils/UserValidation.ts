@@ -8,7 +8,8 @@ interface RawUserData {
 	email?: string | null;
 	mobile_no?: string | null;
 	department?: string | null;
-	year?: string | null;
+	yearOfStudy?: number | null; 
+	year_of_passing?: number | null; 
 	college?: string | null;
 	package_type?: "full" | "notJGEC" | null;
 	payment_type?: PaymentType;
@@ -28,7 +29,7 @@ export const validateUserData = (data: unknown): data is RawUserData => {
 
 export const safeUserData = (data: unknown): User | null => {
 	if (!validateUserData(data)) {
-		console.log("Error at User Validation returing null");
+		console.log("Error at User Validation returning null");
 		return null;
 	}
 
@@ -39,7 +40,8 @@ export const safeUserData = (data: unknown): User | null => {
 		email: data.email ?? "",
 		mobile_no: data.mobile_no ?? "",
 		department: data.department ?? "",
-		year: data.year ?? "",
+		yearOfStudy: data.yearOfStudy ?? 0, 
+		year_of_passing: data.year_of_passing ?? 0, 
 		college: data.college ?? "",
 		package_type: data.package_type ?? "notJGEC",
 		payment_type: data.payment_type,
