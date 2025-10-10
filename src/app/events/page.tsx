@@ -7,6 +7,7 @@ import { db } from "@/constatnts/db-details";
 import { useEffect, useState } from "react";
 import { EventCard } from "@/components/common/EventCard";
 import useGetLocation from "@/hooks/useCheckLocation";
+import RotatingBorder from "@/components/ui/rotating-border";
 
 function EventsClient() {
 	const [events, setEvents] = useState<Events[]>([]);
@@ -71,9 +72,11 @@ function EventsClient() {
 			<div className="mx-auto mt-14 grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-3">
 				{filteredEvents.length > 0 ? (
 					filteredEvents.map((event, index) => (
+						// <RotatingBorder>
 						<Animated key={event.id} type="slideUp" initialDelay={index * 0.1}>
 							<EventCard event={event} />
 						</Animated>
+						// </RotatingBorder>
 					))
 				) : (
 					<p className="col-span-full text-center text-gray-400">
