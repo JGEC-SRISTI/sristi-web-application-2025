@@ -14,7 +14,7 @@ interface RotatingBorderProps {
 const RotatingBorder = memo<RotatingBorderProps>(
 	({ children, width = 2, colour = "bg-gray-600" }) => {
 		const CONTAINER_CLASS = useMemo(
-			() => `relative inline-block overflow-hidden rounded-md border-gray-300  w-fit h-fit`,
+			() => `relative inline-block overflow-hidden rounded-md border-gray-300  w-fit h-fit  `,
 			[]
 		);
 

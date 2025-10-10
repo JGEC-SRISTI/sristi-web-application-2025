@@ -74,7 +74,6 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 	const [state, dispatch] = useReducer(userReducer, initialState);
 	const fetchUserInfo = useCallback(async () => {
 		if (loading) {
-			console.log("object");
 			return;
 		}
 		if (!isAuthenticated || !user) {
@@ -88,40 +87,54 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 				type: "SET_LOADING",
 				payload: true,
 			});
+
 			const { data, error } = await supabase
 				.from(db.tables.SAVED_USER_TABLE)
 				.select("*")
 				.eq("id", user.id)
 				.single();
-			// console.log("context data", data.paid);
 			if (error) {
 				throw error;
 			}
-			if (validateUserData(data)) {
-				const safeData = safeUserData(data);
-				if (safeData) {
-					dispatch({
-						type: "SET_USER",
-						payload: safeData,
-					});
 
-					dispatch({
-						type: "SET_PACKAGE_TYPE",
-						payload: safeData.package_type ?? "notJGEC",
-					});
-					dispatch({
-						type: "SET_PAYMENT_TYPE",
-						payload: safeData.payment_type ?? null,
-					});
+			// Check if user exists in the table
+			if (data) {
+				if (validateUserData(data)) {
+					const safeData = safeUserData(data);
+					if (safeData) {
+						dispatch({
+							type: "SET_USER",
+							payload: safeData,
+						});
+
+						dispatch({
+							type: "SET_PACKAGE_TYPE",
+							payload: safeData.package_type ?? "notJGEC",
+						});
+						dispatch({
+							type: "SET_PAYMENT_TYPE",
+							payload: safeData.payment_type ?? null,
+						});
+						dispatch({
+							type: "SET_IS_REGISTERED",
+							payload: true,
+						});
+					} else {
+						throw new Error("Invalid user data format");
+					}
+				} else {
+					// User exists but data format is invalid
 					dispatch({
 						type: "SET_IS_REGISTERED",
-						payload: true,
+						payload: false,
 					});
-					// safeData.paid = data.paid;
-				} else {
-					throw new Error("Invalid user data format");
+					dispatch({
+						type: "SET_USER",
+						payload: null,
+					});
 				}
 			} else {
+				// User doesn't exist in saved_user_data table
 				dispatch({
 					type: "SET_IS_REGISTERED",
 					payload: false,
@@ -150,6 +163,7 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 			});
 		}
 	}, [isAuthenticated, user, loading]);
+
 	useEffect(() => {
 		fetchUserInfo();
 	}, [fetchUserInfo]);
@@ -161,6 +175,7 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 			console.error("Error in refetchUser:", error);
 		}
 	}, [fetchUserInfo]);
+
 	const value: UserContextType = {
 		state: {
 			...state,
@@ -191,7 +206,8 @@ export const useSafeUser = () => {
 				email: state.user.email ?? "",
 				mobile_no: state.user.mobile_no ?? "",
 				department: state.user.department ?? "",
-				year: state.user.year ?? "",
+				yearOfStudy: state.user.yearOfStudy ?? 0,
+				year_of_passing: state.user.year_of_passing ?? 0,
 				college: state.user.college ?? "",
 				package_type: state.user.package_type ?? "notJGEC",
 				payment_type: state.user.payment_type ?? null,

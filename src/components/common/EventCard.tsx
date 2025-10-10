@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { MoveRight } from "lucide-react";
+import { MoveRight, Clock, Calendar, Lock, Unlock } from "lucide-react";
 import { Animated } from "../../Utils/Animation";
 import { Button } from "../ui/button";
 import { useEventUtilities } from "../../hooks/useEventUtilities";
@@ -12,20 +12,10 @@ import { useSession } from "@/contexts/SessionContext";
 import Loading from "@/app/loading";
 import { redirect, useRouter } from "next/navigation";
 import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
-
-export interface Event {
-	id: string;
-	title: string;
-	date: string;
-	location: string;
-	description: string;
-	image: string;
-	href?: string;
-	category: string;
-}
+import { Events } from "@/types/EventTypes";
 
 interface EventCardProps {
-	event: Event;
+	event: Events;
 }
 
 const EventCard: React.FC<EventCardProps> = ({ event }) => {
@@ -45,21 +35,15 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 			return;
 		}
 		if (SafeUser?.amount_to_be_paid <= 200) {
-			//might need to fetch the evntid and get the amount for the event ionstead oif hradcoding 200
 			alert(
-				"You'r total amount is ecceding the Full-Package amouunt thus we are Upgrading you to full package. Enjoy Sristi"
+				"SYSTEM_ALERT: Total amount exceeds Full-Package threshold. Upgrading to full package. Welcome to SRISTI."
 			);
-			redirect("/payments/online");
+			router.push("/payments/online");
 		}
-		// console.log(event.id);
-		// const isRegistered = await alreadyRegistered(event.id);
-		// if (isRegistered) {
-		// 	alert("Already Registyeted");
-		// } else {
-		// 	alert("Error");
-		// }
-		redirect(`/individual_payment?eventId=${event.id}`);
+		console.log(event.id);
+		router.push(`/individual_payment?eventId=${event.id}`);
 	};
+
 	useEffect(() => {
 		if (!AutheicatedUser?.id) {
 			return;
@@ -71,10 +55,8 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 		};
 		isAllowed();
 	}, [shouldCheck, event.id, AutheicatedUser]);
+
 	const handleEnter = () => {
-		// if (!isAllowed) {
-		// 	redirect(`/individual_payment?eventId=${event.id}`);
-		// }
 		setShouldCheck(true);
 		if (allowed || SafeUser?.paid) {
 			router.push(`/events/${event.id}`);
@@ -111,74 +93,158 @@ const EventCard: React.FC<EventCardProps> = ({ event }) => {
 			setLoading(false);
 		}
 	}, [SafeUser, AutheicatedUser]);
+
 	if (loading || isRegistered === null) return <Loading />;
+
 	return (
 		<Animated
 			type="scale"
 			hover
 			animateOnView
 			initialDelay={0}
-			// viewportOnce={true}
-			className="group relative overflow-hidden rounded-2xl border border-gray-700 bg-gradient-to-br from-gray-900 via-gray-800 to-black shadow-lg transition"
+			className="group relative overflow-hidden rounded-xl border border-green-500/20 bg-gradient-to-br from-gray-900 via-black to-gray-900 font-mono shadow-2xl shadow-green-500/5 transition-all duration-500 hover:border-green-400/40 hover:shadow-green-500/10"
 		>
+			{/* Background Glow Effect */}
+			<div className="absolute inset-0 bg-gradient-to-br from-green-500/5 via-transparent to-cyan-500/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
 			{/* Event Image */}
-			<div className="relative h-48 w-full">
+			<div className="relative h-52 w-full overflow-hidden">
 				<Image
 					src={event.image}
 					alt={event.title}
 					fill
-					className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
+					className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+					sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
 				/>
-				{/* Overlay effect */}
-				<div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent ease-in-out group-hover:scale-105" />
+				<div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
+
+				{/* Status Badge */}
+				<div className="absolute top-3 right-3 z-10">
+					<div
+						className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold backdrop-blur-sm ${
+							isRegistered || SafeUser?.paid
+								? "border border-green-500/30 bg-green-500/20 text-green-300"
+								: "border border-yellow-500/30 bg-yellow-500/20 text-yellow-300"
+						}`}
+					>
+						{isRegistered || SafeUser?.paid ? (
+							<>
+								<Unlock size={12} />
+								<span>ACCESS_GRANTED</span>
+							</>
+						) : (
+							<>
+								<Lock size={12} />
+								<span>AWAITING_PAYMENT</span>
+							</>
+						)}
+					</div>
+				</div>
+
+				{/* Cost Badge */}
+				{loadpay && !isRegistered && !SafeUser?.paid && (
+					<div className="absolute top-3 left-3 z-10">
+						<div className="rounded-full border border-cyan-500/30 bg-black/80 px-3 py-1.5 text-xs font-bold text-cyan-300 backdrop-blur-sm">
+							{event.cost} CREDITS
+						</div>
+					</div>
+				)}
 			</div>
 
 			{/* Event Content */}
-			<div className="p-5">
-				<h3 className="text-xl font-semibold text-white transition group-hover:text-cyan-400">
-					{event.href ? <Link href={event.href}>{event.title}</Link> : event.title}
+			<div className="relative bg-transparent p-5 backdrop-blur-sm">
+				<h3 className="group-hover:glow-green mb-3 text-xl leading-tight font-bold text-green-400 transition-all duration-300 group-hover:text-green-300">
+					{event.brochure ? (
+						<Link
+							href={`/events/${event.id}`}
+							className="transition-colors hover:text-green-200"
+						>
+							{event.title}
+						</Link>
+					) : (
+						event.title
+					)}
 				</h3>
-				<p className="mt-2 text-sm text-gray-400">
-					📅 {event.date} | 📍 {event.location}
-				</p>
-				<p className="mt-3 line-clamp-3 text-gray-300">{event.description}</p>
 
-				{event.href && (
+				{/* Event Details */}
+				<div className="mb-4 space-y-2">
+					<div className="flex items-center gap-2 text-sm text-green-300/80">
+						<Calendar size={14} className="text-green-500" />
+						<span>{event.date}</span>
+					</div>
+					<div className="flex items-center gap-2 text-sm text-green-300/80">
+						<Clock size={14} className="text-green-500" />
+						<span>{event.time}</span>
+					</div>
+				</div>
+
+				{/* Description */}
+				<p className="mb-4 line-clamp-3 text-sm leading-relaxed text-green-200/70">
+					{event.description}
+				</p>
+
+				{/* Access Protocol Link */}
+				{event.id && (
 					<Link
-						href={event.href}
-						className="mt-4 inline-block text-sm font-medium text-cyan-400 transition hover:text-purple-400"
+						href={`/events/${event.id}`}
+						className="group/link inline-flex items-center gap-2 text-sm font-medium text-green-400 transition-all duration-300 hover:gap-3 hover:text-green-300"
 					>
-						<p className="flex cursor-pointer items-center justify-center gap-1.5 text-sm font-medium text-cyan-400 transition-all duration-300 hover:gap-2 hover:text-purple-400">
-							Learn More
-							<span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
-								<MoveRight />
-							</span>
-						</p>
+						<span>ACCESS_PROTOCOL</span>
+						<MoveRight
+							size={16}
+							className="transition-transform duration-300 group-hover/link:translate-x-1"
+						/>
 					</Link>
 				)}
 			</div>
-			{isRegistered || SafeUser?.paid ? (
-				<div
-					className="m-4 rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 px-6 py-2 text-center font-semibold text-white shadow-md transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg active:scale-95"
-					onClick={handleEnter}
-				>
-					Enter
-				</div>
-			) : (
-				loadpay && (
-					<div className="m-4 flex justify-center">
-						<Button
-							onClick={handleClick}
-							disabled={loading}
-							className={`rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-2 font-semibold text-white shadow-md transition-all duration-300 ease-in-out hover:scale-105 hover:shadow-lg active:scale-95 ${
-								loading ? "cursor-not-allowed opacity-70" : ""
-							}`}
-						>
-							{loading ? "Loading..." : "Pay Now"}
-						</Button>
-					</div>
-				)
-			)}
+
+			<div className="border-t border-green-500/20 bg-black/40 p-5 backdrop-blur-sm">
+				{isRegistered || SafeUser?.paid ? (
+					<button
+						onClick={handleEnter}
+						className="w-full rounded-lg border border-green-500/30 bg-gradient-to-r from-green-600 to-green-700 px-6 py-3 font-bold text-white shadow-lg transition-all duration-300 ease-in-out hover:scale-[1.02] hover:from-green-500 hover:to-green-600 hover:shadow-green-500/25 active:scale-[0.98]"
+					>
+						ENTER_MATRIX
+					</button>
+				) : loadpay ? (
+					<Button
+						onClick={handleClick}
+						disabled={loading}
+						className={`w-full rounded-lg border border-cyan-500/30 bg-gradient-to-r from-cyan-600 to-cyan-700 px-6 py-3 font-bold text-white shadow-lg transition-all duration-300 ease-in-out hover:scale-[1.02] hover:from-cyan-500 hover:to-cyan-600 hover:shadow-cyan-500/25 active:scale-[0.98] ${
+							loading ? "cursor-not-allowed opacity-50" : ""
+						}`}
+					>
+						{loading ? (
+							<span className="flex items-center gap-2">
+								<div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></div>
+								INITIALIZING...
+							</span>
+						) : (
+							`PAY_CREDITS: ${event.cost}`
+						)}
+					</Button>
+				) : (
+					<Button
+						onClick={() => router.push("/payments/online")}
+						disabled={loading}
+						className={`w-full rounded-lg border border-cyan-500/30 bg-gradient-to-r from-cyan-600 to-cyan-700 px-6 py-3 font-bold text-white shadow-lg transition-all duration-300 ease-in-out hover:scale-[1.02] hover:from-cyan-500 hover:to-cyan-600 hover:shadow-cyan-500/25 active:scale-[0.98] ${
+							loading ? "cursor-not-allowed opacity-50" : ""
+						}`}
+					>
+						{loading ? (
+							<span className="flex items-center gap-2">
+								<div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></div>
+								INITIALIZING...
+							</span>
+						) : (
+							`PAY_CREDITS: 1000`
+						)}
+					</Button>
+				)}
+			</div>
+
+			{/* Hover Border Effect */}
+			<div className="pointer-events-none absolute inset-0 rounded-xl border-2 border-transparent bg-gradient-to-r from-green-500/0 via-cyan-500/0 to-green-500/0 bg-[length:200%_100%] bg-left opacity-0 transition-all duration-700 group-hover:bg-right group-hover:opacity-100" />
 		</Animated>
 	);
 };
