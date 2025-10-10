@@ -87,23 +87,20 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 				type: "SET_LOADING",
 				payload: true,
 			});
-			
+
 			const { data, error } = await supabase
 				.from(db.tables.SAVED_USER_TABLE)
 				.select("*")
 				.eq("id", user.id)
 				.single();
-				
 			if (error) {
 				throw error;
 			}
 
 			// Check if user exists in the table
-			if (data && data.length > 0) {
-				const userData = data[0];
-				
-				if (validateUserData(userData)) {
-					const safeData = safeUserData(userData);
+			if (data) {
+				if (validateUserData(data)) {
+					const safeData = safeUserData(data);
 					if (safeData) {
 						dispatch({
 							type: "SET_USER",
@@ -166,7 +163,7 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 			});
 		}
 	}, [isAuthenticated, user, loading]);
-	
+
 	useEffect(() => {
 		fetchUserInfo();
 	}, [fetchUserInfo]);
@@ -178,7 +175,7 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 			console.error("Error in refetchUser:", error);
 		}
 	}, [fetchUserInfo]);
-	
+
 	const value: UserContextType = {
 		state: {
 			...state,

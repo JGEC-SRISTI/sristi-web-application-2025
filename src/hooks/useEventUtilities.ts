@@ -9,7 +9,6 @@ import { supabase } from "@/lib/supabase/client";
 export const useEventUtilities = () => {
 	const { user: AutheicatedUser } = useSession();
 	const { user: SafeUser } = useSafeUser();
-	const { distance, error: Locationerror } = useCheckLocation();
 
 	function isJalpaiguriCollege(input: string) {
 		const text = input.toLowerCase().replace(/[^a-z]/g, "");
@@ -74,9 +73,6 @@ export const useEventUtilities = () => {
 		if (!SafeUser?.college || !AutheicatedUser?.email) {
 			throw new Error("User information missing");
 		}
-
-		const distanceKm = Number(distance) / 1000;
-		const isNearby = !isNaN(distanceKm) && distanceKm <= 3;
 
 		if (
 			isJalpaiguriCollege(SafeUser.college) ||
