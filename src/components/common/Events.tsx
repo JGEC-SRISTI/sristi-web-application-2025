@@ -1,7 +1,8 @@
 import React from "react";
 import MagicBento from "../custom/MagicBento";
 import MtxButton from "../custom/MtxButton";
-import { Link } from "lucide-react";
+import Link from "next/link";
+
 
 const Events = () => {
 	return (

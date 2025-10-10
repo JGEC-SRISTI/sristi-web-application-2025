@@ -101,7 +101,7 @@ export function Navbar() {
 							<NavigationMenuList>
 								{navItems.map((item) => (
 									<NavigationMenuItem key={item.path}>
-										<Link href={item.path} legacyBehavior passHref>
+										<Link href={item.path} passHref>
 											<NavigationMenuLink
 												className={navigationMenuTriggerStyle()}
 												active={pathname === item.path}
