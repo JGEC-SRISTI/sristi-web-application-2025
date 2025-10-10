@@ -74,6 +74,9 @@ export const useEventUtilities = () => {
 			throw new Error("User information missing");
 		}
 
+		// const distanceKm = Number(distance) / 1000;
+		// const isNearby = !isNaN(distanceKm) && distanceKm <= 3;
+
 		if (
 			isJalpaiguriCollege(SafeUser.college) ||
 			isCollegeE_Mail(AutheicatedUser.email)

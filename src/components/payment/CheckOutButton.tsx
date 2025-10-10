@@ -126,7 +126,7 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 					email: { email },
 				},
 				theme: {
-					color: "#3399cc",
+					color: "#10B981",
 				},
 			};
 
@@ -163,7 +163,7 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 					amount > (RegisterdUser?.amount_to_be_paid ?? 1000)
 				}
 			>
-				{isLoading ? "Processing..." : `Pay ₹${amount || 0}`}
+				{isLoading || paymentInitiation ? "Processing..." : `Pay ₹${amount || 0}`}
 			</button>
 
 			{/* {amount > (RegisterdUser?.amount_to_be_paid ?? 1000) && (
