@@ -3,7 +3,7 @@
 import { useState } from "react";
 import TeamCard, { Team } from "../../components/common/TeamCard";
 import { Animated } from "@/Utils/Animation";
-// import { Navbar } from "@/components/common/Navbar";
+import { Navbar } from "@/components/common/Navbar";
 // import Navbar from "../../components/common/Navbar";
 
 function TeamMembers() {
