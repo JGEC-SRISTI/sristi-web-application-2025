@@ -7,6 +7,7 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Timeline } from "../ui/timeline";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
+import axios from "axios";
 import { registerUser } from "@/services/userService";
 import { supabase } from "@/lib/supabase/client";
 import { db } from "@/constatnts/db-details";
@@ -57,11 +58,18 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 	const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 	const [isLoadingColleges, setIsLoadingColleges] = useState(false);
 	const [isLoading, setIsLoading] = useState(false);
-	const { refetchUser } = useSafeUser();
+	const [isRegisterting, setIsRegisterting] = useState(false);
+	const { user: RegisteredUser } = useSafeUser();
 
 	if (!user) {
 		return <div className="text-white">Please log in to register</div>;
 	}
+
+	useEffect(() => {
+		if (RegisteredUser) {
+			router.push("/");
+		}
+	}, [registerUser]);
 
 	const fetchAllColleges = useCallback(async () => {
 		setIsLoadingColleges(true);
@@ -183,6 +191,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 	};
 
 	const handleRegister = async () => {
+		setIsRegisterting(true);
 		if (formData.mobileNumber.length !== 10) {
 			alert("Please enter a valid 10-digit mobile number");
 			return;
@@ -200,7 +209,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			return;
 		}
 		try {
-			console.log("Register called");
+			// console.log("Register called");
 			const cleanedCollege = toTitleCase(formData.collegeName.trim());
 			const payload: typeof formData = {
 				...formData,
@@ -213,9 +222,18 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 
 			const res = await registerUser(user, payload);
 
-			if (res === true) {
+			if (res) {
+				const result = await axios.post("/api/send-email", {
+					firstname: formData.firstName,
+					lastname: formData.lastName,
+					toEmail: user?.email,
+					subject: "Welcome To SRISTI",
+				});
+				console.log(res);
 				// await refetchUser();
-				router.push("/");
+				if (result) {
+					router.push("/");
+				}
 			}
 
 			// console.log(res);
@@ -225,6 +243,8 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			// }
 		} catch (error) {
 			console.log(error);
+		} finally {
+			setIsRegisterting(false);
 		}
 	};
 
@@ -386,9 +406,9 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			title: "Register",
 			content: (
 				<div className="justify-left flex h-40 w-full items-center">
-					<Button onClick={handleRegister}>
+					<Button onClick={handleRegister} disabled={isRegisterting}>
 						<span className="text-lg font-semibold">
-							{isLoading ? "Registerting..." : "Register Now"}
+							{isRegisterting ? "Registering..." : "Register Now"}
 						</span>
 					</Button>
 				</div>
