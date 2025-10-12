@@ -71,11 +71,11 @@ const AboutSection = () => {
 		<section
 			ref={sectionRef}
 			id="about"
-			className="bg-background relative flex w-full items-center justify-center text-center text-white overflow-hidden py-20 px-4 font-[sharemono]"
+			className="bg-background relative flex w-full items-center justify-center overflow-hidden px-4 py-20 text-center font-[sharemono] text-white"
 		>
 			{/* Background scanline effect (no changes here) */}
 			<Cubes rippleColor="#05fd42" borderStyle="1px dashed #0f0" />
-			<div className="z-10 container mx-auto flex  max-w-4xl flex-col items-center justify-center px-4 text-center">
+			<div className="z-10 container mx-auto flex max-w-4xl flex-col items-center justify-center px-4 text-center">
 				{/* Heading will be populated by GSAP */}
 				<h2
 					className="mb-6 text-3xl font-bold tracking-widest uppercase md:text-5xl"

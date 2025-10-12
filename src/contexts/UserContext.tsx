@@ -214,6 +214,7 @@ export const useSafeUser = () => {
 				paid: state.user.paid,
 				amount_to_be_paid: state.user.amount_to_be_paid,
 				token: state.user.token,
+				gender: state.user.gender,
 			}
 		: null;
 

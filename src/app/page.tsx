@@ -3,16 +3,14 @@
 import { useSession } from "@/contexts/SessionContext";
 import React, { useEffect } from "react";
 import Loading from "./loading";
-import axios from "axios";
-// import axios from '../../.next/server/chunks/node_modules_b901f908._';
-import { db } from "@/constatnts/db-details";
 import DecryptedText from "@/components/custom/DecryptedText";
 import MatrixCountdown from "@/components/custom/MatrixCountdown";
 import AboutSection from "@/components/common/About";
 import Events from "@/components/common/Events";
+import { addAllEvent } from "@/Utils/addAllEvents";
 
 function Homepage() {
-	const { user, loading } = useSession();
+	const { loading } = useSession();
 
 	useEffect(() => {
 		console.log(
