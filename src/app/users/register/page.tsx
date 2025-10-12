@@ -16,7 +16,7 @@ const UserRegisterPage = () => {
 	}
 
 	return (
-		<div className="relative w-full overflow-x-hidden">
+		<div className="relative w-full overflow-hidden">
 			<RegisterPage user={user} />
 		</div>
 	);

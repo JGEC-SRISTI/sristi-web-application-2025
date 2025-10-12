@@ -10,10 +10,10 @@ import Cubes from "../custom/Cubes";
 gsap.registerPlugin(ScrollTrigger, TextPlugin);
 
 const AboutSection = () => {
-	const sectionRef = useRef(null);
-	const headingRef = useRef(null);
-	const bodyRef = useRef(null);
-	const cursorRef = useRef(null);
+	const sectionRef = useRef<HTMLElement | null>(null);
+	const headingRef = useRef<HTMLSpanElement | null>(null);
+	const bodyRef = useRef<HTMLDivElement | null>(null);
+	const cursorRef = useRef<HTMLSpanElement | null>(null);
 
 	const headingText = "> Query: About SRISTI";
 
@@ -71,11 +71,10 @@ const AboutSection = () => {
 		<section
 			ref={sectionRef}
 			id="about"
-			className="bg-background relative flex w-full items-center justify-center overflow-hidden px-4 py-20 text-center font-[sharemono] text-white"
+			className="bg-background relative flex w-full flex-col items-center justify-center gap-4 overflow-hidden text-center font-[sharemono] text-white lg:flex-row lg:px-4 lg:py-20"
 		>
-			{/* Background scanline effect (no changes here) */}
-			<Cubes rippleColor="#05fd42" borderStyle="1px dashed #0f0" />
-			<div className="z-10 container mx-auto flex max-w-4xl flex-col items-center justify-center px-4 text-center">
+			{screen.width > 1024 && <Cubes rippleColor="#05fd42" borderStyle="1px dashed #0f0" />}
+			<div className="z-10 container mx-auto flex flex-col items-center justify-center px-4 text-center">
 				{/* Heading will be populated by GSAP */}
 				<h2
 					className="mb-6 text-3xl font-bold tracking-widest uppercase md:text-5xl"

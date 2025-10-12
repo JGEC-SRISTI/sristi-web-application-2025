@@ -1,96 +1,97 @@
-'use client';
+"use client";
+
 import { useEffect, useRef } from "react";
 
-
 const MatrixRainLetters = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+	const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
-    let columns = Math.floor(width / 20); // Number of columns based on character width
-    const characters = "アァイィウヴエェオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモヤユヨラリルレロワヲンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789कखगघङचछजझञठडढणतथदधनअआइईउऊॠऌयर";
-    const charArray = characters.split("");
-    let drops: number[] = [];
+	useEffect(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
 
-    // Initialize drops
-    for (let i = 0; i < columns; i++) {
-      drops[i] = 1;
-    }
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
 
-    const frameRate = 25; // Adjust the frame rate (lower value = slower speed)
-    let lastFrameTime = Date.now();
+		let width = (canvas.width = window.innerWidth);
+		let height = (canvas.height = window.innerHeight);
+		let columns = Math.floor(width / 20); // Number of columns based on character width
+		const characters =
+			"アァイィウヴエェオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモヤユヨラリルレロワヲンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789कखगघङचछजझञठडढणतथदधनअआइईउऊॠऌयर";
+		const charArray = characters.split("");
+		let drops: number[] = [];
 
-    const draw = () => {
-      // Create a translucent black rectangle to create the fading effect
-      ctx.fillStyle = "rgba(0, 0, 0, 0.04)";
-      ctx.fillRect(0, 0, width, height);
+		// Initialize drops
+		for (let i = 0; i < columns; i++) {
+			drops[i] = 1;
+		}
 
-    ctx.fillStyle = "#0f0"; // Green color for characters
+		const frameRate = 25; // Adjust the frame rate (lower value = slower speed)
+		let lastFrameTime = Date.now();
 
-      // Draw the characters
-      ctx.font = "18px monospace";
-      for (let i = 0; i < drops.length; i++) {
-        const text = charArray[Math.floor(Math.random() * charArray.length)];
-        ctx.fillText(text, i * 20, drops[i] * 20);
+		const draw = () => {
+			// Create a translucent black rectangle to create the fading effect
+			ctx.fillStyle = "rgba(0, 0, 0, 0.04)";
+			ctx.fillRect(0, 0, width, height);
 
-        // Reset drops when it reaches the bottom of the canvas
-        if (drops[i] * 20 > height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
+			ctx.fillStyle = "#0f0"; // Green color for characters
 
-        drops[i]++;
-      }
-    };
+			// Draw the characters
+			ctx.font = "18px monospace";
+			for (let i = 0; i < drops.length; i++) {
+				const text = charArray[Math.floor(Math.random() * charArray.length)];
+				ctx.fillText(text, i * 20, drops[i] * 20);
 
-    const animate = () => {
-      const currentTime = Date.now();
-      const elapsedTime = currentTime - lastFrameTime;
+				// Reset drops when it reaches the bottom of the canvas
+				if (drops[i] * 20 > height && Math.random() > 0.975) {
+					drops[i] = 0;
+				}
 
-      // Update the animation only if enough time has passed
-      if (elapsedTime > 1000 / frameRate) {
-        draw();
-        lastFrameTime = currentTime;
-      }
+				drops[i]++;
+			}
+		};
 
-      requestAnimationFrame(animate);
-    };
+		const animate = () => {
+			const currentTime = Date.now();
+			const elapsedTime = currentTime - lastFrameTime;
 
-    animate();
+			// Update the animation only if enough time has passed
+			if (elapsedTime > 1000 / frameRate) {
+				draw();
+				lastFrameTime = currentTime;
+			}
 
-    // Update canvas dimensions on window resize
-    const handleResize = () => {
-      if (!canvas) return;
-      
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      columns = Math.floor(width / 20);
-      drops = [];
-      for (let i = 0; i < columns; i++) {
-        drops[i] = 1;
-      }
-    };
+			requestAnimationFrame(animate);
+		};
 
-    // Check if the user is on a mobile device before handling resize and scroll events
-    const isMobileDevice = /Mobi/i.test(window.navigator.userAgent);
-    if (!isMobileDevice) {
-      window.addEventListener("resize", handleResize);
-    }
+		animate();
 
-    return () => {
-      if (!isMobileDevice) {
-        window.removeEventListener("resize", handleResize);
-      }
-    };
-  }, []);
+		// Update canvas dimensions on window resize
+		const handleResize = () => {
+			if (!canvas) return;
 
-  return <canvas className="matrix-canvas fixed top-0 left-0 z-[-2]" ref={canvasRef}></canvas>;
+			width = canvas.width = window.innerWidth;
+			height = canvas.height = window.innerHeight;
+			columns = Math.floor(width / 20);
+			drops = [];
+			for (let i = 0; i < columns; i++) {
+				drops[i] = 1;
+			}
+		};
+
+		// Check if the user is on a mobile device before handling resize and scroll events
+		const isMobileDevice = /Mobi/i.test(window.navigator.userAgent);
+		if (!isMobileDevice) {
+			window.addEventListener("resize", handleResize);
+		}
+
+		return () => {
+			if (!isMobileDevice) {
+				window.removeEventListener("resize", handleResize);
+			}
+		};
+	}, []);
+
+	return <canvas className="matrix-canvas fixed top-0 left-0 z-[-2]" ref={canvasRef}></canvas>;
 };
 
 export default MatrixRainLetters;

@@ -34,7 +34,7 @@ function MySessionPage() {
 	}
 
 	return (
-		<div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-950 p-8">
+		<div className="min-h-screen p-8">
 			<div className="mx-auto max-w-6xl">
 				<h1 className="mb-8 text-center text-3xl font-bold text-green-400">
 					Session Debug Information

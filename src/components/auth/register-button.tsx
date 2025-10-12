@@ -64,8 +64,8 @@ const RegisterButton = () => {
       });
 
       // Animate title with a "typing" effect
-      gsap.fromTo(".matrix-title", 
-        { text: { value: "" } }, 
+      gsap.fromTo(".matrix-title",
+        { text: { value: "" } },
         {
           duration: 2,
           text: { value: `${env.BASE_URL} requires system access...` },
@@ -144,10 +144,10 @@ const RegisterButton = () => {
           >
             {/* Scan line effect on hover */}
             <span className="absolute top-0 left-0 w-full h-[2px] bg-[#00FF41] transition-transform duration-500 transform -translate-x-full group-hover:translate-x-0"></span>
-            
+
             <div className="flex items-center justify-center">
               <GoogleLogoIcon />
-              <span className="text-lg">Authenticate with Google</span>
+              <span className="md:text-lg">Authenticate with Google</span>
             </div>
           </Button>
         </div>
