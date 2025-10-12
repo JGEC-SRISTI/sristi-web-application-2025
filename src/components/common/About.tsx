@@ -74,7 +74,7 @@ const AboutSection = () => {
 			className="bg-background relative flex w-full items-center justify-center overflow-hidden px-4 py-20 text-center font-[sharemono] text-white"
 		>
 			{/* Background scanline effect (no changes here) */}
-			<Cubes rippleColor="#05fd42" borderStyle="1px dashed #0f0" />
+			{/* <Cubes rippleColor="#05fd42" borderStyle="1px dashed #0f0" /> */}
 			<div className="z-10 container mx-auto flex max-w-4xl flex-col items-center justify-center px-4 text-center">
 				{/* Heading will be populated by GSAP */}
 				<h2

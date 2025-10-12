@@ -252,3 +252,17 @@
   }
 
 }
+
+@keyframes rotateY {
+  0% {
+    transform: rotate3d(0, 1, 1, 0deg);
+  }
+
+  50% {
+    transform: rotateY('45deg'), rotate3d(0, 1, 1, 180deg);
+  }
+
+  100% {
+    transform: rotate3d(0, 1, 1, 0deg);
+  }
+}

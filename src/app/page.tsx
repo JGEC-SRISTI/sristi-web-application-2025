@@ -10,10 +10,12 @@ import AboutSection from "@/components/common/About";
 import Events from "@/components/common/Events";
 import MagicBento from "@/components/custom/MagicBento";
 import { motion, AnimatePresence } from "framer-motion";
+import Glassball3d from "@/components/common/glassball-3d";
 
 const Text = memo(({ text }: { text: string }) => (
 	<DecryptedText speed={100} maxIterations={20} text={text} />
 ));
+Text.displayName = "Text";
 
 function Homepage() {
 	const { user, loading } = useSession();
@@ -26,7 +28,7 @@ function Homepage() {
 			{/* <MatrixRainLetters /> */}
 			<div
 				id="hero"
-				className="relative flex h-screen w-full justify-center text-center text-white"
+				className="relative flex h-dvh w-dvw justify-center text-center text-white"
 			>
 				<div className="to-background absolute top-0 left-0 -z-1 h-full w-full bg-gradient-to-b from-transparent"></div>
 				<div className="bg-background/20 absolute top-0 left-0 -z-1 h-full w-full overflow-hidden"></div>
@@ -45,7 +47,7 @@ function Homepage() {
 							duration: 2,
 						}}
 					>
-						<h1 className="text-center font-[neo] text-6xl font-bold tracking-wider text-lime-300 md:text-8xl lg:text-left">
+						<h1 className="text-center font-[neo] text-5xl font-bold tracking-wider text-lime-300 md:text-8xl lg:text-left">
 							<Text text="SRISTI" />
 							<span className="font-[sourcecode] text-5xl font-semibold text-white">
 								<Text text="2k25" />
@@ -55,9 +57,10 @@ function Homepage() {
 							<Text text="Jalpaiguri Government Engineering College" />
 						</h1>
 					</motion.div>
-					<div className="flex w-full flex-col items-center justify-end gap-4 lg:items-end lg:gap-6">
+					<div className="flex w-full flex-col items-center justify-end gap-4 lg:items-start lg:gap-6">
 						<MatrixCountdown />
 					</div>
+					<Glassball3d />
 				</div>
 			</div>
 			<AboutSection />

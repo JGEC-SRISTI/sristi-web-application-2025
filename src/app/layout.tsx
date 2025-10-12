@@ -35,20 +35,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: Readonly<React.ReactNode> }) {
 	return (
-		<html lang="en" data-scroll-behavior="smooth" className="dark h-full w-full">
+		<html lang="en" data-scroll-behavior="smooth" className="dark h-full">
 			<body
 				id="root"
 				className={classNames(
 					// `${geistSans.variable} ${geistMono.variable}`,
-					`bg-gradient-to-br from-gray-900 via-black to-gray-950 antialiased`,
-					"grid min-h-screen grid-cols-1 grid-rows-[auto_auto_1fr_auto]"
+					// `bg-gradient-to-br from-gray-900 via-black to-gray-950 antialiased`,
+					"inset-0 m-0 grid min-h-screen grid-cols-1 grid-rows-[auto_1fr_auto] overflow-x-hidden p-0"
 				)}
 			>
 				<Providers>
 					<ToastProvider>
 						<Background />
-						<Glassball3d />
-						{/* <MatrixRainLetters /> */}
 						<Navbar />
 						<main className="h-full w-full">{children}</main>
 						<Footer />

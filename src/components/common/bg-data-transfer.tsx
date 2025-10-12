@@ -21,9 +21,12 @@ const DataTransferBackground = () => {
 	}, []);
 
 	return (
-		<div className="fixed top-0 left-0 -z-20 h-dvh w-dvw overflow-hidden">
-			<Spline scene={"/3d/scene-demo.splinecode"} />
-		</div>
+		<>
+			<Spline
+				scene={"/3d/scene-demo.splinecode"}
+				className="fixed top-0 left-0 -z-20 h-dvh w-full overflow-hidden"
+			/>
+		</>
 	);
 };
 
