@@ -1,9 +1,11 @@
 "use client";
 
 import { useSession } from "@/contexts/SessionContext";
-import React, { memo } from "react";
+import React, { useEffect } from "react";
 import Loading from "./loading";
-import MatrixRainLetters from "@/components/common/MatrixRainLetters";
+import axios from "axios";
+// import axios from '../../.next/server/chunks/node_modules_b901f908._';
+import { db } from "@/constatnts/db-details";
 import DecryptedText from "@/components/custom/DecryptedText";
 import MatrixCountdown from "@/components/custom/MatrixCountdown";
 import AboutSection from "@/components/common/About";
@@ -12,17 +14,79 @@ import MagicBento from "@/components/custom/MagicBento";
 import { motion, AnimatePresence } from "framer-motion";
 import Glassball3d from "@/components/common/glassball-3d";
 
-const Text = memo(({ text }: { text: string }) => (
+const Text = React.memo(({ text }: { text: string }) => (
 	<DecryptedText speed={100} maxIterations={20} text={text} />
 ));
 Text.displayName = "Text";
 
 function Homepage() {
 	const { user, loading } = useSession();
+
+	useEffect(() => {
+		console.log(
+			"%c                                                                               ",
+			"background: #000; color:#000; padding: 5px 0"
+		);
+		// --- ASCII ART FOR SRISTI 2K25 ---
+
+		// Color codes for the terminal
+		const green = "\x1b[32m";
+		const orange = "\x1b[38;5;208m"; // A true orange for modern terminals
+		const reset = "\x1b[0m"; // Resets the color back to default
+
+		// The ASCII art for "SRISTI"
+		const sristiArt = `
+███████╗ ██████╗  ██╗ ███████╗ ████████╗ ██╗
+██╔════╝ ██╔══██╗ ██║ ██╔════╝ ╚══██╔══╝ ██║
+███████╗ ██████╔╝ ██║ ███████╗    ██║    ██║
+╚════██║ ██╔══██╗ ██║ ╚════██║    ██║    ██║
+███████║ ██║  ██║ ██║ ███████║    ██║    ██║
+╚══════╝ ╚═╝  ╚═╝ ╚═╝ ╚══════╝    ╚═╝    ╚═╝`;
+
+		// The ASCII art for "2K25"
+		const _2k25Art = `
+ ██████╗  ██╗  ██╗  ██████╗  ███████╗
+██╔═══██╗ ██║ ██╔╝ ██╔═══██╗ ██╔════╝
+╚════██╔╝ █████╔╝  ╚════██╔╝ ██████╗
+ █████╔╝  ██╔═██╗   █████╔╝  ╚════██╗
+██╔═══╝   ██║  ██╗ ██╔═══╝   ██████╔╝
+████████╗ ╚═╝  ╚═╝ ████████╗ ╚═════╝ `;
+
+		// Print the colored art to the console
+		console.log(green + sristiArt + reset);
+		console.log(orange + _2k25Art + reset);
+		// console.log(
+		// 	"%c                                                                                ",
+		// 	"background: #000; color:#000; padding: 5px 0"
+		// );
+		console.log("%c [SYSTEM] Initializing ...", "color: #00ff00; font-family: monospace;");
+		console.log("%c [JP] ウ エ ル カ ム", "color: #00cc00; font-family: monospace;");
+		console.log("%c [DEC] 84 79", "color: #00cc00; font-family: monospace;");
+		console.log(
+			"%c [BIN] 01010011 01010010 01001001 01010011 01010100 01001001",
+			"color: #00cc00; font-family: monospace;"
+		);
+		// console.log("%c [DECODE] S R I S T I", "color: #00ff00; font-family: monospace;");
+		console.log(
+			"%c [STATUS] System Online | Event Active | Matrix Connected",
+			"color: #00ff00; font-family: monospace;"
+		);
+		// console.log(
+		// 	"%c [ACCESS] Welcome to the SRISTI Mainframe",
+		// 	"color: #00ff00; font-family: monospace; font-weight: bold;"
+		// );
+		console.log(
+			"%c [ALERT] Choose your path: Red pill or Blue pill?",
+			"color: #ffff00; font-family: monospace;"
+		);
+		console.log(
+			"%c                         UTF-8                                                  ",
+			"background: #000; color:#000; padding: 5px 0"
+		);
+	}, []);
 	if (loading) {
 		return <Loading />;
 	}
-
 	return (
 		<>
 			{/* <MatrixRainLetters /> */}

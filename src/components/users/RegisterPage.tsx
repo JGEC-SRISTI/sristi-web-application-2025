@@ -7,9 +7,11 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Timeline } from "../ui/timeline";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
+import axios from "axios";
 import { registerUser } from "@/services/userService";
 import { supabase } from "@/lib/supabase/client";
 import { db } from "@/constatnts/db-details";
+import { useSafeUser } from "@/contexts/UserContext";
 
 function debounce(func: Function, delay: number) {
 	let timeoutId: NodeJS.Timeout;
@@ -55,12 +57,20 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 	const [collegeInput, setCollegeInput] = useState("");
 	const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 	const [isLoadingColleges, setIsLoadingColleges] = useState(false);
+	const [isLoading, setIsLoading] = useState(false);
+	const [isRegisterting, setIsRegisterting] = useState(false);
+	const { user: RegisteredUser } = useSafeUser();
 
 	if (!user) {
 		return <div className="text-white">Please log in to register</div>;
 	}
 
-	// Fetch all colleges from database on component mount
+	useEffect(() => {
+		if (RegisteredUser) {
+			router.push("/");
+		}
+	}, [registerUser]);
+
 	const fetchAllColleges = useCallback(async () => {
 		setIsLoadingColleges(true);
 		try {
@@ -75,7 +85,6 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 				return;
 			}
 
-			// Extract unique college names and normalize them
 			const map = new Map<string, string>();
 			data.map((item) => item.college)
 				.filter(Boolean)
@@ -99,11 +108,9 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 		fetchAllColleges();
 	}, [fetchAllColleges]);
 
-	// Filter colleges based on search input from allColleges
 	const filterCollegeSuggestions = useCallback(
 		debounce((query: string) => {
 			if (query.length < 2) {
-				// Show some popular colleges when query is short
 				const popularColleges = allColleges
 					.filter((college) => college !== "Jalpaiguri Government Engineering College")
 					.slice(0, 8);
@@ -184,6 +191,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 	};
 
 	const handleRegister = async () => {
+		setIsRegisterting(true);
 		if (formData.mobileNumber.length !== 10) {
 			alert("Please enter a valid 10-digit mobile number");
 			return;
@@ -201,7 +209,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			return;
 		}
 		try {
-			console.log("Register called");
+			// console.log("Register called");
 			const cleanedCollege = toTitleCase(formData.collegeName.trim());
 			const payload: typeof formData = {
 				...formData,
@@ -212,10 +220,31 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 						: "notJGEC",
 			};
 
-			await registerUser(user, payload);
-			router.push("/users/me");
+			const res = await registerUser(user, payload);
+
+			if (res) {
+				const result = await axios.post("/api/send-email", {
+					firstname: formData.firstName,
+					lastname: formData.lastName,
+					toEmail: user?.email,
+					subject: "Welcome To SRISTI",
+				});
+				console.log(res);
+				// await refetchUser();
+				if (result) {
+					router.push("/");
+				}
+			}
+
+			// console.log(res);
+			// if (res === true) {
+			// 	console.log("Navigating to /users/me...");
+			// 	router.push("/users/me");
+			// }
 		} catch (error) {
 			console.log(error);
+		} finally {
+			setIsRegisterting(false);
 		}
 	};
 
@@ -268,7 +297,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 					<div className="grid grid-cols-1 gap-8">
 						<Input
 							type="text"
-							placeholder="eg. Computer Science and Engineering"
+							placeholder="Department"
 							name="department"
 							value={formData.department}
 							onChange={(e) =>
@@ -286,22 +315,25 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 							<SelectContent>
 								<SelectItem value="1">1st Year</SelectItem>
 								<SelectItem value="2">2nd Year</SelectItem>
+								<SelectItem value="3">3rd Year</SelectItem>
+								<SelectItem value="4">4th Year</SelectItem>
+								<SelectItem value="5">5th Year</SelectItem>
 							</SelectContent>
 						</Select>
-						<Select
-							onValueChange={(value) =>
-								setFormData({ ...formData, yearOfStudy: parseInt(value) })
+						<Input
+							type="number"
+							placeholder="Year of Passing (e.g., 2026)"
+							name="yearOfPassing"
+							value={formData.yearOfPassing === 0 ? "" : formData.yearOfPassing}
+							onChange={(e) =>
+								setFormData({
+									...formData,
+									yearOfPassing: parseInt(e.target.value) || 0,
+								})
 							}
-						>
-							<SelectTrigger className="w-full">
-								<SelectValue placeholder="Select Year of Study" />
-							</SelectTrigger>
-							<SelectContent>
-								<SelectItem value={"2029"}>2029</SelectItem>
-								<SelectItem value={"2028"}>2028</SelectItem>
-							</SelectContent>
-						</Select>
-
+							min="2000"
+							max="2100"
+						/>
 						<div className="relative">
 							<Select
 								onValueChange={handleCollegeSelect}
@@ -374,8 +406,10 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			title: "Register",
 			content: (
 				<div className="justify-left flex h-40 w-full items-center">
-					<Button onClick={handleRegister}>
-						<span className="text-lg font-semibold">Register Now</span>
+					<Button onClick={handleRegister} disabled={isRegisterting}>
+						<span className="text-lg font-semibold">
+							{isRegisterting ? "Registering..." : "Register Now"}
+						</span>
 					</Button>
 				</div>
 			),

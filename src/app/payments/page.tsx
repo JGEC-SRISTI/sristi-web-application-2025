@@ -14,16 +14,16 @@ import { useRouter } from "next/navigation";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import Loading from "../loading";
-import useCheckLocation from "@/hooks/useCheckLocation";
+// import useCheckLocation from "@/hooks/useCheckLocation";
 
 const PaymentPage = () => {
-	const [paymentType, setPaymentType] = useState<string | null>(null);
+	const [paymentType, setPaymentType] = useState<string | null>("online");
 	const [isRedirecting, setIsRedirecting] = useState(false);
 	const [clicked, setClicked] = useState(false);
 	const router = useRouter();
 	const { user: safeUser, loading: userContextLoading } = useSafeUser();
-	const { distance, error, coords } = useCheckLocation();
-	const isLoading = userContextLoading || isRedirecting || !distance;
+	// const { distance, error, coords } = useCheckLocation();
+	const isLoading = userContextLoading || isRedirecting;
 
 	// router.push("/payments/online");
 	useEffect(() => {
@@ -37,12 +37,12 @@ const PaymentPage = () => {
 	// 	}
 	// }, [safeUser, router]);
 
-	useEffect(() => {
-		if (distance !== null && distance / 1000 > 3 && paymentType === "offline") {
-			alert("Offline payments are allowed only within 3 km radius.");
-			setPaymentType(null);
-		}
-	}, [distance, paymentType]);
+	// useEffect(() => {
+	// 	if (distance !== null && distance / 1000 > 3 && paymentType === "offline") {
+	// 		alert("Offline payments are allowed only within 3 km radius.");
+	// 		setPaymentType(null);
+	// 	}
+	// }, [distance, paymentType]);
 
 	useEffect(() => {
 		if (!paymentType) return;
@@ -53,8 +53,8 @@ const PaymentPage = () => {
 	}, [paymentType, router, clicked, setClicked]);
 
 	if (isLoading) return <Loading />;
-	if (error) return <p>Error fetching location: {error}</p>;
-	if (!coords) return <p>Fetching location...</p>;
+	// if (error) return <p>Error fetching location: {error}</p>;
+	// if (!coords) return <p>Fetching location...</p>;
 
 	// const limitDistance = (distance! / 1000).toFixed(2);
 
