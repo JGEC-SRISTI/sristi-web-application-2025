@@ -147,7 +147,7 @@ const RegisterButton = () => {
             
             <div className="flex items-center justify-center">
               <GoogleLogoIcon />
-              <span className="text-lg">Authenticate with Google</span>
+              <span className="md:text-lg">Authenticate with Google</span>
             </div>
           </Button>
         </div>

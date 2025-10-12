@@ -37,8 +37,8 @@ const Footer: React.FC = () => {
 			// Main container: black bg, mono font, green text, and a scanline effect
 			className="relative overflow-hidden border-t border-green-900/50 bg-black font-mono text-green-400 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)]"
 		>
-			<div className="relative z-10 container mx-auto px-6 py-12">
-				<div className="grid grid-cols-1 gap-12 text-center md:grid-cols-3 md:text-left">
+			<div className="relative z-10 container max-w-6xl mx-auto px-4 lg:px-0 py-12">
+				<div className="grid grid-cols-1 gap-12 md:grid-cols-3 text-left">
 					{/* Section 1: Logo and Brand */}
 					<div>
 						<h3 className="text-2xl font-bold text-white [text-shadow:0_0_8px_#34d399,0_0_12px_#34d399]">
@@ -81,7 +81,7 @@ const Footer: React.FC = () => {
 					<div>
 						<h4 className="font-bold tracking-widest text-white">CONNECT.MATRIX</h4>
 						<p className="mt-2 text-sm opacity-60">Follow the signal.</p>
-						<div className="mt-4 flex justify-center gap-6 md:justify-start">
+						<div className="mt-4 flex gap-6 md:justify-start">
 							<SocialIcon href="https://linkedin.com">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
