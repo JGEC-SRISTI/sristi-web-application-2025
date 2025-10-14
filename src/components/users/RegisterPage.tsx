@@ -70,7 +70,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 		if (RegisteredUser) {
 			router.push("/");
 		}
-	}, [registerUser]);
+	}, [RegisteredUser,router]);
 
 	const fetchAllColleges = useCallback(async () => {
 		setIsLoadingColleges(true);
@@ -407,8 +407,8 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 										collegeSuggestions.length === 0 && (
 											<div className="absolute z-10 mt-1 w-full rounded-md border border-gray-300 bg-white shadow-lg">
 												<div className="px-4 py-2 text-sm text-gray-500">
-													No colleges found matching "{collegeInput} ! No
-													Problem Register One !"
+													No colleges found matching {collegeInput} ! No
+													Problem Register One !
 												</div>
 											</div>
 										)}
