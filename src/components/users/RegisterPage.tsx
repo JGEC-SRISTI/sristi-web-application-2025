@@ -50,6 +50,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 		yearOfPassing: 0,
 		collegeName: "",
 		package: "full",
+		gender: "male",
 	});
 	const [allColleges, setAllColleges] = useState<string[]>([]);
 	const [collegeSuggestions, setCollegeSuggestions] = useState<string[]>([]);
@@ -286,6 +287,22 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 								setFormData({ ...formData, mobileNumber: e.target.value })
 							}
 						/>
+						<Select
+							onValueChange={(value) =>
+								setFormData({
+									...formData,
+									gender: value === "male" ? "male" : "female",
+								})
+							}
+						>
+							<SelectTrigger className="w-full">
+								<SelectValue placeholder="Select your Gender" />
+							</SelectTrigger>
+							<SelectContent>
+								<SelectItem value="male">Male</SelectItem>
+								<SelectItem value="female">Female</SelectItem>
+							</SelectContent>
+						</Select>
 					</div>
 				</form>
 			),

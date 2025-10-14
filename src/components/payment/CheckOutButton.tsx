@@ -10,12 +10,20 @@ import { useSafeUser } from "@/contexts/UserContext";
 import { RazorpayErrorResponse, RazorpayOptions, RazorpaySuccessResponse } from "@/types/Razorpay";
 import { useRouter } from "next/navigation";
 import { db } from "@/constatnts/db-details";
+import { addAllEvent } from "@/Utils/addAllEvents";
+import { boolean } from "zod";
+import { PostgrestError } from "@supabase/supabase-js";
 interface PaymentProps {
 	PaymentLoading?: boolean;
 	amount: number;
 	paymentType: string | null;
 	name?: string;
 	email?: string;
+}
+
+interface UserEvent {
+	status: boolean;
+	msg: PostgrestError | string;
 }
 
 /**
@@ -32,7 +40,9 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 
 	const router = useRouter();
 	const { user: RegisterdUser, refetchUser } = useSafeUser();
-
+	if (!AuthUser?.id) {
+		return;
+	}
 	const handlePayment = async (): Promise<void> => {
 		setIsLoading(true);
 		const price = amount;
@@ -103,7 +113,13 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 						if (UserError) {
 							console.log("Paymnet Error (UserError)", UserError);
 						}
-
+						console.log("Calling ADD TO USER EVENT");
+						const addToUserEventPair: UserEvent = await addAllEvent(AuthUser?.id);
+						if (!addToUserEventPair.status) {
+							console.log("FAILED TO ADD ALL USERE TO EVENT");
+							console.log(addToUserEventPair.msg);
+						}
+						console.log("ALL evenst add tio the isetr ");
 						// setIsRedirecting(true);
 						await refetchUser();
 						// redirect("/users/me");

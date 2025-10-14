@@ -1,4 +1,4 @@
-import { Calendar, Clock, IndianRupee, MapPin } from "lucide-react";
+import { Calendar, Clock, IndianRupee, MapPin, UsersRound } from "lucide-react";
 import { StatCard } from "./StatCard";
 
 export const EventStats = ({
@@ -16,10 +16,10 @@ export const EventStats = ({
 		<StatCard icon={<Calendar size={16} />} label="DATE" value={date} accent="green" />
 		<StatCard icon={<Clock size={16} />} label="TIME" value={time} accent="cyan" />
 		<StatCard
-			icon={<IndianRupee size={16} />}
-			label="COST"
+			icon={<UsersRound size={16} />}
+			label="TEAM_SIZE"
 			value={cost > 0 ? `₹${cost}` : "FREE"}
-			accent="yellow"
+			accent="blue"
 		/>
 		<StatCard icon={<MapPin size={16} />} label="CATEGORY" value={category} accent="purple" />
 	</div>
