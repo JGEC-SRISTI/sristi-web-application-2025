@@ -77,7 +77,11 @@ const OnlinePaymentPage = () => {
 			router.push("/auth/callback");
 			return;
 		}
-
+		// if (!safeUser ) {
+		// 	alert("Please complete your registration before making a payment.");
+		// 	router.push("/users/register");
+		// 	return;
+		// }
 		// Check if user has already paid full amount
 		if (hasFullAccess && planAmount === env.FULL_PACKAGE_AMOUNT) {
 			alert("You have already purchased the full package and have access to all events!");

@@ -269,11 +269,11 @@ function MePage() {
 			<div className="relative z-10 mt-6 flex flex-wrap gap-3">
 				{user.amount_to_be_paid > 0 ? (
 					<button
-						onClick={() => router.push("/payments/online")}
+						onClick={() => router.push("/pricing")}
 						className="matrix-button rounded border border-yellow-400 bg-black px-4 py-2 font-mono text-yellow-400 transition-all hover:bg-yellow-400 hover:text-black hover:shadow-lg hover:shadow-yellow-400/30"
 						style={{ animationDelay: "1.6s" }}
 					>
-						INITIATE_PAYMENT
+						[BUY_PACKAGE]
 					</button>
 				) : user.paid ? (
 					<span
