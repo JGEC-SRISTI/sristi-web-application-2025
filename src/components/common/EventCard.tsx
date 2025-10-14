@@ -99,7 +99,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 		} finally {
 			setLoading(false);
 		}
-	}, [SafeUser, AutheicatedUser]);
+	}, [SafeUser, AutheicatedUser, validateThatTheUserisNotJolite]);
 
 	if (loading || isRegistered === null) return <Loading />;
 

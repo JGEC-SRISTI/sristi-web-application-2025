@@ -62,15 +62,11 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 	const [isRegisterting, setIsRegisterting] = useState(false);
 	const { user: RegisteredUser } = useSafeUser();
 
-	if (!user) {
-		return <div className="text-white">Please log in to register</div>;
-	}
-
 	useEffect(() => {
 		if (RegisteredUser) {
 			router.push("/");
 		}
-	}, [registerUser]);
+	}, [RegisteredUser, router]);
 
 	const fetchAllColleges = useCallback(async () => {
 		setIsLoadingColleges(true);
@@ -141,12 +137,26 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 		}
 	}, [collegeInput, isOtherSelected, filterCollegeSuggestions]);
 
+	if (!user) {
+		return (
+			<div className="flex min-h-screen items-center justify-center bg-black">
+				<div className="text-center">
+					<div className="matrix-text text-2xl font-bold text-green-400">
+						SYSTEM MESSAGE
+					</div>
+					<div className="mt-4 text-lg text-green-300">
+						Please log in to access the registration protocol
+					</div>
+				</div>
+			</div>
+		);
+	}
+
 	const handleCollegeSelect = (value: string) => {
 		if (value === "other") {
 			setIsOtherSelected(true);
 			setFormData({ ...formData, collegeName: "", package: "notJGEC" });
 			setCollegeInput("");
-			// Show initial suggestions when "Other" is selected
 			const initialSuggestions = allColleges
 				.filter((college) => college !== "Jalpaiguri Government Engineering College")
 				.slice(0, 8);
@@ -193,24 +203,24 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 
 	const handleRegister = async () => {
 		setIsRegisterting(true);
-		if (formData.mobileNumber.length !== 10) {
-			alert("Please enter a valid 10-digit mobile number");
-			return;
-		}
-		if (formData.yearOfStudy === 0) {
-			alert("Please select your year of study");
-			return;
-		}
-		if (formData.yearOfPassing === 0) {
-			alert("Please enter your year of passing");
-			return;
-		}
-		if (!formData.collegeName) {
-			alert("Please select or enter a college name");
-			return;
-		}
+
 		try {
-			// console.log("Register called");
+			if (formData.mobileNumber.length !== 10) {
+				alert("Please enter a valid 10-digit mobile number");
+				throw new Error("Invalid mobile number");
+			}
+			if (formData.yearOfStudy === 0) {
+				alert("Please select your year of study");
+				throw new Error("Year of study not selected");
+			}
+			if (formData.yearOfPassing === 0) {
+				alert("Please enter your year of passing");
+				throw new Error("Year of passing not entered");
+			}
+			if (!formData.collegeName) {
+				alert("Please select or enter a college name");
+				throw new Error("College name not entered");
+			}
 			const cleanedCollege = toTitleCase(formData.collegeName.trim());
 			const payload: typeof formData = {
 				...formData,
@@ -231,17 +241,10 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 					subject: "Welcome To SRISTI",
 				});
 				console.log(res);
-				// await refetchUser();
 				if (result) {
 					router.push("/pricing");
 				}
 			}
-
-			// console.log(res);
-			// if (res === true) {
-			// 	console.log("Navigating to /users/me...");
-			// 	router.push("/users/me");
-			// }
 		} catch (error) {
 			console.log(error);
 		} finally {
@@ -251,41 +254,45 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 
 	const data = [
 		{
-			title: "Personal Information",
+			title: "IDENTITY PROTOCOL",
 			content: (
 				<form>
-					<div className="grid grid-cols-1 gap-8">
+					<div className="grid grid-cols-1 gap-6">
 						<Input
 							type="text"
-							placeholder="Username"
+							placeholder="USERNAME"
 							name="username"
 							value={formData.username}
 							onChange={(e) => setFormData({ ...formData, username: e.target.value })}
+							className="matrix-input"
 						/>
 						<Input
 							type="text"
-							placeholder="First Name"
+							placeholder="FIRST NAME"
 							name="firstName"
 							value={formData.firstName}
 							onChange={(e) =>
 								setFormData({ ...formData, firstName: e.target.value })
 							}
+							className="matrix-input"
 						/>
 						<Input
 							type="text"
-							placeholder="Last Name"
+							placeholder="LAST NAME"
 							name="lastName"
 							value={formData.lastName}
 							onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+							className="matrix-input"
 						/>
 						<Input
 							type="tel"
-							placeholder="Mobile Number"
+							placeholder="MOBILE NUMBER"
 							name="mobileNumber"
 							value={formData.mobileNumber}
 							onChange={(e) =>
 								setFormData({ ...formData, mobileNumber: e.target.value })
 							}
+							className="matrix-input"
 						/>
 						<Select
 							onValueChange={(value) =>
@@ -295,12 +302,16 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 								})
 							}
 						>
-							<SelectTrigger className="w-full">
-								<SelectValue placeholder="Select your Gender" />
+							<SelectTrigger className="matrix-select w-full">
+								<SelectValue placeholder="SELECT GENDER" />
 							</SelectTrigger>
-							<SelectContent>
-								<SelectItem value="male">Male</SelectItem>
-								<SelectItem value="female">Female</SelectItem>
+							<SelectContent className="matrix-dropdown">
+								<SelectItem value="male" className="matrix-dropdown-item">
+									MALE
+								</SelectItem>
+								<SelectItem value="female" className="matrix-dropdown-item">
+									FEMALE
+								</SelectItem>
 							</SelectContent>
 						</Select>
 					</div>
@@ -308,38 +319,49 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			),
 		},
 		{
-			title: "Department Details",
+			title: "ACADEMIC PROFILE",
 			content: (
 				<form>
-					<div className="grid grid-cols-1 gap-8">
+					<div className="grid grid-cols-1 gap-6">
 						<Input
 							type="text"
-							placeholder="Department"
+							placeholder="DEPARTMENT"
 							name="department"
 							value={formData.department}
 							onChange={(e) =>
 								setFormData({ ...formData, department: e.target.value })
 							}
+							className="matrix-input"
 						/>
 						<Select
 							onValueChange={(value) =>
 								setFormData({ ...formData, yearOfStudy: parseInt(value) })
 							}
 						>
-							<SelectTrigger className="w-full">
-								<SelectValue placeholder="Select Year of Study" />
+							<SelectTrigger className="matrix-select w-full">
+								<SelectValue placeholder="SELECT YEAR OF STUDY" />
 							</SelectTrigger>
-							<SelectContent>
-								<SelectItem value="1">1st Year</SelectItem>
-								<SelectItem value="2">2nd Year</SelectItem>
-								<SelectItem value="3">3rd Year</SelectItem>
-								<SelectItem value="4">4th Year</SelectItem>
-								<SelectItem value="5">5th Year</SelectItem>
+							<SelectContent className="matrix-dropdown">
+								<SelectItem value="1" className="matrix-dropdown-item">
+									1ST YEAR
+								</SelectItem>
+								<SelectItem value="2" className="matrix-dropdown-item">
+									2ND YEAR
+								</SelectItem>
+								<SelectItem value="3" className="matrix-dropdown-item">
+									3RD YEAR
+								</SelectItem>
+								<SelectItem value="4" className="matrix-dropdown-item">
+									4TH YEAR
+								</SelectItem>
+								<SelectItem value="5" className="matrix-dropdown-item">
+									5TH YEAR
+								</SelectItem>
 							</SelectContent>
 						</Select>
 						<Input
 							type="number"
-							placeholder="Year of Passing (e.g., 2026)"
+							placeholder="YEAR OF PASSING (e.g., 2026)"
 							name="yearOfPassing"
 							value={formData.yearOfPassing === 0 ? "" : formData.yearOfPassing}
 							onChange={(e) =>
@@ -348,50 +370,58 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 									yearOfPassing: parseInt(e.target.value) || 0,
 								})
 							}
-							min="2000"
-							max="2100"
+							min="2020"
+							max="2035"
+							className="matrix-input"
 						/>
 						<div className="relative">
 							<Select
 								onValueChange={handleCollegeSelect}
 								value={isOtherSelected ? "other" : formData.collegeName}
 							>
-								<SelectTrigger className="w-full">
-									<SelectValue placeholder="Select College" />
+								<SelectTrigger className="matrix-select w-full">
+									<SelectValue placeholder="SELECT COLLEGE" />
 								</SelectTrigger>
-								<SelectContent>
-									<SelectItem value="Jalpaiguri Government Engineering College">
-										Jalpaiguri Government Engineering College
+								<SelectContent className="matrix-dropdown">
+									<SelectItem
+										value="Jalpaiguri Government Engineering College"
+										className="matrix-dropdown-item"
+									>
+										JGEC - JALPAIGURI GOVERNMENT ENGINEERING COLLEGE
 									</SelectItem>
-									<SelectItem value="other">Other</SelectItem>
+									<SelectItem value="other" className="matrix-dropdown-item">
+										OTHER INSTITUTION
+									</SelectItem>
 								</SelectContent>
 							</Select>
 							{isOtherSelected && (
-								<div className="relative mt-2">
+								<div className="relative mt-3">
 									<Input
 										type="text"
-										placeholder="Search college name..."
+										placeholder="SEARCH COLLEGE NAME..."
 										value={collegeInput}
 										onChange={(e) => handleCollegeInputChange(e.target.value)}
 										onFocus={handleInputFocus}
 										onBlur={handleInputBlur}
+										className="matrix-input"
 									/>
 									{isLoadingColleges && collegeInput.length === 0 && (
-										<div className="absolute z-10 mt-1 w-full rounded-md border border-gray-300 bg-white shadow-lg">
-											<div className="px-4 py-2 text-sm text-gray-500">
-												Loading colleges...
+										<div className="absolute z-10 mt-1 w-full rounded border border-green-600 bg-black shadow-lg">
+											<div className="px-4 py-2 text-sm text-green-400">
+												LOADING INSTITUTIONS...
 											</div>
 										</div>
 									)}
 									{isDropdownOpen && collegeSuggestions.length > 0 && (
-										<div className="absolute z-10 mt-1 max-h-60 w-full overflow-y-auto rounded-md border border-gray-300 bg-white shadow-lg">
-											<div className="border-b bg-gray-50 px-3 py-2 text-xs text-gray-500">
-												Suggestions ({collegeSuggestions.length})
+										<div className="absolute z-10 mt-1 max-h-60 w-full overflow-y-auto rounded border border-green-600 bg-black shadow-lg">
+											<div className="border-b border-green-800 bg-green-900/20 px-3 py-2 text-xs text-green-300">
+												INSTITUTION DATABASE ({collegeSuggestions.length}{" "}
+												RESULTS)
 											</div>
 											{collegeSuggestions.map((suggestion, index) => (
 												<div
 													key={index}
-													className="cursor-pointer px-4 py-2 text-sm hover:bg-gray-100"
+													className="matrix-dropdown-item cursor-pointer px-4 py-2 text-sm hover:bg-green-900/30"
 													onMouseDown={(e) => {
 														e.preventDefault();
 														handleSuggestionClick(suggestion);
@@ -405,10 +435,10 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 									{isDropdownOpen &&
 										collegeInput.trim().length >= 2 &&
 										collegeSuggestions.length === 0 && (
-											<div className="absolute z-10 mt-1 w-full rounded-md border border-gray-300 bg-white shadow-lg">
-												<div className="px-4 py-2 text-sm text-gray-500">
-													No colleges found matching "{collegeInput} ! No
-													Problem Register One !"
+											<div className="absolute z-10 mt-1 w-full rounded border border-green-600 bg-black shadow-lg">
+												<div className="px-4 py-2 text-sm text-green-400">
+													NO INSTITUTIONS FOUND: &quot;{collegeInput}
+													&quot; - PROCEED WITH MANUAL ENTRY
 												</div>
 											</div>
 										)}
@@ -420,19 +450,160 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			),
 		},
 		{
-			title: "Register",
+			title: "SYSTEM INTEGRATION",
 			content: (
-				<div className="justify-left flex h-40 w-full items-center">
-					<Button onClick={handleRegister} disabled={isRegisterting}>
-						<span className="text-lg font-semibold">
-							{isRegisterting ? "Registering..." : "Register Now"}
+				<div className="flex h-40 w-full items-center justify-center">
+					<Button
+						onClick={handleRegister}
+						disabled={isRegisterting}
+						className="matrix-button relative overflow-hidden rounded-none border-2 border-green-500 bg-black px-8 py-4 font-mono text-green-400 transition-all duration-300 hover:border-green-300 hover:text-black hover:shadow-lg hover:shadow-green-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+					>
+						<span className="text-lg font-bold tracking-wider">
+							{isRegisterting ? "INITIALIZING PROFILE..." : "EXECUTE REGISTRATION"}
 						</span>
+						<div className="matrix-button-glitch"></div>
 					</Button>
 				</div>
 			),
 		},
 	];
-	return <Timeline data={data} />;
+
+	return (
+		<div className="min-h-screen bg-transparent">
+			{/* Main content */}
+			<div className="relative z-10">
+				{!user ? (
+					<div className="flex min-h-screen items-center justify-center">
+						<div className="text-center">
+							<div className="matrix-text text-2xl font-bold text-green-400">
+								SYSTEM MESSAGE
+							</div>
+							<div className="mt-4 text-lg text-green-300">
+								Please log in to access the registration protocol
+							</div>
+						</div>
+					</div>
+				) : (
+					<div className="container mx-auto px-4 py-8">
+						<Timeline data={data} />
+					</div>
+				)}
+			</div>
+
+			<style jsx>{`
+				.matrix-bg {
+					background:
+						radial-gradient(circle at 20% 50%, rgba(0, 80, 0, 0.1) 0%, transparent 50%),
+						radial-gradient(
+							circle at 80% 20%,
+							rgba(0, 100, 0, 0.1) 0%,
+							transparent 50%
+						),
+						radial-gradient(circle at 40% 80%, rgba(0, 60, 0, 0.1) 0%, transparent 50%);
+					background-color: #000;
+				}
+
+				.matrix-text {
+					text-shadow:
+						0 0 10px #00ff00,
+						0 0 20px #00ff00,
+						0 0 30px #00ff00;
+				}
+
+				.matrix-input {
+					background: rgba(0, 20, 0, 0.8);
+					border: 1px solid #00ff00;
+					color: #00ff00;
+					font-family: "Courier New", monospace;
+					font-weight: bold;
+					transition: all 0.3s ease;
+				}
+
+				.matrix-input::placeholder {
+					color: #00ff00;
+					opacity: 0.7;
+				}
+
+				.matrix-input:focus {
+					box-shadow: 0 0 15px #00ff00;
+					border-color: #00ff00;
+					background: rgba(0, 30, 0, 0.9);
+				}
+
+				.matrix-select {
+					background: rgba(0, 20, 0, 0.8);
+					border: 1px solid #00ff00;
+					color: #00ff00;
+					font-family: "Courier New", monospace;
+					font-weight: bold;
+				}
+
+				.matrix-dropdown {
+					background: rgba(0, 0, 0, 0.95);
+					border: 1px solid #00ff00;
+					color: #00ff00;
+				}
+
+				.matrix-dropdown-item {
+					font-family: "Courier New", monospace;
+					font-weight: bold;
+					color: #00ff00;
+				}
+
+				.matrix-dropdown-item:hover {
+					background: rgba(0, 80, 0, 0.5);
+					color: #00ff00;
+				}
+
+				.matrix-button {
+					background: linear-gradient(45deg, #003300, #006600);
+					border: 2px solid #00ff00;
+					color: #00ff00;
+					font-family: "Courier New", monospace;
+					padding: 12px 24px;
+					transition: all 0.3s ease;
+					position: relative;
+				}
+
+				.matrix-button:hover:not(:disabled) {
+					background: linear-gradient(45deg, #004400, #008800);
+					box-shadow: 0 0 20px #00ff00;
+					transform: translateY(-2px);
+				}
+
+				.matrix-button:disabled {
+					opacity: 0.6;
+					cursor: not-allowed;
+				}
+
+				.matrix-button-glitch {
+					position: absolute;
+					top: 0;
+					left: 0;
+					width: 100%;
+					height: 100%;
+					background: linear-gradient(
+						45deg,
+						transparent 30%,
+						rgba(0, 255, 0, 0.1) 50%,
+						transparent 70%
+					);
+					opacity: 0;
+					animation: glitch 2s infinite;
+				}
+
+				@keyframes glitch {
+					0%,
+					100% {
+						opacity: 0;
+					}
+					50% {
+						opacity: 1;
+					}
+				}
+			`}</style>
+		</div>
+	);
 };
 
 export default RegisterPage;
