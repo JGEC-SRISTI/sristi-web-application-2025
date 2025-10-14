@@ -37,9 +37,11 @@ const Footer: React.FC = () => {
 	return (
 		<footer
 			// Main container: black bg, mono font, green text, and a scanline effect
-			className="relative w-full overflow-hidden bg-gradient-to-b from-transparent via-black to-black font-mono text-green-400 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)]"
+			className="relative overflow-hidden border-t border-green-900/30 bg-background font-[sourcecode] text-green-400
+                       before:pointer-events-none before:absolute before:inset-0 before:z-0
+                       before:bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)]"
 		>
-			<div className="relative z-10 container max-w-6xl mx-auto px-4 lg:px-0 py-12">
+			<div className="relative z-10 container max-w-7xl mx-auto px-4 lg:px-0 py-12">
 				<div className="grid grid-cols-1 gap-12 md:grid-cols-3 text-left">
 					{/* Section 1: Logo and Brand */}
 					<div className="grid justify-items-center">
