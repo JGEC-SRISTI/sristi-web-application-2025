@@ -107,7 +107,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 					)}
 
 					{/* Payment Actions */}
-					<div className="space-y-3">
+					<div className="w-full space-y-3 text-center">
 						<PurchaseButton
 							amount={amount}
 							name={name}

@@ -86,14 +86,16 @@ export function Navbar() {
 							<NavigationMenuList>
 								{navItems.map((item) => (
 									<NavigationMenuItem key={item.path}>
-										<Link href={item.path} passHref>
-											<NavigationMenuLink
-												className={navigationMenuTriggerStyle()}
-												active={pathname === item.path}
-											>
-												{item.name}
-											</NavigationMenuLink>
-										</Link>
+										<NavigationMenuLink
+											className={navigationMenuTriggerStyle()}
+											active={pathname === item.path}
+											href={item.path}
+											aria-current={
+												pathname === item.path ? "page" : undefined
+											}
+										>
+											{item.name}
+										</NavigationMenuLink>
 									</NavigationMenuItem>
 								))}
 							</NavigationMenuList>

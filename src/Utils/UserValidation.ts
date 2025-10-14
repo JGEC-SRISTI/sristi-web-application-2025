@@ -14,7 +14,7 @@ interface RawUserData {
 	package_type?: "full" | "notJGEC" | null;
 	payment_type?: PaymentType;
 	paid: boolean;
-	amount_to_be_paid: number | 1000;
+	amount_to_be_paid: number;
 	gender: Gender;
 	token: string;
 }

@@ -92,7 +92,12 @@ const MatrixRainLetters = ({ alphabet }: { alphabet?: string }) => {
 		};
 	}, []);
 
-	return <canvas className="matrix-canvas fixed top-0 left-0 z-[-2]" ref={canvasRef}></canvas>;
+	return (
+		<canvas
+			className="matrix-canvas fixed top-0 left-0 z-[-2] opacity-40"
+			ref={canvasRef}
+		></canvas>
+	);
 };
 
 export default MatrixRainLetters;

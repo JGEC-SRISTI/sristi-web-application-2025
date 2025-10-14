@@ -3,12 +3,15 @@ import React, { useState } from "react";
 import PricingCard from "./PricingCard-v2";
 import PaymentModal from "./PaymentModal";
 import { Shield, Trophy, Users, Calendar } from "lucide-react";
+import { env } from "@/constatnts/env";
 
 interface PricingSectionProps {
 	currentAmount: number;
 	onPlanSelect?: (amount: number, planType: string) => void;
 	onRedirect?: (path: string) => void;
 	userType?: "student" | "professional" | "other";
+	hasFullAccess?: boolean;
+	isLoggedIn?: boolean;
 }
 
 const PricingSection: React.FC<PricingSectionProps> = ({
@@ -16,6 +19,8 @@ const PricingSection: React.FC<PricingSectionProps> = ({
 	onPlanSelect,
 	onRedirect,
 	userType = "student",
+	hasFullAccess = false,
+	isLoggedIn = false,
 }) => {
 	const pricingPlans = [
 		{
@@ -34,10 +39,13 @@ const PricingSection: React.FC<PricingSectionProps> = ({
 			isPopular: false,
 			isRedirect: true,
 			redirectTo: "/pricing/p/events",
+			hasSecondaryAction: false,
+			secondaryActionText: "",
+			secondaryActionTo: "",
 		},
 		{
 			title: "Full Package",
-			price: 1000,
+			price: env.FULL_PACKAGE_AMOUNT,
 			description: "Complete SRISTI experience - All events included",
 			highlight: "🔥 Most Popular - Best Value!",
 			features: [
@@ -54,13 +62,16 @@ const PricingSection: React.FC<PricingSectionProps> = ({
 			],
 			isPopular: true,
 			isRedirect: false,
+			hasSecondaryAction: false,
+			secondaryActionText: "",
+			secondaryActionTo: "",
 		},
 	];
 
 	return (
 		<div className="mx-auto w-full max-w-6xl px-4">
 			{/* Header Section */}
-			<div className="mb-12 text-center">
+			<div className="glow mb-12 text-center font-mono">
 				<h2 className="mb-4 text-4xl font-bold text-white">
 					Choose Your SRISTI Experience
 				</h2>
@@ -70,12 +81,12 @@ const PricingSection: React.FC<PricingSectionProps> = ({
 				</p>
 
 				{/* Current Payment Info */}
-				{currentAmount > 0 && (
+				{/* {currentAmount > 0 && (
 					<div className="inline-flex items-center gap-2 rounded-lg border border-blue-500/30 bg-blue-950/50 px-4 py-2 text-blue-300">
 						<Shield className="h-4 w-4" />
 						<span>Current due amount: ₹{currentAmount}</span>
 					</div>
-				)}
+				)} */}
 			</div>
 
 			{/* Trust Indicators */}
@@ -108,38 +119,60 @@ const PricingSection: React.FC<PricingSectionProps> = ({
 
 			{/* Pricing Cards */}
 			<div className="mx-auto mb-8 grid max-w-4xl gap-8 md:grid-cols-2">
-				{pricingPlans.map((plan, index) => (
-					<PricingCard
-						key={index}
-						title={plan.title}
-						price={plan.price}
-						description={plan.description}
-						features={plan.features}
-						isPopular={plan.isPopular}
-						highlight={plan.highlight}
-						buttonText={
-							plan.isRedirect
-								? "Browse Individual Events →"
-								: currentAmount === plan.price
-									? "Current Plan"
-									: "Select Full Package"
-						}
-						disabled={false}
-						onSelect={() => {
-							if (plan.isRedirect && plan.redirectTo) {
-								onRedirect?.(plan.redirectTo);
-							} else {
-								onPlanSelect?.(plan.price, plan.title);
+				{pricingPlans.map((plan, index) => {
+					const isFullPackage = plan.price === env.FULL_PACKAGE_AMOUNT;
+					const isFullPackageDisabled = isFullPackage && hasFullAccess;
+					const isPaymentDisabled = !isLoggedIn && !plan.isRedirect;
+
+					return (
+						<PricingCard
+							key={index}
+							title={plan.title}
+							price={plan.price}
+							description={plan.description}
+							features={plan.features}
+							isPopular={plan.isPopular && !isFullPackageDisabled}
+							highlight={
+								isFullPackageDisabled ? "✅ Already Purchased" : plan.highlight
 							}
-						}}
-					/>
-				))}
+							buttonText={
+								isFullPackageDisabled
+									? "Already Purchased"
+									: !isLoggedIn && !plan.isRedirect
+										? "Login to Purchase"
+										: plan.isRedirect
+											? "Browse Individual Events →"
+											: "Select Full Package"
+							}
+							disabled={isFullPackageDisabled || isPaymentDisabled}
+							hasSecondaryAction={plan.hasSecondaryAction}
+							secondaryActionText={plan.secondaryActionText}
+							onSelect={() => {
+								if (plan.isRedirect && plan.redirectTo) {
+									onRedirect?.(plan.redirectTo);
+								} else if (!isFullPackageDisabled && !isPaymentDisabled) {
+									onPlanSelect?.(plan.price, plan.title);
+								}
+							}}
+							onSecondaryAction={() => {
+								if (plan.secondaryActionTo) {
+									onRedirect?.(plan.secondaryActionTo);
+								}
+							}}
+						/>
+					);
+				})}
 			</div>
 
 			{/* Additional Info */}
-			<div className="text-center text-sm text-gray-400">
+			<div className="glow text-center font-mono text-sm text-gray-400">
 				{/* <p className="mb-2">🔒 Secure payment processing • 💯 Money-back guarantee</p> */}
-				<p>Need help? Contact our support team at support@sristi.com</p>
+				<p>
+					Need help? Contact our support team at{" "}
+					<a href="mailto:support@sristi.com" className="underline">
+						support@sristi.com
+					</a>
+				</p>
 			</div>
 		</div>
 	);

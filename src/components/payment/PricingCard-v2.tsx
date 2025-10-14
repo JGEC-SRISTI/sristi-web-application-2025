@@ -28,6 +28,9 @@ interface PricingCardProps {
 	onSelect?: () => void;
 	disabled?: boolean;
 	highlight?: string;
+	hasSecondaryAction?: boolean;
+	secondaryActionText?: string;
+	onSecondaryAction?: () => void;
 }
 
 const PricingCard: React.FC<PricingCardProps> = ({
@@ -41,13 +44,18 @@ const PricingCard: React.FC<PricingCardProps> = ({
 	onSelect,
 	disabled = false,
 	highlight,
+	hasSecondaryAction = false,
+	secondaryActionText = "Secondary Action",
+	onSecondaryAction,
 }) => {
 	return (
 		<Card
 			className={cn(
-				"border-border bg-card relative transition-all duration-300 hover:scale-[1.02]",
-				isPopular && "border-primary ring-primary/20 shadow-primary/10 shadow-xl ring-2",
-				disabled && "opacity-60"
+				"bg-card hover:shadow-primary/10 relative rounded-md border-4 transition-all duration-300 hover:scale-[1.02] hover:shadow-xl hover:drop-shadow-2xl hover:drop-shadow-green-900/20",
+				isPopular &&
+					"ring-primary/20 shadow-primary/10 rounded-md border border-[#00FF41] bg-[#0D0D0D]/60 shadow-xl ring-2",
+				disabled && "opacity-60",
+				"font-mono"
 			)}
 		>
 			{isPopular && (
@@ -118,16 +126,30 @@ const PricingCard: React.FC<PricingCardProps> = ({
 				</ul>
 			</CardContent>
 
-			<CardFooter>
-				<Button
-					onClick={onSelect}
-					disabled={disabled}
-					variant={isPopular ? "default" : "outline"}
-					size="lg"
-					className="w-full"
-				>
-					{buttonText}
-				</Button>
+			<CardFooter className={hasSecondaryAction ? "space-y-2" : ""}>
+				<div className="w-full space-y-2">
+					<Button
+						onClick={onSelect}
+						disabled={disabled}
+						variant={isPopular ? "default" : "outline"}
+						size="lg"
+						className="w-full"
+					>
+						{buttonText}
+					</Button>
+
+					{hasSecondaryAction && (
+						<Button
+							onClick={onSecondaryAction}
+							disabled={disabled}
+							variant="secondary"
+							size="lg"
+							className="w-full"
+						>
+							{secondaryActionText}
+						</Button>
+					)}
+				</div>
 			</CardFooter>
 		</Card>
 	);

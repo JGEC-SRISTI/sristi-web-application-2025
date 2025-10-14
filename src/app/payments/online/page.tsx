@@ -77,40 +77,15 @@ const OnlinePaymentPage = () => {
 	if (isLoading) return <Loading />;
 
 	return (
-		<div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-950 to-black py-12">
-			<div className="container mx-auto px-4">
-				{registeredUser ? (
-					<>
-						<PricingSection
-							currentAmount={safeUser?.amount_to_be_paid ?? 0}
-							onPlanSelect={handlePlanSelect}
-							onRedirect={handleRedirect}
-							userType="student"
-						/>
-
-						{/* Payment Modal */}
-						<PaymentModal
-							isOpen={showPaymentModal}
-							onClose={handleCloseModal}
-							amount={amount}
-							planTitle={selectedPlan}
-							name={safeUser?.username}
-							email={safeUser?.email}
-							paymentType="online"
-						/>
-					</>
-				) : (
-					<div className="flex min-h-[70vh] items-center justify-center">
-						<div className="w-full max-w-md rounded-2xl border border-gray-800 bg-gray-950 p-8 text-center text-white shadow-lg">
-							<h1 className="mb-3 text-2xl font-bold">No User Data Found</h1>
-							<p className="text-gray-400">
-								Please complete your registration to proceed with payment.
-							</p>
-						</div>
-					</div>
-				)}
-			</div>
-		</div>
+		<PaymentModal
+			isOpen={true}
+			onClose={handleCloseModal}
+			amount={amount}
+			planTitle={selectedPlan}
+			name={safeUser?.username}
+			email={safeUser?.email}
+			paymentType="online"
+		/>
 	);
 };
 

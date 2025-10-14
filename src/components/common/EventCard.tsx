@@ -13,6 +13,7 @@ import Loading from "@/app/loading";
 import { redirect, useRouter } from "next/navigation";
 import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
 import { Events } from "@/types/EventTypes";
+import IndividualEventPaymentButton from "../payment/IndividualEventPaymentButton";
 
 interface EventCardProps {
 	event: Events;
@@ -31,18 +32,23 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 
 	const router = useRouter();
 
-	const handleClick = async () => {
-		if (!SafeUser?.amount_to_be_paid) {
-			return;
+	const canPayForEvent = () => {
+		// Check if user is logged in
+		if (!SafeUser || !AutheicatedUser) {
+			return false;
 		}
-		if (SafeUser?.amount_to_be_paid <= 200) {
-			alert(
-				"SYSTEM_ALERT: Total amount exceeds Full-Package threshold. Upgrading to full package. Welcome to SRISTI."
-			);
-			router.push("/payments/online");
+
+		// Check if user already has full package
+		if (SafeUser.paid) {
+			return false;
 		}
-		console.log(event.id);
-		router.push(`/individual_payment?eventId=${event.id}`);
+
+		// Check if already paid for this event
+		if (allowed) {
+			return false;
+		}
+
+		return true;
 	};
 
 	useEffect(() => {
@@ -124,12 +130,12 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 					<div className="absolute top-3 right-3 z-10">
 						<div
 							className={`flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold backdrop-blur-sm ${
-								isRegistered || SafeUser?.paid
+								allowed || SafeUser?.paid
 									? "border border-green-500/30 bg-green-500/20 text-green-300"
 									: "border border-yellow-500/30 bg-yellow-500/20 text-yellow-300"
 							}`}
 						>
-							{isRegistered || SafeUser?.paid ? (
+							{allowed || SafeUser?.paid ? (
 								<>
 									<Unlock size={12} />
 									<span>ACCESS_GRANTED</span>
@@ -145,10 +151,10 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 				)}
 
 				{/* Cost Badge */}
-				{loadpay && !isRegistered && !SafeUser?.paid && (
+				{loadpay && !allowed && !SafeUser?.paid && (
 					<div className="absolute top-3 left-3 z-10">
 						<div className="rounded-full border border-cyan-500/30 bg-black/80 px-3 py-1.5 text-xs font-bold text-cyan-300 backdrop-blur-sm">
-							{event.cost} CREDITS
+							₹{event.cost} CREDITS
 						</div>
 					</div>
 				)}
@@ -203,7 +209,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 
 			{pricing && (
 				<div className="border-t border-green-500/20 bg-black/40 p-5 backdrop-blur-sm">
-					{isRegistered || SafeUser?.paid ? (
+					{allowed || SafeUser?.paid ? (
 						<button
 							onClick={handleEnter}
 							className="w-full rounded-lg border border-green-500/30 bg-gradient-to-r from-green-600 to-green-700 px-6 py-3 font-bold text-white shadow-lg transition-all duration-300 ease-in-out hover:scale-[1.02] hover:from-green-500 hover:to-green-600 hover:shadow-green-500/25 active:scale-[0.98]"
@@ -211,39 +217,29 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 							ENTER_MATRIX
 						</button>
 					) : loadpay ? (
-						<Button
-							onClick={handleClick}
-							disabled={loading}
+						<IndividualEventPaymentButton
+							eventId={event.id}
+							eventCost={event.cost}
+							eventName={event.title}
+							disabled={loading || !canPayForEvent()}
 							className={`w-full rounded-lg border border-cyan-500/30 bg-gradient-to-r from-cyan-600 to-cyan-700 px-6 py-3 font-bold text-white shadow-lg transition-all duration-300 ease-in-out hover:scale-[1.02] hover:from-cyan-500 hover:to-cyan-600 hover:shadow-cyan-500/25 active:scale-[0.98] ${
-								loading ? "cursor-not-allowed opacity-50" : ""
+								loading || !canPayForEvent() ? "cursor-not-allowed opacity-50" : ""
 							}`}
 						>
-							{loading ? (
-								<span className="flex items-center gap-2">
-									<div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></div>
-									INITIALIZING...
-								</span>
-							) : (
-								`PAY_CREDITS: ${event.cost}`
-							)}
-						</Button>
+							{`PAY_CREDITS: ₹${event.cost}`}
+						</IndividualEventPaymentButton>
 					) : (
-						<Button
-							onClick={() => router.push("/payments/online")}
-							disabled={loading}
+						<IndividualEventPaymentButton
+							eventId={event.id}
+							eventCost={event.cost}
+							eventName={event.title}
+							disabled={loading || !canPayForEvent()}
 							className={`w-full rounded-lg border border-cyan-500/30 bg-gradient-to-r from-cyan-600 to-cyan-700 px-6 py-3 font-bold text-white shadow-lg transition-all duration-300 ease-in-out hover:scale-[1.02] hover:from-cyan-500 hover:to-cyan-600 hover:shadow-cyan-500/25 active:scale-[0.98] ${
-								loading ? "cursor-not-allowed opacity-50" : ""
+								loading || !canPayForEvent() ? "cursor-not-allowed opacity-50" : ""
 							}`}
 						>
-							{loading ? (
-								<span className="flex items-center gap-2">
-									<div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></div>
-									INITIALIZING...
-								</span>
-							) : (
-								`PAY_CREDITS: 1000`
-							)}
-						</Button>
+							{`PAY_CREDITS: ₹${event.cost}`}
+						</IndividualEventPaymentButton>
 					)}
 				</div>
 			)}
