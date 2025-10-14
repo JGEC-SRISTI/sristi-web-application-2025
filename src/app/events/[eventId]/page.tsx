@@ -18,16 +18,17 @@ import { useSafeUser } from "@/contexts/UserContext";
 import { supabase } from "@/lib/supabase/client";
 import { Events } from "@/types/EventTypes";
 import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
-import { FileText, Share2 } from "lucide-react";
+import { FileText, Share2, Users } from "lucide-react";
 
 import { redirect, useParams, useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useState, useCallback } from "react";
 
 const EventIdPage = () => {
 	const [eventData, setEventData] = useState<Events>();
+	const [isParticipating, setIsParticipating] = useState<boolean>(false);
 	const params = useParams();
 	const { user: SafeUser } = useSafeUser();
-	const { user: AuthenticatedUser } = useSession();
+	const { user: AuthenticatedUser, loading: sessionLoading } = useSession();
 	const [loading, setLoading] = useState(true);
 	const [imageLoaded, setImageLoaded] = useState(false);
 	const [activeTab, setActiveTab] = useState("details");
@@ -38,7 +39,7 @@ const EventIdPage = () => {
 	const eventId = Array.isArray(params.eventId) ? params.eventId[0] : params.eventId;
 
 	useEffect(() => {
-		if (!eventId) return;
+		if (sessionLoading || !eventId || !AuthenticatedUser) return;
 
 		const fetchEventData = async () => {
 			try {
@@ -49,10 +50,18 @@ const EventIdPage = () => {
 					.eq("id", eventId)
 					.single();
 
-				if (error) throw error;
-				if (!data) throw new Error("Event not found");
+				const { data: ParticipatingData, error: user_evenT_error } = await supabase
+					.from(db.tables.USER_EVENT_PAIRS)
+					.select("*")
+					.eq("user_id", AuthenticatedUser?.id)
+					.eq("event_id", eventId)
+					.single();
+
+				if (error || user_evenT_error) throw error;
+				if (!data || !ParticipatingData) throw new Error("Event not found");
 
 				setEventData(data);
+				setIsParticipating(ParticipatingData.isParticipating);
 			} catch (error) {
 				console.error("Error fetching event:", error);
 			} finally {
@@ -61,7 +70,7 @@ const EventIdPage = () => {
 		};
 
 		fetchEventData();
-	}, [eventId]);
+	}, [eventId, AuthenticatedUser?.id]);
 
 	useEffect(() => {
 		if (!eventData?.date) return;
@@ -115,7 +124,24 @@ const EventIdPage = () => {
 		}
 	};
 
-	if (loading) return <Loading />;
+	// handle partcipant
+	const handleParticipate = async () => {
+		try {
+			setIsParticipating(true);
+			const { error } = await supabase.from(db.tables.USER_EVENT_PAIRS).upsert({
+				user_id: AuthenticatedUser?.id,
+				event_id: eventId,
+				isParticipating: true,
+			});
+
+			if (error) throw error;
+		} catch (err) {
+			console.error("Failed to participate:", err);
+			setIsParticipating(false);
+		}
+	};
+
+	if (loading || sessionLoading) return <Loading />;
 	if (!eventData) return <MatrixError onRetry={() => window.location.reload()} />;
 
 	return (
@@ -135,16 +161,32 @@ const EventIdPage = () => {
 						team: eventData.team_category,
 						event: eventData.event_category,
 					}}
+					hasParticipated={isParticipating}
 					// countdown={timeUntilEvent}
 				/>
 
 				<div className="mb-8 grid gap-8 lg:grid-cols-2">
-					<EventVisual
-						image={"/logo/sristi-logo.png"}
-						title={eventData.title}
-						onImageLoad={() => setImageLoaded(true)}
-						imageLoaded={imageLoaded}
-					/>
+					<div className="space-y-6">
+						<EventVisual
+							image={"/logo/sristi-logo.png"}
+							title={eventData.title}
+							onImageLoad={() => setImageLoaded(true)}
+							imageLoaded={imageLoaded}
+						/>
+
+						{!isParticipating && (
+							<div className="p-6 backdrop-blur-sm">
+								<div className="flex flex-col items-center gap-3">
+									<MatrixButton
+										onClick={handleParticipate}
+										icon={<Users size={20} />}
+										label="PARTICIPATE_NOW"
+										variant="primary"
+									/>
+								</div>
+							</div>
+						)}
+					</div>
 
 					<div className="space-y-6">
 						<EventStats
@@ -170,7 +212,7 @@ const EventIdPage = () => {
 							)}
 						</div>
 
-						{/* Action Buttons */}
+						{/* Other Action Buttons */}
 						<div className="flex flex-col gap-4 sm:flex-row">
 							{eventData.brochure && (
 								<MatrixButton

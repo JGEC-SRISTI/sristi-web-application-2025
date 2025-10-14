@@ -47,14 +47,15 @@ function EventsClient() {
 		<main className="min-h-screen px-6 py-16">
 			<div className="mx-auto max-w-7xl text-center">
 				<h1 className="font-mono text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-					✨ Upcoming Events
+					Upcoming Events
 				</h1>
-				<p className="mt-4 text-lg text-gray-300">
+				<p className="mt-4 font-mono text-lg text-green-300">
 					Discover competitions, workshops, and seminars at{" "}
-					<span className="font-semibold text-[#00FF41]">SRISTI Techfest</span>.
+					<span className="glow font-bold text-green-400">SRISTI Techfest</span>.
 				</p>
 			</div>
-			{/* 🔹 Category Filter */}
+
+			{/* 🔹 Category Filter - Matrix Style */}
 			<div className="mt-10 flex flex-wrap justify-center gap-3">
 				{categories.map((cat) => (
 					<button

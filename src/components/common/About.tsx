@@ -71,7 +71,7 @@ const AboutSection = () => {
 		<section
 			ref={sectionRef}
 			id="about"
-			className="bg-background relative flex flex-col lg:flex-row gap-4 w-full items-center justify-center text-center text-white overflow-hidden lg:py-20 lg:px-4 font-[sharemono]"
+			className="bg-background relative flex w-full flex-col items-center justify-center gap-4 overflow-hidden text-center font-[sharemono] text-white lg:flex-row lg:px-4 lg:py-20"
 		>
 			{screen.width > 1024 && <Cubes rippleColor="#05fd42" borderStyle="1px dashed #0f0" />}
 			<div className="z-10 container mx-auto flex flex-col items-center justify-center px-4 text-center">

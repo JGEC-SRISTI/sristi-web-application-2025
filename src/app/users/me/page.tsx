@@ -267,13 +267,6 @@ function MePage() {
 			</div>
 
 			<div className="relative z-10 mt-6 flex flex-wrap gap-3">
-				<Link
-					href="/users/edit"
-					className="matrix-button rounded border border-green-400 bg-black px-4 py-2 font-mono text-green-400 transition-all hover:bg-green-400 hover:text-black hover:shadow-lg hover:shadow-green-400/30"
-					style={{ animationDelay: "1.5s" }}
-				>
-					EDIT_PROFILE
-				</Link>
 				{user.amount_to_be_paid > 0 ? (
 					<button
 						onClick={() => router.push("/payments/online")}

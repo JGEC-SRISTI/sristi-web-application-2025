@@ -29,6 +29,7 @@ export async function registerUser(user: User, formData: userForm) {
 			yearOfStudy: formData.yearOfStudy,
 			year_of_passing: formData.yearOfPassing,
 			college: formData.collegeName,
+			gender: formData.gender,
 			package_type: "full",
 		},
 	]);
