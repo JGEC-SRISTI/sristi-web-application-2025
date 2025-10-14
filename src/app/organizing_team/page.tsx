@@ -24,8 +24,12 @@ function TeamMembers() {
 
 	const students: Team[] = [
 		// Row 1
-		{ name: "Anish Dey", designation: "Nothing", image: "/Teams/anish.jpg" },
-		{ name: "Student", designation: "Member", image: "/Teams/student.jpg" },
+		{
+			name: "Sourasis Ghatak",
+			designation: "Chief Coordinator",
+			image: "/Teams/sourasis.jpeg",
+		},
+		{ name: "Rajdip Pal", designation: "Web Lead", image: "/Teams/rajdip.png" },
 		{ name: "Student", designation: "Member", image: "/Teams/student.jpg" },
 		{ name: "Student", designation: "Member", image: "/Teams/student.jpg" },
 		{ name: "Student", designation: "Member", image: "/Teams/student.jpg" },
@@ -53,13 +57,13 @@ function TeamMembers() {
 			{/* <Navbar /> */}
 
 			<main className="min-h-screen px-6 py-16">
-				<div className="mx-auto max-w-7xl text-center">
+				<div className="mx-auto max-w-7xl text-center font-mono">
 					<h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
 						✨ Our Team Members
 					</h1>
 					<p className="mt-4 text-lg text-gray-300">
 						Discover competitions, workshops, and seminars at{" "}
-						<span className="font-semibold text-indigo-400">SRISTI Techfest</span>.
+						<span className="glow font-semibold">SRISTI Techfest</span>.
 					</p>
 				</div>
 
@@ -69,10 +73,10 @@ function TeamMembers() {
 						<button
 							key={cat}
 							onClick={() => setSelectedCategory(cat)}
-							className={`rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 ${
+							className={`rounded-md border-2 border-[#00FF41] px-5 py-2.5 font-mono text-sm font-medium text-white shadow-[0_0_20px_rgba(0,255,65,0.5)] backdrop-blur-sm transition-all duration-300 ${
 								selectedCategory === cat
-									? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg"
-									: "border border-gray-700 bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white"
+									? "bg-green-600/50 bg-gradient-to-r text-white shadow-lg"
+									: "border border-gray-700 bg-[#0D0D0D]/60 text-gray-300 hover:bg-gray-700 hover:text-white"
 							}`}
 						>
 							{cat}
@@ -156,7 +160,7 @@ function TeamMembers() {
 											transition={{
 												delay: index * 0.1,
 												type: "spring",
-												stiffness: 120,
+												stiffness: 20,
 											}}
 											viewport={{ once: true, amount: 0.3 }}
 										>

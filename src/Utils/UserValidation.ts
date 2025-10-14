@@ -1,4 +1,4 @@
-import { PaymentType, User } from "@/types/UserTypes";
+import { Gender, PaymentType, User } from "@/types/UserTypes";
 
 interface RawUserData {
 	id: string;
@@ -8,13 +8,14 @@ interface RawUserData {
 	email?: string | null;
 	mobile_no?: string | null;
 	department?: string | null;
-	yearOfStudy?: number | null; 
-	year_of_passing?: number | null; 
+	yearOfStudy?: number | null;
+	year_of_passing?: number | null;
 	college?: string | null;
 	package_type?: "full" | "notJGEC" | null;
 	payment_type?: PaymentType;
 	paid: boolean;
-	amount_to_be_paid: number | 1000;
+	amount_to_be_paid: number;
+	gender: Gender;
 	token: string;
 }
 
@@ -40,13 +41,14 @@ export const safeUserData = (data: unknown): User | null => {
 		email: data.email ?? "",
 		mobile_no: data.mobile_no ?? "",
 		department: data.department ?? "",
-		yearOfStudy: data.yearOfStudy ?? 0, 
-		year_of_passing: data.year_of_passing ?? 0, 
+		yearOfStudy: data.yearOfStudy ?? 0,
+		year_of_passing: data.year_of_passing ?? 0,
 		college: data.college ?? "",
 		package_type: data.package_type ?? "notJGEC",
 		payment_type: data.payment_type,
 		paid: data.paid,
 		amount_to_be_paid: data.amount_to_be_paid,
 		token: data.token,
+		gender: data.gender,
 	};
 };

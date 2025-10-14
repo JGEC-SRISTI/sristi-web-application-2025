@@ -1,4 +1,5 @@
 export type PackageType = "full" | "notJGEC";
+export type Gender = "male" | "female";
 export type PaymentType =
 	| "online-conmplete"
 	| "offline-complete"
@@ -19,6 +20,7 @@ export interface User {
 	payment_type?: PaymentType;
 	paid: boolean;
 	amount_to_be_paid: number;
+	gender: Gender;
 	token: string;
 }
 export interface userForm {
@@ -31,6 +33,7 @@ export interface userForm {
 	yearOfStudy: number;
 	yearOfPassing: number;
 	collegeName: string;
+	gender: Gender;
 	package: PackageType;
 	// payment_type?: PaymentType;
 }

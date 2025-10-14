@@ -4,10 +4,12 @@ export const EventDetails = ({
 	description,
 	lead,
 	contact,
+	email,
 }: {
 	description: string;
 	lead: string;
 	contact: string;
+	email?: string | null;
 }) => (
 	<div className="space-y-6">
 		<div>
@@ -26,7 +28,8 @@ export const EventDetails = ({
 			</div>
 			<div className="space-y-1 pl-8">
 				<p className="text-sm font-bold text-green-300">{lead}</p>
-				<p className="font-mono text-xs text-green-400/80">{contact}</p>
+				<p className="font-mono text-xs text-green-400/80">Phone : {contact}</p>
+				{email && <p className="font-mono text-xs text-green-400/80">Email : {email}</p>}
 			</div>
 		</div>
 	</div>

@@ -20,13 +20,15 @@ import Image from "next/image";
 import { Dock, DockIcon } from "../ui/dock";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 import { ProfileButton } from "./ProfileMenu";
+import path from "path";
 
 const navItems = [
 	{ name: "Home", path: "/", icon: Home },
-	{ name: "About", path: "/about", icon: Info },
+	// { name: "About", path: "/about", icon: Info },
 	{ name: "Events", path: "/events", icon: Calendar },
-	{ name: "Teams", path: "/teams", icon: Users },
+	// { name: "Teams", path: "/teams", icon: Users },
 	{ name: "Organizing Team", path: "/organizing_team", icon: UserCheck },
+	{ name: "Pricing", path: "/pricing", icon: Users },
 	{ name: "Sponsers", path: "/sponsors", icon: Handshake },
 	{ name: "Contact", path: "/contact", icon: Mail },
 ] as const;
@@ -87,10 +89,12 @@ export function Navbar() {
 										<NavigationMenuLink
 											className={navigationMenuTriggerStyle()}
 											active={pathname === item.path}
+											href={item.path}
+											aria-current={
+												pathname === item.path ? "page" : undefined
+											}
 										>
-											<Link href={item.path} passHref>
-												{item.name}
-											</Link>
+											{item.name}
 										</NavigationMenuLink>
 									</NavigationMenuItem>
 								))}

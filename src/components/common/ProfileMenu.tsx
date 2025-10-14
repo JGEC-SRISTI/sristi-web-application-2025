@@ -32,8 +32,8 @@ export function ProfileButton() {
 				>
 					<div className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-green-400">
 						<img
-							src={user?.user_metadata?.avatar_url || "/default-avatar.png"}
-							alt={user?.user_metadata?.name || "User"}
+							src={user?.user_metadata?.picture || "/default-avatar.png"}
+							alt={user?.user_metadata?.name ?? "User"}
 							className="relative z-10 h-full w-full object-cover"
 						/>
 						{/* Matrix-style digital rain effect overlay */}

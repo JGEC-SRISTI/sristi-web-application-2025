@@ -17,6 +17,7 @@ function EventsClient() {
 
 	console.log(coords);
 	console.log(location);
+
 	useEffect(() => {
 		const fetchEvents = async () => {
 			const { data, error } = await supabase.from(db.tables.EVENT_TABLE).select("*");
@@ -31,6 +32,7 @@ function EventsClient() {
 		};
 		fetchEvents();
 	}, []);
+
 	console.log(events);
 	const categories = ["All", ...new Set(events.map((e) => e.event_category))];
 	console.log(categories);
@@ -44,24 +46,25 @@ function EventsClient() {
 	return (
 		<main className="min-h-screen px-6 py-16">
 			<div className="mx-auto max-w-7xl text-center">
-				<h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-					✨ Upcoming Events
+				<h1 className="font-mono text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+					Upcoming Events
 				</h1>
-				<p className="mt-4 text-lg text-gray-300">
+				<p className="mt-4 font-mono text-lg text-green-300">
 					Discover competitions, workshops, and seminars at{" "}
-					<span className="font-semibold text-indigo-400">SRISTI Techfest</span>.
+					<span className="glow font-bold text-green-400">SRISTI Techfest</span>.
 				</p>
 			</div>
-			{/* 🔹 Category Filter */}
+
+			{/* 🔹 Category Filter - Matrix Style */}
 			<div className="mt-10 flex flex-wrap justify-center gap-3">
 				{categories.map((cat) => (
 					<button
 						key={cat}
 						onClick={() => setSelectedCategory(cat)}
-						className={`rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 ${
+						className={`rounded-md border-2 border-[#00FF41] px-5 py-2.5 font-mono text-sm font-medium text-white shadow-[0_0_20px_rgba(0,255,65,0.5)] backdrop-blur-sm transition-all duration-300 ${
 							selectedCategory === cat
-								? "bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg"
-								: "border border-gray-700 bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white"
+								? "bg-green-600/50 bg-gradient-to-r text-white shadow-lg"
+								: "border border-gray-700 bg-[#0D0D0D]/60 text-gray-300 hover:bg-gray-700 hover:text-white"
 						}`}
 					>
 						{cat}

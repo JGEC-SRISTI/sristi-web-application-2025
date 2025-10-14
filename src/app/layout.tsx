@@ -49,7 +49,8 @@ export default function RootLayout({ children }: { children: Readonly<React.Reac
 			>
 				<Providers>
 					<ToastProvider>
-						<Background />
+						{/* <Background /> */}
+						<MatrixRainLetters />
 						<Navbar />
 						<main className="h-full w-full">{children}</main>
 						<Footer />

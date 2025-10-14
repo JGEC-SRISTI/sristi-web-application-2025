@@ -10,12 +10,21 @@ import { useSafeUser } from "@/contexts/UserContext";
 import { RazorpayErrorResponse, RazorpayOptions, RazorpaySuccessResponse } from "@/types/Razorpay";
 import { useRouter } from "next/navigation";
 import { db } from "@/constatnts/db-details";
+import { addAllEvent } from "@/Utils/addAllEvents";
+import { boolean } from "zod";
+import { PostgrestError } from "@supabase/supabase-js";
+import { env } from "@/constatnts/env";
 interface PaymentProps {
 	PaymentLoading?: boolean;
 	amount: number;
 	paymentType: string | null;
 	name?: string;
 	email?: string;
+}
+
+interface UserEvent {
+	status: boolean;
+	msg: PostgrestError | string;
 }
 
 /**
@@ -32,7 +41,9 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 
 	const router = useRouter();
 	const { user: RegisterdUser, refetchUser } = useSafeUser();
-
+	if (!AuthUser?.id) {
+		return;
+	}
 	const handlePayment = async (): Promise<void> => {
 		setIsLoading(true);
 		const price = amount;
@@ -53,7 +64,7 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 				order_id: orderId,
 				handler: async function (response: RazorpaySuccessResponse): Promise<void> {
 					try {
-						// if (amount > (RegisterdUser?.amount_to_be_paid ?? 1000)) {
+						// if (amount > (RegisterdUser?.amount_to_be_paid ?? env.FULL_PACKAGE_AMOUNT)) {
 						// 	alert(`your payable amount is ${RegisterdUser?.amount_to_be_paid}`);
 						// }
 						const paymentResponse = await axios.post("/api/verify-payment", {
@@ -97,13 +108,20 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 									(RegisterdUser?.payment_type as string) === "online" &&
 									RegisterdUser?.amount_to_be_paid === price,
 								amount_to_be_paid:
-									(RegisterdUser?.amount_to_be_paid ?? 1000) - price,
+									(RegisterdUser?.amount_to_be_paid ?? env.FULL_PACKAGE_AMOUNT) -
+									price,
 							})
 							.eq("id", AuthUser?.id);
 						if (UserError) {
 							console.log("Paymnet Error (UserError)", UserError);
 						}
-
+						console.log("Calling ADD TO USER EVENT");
+						const addToUserEventPair: UserEvent = await addAllEvent(AuthUser?.id);
+						if (!addToUserEventPair.status) {
+							console.log("FAILED TO ADD ALL USERE TO EVENT");
+							console.log(addToUserEventPair.msg);
+						}
+						console.log("ALL evenst add tio the isetr ");
 						// setIsRedirecting(true);
 						await refetchUser();
 						// redirect("/users/me");
@@ -147,9 +165,9 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 	};
 	// console.log(isRedirecting);
 	return (
-		<div>
+		<div className="w-full">
 			<button
-				className={`rounded-xl px-4 py-2 font-semibold text-white transition-all duration-300 ${
+				className={`rounded-md px-4 py-2 font-semibold text-white transition-all duration-300 ${
 					isLoading || paymentInitiation
 						? "cursor-progress bg-amber-800 opacity-50"
 						: "bg-emerald-700 hover:scale-105 hover:bg-emerald-600 hover:shadow-lg"
@@ -160,18 +178,11 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 					!amount ||
 					!paymentType ||
 					paymentInitiation ||
-					amount > (RegisterdUser?.amount_to_be_paid ?? 1000)
+					amount > (RegisterdUser?.amount_to_be_paid ?? env.FULL_PACKAGE_AMOUNT)
 				}
 			>
 				{isLoading || paymentInitiation ? "Processing..." : `Pay ₹${amount || 0}`}
 			</button>
-
-			{/* {amount > (RegisterdUser?.amount_to_be_paid ?? 1000) && (
-				<p className="mt-2 text-sm text-red-500">
-					⚠️ You cannot pay more than ₹{RegisterdUser?.amount_to_be_paid ?? 1000}.
-				</p>
-			)} */}
-
 			<Script id="razorpay-checkout-js" src="https://checkout.razorpay.com/v1/checkout.js" />
 		</div>
 	);

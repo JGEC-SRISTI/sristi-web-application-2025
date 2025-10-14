@@ -33,7 +33,7 @@ const SocialIcon = ({ href, children }: { href: string; children: React.ReactNod
 const Footer: React.FC = () => {
 	const pathname = usePathname();
 	const currentYear = new Date().getFullYear();
-	const { location } = useGetLocation();
+	// const { location } = useGetLocation();
 	return (
 		<footer
 			// Main container: black bg, mono font, green text, and a scanline effect
@@ -41,8 +41,8 @@ const Footer: React.FC = () => {
                        before:pointer-events-none before:absolute before:inset-0 before:z-0
                        before:bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)]"
 		>
-			<div className="relative z-10 container max-w-7xl mx-auto px-4 lg:px-0 py-12">
-				<div className="grid grid-cols-1 gap-12 md:grid-cols-3 text-left">
+			<div className="relative z-10 container mx-auto max-w-7xl px-4 py-12 lg:px-0">
+				<div className="grid grid-cols-1 gap-12 text-left md:grid-cols-3">
 					{/* Section 1: Logo and Brand */}
 					<div className="grid justify-items-center">
 						{/* <h3 className="text-2xl font-bold text-white [text-shadow:0_0_8px_#34d399,0_0_12px_#34d399]">

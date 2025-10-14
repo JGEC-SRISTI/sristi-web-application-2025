@@ -63,19 +63,17 @@ function TeamMembers() {
 			{/* 🔹 Category Filter */}
 			<div className="mt-10 flex flex-wrap justify-center gap-3">
 				{categories.map((cat) => (
-					<RotatingBorder key={cat} colour="bg-green-400">
-						<Button
-							type="button"
-							onClick={() => setSelectedCategory(cat)}
-							className={`rounded-lg px-5 py-2.5 text-sm font-medium transition-all duration-300 ${
-								selectedCategory === cat
-									? "border border-gray-700 bg-gray-800 text-gray-300 hover:bg-gray-700 hover:text-white"
-									: "border bg-black text-white hover:bg-gray-500 hover:text-gray-300"
-							}`}
-						>
-							{cat}
-						</Button>
-					</RotatingBorder>
+					<Button
+						type="button"
+						onClick={() => setSelectedCategory(cat)}
+						className={`rounded-md border-2 border-[#00FF41] px-5 py-2.5 font-mono text-sm font-medium text-white shadow-[0_0_20px_rgba(0,255,65,0.5)] backdrop-blur-sm transition-all duration-300 ${
+							selectedCategory === cat
+								? "bg-green-600/50 text-white shadow-lg"
+								: "border border-gray-700 bg-[#0D0D0D]/60 text-gray-300 hover:bg-gray-700 hover:text-white"
+						}`}
+					>
+						{cat}
+					</Button>
 				))}
 			</div>
 

@@ -24,7 +24,6 @@ const initialState: UserState = {
 		return;
 	},
 };
-
 const userReducer = (state: UserState, action: UserAction): UserState => {
 	switch (action.type) {
 		case "SET_USER":
@@ -214,6 +213,7 @@ export const useSafeUser = () => {
 				paid: state.user.paid,
 				amount_to_be_paid: state.user.amount_to_be_paid,
 				token: state.user.token,
+				gender: state.user.gender,
 			}
 		: null;
 
