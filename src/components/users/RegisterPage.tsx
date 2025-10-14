@@ -233,7 +233,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 				console.log(res);
 				// await refetchUser();
 				if (result) {
-					router.push("/");
+					router.push("/pricing");
 				}
 			}
 

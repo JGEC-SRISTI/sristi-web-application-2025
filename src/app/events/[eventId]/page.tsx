@@ -44,6 +44,7 @@ const EventIdPage = () => {
 		const fetchEventData = async () => {
 			try {
 				setLoading(true);
+
 				const { data, error } = await supabase
 					.from(db.tables.EVENT_TABLE)
 					.select("*, lead_id(*) ")
@@ -202,9 +203,9 @@ const EventIdPage = () => {
 							{activeTab === "details" && (
 								<EventDetails
 									description={eventData.description}
-									lead={eventData.lead_id.name}
-									contact={eventData.lead_id.phone}
-									email={eventData.lead_id.email}
+									lead={eventData.lead_id?.name || "horipodo"}
+									contact={eventData.lead_id?.phone}
+									email={eventData.lead_id?.email}
 								/>
 							)}
 							{activeTab === "brochure" && eventData.brochure && (

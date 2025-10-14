@@ -33,7 +33,7 @@ const PricingSection: React.FC<PricingSectionProps> = ({
 			],
 			isPopular: false,
 			isRedirect: true,
-			redirectTo: "/events",
+			redirectTo: "/pricing/p/events",
 		},
 		{
 			title: "Full Package",
