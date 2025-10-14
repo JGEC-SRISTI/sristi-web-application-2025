@@ -66,12 +66,14 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 							razorpay_payment_id: response.razorpay_payment_id,
 							razorpay_signature: response.razorpay_signature,
 						});
+
 						if (!paymentResponse.data.success) {
 							alert("Payment verification failed.");
 							setIsLoading(false);
 							setPaymentInitiantion(false);
 							return;
 						}
+
 						const { error: PaymentError } = await supabase
 							.from(db.tables.ONLINE_PAYMENTS)
 							.insert([

@@ -80,7 +80,7 @@ function Homepage() {
 			"color: #ffff00; font-family: monospace;"
 		);
 		console.log(
-			"%c                         UTF-8                                                  ",
+			"%c                         		                                                  ",
 			"background: #000; color:#000; padding: 5px 0"
 		);
 	}, []);
@@ -89,7 +89,6 @@ function Homepage() {
 	}
 	return (
 		<>
-			{/* <MatrixRainLetters /> */}
 			<div
 				id="hero"
 				className="relative flex h-dvh w-dvw justify-center text-center text-white"

@@ -1,3 +1,5 @@
+import { UUID } from "uuidv7";
+
 export type TeamCategory = "solo" | "team";
 export type EventCategory = "miscellaneous" | "dev" | "hackathon" | "coding" | "robotics";
 
@@ -30,4 +32,10 @@ export interface Events {
 	event_lead_contact: string;
 	cost: number;
 	brochure: string;
+	lead_id: {
+		id: UUID,
+		name: string,
+		phone: string,
+		email: string | null,
+	}
 }

@@ -13,28 +13,22 @@ import {
 	NavigationMenuList,
 	navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import {
-	Calendar,
-	Handshake,
-	Home,
-	Info,
-	Mail,
-	UserCheck,
-	Users,
-} from "lucide-react";
+import { Calendar, Handshake, Home, Info, Mail, UserCheck, Users } from "lucide-react";
 import RegisterButton from "../auth/register-button";
 import { useSession } from "@/contexts/SessionContext";
 import Image from "next/image";
 import { Dock, DockIcon } from "../ui/dock";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 import { ProfileButton } from "./ProfileMenu";
+import path from "path";
 
 const navItems = [
 	{ name: "Home", path: "/", icon: Home },
-	{ name: "About", path: "/about", icon: Info },
+	// { name: "About", path: "/about", icon: Info },
 	{ name: "Events", path: "/events", icon: Calendar },
-	{ name: "Teams", path: "/teams", icon: Users },
+	// { name: "Teams", path: "/teams", icon: Users },
 	{ name: "Organizing Team", path: "/organizing_team", icon: UserCheck },
+	{ name: "Pricing", path: "/pricing", icon: Users },
 	{ name: "Sponsers", path: "/sponsors", icon: Handshake },
 	{ name: "Contact", path: "/contact", icon: Mail },
 ] as const;
@@ -50,7 +44,7 @@ export function Navbar() {
 		<>
 			{/* Main Header */}
 			<header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 flex w-full items-center justify-center border-b shadow-sm backdrop-blur">
-				<div className="container flex w-full max-w-6xl items-center space-x-4 sm:space-x-6 md:space-x-10 lg:space-x-12 px-4 lg:px-0">
+				<div className="container flex w-full max-w-6xl items-center space-x-4 px-4 sm:space-x-6 md:space-x-10 lg:space-x-12 lg:px-0">
 					{/* Logo and site name */}
 					<div className="hidden items-center gap-4 md:flex">
 						<div className="flex items-center justify-center rounded-full object-cover">
