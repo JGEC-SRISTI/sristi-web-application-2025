@@ -17,6 +17,7 @@ function EventsClient() {
 
 	console.log(coords);
 	console.log(location);
+
 	useEffect(() => {
 		const fetchEvents = async () => {
 			const { data, error } = await supabase.from(db.tables.EVENT_TABLE).select("*");
@@ -31,6 +32,7 @@ function EventsClient() {
 		};
 		fetchEvents();
 	}, []);
+
 	console.log(events);
 	const categories = ["All", ...new Set(events.map((e) => e.event_category))];
 	console.log(categories);
@@ -44,7 +46,7 @@ function EventsClient() {
 	return (
 		<main className="min-h-screen px-6 py-16">
 			<div className="mx-auto max-w-7xl text-center">
-				<h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+				<h1 className="font-mono text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
 					Upcoming Events
 				</h1>
 				<p className="mt-4 font-mono text-lg text-green-300">
@@ -59,10 +61,10 @@ function EventsClient() {
 					<button
 						key={cat}
 						onClick={() => setSelectedCategory(cat)}
-						className={`rounded-none border px-5 py-2.5 font-mono text-sm transition-all duration-300 ${
+						className={`rounded-md border-2 border-[#00FF41] px-5 py-2.5 font-mono text-sm font-medium text-white shadow-[0_0_20px_rgba(0,255,65,0.5)] backdrop-blur-sm transition-all duration-300 ${
 							selectedCategory === cat
-								? "border-green-400 bg-green-500 text-black shadow-lg shadow-green-500/50"
-								: "border-green-700 bg-black text-green-400 hover:border-green-500 hover:bg-green-900 hover:text-green-300"
+								? "bg-green-600/50 bg-gradient-to-r text-white shadow-lg"
+								: "border border-gray-700 bg-[#0D0D0D]/60 text-gray-300 hover:bg-gray-700 hover:text-white"
 						}`}
 					>
 						{cat}

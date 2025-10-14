@@ -11,6 +11,7 @@ import IndividualPayment from "@/components/payment/IndividualPayment";
 import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
 import { db } from "@/constatnts/db-details";
 import { Events } from "@/types/EventTypes";
+import { env } from "@/constatnts/env";
 
 const OnlinePaymentPage = () => {
 	const [registeredUser, setRegisteredUser] = useState<User | null>(null);
@@ -136,22 +137,29 @@ const OnlinePaymentPage = () => {
 								type="number"
 								value={amount || ""}
 								min={1}
-								max={safeUser?.amount_to_be_paid ?? 1000}
+								max={safeUser?.amount_to_be_paid ?? env.FULL_PACKAGE_AMOUNT}
 								onChange={(e) => {
 									const val = Number(e.target.value);
-									if (val >= 0 && val <= (safeUser?.amount_to_be_paid ?? 1000)) {
+									if (val >= 0 && val <= (safeUser?.amount_to_be_paid ?? env.FULL_PACKAGE_AMOUNT)) {
 										setAmount(val);
 									}
 								}}
 								placeholder="Enter the amount you want to pay"
 							/>
-							{amount > (safeUser?.amount_to_be_paid ?? 1000) && (
+							{amount > (safeUser?.amount_to_be_paid ?? env.FULL_PACKAGE_AMOUNT) && (
 								<p className="text-sm text-red-500">
 									⚠️ You cannot pay more than ₹
-									{safeUser?.amount_to_be_paid ?? 1000}.
+									{safeUser?.amount_to_be_paid ?? env.FULL_PACKAGE_AMOUNT}.
 								</p>
 							)}
 						</div> */}
+
+						<div className="mb-4 text-center">
+							<p className="text-gray-300">
+								Event Cost:{" "}
+								<span className="font-semibold text-emerald-400">₹{cost}</span>
+							</p>
+						</div>
 
 						{!isRedirecting && (
 							<div className="mt-6">

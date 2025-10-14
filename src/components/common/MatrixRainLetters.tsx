@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const MatrixRainLetters = () => {
+const MatrixRainLetters = ({ alphabet }: { alphabet?: string }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 
 	useEffect(() => {
@@ -16,6 +16,7 @@ const MatrixRainLetters = () => {
 		let height = (canvas.height = window.innerHeight);
 		let columns = Math.floor(width / 20); // Number of columns based on character width
 		const characters =
+			alphabet ??
 			"アァイィウヴエェオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミムメモヤユヨラリルレロワヲンABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789कखगघङचछजझञठडढणतथदधनअआइईउऊॠऌयर";
 		const charArray = characters.split("");
 		let drops: number[] = [];
@@ -91,7 +92,12 @@ const MatrixRainLetters = () => {
 		};
 	}, []);
 
-	return <canvas className="matrix-canvas fixed top-0 left-0 z-[-2]" ref={canvasRef}></canvas>;
+	return (
+		<canvas
+			className="matrix-canvas fixed top-0 left-0 z-[-2] opacity-40"
+			ref={canvasRef}
+		></canvas>
+	);
 };
 
 export default MatrixRainLetters;

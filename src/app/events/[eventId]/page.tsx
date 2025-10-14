@@ -44,9 +44,10 @@ const EventIdPage = () => {
 		const fetchEventData = async () => {
 			try {
 				setLoading(true);
+
 				const { data, error } = await supabase
 					.from(db.tables.EVENT_TABLE)
-					.select("*")
+					.select("*, lead_id(*) ")
 					.eq("id", eventId)
 					.single();
 
@@ -146,7 +147,7 @@ const EventIdPage = () => {
 
 	return (
 		<div
-			className="relative min-h-screen overflow-hidden bg-black p-6 font-mono text-green-400"
+			className="relative min-h-screen overflow-hidden bg-black/10 p-6 font-mono text-green-400"
 			onMouseMove={handleMouseMove}
 		>
 			{/* Interactive Background */}
@@ -168,7 +169,7 @@ const EventIdPage = () => {
 				<div className="mb-8 grid gap-8 lg:grid-cols-2">
 					<div className="space-y-6">
 						<EventVisual
-							image={eventData.image}
+							image={"/logo/sristi-logo.png"}
 							title={eventData.title}
 							onImageLoad={() => setImageLoaded(true)}
 							imageLoaded={imageLoaded}
@@ -202,8 +203,9 @@ const EventIdPage = () => {
 							{activeTab === "details" && (
 								<EventDetails
 									description={eventData.description}
-									lead={eventData.event_lead}
-									contact={eventData.event_lead_contact}
+									lead={eventData.lead_id?.name || "horipodo"}
+									contact={eventData.lead_id?.phone}
+									email={eventData.lead_id?.email}
 								/>
 							)}
 							{activeTab === "brochure" && eventData.brochure && (
