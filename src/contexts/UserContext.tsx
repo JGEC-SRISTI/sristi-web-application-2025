@@ -24,7 +24,6 @@ const initialState: UserState = {
 		return;
 	},
 };
-
 const userReducer = (state: UserState, action: UserAction): UserState => {
 	switch (action.type) {
 		case "SET_USER":
