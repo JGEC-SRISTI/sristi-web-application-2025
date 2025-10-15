@@ -58,8 +58,11 @@ const EventIdPage = () => {
 					.eq("event_id", eventId)
 					.single();
 
-				if (error || user_evenT_error) throw error;
-				if (!data || !ParticipatingData) throw new Error("Event not found");
+				if (error || user_evenT_error) {
+					console.log(user_evenT_error);
+					throw error;
+				}
+				if (!data) throw new Error("Event not found");
 
 				setEventData(data);
 				setIsParticipating(ParticipatingData.isParticipating);
@@ -135,7 +138,10 @@ const EventIdPage = () => {
 				isParticipating: true,
 			});
 
-			if (error) throw error;
+			if (error) {
+				console.log(error);
+				throw error;
+			}
 		} catch (err) {
 			console.error("Failed to participate:", err);
 			setIsParticipating(false);
@@ -175,7 +181,7 @@ const EventIdPage = () => {
 							imageLoaded={imageLoaded}
 						/>
 
-						{!isParticipating && (
+						{SafeUser?.paid && !isParticipating && (
 							<div className="p-6 backdrop-blur-sm">
 								<div className="flex flex-col items-center gap-3">
 									<MatrixButton
@@ -193,7 +199,7 @@ const EventIdPage = () => {
 						<EventStats
 							date={eventData.date}
 							time={eventData.time}
-							cost={eventData.cost}
+							cost={eventData.team_size || 1}
 							category={eventData.event_category}
 						/>
 

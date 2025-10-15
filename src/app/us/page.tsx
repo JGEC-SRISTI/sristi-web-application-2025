@@ -64,6 +64,7 @@ function TeamMembers() {
 			<div className="mt-10 flex flex-wrap justify-center gap-3">
 				{categories.map((cat) => (
 					<Button
+						key={cat}
 						type="button"
 						onClick={() => setSelectedCategory(cat)}
 						className={`rounded-md border-2 border-[#00FF41] px-5 py-2.5 font-mono text-sm font-medium text-white shadow-[0_0_20px_rgba(0,255,65,0.5)] backdrop-blur-sm transition-all duration-300 ${
