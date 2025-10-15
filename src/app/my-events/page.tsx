@@ -11,6 +11,7 @@ import useGetLocation from "@/hooks/useCheckLocation";
 import RotatingBorder from "@/components/ui/rotating-border";
 import { useSession } from "@/contexts/SessionContext";
 import Loading from "@/app/loading";
+import Link from "next/link";
 
 interface UserEventData {
 	event: Events;
@@ -180,15 +181,15 @@ function EventsClient() {
 								No Events Registered
 							</h3>
 							<p className="mb-8 font-mono text-gray-400">
-								You haven't registered for any events yet. Explore our amazing
+								You haven&apos;t registered for any events yet. Explore our amazing
 								events and join the fun!
 							</p>
-							<a
+							<Link
 								href="/events"
 								className="inline-block rounded-md border-2 border-[#00FF41] px-6 py-3 font-mono text-sm font-medium text-white shadow-[0_0_20px_rgba(0,255,65,0.5)] backdrop-blur-sm transition-all duration-300 hover:bg-green-600/50 hover:shadow-lg"
 							>
 								Browse All Events →
-							</a>
+							</Link>
 						</div>
 					</div>
 				) : (
@@ -209,7 +210,7 @@ function EventsClient() {
 						) : (
 							<div className="col-span-full py-12 text-center">
 								<p className="font-mono text-lg text-gray-400">
-									No events found in the "{selectedCategory}" category.
+									No events found in the &quot;{selectedCategory}" category.
 								</p>
 								<button
 									onClick={() => setSelectedCategory("All")}
