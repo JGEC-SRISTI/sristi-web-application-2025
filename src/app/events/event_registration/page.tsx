@@ -32,6 +32,7 @@ const EventRegister = () => {
 		brochure: "",
 		date: "",
 		event_category: "miscellaneous",
+		team_size: 1,
 	});
 	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const [file, setFile] = useState<File | null>(null);
@@ -110,6 +111,17 @@ const EventRegister = () => {
 				alert("Failed to upload ");
 				throw new Error("Error Uplaoding Info to Bucket");
 			}
+			// console.log(db.tables.LEADS_USERS_TABLE);
+			const { data: leadData, error: leadError } = await supabase
+				.from(db.tables.LEADS_USERS_TABLE)
+				.select("*")
+				.eq("name", formData.event_lead)
+				.single();
+			console.log(leadData);
+			if (leadError) {
+				console.error("Error fetching lead:", leadError);
+				return;
+			}
 			const { error } = await supabase.from(db.tables.EVENT_TABLE).insert([
 				{
 					title: formData.title,
@@ -124,6 +136,8 @@ const EventRegister = () => {
 					cost: formData.cost,
 					date: formData.date,
 					brochure: PUBLIC_URL.brochure,
+					team_size: formData.team_size || 1,
+					lead_id: leadData.id,
 				},
 			]);
 			if (error) {
@@ -143,6 +157,7 @@ const EventRegister = () => {
 				brochure: "",
 				date: "",
 				event_category: "miscellaneous",
+				team_size: 1,
 			});
 			setFile(null);
 			setBrochure(null);
@@ -162,6 +177,7 @@ const EventRegister = () => {
 		{ type: "text", name: "title", placeholder: "Enter the Event Title" },
 		{ type: "date", name: "date", placeholder: "Select Date" },
 		{ type: "time", name: "time", placeholder: "Select Time" },
+		{ type: "number", name: "team_size", placeholder: "Select Team Size" },
 
 		{ type: "text", name: "description", placeholder: "Enter the Event Description" },
 		{ type: "file", name: "image", placeholder: "Upload an Event Image" },
