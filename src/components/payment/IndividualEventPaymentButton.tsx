@@ -65,6 +65,12 @@ const IndividualEventPaymentButton: React.FC<IndividualEventPaymentButtonProps> 
 							razorpay_order_id: orderId,
 							razorpay_payment_id: response.razorpay_payment_id,
 							razorpay_signature: response.razorpay_signature,
+							purchaserEmail: AuthUser.email,
+							firstname: RegisterdUser.first_name,
+							lastname: RegisterdUser.last_name,
+							eventName: eventName,
+							amount: eventCost,
+							eventLink: typeof window !== 'undefined' ? window.location.href : undefined,
 						});
 
 						if (!paymentResponse.data.success) {
