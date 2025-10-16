@@ -77,7 +77,7 @@ function Homepage() {
 			"color: #ffff00; font-family: monospace;"
 		);
 		console.log(
-			"%c                         		                                                  ",
+			"%c     							UTF-8                    		                                                  ",
 			"background: #000; color:#000; padding: 5px 0"
 		);
 	}, []);
