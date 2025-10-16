@@ -6,7 +6,6 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { cn } from "@/lib/utils";
 import {
 	NavigationMenu,
 	NavigationMenuItem,
@@ -14,36 +13,22 @@ import {
 	NavigationMenuList,
 	navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Button } from "@/components/ui/button";
-import {
-	Calendar,
-	Handshake,
-	Home,
-	Info,
-	Mail,
-	User,
-	UserCheck,
-	Users,
-	LogOut,
-	Settings,
-} from "lucide-react";
+import { Calendar, Handshake, Home, Info, Mail, UserCheck, Users } from "lucide-react";
 import RegisterButton from "../auth/register-button";
 import { useSession } from "@/contexts/SessionContext";
 import Image from "next/image";
 import { Dock, DockIcon } from "../ui/dock";
-import { FaTeamspeak } from "react-icons/fa";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
-
-import Loading from "@/app/loading";
 import { ProfileButton } from "./ProfileMenu";
+import path from "path";
 
 const navItems = [
 	{ name: "Home", path: "/", icon: Home },
-	{ name: "About", path: "/about", icon: Info },
+	// { name: "About", path: "/about", icon: Info },
 	{ name: "Events", path: "/events", icon: Calendar },
-	{ name: "Teams", path: "/teams", icon: Users },
+	// { name: "Teams", path: "/teams", icon: Users },
 	{ name: "Organizing Team", path: "/organizing_team", icon: UserCheck },
+	// { name: "Pricing", path: "/pricing", icon: Users },
 	{ name: "Sponsers", path: "/sponsors", icon: Handshake },
 	{ name: "Contact", path: "/contact", icon: Mail },
 ] as const;
@@ -59,7 +44,7 @@ export function Navbar() {
 		<>
 			{/* Main Header */}
 			<header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 flex w-full items-center justify-center border-b shadow-sm backdrop-blur">
-				<div className="container flex w-full max-w-6xl items-center space-x-4 sm:space-x-6 md:space-x-10 lg:space-x-12">
+				<div className="container flex w-full max-w-6xl items-center space-x-4 px-4 sm:space-x-6 md:space-x-10 lg:space-x-12 lg:px-0">
 					{/* Logo and site name */}
 					<div className="hidden items-center gap-4 md:flex">
 						<div className="flex items-center justify-center rounded-full object-cover">
@@ -101,14 +86,16 @@ export function Navbar() {
 							<NavigationMenuList>
 								{navItems.map((item) => (
 									<NavigationMenuItem key={item.path}>
-										<Link href={item.path} legacyBehavior passHref>
-											<NavigationMenuLink
-												className={navigationMenuTriggerStyle()}
-												active={pathname === item.path}
-											>
-												{item.name}
-											</NavigationMenuLink>
-										</Link>
+										<NavigationMenuLink
+											className={navigationMenuTriggerStyle()}
+											active={pathname === item.path}
+											href={item.path}
+											aria-current={
+												pathname === item.path ? "page" : undefined
+											}
+										>
+											{item.name}
+										</NavigationMenuLink>
 									</NavigationMenuItem>
 								))}
 							</NavigationMenuList>
@@ -124,9 +111,9 @@ export function Navbar() {
 			{/* Mobile Dock - Fixed at bottom */}
 			<div className="fixed right-0 bottom-4 left-0 z-50 flex justify-center md:hidden">
 				<TooltipProvider>
-					<Dock direction="middle">
+					<Dock className="border-green-400" direction="middle" disableMagnification>
 						{navItems.map((item, i) => (
-							<DockIcon key={i}>
+							<DockIcon className="text-green-400" key={i}>
 								<Tooltip>
 									<TooltipTrigger asChild>
 										<Link href={item.path}>

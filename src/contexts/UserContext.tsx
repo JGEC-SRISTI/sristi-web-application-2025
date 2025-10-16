@@ -24,7 +24,6 @@ const initialState: UserState = {
 		return;
 	},
 };
-
 const userReducer = (state: UserState, action: UserAction): UserState => {
 	switch (action.type) {
 		case "SET_USER":
@@ -72,10 +71,12 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
 	const { user, isAuthenticated, loading } = useSession();
 	const [state, dispatch] = useReducer(userReducer, initialState);
+
 	const fetchUserInfo = useCallback(async () => {
 		if (loading) {
 			return;
 		}
+
 		if (!isAuthenticated || !user) {
 			dispatch({
 				type: "RESET_USER_STATE",
@@ -214,6 +215,7 @@ export const useSafeUser = () => {
 				paid: state.user.paid,
 				amount_to_be_paid: state.user.amount_to_be_paid,
 				token: state.user.token,
+				gender: state.user.gender,
 			}
 		: null;
 

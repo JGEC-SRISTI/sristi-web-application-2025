@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useCallback } from "react";
 import { User, Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase/client";
 import { env } from "@/constatnts/env";
@@ -29,40 +29,43 @@ interface SessionProviderProps {
 const SessionProvider: React.FC<SessionProviderProps> = ({ children }) => {
 	const router = useRouter();
 
-	const _manage_session_state = (
-		state: {
-			user: User | null;
-			session: Session | null;
-			loading: boolean;
-			error: Error | null;
+	const sessionReducer = useCallback(
+		(
+			state: {
+				user: User | null;
+				session: Session | null;
+				loading: boolean;
+				error: Error | null;
+			},
+			action:
+				| { type: "session"; payload: Session | null }
+				| { type: "user"; payload: User | null }
+				| { type: "error"; payload: Error | null }
+				| { type: "loading"; payload: boolean }
+		) => {
+			switch (action.type) {
+				case "session":
+					return {
+						...state,
+						session: action.payload as Session,
+						user: action.payload?.user ?? null,
+						loading: false,
+						error: null,
+					};
+				case "user":
+					return { ...state, user: action.payload as User, loading: false, error: null };
+				case "loading":
+					return { ...state, loading: action.payload as boolean };
+				case "error":
+					return { ...state, error: action.payload as Error };
+				default:
+					return state;
+			}
 		},
-		action:
-			| { type: "session"; value: Session | null }
-			| { type: "user"; value: User | null }
-			| { type: "error"; value: Error | null }
-			| { type: "loading"; value: boolean }
-	) => {
-		switch (action.type) {
-			case "session":
-				return {
-					...state,
-					session: action.value as Session,
-					user: action.value ? (action.value.user as User) : null,
-					loading: false,
-					error: null,
-				};
-			case "user":
-				return { ...state, user: action.value as User, loading: false, error: null };
-			case "loading":
-				return { ...state, loading: action.value as boolean };
-			case "error":
-				return { ...state, error: action.value as Error };
-			default:
-				return state;
-		}
-	};
+		[]
+	);
 
-	const [sessionState, dispatchSession] = React.useReducer(_manage_session_state, {
+	const [sessionState, dispatchSession] = React.useReducer(sessionReducer, {
 		user: null,
 		session: null,
 		loading: true,
@@ -76,31 +79,39 @@ const SessionProvider: React.FC<SessionProviderProps> = ({ children }) => {
 		const initializeSession = async () => {
 			dispatchSession({
 				type: "loading",
-				value: true,
+				payload: true,
 			});
+			dispatchSession({
+				type: "error",
+				payload: null,
+			});
+
 			try {
 				const {
-					data: { session: initialSession },
+					data: { session },
 					error: sessionError,
 				} = await supabase.auth.getSession();
 
 				if (sessionError) {
-					console.error("Error getting initial session:", sessionError);
-					dispatchSession({ type: "error", value: sessionError });
-				} else if (mounted && initialSession) {
-					dispatchSession({ type: "session", value: initialSession });
+					env.ENV_STATE === "dev" &&
+						console.log("Error getting initial session:", sessionError);
+					dispatchSession({ type: "error", payload: sessionError });
+				}
+
+				if (mounted && session) {
+					dispatchSession({ type: "session", payload: session });
 				}
 			} catch (err) {
-				console.error("Error initializing session:", err);
+				env.ENV_STATE === "dev" && console.log("Error initializing session:", err);
 				dispatchSession({
 					type: "error",
-					value: new Error("Failed to initialize a session"),
+					payload: new Error("Failed to initialize a session"),
 				});
 			} finally {
 				if (mounted) {
 					dispatchSession({
 						type: "loading",
-						value: false,
+						payload: false,
 					});
 				}
 			}
@@ -108,59 +119,16 @@ const SessionProvider: React.FC<SessionProviderProps> = ({ children }) => {
 
 		initializeSession();
 
-		// Listen for auth state changes
-		const {
-			data: { subscription },
-		} = supabase.auth.onAuthStateChange(async (event, newSession) => {
-			console.log("Auth state changed:", event, newSession?.user?.email);
-
-			if (mounted && newSession) {
-				dispatchSession({
-					type: "session",
-					value: newSession,
-				});
-
-				// Enhanced session persistence
-				if (newSession) {
-					// SessionStorage.storeSession(newSession);
-					// SessionStorage.setSessionCookie(newSession);
-				} else {
-					// SessionStorage.clearSession();
-					// SessionStorage.clearSessionCookie();
-				}
-
-				// Handle different auth events
-				switch (event) {
-					case "SIGNED_IN":
-						console.log("User signed in successfully");
-						// SessionStorage.updateLastActivity();
-						break;
-					case "SIGNED_OUT":
-						console.log("User signed out");
-						// SessionStorage.clearAllData();
-						break;
-					case "TOKEN_REFRESHED":
-						console.log("Session token refreshed");
-						// SessionStorage.updateLastActivity();
-						break;
-					case "USER_UPDATED":
-						console.log("User profile updated");
-						break;
-				}
-			}
-		});
-
 		return () => {
 			mounted = false;
-			subscription.unsubscribe();
 		};
 	}, []);
 
 	// Sign in with OAuth provider
 	const signIn = async (provider: "google" = "google") => {
 		try {
-			dispatchSession({ type: "loading", value: true });
-			dispatchSession({ type: "error", value: null });
+			dispatchSession({ type: "loading", payload: true });
+			dispatchSession({ type: "error", payload: null });
 
 			const { data, error: signInError } = await supabase.auth.signInWithOAuth({
 				provider,
@@ -170,24 +138,22 @@ const SessionProvider: React.FC<SessionProviderProps> = ({ children }) => {
 						access_type: "offline",
 						prompt: "consent",
 					},
-					// Additional options can be added here
 				},
-				// Additional headers can be added here
 			});
 
 			if (signInError) {
-				dispatchSession({ type: "error", value: signInError });
+				dispatchSession({ type: "error", payload: signInError });
 				throw signInError;
 			}
 
-			console.log("Sign in initiated:", data);
+			env.ENV_STATE === "dev" && console.log("Sign in initiated:", data);
 		} catch (err) {
-			console.error("Sign in error:", err);
+			env.ENV_STATE === "dev" && console.log("Sign in error:", err);
 			const message = err instanceof Error ? err.message : "Failed to sign in";
-			dispatchSession({ type: "error", value: new Error(message) });
+			dispatchSession({ type: "error", payload: new Error(message) });
 			throw new Error(message);
 		} finally {
-			dispatchSession({ type: "loading", value: false });
+			dispatchSession({ type: "loading", payload: false });
 			router.refresh();
 		}
 	};
@@ -195,35 +161,35 @@ const SessionProvider: React.FC<SessionProviderProps> = ({ children }) => {
 	// Sign out
 	const signOut = async () => {
 		try {
-			dispatchSession({ type: "loading", value: true });
-			dispatchSession({ type: "error", value: null });
+			dispatchSession({ type: "loading", payload: true });
+			dispatchSession({ type: "error", payload: null });
 
 			const { error: signOutError } = await supabase.auth.signOut();
 
 			if (signOutError) {
-				dispatchSession({ type: "error", value: signOutError });
+				dispatchSession({ type: "error", payload: signOutError });
 				throw signOutError;
 			}
 
-			dispatchSession({ type: "session", value: null });
-			dispatchSession({ type: "user", value: null });
+			dispatchSession({ type: "session", payload: null });
+			dispatchSession({ type: "user", payload: null });
 
-			console.log("User signed out successfully");
+			env.ENV_STATE === "dev" && console.log("User signed out successfully");
 		} catch (err) {
-			console.error("Sign out error:", err);
+			env.ENV_STATE === "dev" && console.log("Sign out error:", err);
 			const message = err instanceof Error ? err.message : "Failed to sign out";
-			dispatchSession({ type: "error", value: new Error(message) });
+			dispatchSession({ type: "error", payload: new Error(message) });
 			throw new Error(message);
 		} finally {
-			dispatchSession({ type: "loading", value: false });
+			dispatchSession({ type: "loading", payload: false });
 		}
 	};
 
 	// Refresh session
 	const refreshSession = async () => {
 		try {
-			dispatchSession({ type: "loading", value: true });
-			dispatchSession({ type: "error", value: null });
+			dispatchSession({ type: "loading", payload: true });
+			dispatchSession({ type: "error", payload: null });
 
 			const {
 				data: { session: refreshedSession },
@@ -231,26 +197,26 @@ const SessionProvider: React.FC<SessionProviderProps> = ({ children }) => {
 			} = await supabase.auth.refreshSession();
 
 			if (refreshError) {
-				dispatchSession({ type: "error", value: refreshError });
+				dispatchSession({ type: "error", payload: refreshError });
 				throw refreshError;
 			}
 
 			if (refreshedSession) {
-				dispatchSession({ type: "session", value: refreshedSession });
+				dispatchSession({ type: "session", payload: refreshedSession });
 			}
 
-			console.log("Session refreshed successfully");
+			env.ENV_STATE === "dev" && console.log("Session refreshed successfully");
 		} catch (err) {
-			console.error("Session refresh error:", err);
+			env.ENV_STATE === "dev" && console.log("Session refresh error:", err);
 			const message = err instanceof Error ? err.message : "Failed to refresh session";
-			dispatchSession({ type: "error", value: new Error(message) });
+			dispatchSession({ type: "error", payload: new Error(message) });
 			throw new Error(message);
 		} finally {
-			dispatchSession({ type: "loading", value: false });
+			dispatchSession({ type: "loading", payload: false });
 		}
 	};
 
-	const value: SessionContextType = {
+	const payload: SessionContextType = {
 		session: sessionState.session,
 		user: sessionState.user,
 		loading: sessionState.loading,
@@ -261,7 +227,7 @@ const SessionProvider: React.FC<SessionProviderProps> = ({ children }) => {
 		error: sessionState.error?.message || null,
 	};
 
-	return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
+	return <SessionContext.Provider value={payload}>{children}</SessionContext.Provider>;
 };
 
 // Custom hook to use the session context

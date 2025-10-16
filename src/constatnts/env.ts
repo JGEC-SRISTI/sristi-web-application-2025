@@ -7,8 +7,8 @@ const env_schema = zod.object({
 	BASE_URL: zod.string().url(),
 	MIN_TEAM_MEMBERS: zod.number().min(2).default(2),
 	MAX_TEAM_MEMBERS: zod.number().max(100).default(10),
-	// NEXT_PUBLIC_RAZORPAY_KEY_ID: zod.string().min(3),
-	// RAZORPAY_KEY_SECRET: zod.string(),
+	FULL_PACKAGE_AMOUNT: zod.number().min(1).default(1000),
+	ENV_STATE: zod.string().min(1)
 });
 
 const _env = env_schema.safeParse({
@@ -22,8 +22,10 @@ const _env = env_schema.safeParse({
 	MAX_TEAM_MEMBERS: process.env.NEXT_PUBLIC_MAX_TEAM_MEMBERS
 		? parseInt(process.env.NEXT_PUBLIC_MAX_TEAM_MEMBERS, 10)
 		: undefined,
-	// NEXT_PUBLIC_RAZORPAY_KEY_ID: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-	// RAZORPAY_KEY_SECRET: process.env.RAZORPAY_KEY_SECRET,
+	FULL_PACKAGE_AMOUNT: process.env.NEXT_PUBLIC_FULL_PACKAGE_AMOUNT
+		? parseInt(process.env.NEXT_PUBLIC_FULL_PACKAGE_AMOUNT, 10)
+		: undefined,
+	ENV_STATE: process.env.NEXT_PUBLIC_ENV_STATE?.toLocaleLowerCase()
 });
 
 if (!_env.success) {

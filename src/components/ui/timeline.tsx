@@ -7,6 +7,43 @@ interface TimelineEntry {
 	content: React.ReactNode;
 }
 
+// const MatrixRain = () => {
+// 	const characters = "ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍ01";
+// 	const columns = 20;
+
+// 	return (
+// 		<div className="pointer-events-none absolute inset-0 overflow-hidden opacity-10">
+// 			{Array.from({ length: columns }).map((_, i) => (
+// 				<motion.div
+// 					key={i}
+// 					className="absolute top-0 font-mono text-xs text-green-400"
+// 					style={{ left: `${(i / columns) * 100}%` }}
+// 					animate={{
+// 						y: ["0vh", "100vh"],
+// 						opacity: [0, 1, 0],
+// 					}}
+// 					transition={{
+// 						duration: Math.random() * 3 + 2,
+// 						repeat: Infinity,
+// 						delay: Math.random() * 2,
+// 						ease: "linear",
+// 					}}
+// 				>
+// 					{Array.from({ length: 20 }).map((_, j) => (
+// 						<div key={j}>
+// 							{characters[Math.floor(Math.random() * characters.length)]}
+// 						</div>
+// 					))}
+// 				</motion.div>
+// 			))}
+// 		</div>
+// 	);
+// };
+
+const GlitchText = ({ children, className }: { children: React.ReactNode; className?: string }) => {
+	return <motion.div className={className}>{children}</motion.div>;
+};
+
 export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 	const ref = useRef<HTMLDivElement>(null);
 	const containerRef = useRef<HTMLDivElement>(null);
@@ -28,51 +65,107 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 	const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
 
 	return (
-		<div className="w-full bg-white font-sans md:px-10 dark:bg-neutral-950" ref={containerRef}>
-			<div className="mx-auto max-w-7xl px-4 py-20 md:px-8 lg:px-10">
-				<h2 className="mb-4 max-w-4xl text-lg text-black md:text-4xl dark:text-white">
-					Register for Sristi 2025
-				</h2>
-				<p className="max-w-sm text-sm text-neutral-700 md:text-base dark:text-neutral-300">
-					Fill in the details below to register for Sristi 2025. Make sure to provide
-					accurate information.
-				</p>
+		<div className="bg- relative w-full overflow-hidden font-mono md:px-10" ref={containerRef}>
+			{/* Scanline effect */}
+			<div
+				className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-b from-transparent via-green-500/5 to-transparent"
+				style={{ animationDuration: "3s" }}
+			/>
+
+			<div className="relative mx-auto max-w-7xl px-4 py-20 md:px-8 lg:px-10">
+				<GlitchText className="mb-4 max-w-4xl text-lg font-bold text-green-400 md:text-4xl">
+					<motion.div
+						initial={{ opacity: 0, y: -20 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={{ duration: 0.8 }}
+					>
+						&gt; INITIALIZE: SRISTI_2025.EXE
+					</motion.div>
+				</GlitchText>
+
+				<motion.p
+					className="max-w-sm text-sm font-light tracking-wide text-green-300/80 md:text-base"
+					initial={{ opacity: 0 }}
+					animate={{ opacity: 1 }}
+					transition={{ delay: 0.3, duration: 0.8 }}
+				>
+					<span className="text-green-500">&gt;&gt;</span> ACCESSING REGISTRATION
+					PROTOCOL...
+					<br />
+					<span className="text-green-500">&gt;&gt;</span> INPUT REQUIRED: OPERATOR
+					CREDENTIALS
+					<br />
+				</motion.p>
 			</div>
 
 			<div ref={ref} className="relative mx-auto max-w-7xl pb-20">
 				{data.map((item, index) => (
 					<div key={index} className="flex justify-start pt-10 md:gap-10 md:pt-40">
 						<div className="sticky top-40 z-40 flex max-w-xs flex-col items-center self-start md:w-full md:flex-row lg:max-w-sm">
-							<div className="absolute left-3 flex h-10 w-10 items-center justify-center rounded-full bg-white md:left-3 dark:bg-black">
-								<div className="h-4 w-4 rounded-full border border-neutral-300 bg-neutral-200 p-2 dark:border-neutral-700 dark:bg-neutral-800" />
+							<div className="absolute left-3 flex h-10 w-10 items-center justify-center rounded-full border-2 border-green-500 bg-black shadow-lg shadow-green-500/50">
+								<motion.div
+									className="h-4 w-4 rounded-full bg-green-400"
+									animate={{
+										boxShadow: [
+											"0 0 10px #00ff00",
+											"0 0 20px #00ff00",
+											"0 0 10px #00ff00",
+										],
+									}}
+									transition={{
+										duration: 2,
+										repeat: Infinity,
+										ease: "easeInOut",
+									}}
+									whileHover={{ scale: 1.3 }}
+								/>
 							</div>
-							<h3 className="hidden text-xl font-bold text-neutral-500 md:block md:pl-20 md:text-5xl dark:text-neutral-500">
+
+							<h3 className="hidden font-mono text-xl font-bold text-green-400 drop-shadow-[0_0_10px_rgba(0,255,0,0.5)] md:block md:pl-20 md:text-2xl">
+								<span className="text-green-600">[</span>
 								{item.title}
+								<span className="text-green-600">]</span>
 							</h3>
 						</div>
 
-						<div className="relative w-full pr-4 pl-20 md:pl-4">
-							<h3 className="mb-4 block text-left text-2xl font-bold text-neutral-500 md:hidden dark:text-neutral-500">
+						<motion.div
+							className="glass-card relative w-full pr-4 pl-20 md:pl-4"
+							initial={{ opacity: 0, x: 50 }}
+							whileInView={{ opacity: 1, x: 0 }}
+							transition={{ duration: 0.5, delay: index * 0.1 }}
+							viewport={{ once: true }}
+						>
+							<h3 className="mb-4 block text-left font-mono text-2xl font-bold text-green-400 drop-shadow-[0_0_10px_rgba(0,255,0,0.5)] md:hidden">
+								<span className="text-green-600">[</span>
 								{item.title}
+								<span className="text-green-600">]</span>
 							</h3>
-							{item.content}{" "}
-						</div>
+
+							<div className="p-4">{item.content}</div>
+						</motion.div>
 					</div>
 				))}
+
 				<div
-					style={{
-						height: height + "px",
-					}}
-					className="absolute top-0 left-8 w-[2px] overflow-hidden bg-[linear-gradient(to_bottom,var(--tw-gradient-stops))] from-transparent from-[0%] via-neutral-200 to-transparent to-[99%] [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)] md:left-8 dark:via-neutral-700"
+					style={{ height: height + "px" }}
+					className="absolute top-0 left-8 w-[2px] bg-green-950 shadow-[0_0_10px_rgba(0,255,0,0.2)] md:left-8"
 				>
 					<motion.div
 						style={{
 							height: heightTransform,
 							opacity: opacityTransform,
 						}}
-						className="absolute inset-x-0 top-0 w-[2px] rounded-full bg-gradient-to-t from-purple-500 from-[0%] via-blue-500 via-[10%] to-transparent"
+						className="w-[2px] bg-green-400 shadow-[0_0_15px_rgba(0,255,0,0.8)]"
 					/>
 				</div>
+
+				{/* Bottom glow effect */}
+				<motion.div
+					style={{
+						top: heightTransform,
+					}}
+					className="absolute left-8 -ml-[7px] h-4 w-4 rounded-full bg-green-400 shadow-[0_0_20px_rgba(0,255,0,1)]"
+				/>
 			</div>
 		</div>
 	);

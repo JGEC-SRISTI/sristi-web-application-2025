@@ -69,8 +69,21 @@ interface ToastContainerProps {
 }
 
 const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, position }) => {
-	const isMobile = window.innerWidth <= 640;
-	const adjustedPosition = isMobile ? (position.startsWith("top") ? "top" : "bottom") : position;
+	const [isMobile, setIsMobile] = useState(false);
+
+	useEffect(() => {
+		const checkMobile = () => setIsMobile(window.innerWidth <= 640);
+		checkMobile(); // run at mount
+		window.addEventListener("resize", checkMobile);
+		return () => window.removeEventListener("resize", checkMobile);
+	}, []);
+
+	const adjustedPosition: ToastPosition | "top" | "bottom" =
+		isMobile && position !== "center"
+			? position.startsWith("top")
+				? "top"
+				: "bottom"
+			: position;
 
 	const getPositionClasses = () => {
 		switch (adjustedPosition) {
@@ -83,29 +96,25 @@ const ToastContainer: React.FC<ToastContainerProps> = ({ toasts, position }) => 
 			case "bottom-right":
 				return "bottom-4 right-4";
 			case "top":
-				return "top-4 left-1/2 transform -translate-x-1/2";
+				return "top-4 left-1/2 -translate-x-1/2 transform";
 			case "bottom":
-				return "bottom-4 left-1/2 transform -translate-x-1/2";
+				return "bottom-4 left-1/2 -translate-x-1/2 transform";
 			case "center":
-				return "top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2";
+				return "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transform";
 			default:
 				return "";
 		}
 	};
 
 	const getInitialY = () => {
-		if (adjustedPosition.startsWith("top")) {
-			return -50;
-		} else if (adjustedPosition === "center") {
-			return 0;
-		} else {
-			return 50;
-		}
+		if (adjustedPosition.startsWith("top")) return -50;
+		if (adjustedPosition === "center") return 0;
+		return 50;
 	};
 
 	return (
 		<div
-			className={`fixed ${getPositionClasses()} w-full max-w-full space-y-2 px-4 sm:max-w-sm sm:px-0`}
+			className={`fixed ${getPositionClasses()} z-50 w-full max-w-full space-y-2 px-4 sm:max-w-sm sm:px-0`}
 		>
 			<AnimatePresence>
 				{toasts.map(({ toast }) => (

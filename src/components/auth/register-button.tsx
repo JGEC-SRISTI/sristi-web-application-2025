@@ -1,148 +1,159 @@
+"use client";
+
+import React, { useState, useRef, useCallback } from "react";
 import { useSession } from "@/contexts/SessionContext";
-import classNames from "classnames";
-import { X } from "lucide-react";
-import React, { useCallback, memo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import RotatingBorder from "../ui/rotating-border";
-import GoogleLogo from "@/icons/google-logo.png";
-import Image from "next/image";
-import { env } from "@/constatnts/env";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
-// Pre-compute static values outside component to avoid recreation
-const STATIC_CLASSES = {
-	backdrop: classNames(
-		"fixed top-0 z-[999]",
-		"h-full w-dvw",
-		"bg-white/10 backdrop-blur-lg",
-		"grid items-center justify-center"
-	),
-	closeButton: classNames("absolute top-4 right-4", "h-8 w-8", "text-white", "cursor-pointer"),
-	modal: classNames(
-		"bg-black/50",
-		"h-96 w-md p-5 pb-10",
-		"rounded-md md:rounded-xl",
-		"grid grid-rows-[1fr_auto_auto] gap-2",
-		"place-items-center"
-	),
-	registerButton:
-		"relative grid grid-cols-[auto_1fr] place-items-center gap-2 rounded-md border-4 border-transparent bg-black px-4 py-2 text-white transition hover:scale-[1.02] hover:border-white/10 hover:shadow-lg",
-	googleIcon: "mr-2 inline h-5 w-5",
-	logoContainer: "grid h-24 w-24 place-items-center rounded-full bg-white",
-	title: "p-4 text-2xl font-bold text-white",
-} as const;
+// GSAP for animation
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
+import { TextPlugin } from "gsap/TextPlugin";
 
-// Pre-compute animation variants as constants
-const ANIMATION_VARIANTS = {
-	backdrop: {
-		initial: { opacity: 0 },
-		animate: { opacity: 1 },
-		exit: { opacity: 0 },
-		transition: { duration: 0.3 },
-	},
-	modal: {
-		initial: { opacity: 0, scale: 0.8 },
-		animate: { opacity: 1, scale: 1 },
-		exit: { opacity: 0, scale: 0.8 },
-		transition: { duration: 0.3 },
-	},
-} as const;
+// Shadcn UI Components
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 
-// Memoized modal title to prevent recalculation
-const ModalTitle = memo(() => (
-	<h2 className={STATIC_CLASSES.title}>{env.BASE_URL} Wants to Verify Your Email</h2>
-));
-ModalTitle.displayName = "ModalTitle";
+// Lucide Icons
+import { Binary, LogIn, X } from "lucide-react";
 
-// Memoized Google logo component
-const GoogleLogoIcon = memo(({ className }: { className?: string }) => (
-	<Image
-		src={GoogleLogo}
-		alt="Google Logo"
-		className={className}
-		priority // Preload critical image
-		loading="eager"
-		width={20}
-		height={20}
-	/>
+// Assets
+import GoogleLogo from "@/icons/google-logo.png";
+import { env } from "@/constatnts/env";
+
+// Register GSAP plugins
+gsap.registerPlugin(TextPlugin);
+
+// --- Memoized Sub-components for Performance ---
+
+const GoogleLogoIcon = React.memo(() => (
+  <Image
+    src={GoogleLogo}
+    alt="Google Logo"
+    width={20}
+    height={20}
+    className="mr-3"
+    priority
+  />
 ));
 GoogleLogoIcon.displayName = "GoogleLogoIcon";
 
-// Memoized register button to prevent unnecessary re-renders
-const BasicRegisterButton = memo(({ onClick }: { onClick: () => void }) => (
-	<RotatingBorder colour="bg-green-400">
-		<button className={STATIC_CLASSES.registerButton} type="button" onClick={onClick}>
-			Register Now
-		</button>
-	</RotatingBorder>
-));
-BasicRegisterButton.displayName = "BasicRegisterButton";
-
-// Memoized modal content
-const ModalContent = memo(
-	({ onClose, onSignIn }: { onClose: () => void; onSignIn: () => void }) => (
-		<motion.div
-			className={STATIC_CLASSES.backdrop}
-			{...ANIMATION_VARIANTS.backdrop}
-			onClick={onClose}
-		>
-			<X className={STATIC_CLASSES.closeButton} onClick={onClose} />
-			<motion.div
-				className={STATIC_CLASSES.modal}
-				{...ANIMATION_VARIANTS.modal}
-				onClick={(e) => e.stopPropagation()}
-			>
-				<div className={STATIC_CLASSES.logoContainer}>
-					<GoogleLogoIcon />
-				</div>
-				<div>
-					<ModalTitle />
-				</div>
-				<RotatingBorder colour="bg-green-400">
-					<button
-						className={STATIC_CLASSES.registerButton}
-						type="button"
-						onClick={onSignIn}
-					>
-						<GoogleLogoIcon className={STATIC_CLASSES.googleIcon} />
-						Continue with Google
-					</button>
-				</RotatingBorder>
-			</motion.div>
-		</motion.div>
-	)
-);
-ModalContent.displayName = "ModalContent";
+// --- Main Component ---
 
 const RegisterButton = () => {
-	const router = useRouter();
-	const [isOpen, setIsOpen] = React.useState(false);
-	const { signIn } = useSession();
+  const { signIn } = useSession();
+  const [open, setOpen] = useState(false);
+  const modalRef = useRef<HTMLDivElement>(null);
 
-	// Memoize event handlers with stable references
-	const handleOpen = useCallback(() => setIsOpen(true), []);
-	const handleClose = useCallback(() => setIsOpen(false), []);
-	const handleSignIn = useCallback(async () => {
-		try {
-			setIsOpen(false); // Close modal before sign in
-			await signIn();
-			// Note: OAuth will redirect to callback page, which should then redirect to register
-			console.log("Sign in initiated - OAuth will handle redirect");
-		} catch (error) {
-			console.error("Sign in failed:", error);
-			// Modal stays open to show error state if needed
-			setIsOpen(true);
-		}
-	}, [signIn]);
+  // --- GSAP Animation Hook ---
+  useGSAP(() => {
+    if (open) {
+      // Animate modal entrance
+      gsap.from(modalRef.current, {
+        duration: 0.5,
+        opacity: 0,
+        y: -50,
+        scale: 0.95,
+        ease: "power3.out",
+      });
 
-	return (
-		<>
-			<BasicRegisterButton onClick={handleOpen} />
-			<AnimatePresence mode="wait">
-				{isOpen && <ModalContent onClose={handleClose} onSignIn={handleSignIn} />}
-			</AnimatePresence>
-		</>
-	);
+      // Animate title with a "typing" effect
+      gsap.fromTo(".matrix-title",
+        { text: { value: "" } },
+        {
+          duration: 2,
+          text: { value: `${env.BASE_URL} requires system access...` },
+          ease: "none",
+        }
+      );
+    }
+  }, { scope: modalRef, dependencies: [open] });
+
+  // --- Event Handlers with Animation ---
+
+  const handleSignIn = useCallback(async () => {
+    try {
+      await handleClose(); // Await the close animation before proceeding
+      await signIn();
+      // OAuth will handle the redirect from here
+    } catch (error) {
+      console.error("Sign in failed:", error);
+      setOpen(true); // Re-open modal on error
+    }
+  }, [signIn]);
+
+  const handleClose = useCallback(() => {
+    return new Promise<void>((resolve) => {
+      gsap.to(modalRef.current, {
+        duration: 0.3,
+        opacity: 0,
+        y: 50,
+        scale: 0.95,
+        ease: "power3.in",
+        onComplete: () => {
+          setOpen(false);
+          resolve();
+        },
+      });
+    });
+  }, []);
+
+  const onOpenChange = (isOpen: boolean) => {
+    if (!isOpen) {
+      handleClose();
+    } else {
+      setOpen(true);
+    }
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <Button
+        onClick={() => setOpen(true)}
+        variant="outline"
+        className="font-[sharemono] text-lg text-[#00FF41] border-[#00FF41] bg-transparent rounded-none transition-all duration-300
+                   hover:bg-[#00FF41]/10 hover:text-white hover:shadow-[0_0_15px_rgba(0,255,65,0.6)]"
+      >
+        <Binary className="mr-2 h-5 w-5 animate-pulse" />
+        Register
+      </Button>
+
+      <DialogContent
+        ref={modalRef}
+        className="font-mono bg-[#0D0D0D]/80 backdrop-blur-sm border-2 border-[#00FF41] text-white rounded-none shadow-[0_0_20px_rgba(0,255,65,0.5)]"
+        onInteractOutside={(e) => e.preventDefault()} // Prevent closing on outside click
+      >
+        <DialogHeader>
+          <DialogTitle className="matrix-title text-2xl text-[#00FF41] h-8"></DialogTitle>
+          <DialogDescription className="text-gray-400 pt-2">
+            Identity verification required. Authenticate via secure channel.
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="grid gap-4 py-4">
+          <Button
+            onClick={handleSignIn}
+            className="group relative w-full h-12 bg-background text-foreground border border-[#008F11] rounded-none overflow-hidden
+                       transition-all duration-300 hover:shadow-[0_0_15px_rgba(0,255,65,0.6)] hover:border-[#00FF41] hover:text-[#008F11]"
+          >
+            {/* Scan line effect on hover */}
+            <span className="absolute top-0 left-0 w-full h-[2px] bg-[#00FF41] transition-transform duration-500 transform -translate-x-full group-hover:translate-x-0"></span>
+
+            <div className="flex items-center justify-center">
+              <GoogleLogoIcon />
+              <span className="md:text-lg">Authenticate with Google</span>
+            </div>
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
 };
 
 export default RegisterButton;

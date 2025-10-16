@@ -1,4 +1,5 @@
 import { RazorpayErrorResponse, RazorpayOptions, RazorpaySuccessResponse } from "@/types/Razorpay";
+import { PaymentType } from "@/types/UserTypes";
 import { createOrderId } from "@/Utils/CreateOrderId";
 import Script from "next/script";
 import React, { useEffect, useState } from "react";
@@ -8,6 +9,7 @@ import { useSession } from "@/contexts/SessionContext";
 import { supabase } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import { db } from "@/constatnts/db-details";
+import { env } from "@/constatnts/env";
 
 interface PaymentProps {
 	PaymentLoading?: boolean;
@@ -41,6 +43,7 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 	const handlePayment = async (): Promise<void> => {
 		setIsLoading(true);
 		const price = amount;
+
 		try {
 			if (typeof window === "undefined" || !(window as Window).Razorpay) {
 				alert("Payment system not ready. Please try again in a few seconds.");
@@ -58,7 +61,7 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 				order_id: orderId,
 				handler: async function (response: RazorpaySuccessResponse): Promise<void> {
 					try {
-						// if (amount > (RegisterdUser?.amount_to_be_paid ?? 1000)) {
+						// if (amount > (RegisterdUser?.amount_to_be_paid ?? env.FULL_PACKAGE_AMOUNT)) {
 						// 	alert(`your payable amount is ${RegisterdUser?.amount_to_be_paid}`);
 						// }
 						const paymentResponse = await axios.post("/api/verify-payment", {
@@ -66,12 +69,14 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 							razorpay_payment_id: response.razorpay_payment_id,
 							razorpay_signature: response.razorpay_signature,
 						});
+
 						if (!paymentResponse.data.success) {
 							alert("Payment verification failed.");
 							setIsLoading(false);
 							setPaymentInitiantion(false);
 							return;
 						}
+
 						const { error: PaymentError } = await supabase
 							.from(db.tables.ONLINE_PAYMENTS)
 							.insert([
@@ -90,14 +95,21 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 							]);
 						if (PaymentError) console.error("Payment insert error:", PaymentError);
 
+						// For individual payments, we deduct the event cost from amount_to_be_paid
+						const newAmountToBePaid = Math.max(
+							0,
+							(RegisterdUser?.amount_to_be_paid ?? env.FULL_PACKAGE_AMOUNT) - price
+						);
+						const isFullyPaid = newAmountToBePaid === 0;
+
 						const { error: UserError } = await supabase
 							.from(db.tables.SAVED_USER_TABLE)
 							.update({
-								paid:
-									(RegisterdUser?.payment_type as string) === "online" &&
-									RegisterdUser?.amount_to_be_paid === price,
-								amount_to_be_paid:
-									(RegisterdUser?.amount_to_be_paid ?? 1000) - price,
+								paid: isFullyPaid,
+								amount_to_be_paid: newAmountToBePaid,
+								payment_type: isFullyPaid
+									? ("online-complete" as PaymentType)
+									: (RegisterdUser?.payment_type ?? "online-incomplete"),
 							})
 							.eq("id", AuthUser?.id);
 						if (UserError) {
@@ -116,14 +128,13 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 							console.error("Error linking user to event:", InsertionError);
 						}
 
-						// setIsRedirecting(true);
-						// await refetchUser();
-						router.push("/events");
-						// alert("Pa""yment Successful!");
+						// Show success message and redirect to success page
+						await refetchUser();
+						setHasPaid(true);
 						console.log("individual payment", paymentResponse.data);
-						// setTimeout(() => {
-						// 	router.push("/users/me");
-						// }, 500);
+
+						// Redirect to success page with event ID
+						router.push(`/payment/success?eventId=${event_id}`);
 					} catch (error) {
 						// alert("Payment verification failed. Please contact support.");
 						console.error(
@@ -177,7 +188,7 @@ const IndividualPayment = ({ amount, email, name, event_id }: PaymentProps) => {
 
 			{/* {amount > (RegisterdUser?.amount_to_be_paid ?? 1000) && (
 				<p className="mt-2 text-sm text-red-500">
-					⚠️ You cannot pay more than ₹{RegisterdUser?.amount_to_be_paid ?? 1000}.
+					⚠️ You cannot pay more than ₹{RegisterdUser?.amount_to_be_paid ?? env.FULL_PACKAGE_AMOUNT}.
 				</p>
 			)} */}
 

@@ -6,6 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaWhatsapp } from "react-icons/fa";
 import useGetLocation from "@/hooks/useCheckLocation";
+import SristiLogo from "@/icons/sristi-logo.png";
+import Image from "next/image";
 
 // Re-using the same navigation items from your Navbar for consistency
 const navItems = [
@@ -18,32 +20,41 @@ const navItems = [
 
 // A small, reusable component for social media icons
 const SocialIcon = ({ href, children }: { href: string; children: React.ReactNode }) => (
-	<a
+	<Link
 		href={href}
 		target="_blank"
 		rel="noopener noreferrer"
 		className="text-green-400 transition-all duration-300 hover:text-white hover:[filter:drop-shadow(0_0_6px_#ffffff)]"
 	>
 		{children}
-	</a>
+	</Link>
 );
 
 const Footer: React.FC = () => {
 	const pathname = usePathname();
 	const currentYear = new Date().getFullYear();
-	const { location } = useGetLocation();
+	// const { location } = useGetLocation();
 	return (
 		<footer
 			// Main container: black bg, mono font, green text, and a scanline effect
-			className="relative overflow-hidden border-t border-green-900/50 bg-black font-mono text-green-400 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)]"
+			className="relative overflow-hidden border-t border-green-900/30 bg-background font-[sourcecode] text-green-400
+                       before:pointer-events-none before:absolute before:inset-0 before:z-0
+                       before:bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)]"
 		>
-			<div className="relative z-10 container mx-auto px-6 py-12">
-				<div className="grid grid-cols-1 gap-12 text-center md:grid-cols-3 md:text-left">
+			<div className="relative z-10 container mx-auto max-w-7xl px-4 py-12 lg:px-0">
+				<div className="grid grid-cols-1 gap-12 text-left md:grid-cols-3">
 					{/* Section 1: Logo and Brand */}
-					<div>
-						<h3 className="text-2xl font-bold text-white [text-shadow:0_0_8px_#34d399,0_0_12px_#34d399]">
+					<div className="grid justify-items-center">
+						{/* <h3 className="text-2xl font-bold text-white [text-shadow:0_0_8px_#34d399,0_0_12px_#34d399]">
 							SRISTI
-						</h3>
+						</h3> */}
+						<Image
+							src={SristiLogo}
+							priority
+							alt="Sristi Logo"
+							className="drop-shadow-xl drop-shadow-green-800"
+							height={100}
+						/>
 						<p className="mt-2 text-sm opacity-60">
 							{"//"} System Status: ONLINE
 							<br />
@@ -81,7 +92,7 @@ const Footer: React.FC = () => {
 					<div>
 						<h4 className="font-bold tracking-widest text-white">CONNECT.MATRIX</h4>
 						<p className="mt-2 text-sm opacity-60">Follow the signal.</p>
-						<div className="mt-4 flex justify-center gap-6 md:justify-start">
+						<div className="mt-4 flex gap-6 md:justify-start">
 							<SocialIcon href="https://linkedin.com">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"

@@ -18,16 +18,17 @@ import { useSafeUser } from "@/contexts/UserContext";
 import { supabase } from "@/lib/supabase/client";
 import { Events } from "@/types/EventTypes";
 import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
-import { FileText, Share2 } from "lucide-react";
+import { FileText, Share2, Users } from "lucide-react";
 
 import { redirect, useParams, useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useState, useCallback } from "react";
 
 const EventIdPage = () => {
 	const [eventData, setEventData] = useState<Events>();
+	const [isParticipating, setIsParticipating] = useState<boolean>(false);
 	const params = useParams();
 	const { user: SafeUser } = useSafeUser();
-	const { user: AuthenticatedUser } = useSession();
+	const { user: AuthenticatedUser, loading: sessionLoading } = useSession();
 	const [loading, setLoading] = useState(true);
 	const [imageLoaded, setImageLoaded] = useState(false);
 	const [activeTab, setActiveTab] = useState("details");
@@ -38,21 +39,33 @@ const EventIdPage = () => {
 	const eventId = Array.isArray(params.eventId) ? params.eventId[0] : params.eventId;
 
 	useEffect(() => {
-		if (!eventId) return;
+		if (sessionLoading || !eventId || !AuthenticatedUser) return;
 
 		const fetchEventData = async () => {
 			try {
 				setLoading(true);
+
 				const { data, error } = await supabase
 					.from(db.tables.EVENT_TABLE)
 					.select("*")
 					.eq("id", eventId)
 					.single();
 
-				if (error) throw error;
-				if (!data) throw new Error("Event not found");
+				const { data: ParticipatingData, error: user_evenT_error } = await supabase
+					.from(db.tables.USER_EVENT_PAIRS)
+					.select("*")
+					.eq("user_id", AuthenticatedUser?.id)
+					.eq("event_id", eventId)
+					.single();
 
+				if (error || (user_evenT_error && user_evenT_error.code !== "PGRST116")) {
+					console.log(user_evenT_error);
+					throw error;
+				}
+				if (!data) throw new Error("Event not found");
+				// console.log(first)
 				setEventData(data);
+				setIsParticipating(ParticipatingData.isParticipating);
 			} catch (error) {
 				console.error("Error fetching event:", error);
 			} finally {
@@ -61,7 +74,7 @@ const EventIdPage = () => {
 		};
 
 		fetchEventData();
-	}, [eventId]);
+	}, [eventId, AuthenticatedUser?.id]);
 
 	useEffect(() => {
 		if (!eventData?.date) return;
@@ -115,12 +128,32 @@ const EventIdPage = () => {
 		}
 	};
 
-	if (loading) return <Loading />;
+	// handle partcipant
+	const handleParticipate = async () => {
+		try {
+			setIsParticipating(true);
+			const { error } = await supabase.from(db.tables.USER_EVENT_PAIRS).upsert({
+				user_id: AuthenticatedUser?.id,
+				event_id: eventId,
+				isParticipating: true,
+			});
+
+			if (error) {
+				console.log(error);
+				throw error;
+			}
+		} catch (err) {
+			console.error("Failed to participate:", err);
+			setIsParticipating(false);
+		}
+	};
+
+	if (loading || sessionLoading) return <Loading />;
 	if (!eventData) return <MatrixError onRetry={() => window.location.reload()} />;
 
 	return (
 		<div
-			className="relative min-h-screen overflow-hidden bg-black p-6 font-mono text-green-400"
+			className="relative min-h-screen overflow-hidden bg-black/10 p-6 font-mono text-green-400"
 			onMouseMove={handleMouseMove}
 		>
 			{/* Interactive Background */}
@@ -135,22 +168,38 @@ const EventIdPage = () => {
 						team: eventData.team_category,
 						event: eventData.event_category,
 					}}
+					hasParticipated={isParticipating}
 					// countdown={timeUntilEvent}
 				/>
 
 				<div className="mb-8 grid gap-8 lg:grid-cols-2">
-					<EventVisual
-						image={eventData.image}
-						title={eventData.title}
-						onImageLoad={() => setImageLoaded(true)}
-						imageLoaded={imageLoaded}
-					/>
+					<div className="space-y-6">
+						<EventVisual
+							image={"/logo/sristi-logo.png"}
+							title={eventData.title}
+							onImageLoad={() => setImageLoaded(true)}
+							imageLoaded={imageLoaded}
+						/>
+
+						{SafeUser?.paid && !isParticipating && (
+							<div className="p-6 backdrop-blur-sm">
+								<div className="flex flex-col items-center gap-3">
+									<MatrixButton
+										onClick={handleParticipate}
+										icon={<Users size={20} />}
+										label="PARTICIPATE_NOW"
+										variant="primary"
+									/>
+								</div>
+							</div>
+						)}
+					</div>
 
 					<div className="space-y-6">
 						<EventStats
 							date={eventData.date}
 							time={eventData.time}
-							cost={eventData.cost}
+							cost={eventData.team_size || 1}
 							category={eventData.event_category}
 						/>
 
@@ -160,8 +209,9 @@ const EventIdPage = () => {
 							{activeTab === "details" && (
 								<EventDetails
 									description={eventData.description}
-									lead={eventData.event_lead}
-									contact={eventData.event_lead_contact}
+									lead={eventData.lead_id?.name || "horipodo"}
+									contact={eventData.lead_id?.phone}
+									email={eventData.lead_id?.email}
 								/>
 							)}
 							{activeTab === "brochure" && eventData.brochure && (
@@ -169,7 +219,7 @@ const EventIdPage = () => {
 							)}
 						</div>
 
-						{/* Action Buttons */}
+						{/* Other Action Buttons */}
 						<div className="flex flex-col gap-4 sm:flex-row">
 							{eventData.brochure && (
 								<MatrixButton

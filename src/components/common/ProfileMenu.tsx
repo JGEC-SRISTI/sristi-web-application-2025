@@ -10,6 +10,7 @@ import { useSession } from "@/contexts/SessionContext";
 import { Button } from "../ui/button";
 import Link from "next/link";
 import { Calendar, LogOut, User } from "lucide-react";
+import Image from "next/image";
 
 export function ProfileButton() {
 	const { user, signOut } = useSession();
@@ -31,7 +32,7 @@ export function ProfileButton() {
 				>
 					<div className="relative h-9 w-9 overflow-hidden rounded-full border-2 border-green-400">
 						<img
-							src={user?.user_metadata?.picture ?? "/default-avatar.png"}
+							src={user?.user_metadata?.picture || "/default-avatar.png"}
 							alt={user?.user_metadata?.name ?? "User"}
 							className="relative z-10 h-full w-full object-cover"
 						/>
