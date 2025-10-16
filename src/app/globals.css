@@ -612,3 +612,33 @@
 .glass-card:hover::before {
   left: 100%;
 }
+
+/* Embla Carousel Styles */
+.embla {
+  overflow: hidden;
+  position: relative;
+}
+
+.embla__container {
+  display: flex;
+  transition: transform 0.3s ease-in-out;
+}
+
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Ensure EventCard is visible */
+.event-card-container {
+  position: relative;
+  z-index: 20;
+}
+
+/* Glassmorphism effect for better readability */
+.glass-effect {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 65, 0.3);
+}
