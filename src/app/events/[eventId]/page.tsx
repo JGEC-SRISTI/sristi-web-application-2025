@@ -47,7 +47,7 @@ const EventIdPage = () => {
 
 				const { data, error } = await supabase
 					.from(db.tables.EVENT_TABLE)
-					.select("*, lead_id(*) ")
+					.select("*")
 					.eq("id", eventId)
 					.single();
 
@@ -58,12 +58,12 @@ const EventIdPage = () => {
 					.eq("event_id", eventId)
 					.single();
 
-				if (error || user_evenT_error) {
+				if (error || (user_evenT_error && user_evenT_error.code !== "PGRST116")) {
 					console.log(user_evenT_error);
 					throw error;
 				}
 				if (!data) throw new Error("Event not found");
-
+				// console.log(first)
 				setEventData(data);
 				setIsParticipating(ParticipatingData.isParticipating);
 			} catch (error) {
