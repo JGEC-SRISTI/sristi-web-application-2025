@@ -10,9 +10,13 @@ const nextConfig: NextConfig = {
 				hostname: "wzuevbkilhnsvmfurcoj.supabase.co",
 				pathname: "/storage/v1/object/public/**",
 			},
+			{
+				protocol: "https",
+				hostname: "lh3.googleusercontent.com",
+			},
 		],
 	},
-  
+
 	// Next.js automatically accepts connections from local network IPs in development
 	// No need to explicitly configure 192.168.*.* addresses
 };

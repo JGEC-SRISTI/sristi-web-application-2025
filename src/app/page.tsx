@@ -10,6 +10,8 @@ import Events from "@/components/common/Events";
 import MagicBento from "@/components/custom/MagicBento";
 import { motion, AnimatePresence } from "framer-motion";
 import Glassball3d from "@/components/common/glassball-3d";
+import MatrixButton  from "@/components/custom/MtxButton";
+import { Button } from "@/components/ui/button";
 
 const Text = React.memo(({ text }: { text: string }) => (
 	<DecryptedText speed={100} maxIterations={20} text={text} />
@@ -92,9 +94,9 @@ function Homepage() {
 			>
 				<div className="to-background absolute top-0 left-0 -z-1 h-full w-full bg-gradient-to-b from-transparent"></div>
 				<div className="bg-background/20 absolute top-0 left-0 -z-1 h-full w-full overflow-hidden"></div>
-				<div className="flex w-full max-w-6xl flex-col items-center justify-center gap-8 px-4 py-10 lg:items-start lg:gap-16 lg:px-0">
+				<div className="flex w-full max-w-5xl flex-col items-center justify-center gap-8 px-4 py-10 lg:items-start lg:gap-16 lg:px-0">
 					<motion.div
-						className="flex flex-col lg:items-start"
+						className="flex flex-col lg:items-start space-y-3"
 						initial={{
 							opacity: 0,
 							x: -20,
@@ -116,11 +118,11 @@ function Homepage() {
 						<h1 className="font-[sourcecode] md:text-3xl">
 							<Text text="Jalpaiguri Government Engineering College" />
 						</h1>
+						<Button variant="outline" size={"lg"} className="border-green-400 font-[sourcecode] text-green-300 hover:bg-green-400/20 text-lg">Register Now</Button>
 					</motion.div>
-					<div className="flex w-full flex-col items-center justify-end gap-4 lg:items-start lg:gap-6">
+					<div className="flex w-full flex-col items-center justify-end gap-4 lg:items-end lg:gap-6">
 						<MatrixCountdown />
 					</div>
-					<Glassball3d />
 				</div>
 			</div>
 			<AboutSection />
