@@ -102,7 +102,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 				{data.map((item, index) => (
 					<div key={index} className="flex justify-start pt-10 md:gap-10 md:pt-40">
 						<div className="sticky top-40 z-40 flex max-w-xs flex-col items-center self-start md:w-full md:flex-row lg:max-w-sm">
-							<div className="absolute left-3 flex h-10 w-10 items-center justify-center rounded-full border-2 border-green-500 bg-black shadow-lg shadow-green-500/50">
+							<div className="absolute left-3 flex h-10 w-10 items-center justify-center rounded-full border-2 border-green-500 bg-black shadow-lg shadow-green-500/50 max-sm:hidden">
 								<motion.div
 									className="h-4 w-4 rounded-full bg-green-400"
 									animate={{
@@ -129,7 +129,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 						</div>
 
 						<motion.div
-							className="glass-card relative w-full pr-4 pl-20 md:pl-4"
+							className="glass-card relative w-full pr-4 pl-20 max-sm:pl-8 md:pl-4"
 							initial={{ opacity: 0, x: 50 }}
 							whileInView={{ opacity: 1, x: 0 }}
 							transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -148,7 +148,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 
 				<div
 					style={{ height: height + "px" }}
-					className="absolute top-0 left-8 w-[2px] bg-green-950 shadow-[0_0_10px_rgba(0,255,0,0.2)] md:left-8"
+					className="absolute top-0 left-8 w-[2px] bg-green-950 shadow-[0_0_10px_rgba(0,255,0,0.2)] max-sm:hidden md:left-8"
 				>
 					<motion.div
 						style={{
@@ -164,7 +164,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 					style={{
 						top: heightTransform,
 					}}
-					className="absolute left-8 -ml-[7px] h-4 w-4 rounded-full bg-green-400 shadow-[0_0_20px_rgba(0,255,0,1)]"
+					className="absolute left-8 -ml-[7px] h-4 w-4 rounded-full bg-green-400 shadow-[0_0_20px_rgba(0,255,0,1)] max-sm:hidden"
 				/>
 			</div>
 		</div>
