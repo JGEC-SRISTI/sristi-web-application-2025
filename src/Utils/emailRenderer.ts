@@ -4,6 +4,15 @@ export interface EmailParams {
 	dashboardLink?: string;
 }
 
+export interface ReceiptEmailParams extends EmailParams {
+	eventName?: string;
+	amount?: number | string;
+	orderId?: string;
+	paymentId?: string;
+	purchaseDate?: string;
+	eventLink?: string;
+}
+
 export function renderEmailTemplate(templateName: string, params?: EmailParams) {
 	const sharedStyles = {
 		mainContainer: `
@@ -164,6 +173,48 @@ export function renderEmailTemplate(templateName: string, params?: EmailParams) 
         </div>
       </div>
     `,
+		receipt: () => {
+			const p = params as ReceiptEmailParams | undefined;
+			const purchaser = getDisplayName(p);
+			const purchaseDate = p?.purchaseDate ?? new Date().toLocaleString();
+			return `
+      <div style="${sharedStyles.mainContainer}">
+        <div style="${sharedStyles.header}">
+          <h1 style="margin: 0; font-size: 24px; ${sharedStyles.matrixText}">RECEIPT</h1>
+          <p style="margin: 8px 0 0 0; color: #00ff41;">Thank you for your purchase</p>
+        </div>
+
+        <div style="${sharedStyles.body}">
+          <p style="${sharedStyles.matrixText}">Hello <span style="${sharedStyles.highlight}">${purchaser}</span>,</p>
+          <p style="${sharedStyles.matrixText}">This email confirms your payment for the following:</p>
+
+          <div style="background: #001a00; padding: 15px; margin: 10px 0; border: 1px solid #003300;">
+            <p style="margin: 6px 0; ${sharedStyles.matrixText}"><strong>Event:</strong> <span style="${sharedStyles.highlight}">${p?.eventName ?? "Event"}</span></p>
+            <p style="margin: 6px 0; ${sharedStyles.matrixText}"><strong>Amount:</strong> <span style="${sharedStyles.highlight}">₹${p?.amount ?? "0"}</span></p>
+            <p style="margin: 6px 0; ${sharedStyles.matrixText}"><strong>Order ID:</strong> <span style="${sharedStyles.terminalText}">${p?.orderId ?? "-"}</span></p>
+            <p style="margin: 6px 0; ${sharedStyles.matrixText}"><strong>Payment ID:</strong> <span style="${sharedStyles.terminalText}">${p?.paymentId ?? "-"}</span></p>
+            <p style="margin: 6px 0; ${sharedStyles.matrixText}"><strong>Date:</strong> <span style="${sharedStyles.terminalText}">${purchaseDate}</span></p>
+          </div>
+
+          ${
+				p?.eventLink
+					? `
+            <div style="text-align:center; margin: 20px 0;">
+              <a href="${p.eventLink}" style="${sharedStyles.button}">View Event</a>
+            </div>
+          `
+					: ""
+			}
+
+          <p style="${sharedStyles.matrixText}">If you have any questions, reply to this email or visit your dashboard.</p>
+        </div>
+
+        <div style="${sharedStyles.footer}">
+          <p style="margin: 0; color: #008028;">© ${new Date().getFullYear()} SRISTI</p>
+        </div>
+      </div>
+    `;
+		},
 	};
 
 	const renderFn = templates[templateName];

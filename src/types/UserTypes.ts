@@ -43,7 +43,6 @@ export interface UserState {
 	loading: boolean;
 	error: string | null;
 	paymentType: PaymentType | null;
-	// paid: false;
 	isRegistered: boolean;
 	packageType: PackageType | null;
 	refetchUser: () => Promise<void>;
@@ -51,32 +50,32 @@ export interface UserState {
 
 export type UserAction =
 	| {
-			type: "SET_USER";
-			payload: User | null;
-	  }
+		type: "SET_USER";
+		payload: User | null;
+	}
 	| {
-			type: "SET_LOADING";
-			payload: boolean;
-	  }
+		type: "SET_LOADING";
+		payload: boolean;
+	}
 	| {
-			type: "SET_ERROR";
-			payload: string | null;
-	  }
+		type: "SET_ERROR";
+		payload: string | null;
+	}
 	| {
-			type: "SET_PAYMENT_TYPE";
-			payload: PaymentType | null;
-	  }
+		type: "SET_PAYMENT_TYPE";
+		payload: PaymentType | null;
+	}
 	| {
-			type: "SET_PACKAGE_TYPE";
-			payload: PackageType | null;
-	  }
+		type: "SET_PACKAGE_TYPE";
+		payload: PackageType | null;
+	}
 	| {
-			type: "SET_IS_REGISTERED";
-			payload: boolean;
-	  }
+		type: "SET_IS_REGISTERED";
+		payload: boolean;
+	}
 	| {
-			type: "RESET_USER_STATE";
-	  };
+		type: "RESET_USER_STATE";
+	};
 
 export interface UserContextType {
 	state: UserState;

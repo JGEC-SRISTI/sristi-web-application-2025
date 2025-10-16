@@ -71,10 +71,12 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
 	const { user, isAuthenticated, loading } = useSession();
 	const [state, dispatch] = useReducer(userReducer, initialState);
+
 	const fetchUserInfo = useCallback(async () => {
 		if (loading) {
 			return;
 		}
+
 		if (!isAuthenticated || !user) {
 			dispatch({
 				type: "RESET_USER_STATE",
