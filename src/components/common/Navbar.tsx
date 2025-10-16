@@ -21,6 +21,7 @@ import { Dock, DockIcon } from "../ui/dock";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 import { ProfileButton } from "./ProfileMenu";
 import path from "path";
+import { env } from "@/constatnts/env";
 
 const navItems = [
 	{ name: "Home", path: "/", icon: Home },
@@ -38,7 +39,7 @@ export type IconProps = React.HTMLAttributes<SVGElement>;
 export function Navbar() {
 	const pathname = usePathname();
 	const { user } = useSession();
-	console.log(user);
+	env.ENV_STATE === "dev" && console.log(user);
 
 	return (
 		<>

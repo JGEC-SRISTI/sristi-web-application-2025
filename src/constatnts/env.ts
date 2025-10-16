@@ -8,7 +8,8 @@ const env_schema = zod.object({
 	MIN_TEAM_MEMBERS: zod.number().min(2).default(2),
 	MAX_TEAM_MEMBERS: zod.number().max(100).default(10),
 	FULL_PACKAGE_AMOUNT: zod.number().min(1).default(1000),
-	ENV_STATE: zod.string().min(1)
+	ENV_STATE: zod.string().min(1),
+	PAGE_ACCESS: zod.boolean()
 });
 
 const _env = env_schema.safeParse({
@@ -25,7 +26,8 @@ const _env = env_schema.safeParse({
 	FULL_PACKAGE_AMOUNT: process.env.NEXT_PUBLIC_FULL_PACKAGE_AMOUNT
 		? parseInt(process.env.NEXT_PUBLIC_FULL_PACKAGE_AMOUNT, 10)
 		: undefined,
-	ENV_STATE: process.env.NEXT_PUBLIC_ENV_STATE?.toLocaleLowerCase()
+	ENV_STATE: process.env.NEXT_PUBLIC_ENV_STATE?.toLocaleLowerCase(),
+	PAGE_ACCESS: process.env.NEXT_PUBLIC_PAGE_ACCESS === "true"
 });
 
 if (!_env.success) {

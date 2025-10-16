@@ -242,7 +242,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 				});
 				console.log(res);
 				if (result) {
-					router.push("/pricing");
+					router.push("/payments/online");
 				}
 			}
 		} catch (error) {

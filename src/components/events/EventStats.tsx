@@ -4,12 +4,12 @@ import { StatCard } from "./StatCard";
 export const EventStats = ({
 	date,
 	time,
-	cost,
+	size,
 	category,
 }: {
 	date: string;
 	time: string;
-	cost: number;
+	size: number;
 	category: string;
 }) => (
 	<div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -18,7 +18,7 @@ export const EventStats = ({
 		<StatCard
 			icon={<UsersRound size={16} />}
 			label="TEAM_SIZE"
-			value={cost > 0 ? `₹${cost}` : "FREE"}
+			value={size > 0 ? `${size}` : "1"}
 			accent="blue"
 		/>
 		<StatCard icon={<MapPin size={16} />} label="CATEGORY" value={category} accent="purple" />

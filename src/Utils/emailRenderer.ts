@@ -98,7 +98,7 @@ export function renderEmailTemplate(templateName: string, params?: EmailParams) 
         <!-- Header with Matrix theme -->
         <div style="${sharedStyles.header}">
           <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.1; font-size: 8px; color: #00ff41; line-height: 1.2; pointer-events: none;">
-            ${matrixRain.repeat(10)}
+            ${matrixRain.repeat(1)}
           </div>
           <h1 style="margin: 0; font-size: 28px; text-transform: uppercase; letter-spacing: 3px; ${sharedStyles.matrixText}">
             SYSTEM ACCESS GRANTED

@@ -8,15 +8,27 @@ import { useEffect, useState } from "react";
 import { EventCard } from "@/components/common/EventCard";
 import useGetLocation from "@/hooks/useCheckLocation";
 import RotatingBorder from "@/components/ui/rotating-border";
+import { env } from "@/constatnts/env";
+import { useRouter } from "next/navigation";
+import Loading from "@/app/loading";
+import { useSession } from "@/contexts/SessionContext";
 
 function EventsClient() {
 	const [events, setEvents] = useState<Events[]>([]);
+	const { loading: sessionLoading } = useSession();
 	// 🎯 Event Data
 
 	const { coords, location } = useGetLocation();
-
+	const [loading, setLoading] = useState(false);
+	const router = useRouter();
 	console.log(coords);
 	console.log(location);
+
+	useEffect(() => {
+		setLoading(true);
+		!env.PAGE_ACCESS && router.push("/events");
+		setLoading(false);
+	}, []);
 
 	useEffect(() => {
 		const fetchEvents = async () => {
@@ -42,6 +54,7 @@ function EventsClient() {
 		selectedCategory === "All"
 			? events
 			: events.filter((e) => e.event_category === selectedCategory);
+	if (sessionLoading || loading) return <Loading />;
 
 	return (
 		<main className="min-h-screen px-6 py-16">

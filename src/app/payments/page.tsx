@@ -14,6 +14,8 @@ import { useRouter } from "next/navigation";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import Loading from "../loading";
+
+import { env } from "@/constatnts/env";
 // import useCheckLocation from "@/hooks/useCheckLocation";
 
 const PaymentPage = () => {
@@ -28,14 +30,16 @@ const PaymentPage = () => {
 	// router.push("/payments/online");
 	useEffect(() => {
 		setIsRedirecting(true);
-		router.push("/payments/online");
+
+		!env.PAGE_ACCESS && router.push("/payments/online");
+		setIsRedirecting(false);
 	}, [router]);
-	// useEffect(() => {
-	// 	if (safeUser?.paid) {
-	// 		setIsRedirecting(true);
-	// 		router.push("/users/me");
-	// 	}
-	// }, [safeUser, router]);
+	useEffect(() => {
+		if (safeUser?.paid) {
+			setIsRedirecting(true);
+			router.push("/users/me");
+		}
+	}, [safeUser, router]);
 
 	// useEffect(() => {
 	// 	if (distance !== null && distance / 1000 > 3 && paymentType === "offline") {
@@ -52,7 +56,7 @@ const PaymentPage = () => {
 		}
 	}, [paymentType, router, clicked, setClicked]);
 
-	if (isLoading) return <Loading />;
+	if (isLoading || isRedirecting) return <Loading />;
 	// if (error) return <p>Error fetching location: {error}</p>;
 	// if (!coords) return <p>Fetching location...</p>;
 
@@ -75,7 +79,7 @@ const PaymentPage = () => {
 							Choose your preferred payment option to proceed
 						</p>
 					</CardHeader>
-					{/* <CardContent>
+					<CardContent>
 						<div className="space-y-6">
 							<div>
 								<label className="mb-2 block text-sm font-medium text-gray-300">
@@ -87,9 +91,8 @@ const PaymentPage = () => {
 									</SelectTrigger>
 									<SelectContent className="border-gray-700 bg-gray-900 text-white">
 										<SelectItem value="online">Online Payment</SelectItem>
-										{Number(limitDistance) <= 3 && (
-											<SelectItem value="offline">Offline Payment</SelectItem>
-										)}
+
+										<SelectItem value="offline">Offline Payment</SelectItem>
 									</SelectContent>
 								</Select>
 							</div>
@@ -109,8 +112,7 @@ const PaymentPage = () => {
 								Proceed
 							</Button>
 						</div>
-					</CardContent> */}
-					{/* <CardContent>Online</CardContent> */}
+					</CardContent>
 				</Card>
 			</motion.div>
 		</div>

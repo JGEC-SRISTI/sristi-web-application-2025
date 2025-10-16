@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
 	const htmlContent = renderEmailTemplate("registerConfirmation", {
 		firstname,
 		lastname,
-		dashboardLink: `${sristi_url}/users/me`,
+		dashboardLink: `${sristi_url}/users/me`,	
 	});
 	// VALIDATIOJN
 	if (!toEmail || !subject) {

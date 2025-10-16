@@ -24,7 +24,7 @@ const OnlinePaymentPage = () => {
 	const { user, loading: sessionLoading } = useSession();
 	const { user: safeUser, loading: userContextLoading } = useSafeUser();
 	const router = useRouter();
-
+	// console.log("call from onlinepay");
 	// Redirect if already paid
 	useEffect(() => {
 		if (safeUser?.paid || safeUser?.amount_to_be_paid === 0) {
@@ -80,7 +80,7 @@ const OnlinePaymentPage = () => {
 		<PaymentModal
 			isOpen={true}
 			onClose={handleCloseModal}
-			amount={amount}
+			amount={1000}
 			planTitle={selectedPlan}
 			name={safeUser?.username}
 			email={safeUser?.email}
