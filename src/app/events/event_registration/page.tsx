@@ -117,7 +117,7 @@ const EventRegister = () => {
 				.select("*")
 				.eq("name", formData.event_lead)
 				.single();
-			console.log(leadData);
+			// console.log(leadData);
 			if (leadError) {
 				console.error("Error fetching lead:", leadError);
 				return;
