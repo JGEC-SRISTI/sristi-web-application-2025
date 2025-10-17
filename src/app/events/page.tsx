@@ -1,16 +1,19 @@
 "use client";
 
-import { Events } from "@/types/EventTypes";
+import type { Events } from "@/types/EventTypes";
 import { supabase } from "@/lib/supabase/client";
-import { db } from "@/constatnts/db-details";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { EventCard } from "@/components/common/EventCard";
+import { db } from "@/constatnts/db-details";
 
 function EventsClient() {
 	const [events, setEvents] = useState<Events[]>([]);
 	const [currentIndex, setCurrentIndex] = useState(0);
-
+	const [isAnimating, setIsAnimating] = useState(false);
 	const [selectedCategory, setSelectedCategory] = useState<string>("");
+	const [direction, setDirection] = useState<"left" | "right">("right");
+	const prevIndexRef = useRef(0);
+	const categories = useRef<string[]>([]).current;
 
 	useEffect(() => {
 		const fetchEvents = async () => {
@@ -24,22 +27,19 @@ function EventsClient() {
 				return;
 			}
 			setEvents(data);
+			categories.length = 0;
+			categories.push(...new Set(data.map((e) => e.event_category)));
+			if (categories.length > 0 && !selectedCategory) {
+				setSelectedCategory(categories[0]);
+			}
 		};
 		fetchEvents();
 	}, []);
 
-	const categories = [...new Set(events.map((e) => e.event_category))];
-
-	useEffect(() => {
-		if (categories.length > 0 && !selectedCategory) {
-			setSelectedCategory(categories[0]);
-		}
-	}, [categories, selectedCategory]);
-	// Filter events based on selected category
 	const filteredEvents = selectedCategory
 		? events.filter((e) => e.event_category === selectedCategory)
-		: events.filter((e) => e.event_category === categories[0]);
-	// console.log(filteredEvents);
+		: [];
+
 	useEffect(() => {
 		setCurrentIndex(0);
 	}, [selectedCategory]);
@@ -58,19 +58,33 @@ function EventsClient() {
 	const { left, center, right } = getVisibleCards();
 
 	const goToPrevious = () => {
-		if (currentIndex > 0) {
+		if (currentIndex > 0 && !isAnimating) {
+			setDirection("left");
+			setIsAnimating(true);
+			prevIndexRef.current = currentIndex;
 			setCurrentIndex((prevIndex) => prevIndex - 1);
+			setTimeout(() => setIsAnimating(false), 500);
 		}
 	};
 
 	const goToNext = () => {
-		if (currentIndex < filteredEvents.length - 1) {
+		if (currentIndex < filteredEvents.length - 1 && !isAnimating) {
+			setDirection("right");
+			setIsAnimating(true);
+			prevIndexRef.current = currentIndex;
 			setCurrentIndex((prevIndex) => prevIndex + 1);
+			setTimeout(() => setIsAnimating(false), 500);
 		}
 	};
 
 	const goToIndex = (index: number) => {
-		setCurrentIndex(index);
+		if (index !== currentIndex && !isAnimating) {
+			setDirection(index > currentIndex ? "right" : "left");
+			setIsAnimating(true);
+			prevIndexRef.current = currentIndex;
+			setCurrentIndex(index);
+			setTimeout(() => setIsAnimating(false), 500);
+		}
 	};
 
 	const canGoPrevious = currentIndex > 0;
@@ -80,13 +94,13 @@ function EventsClient() {
 		<main className="min-h-screen bg-transparent px-4 py-12 sm:px-6 lg:px-8">
 			{/* Header Section */}
 			<div className="mx-auto max-w-7xl text-center">
-				<div className="inline-block">
+				<div className="animate-fade-in-up inline-block">
 					<h1 className="bg-gradient-to-r from-green-400 via-emerald-400 to-teal-400 bg-clip-text text-5xl font-bold tracking-tight text-transparent sm:text-6xl lg:text-7xl">
 						Upcoming Events
 					</h1>
 					<div className="mt-2 h-1 w-full bg-gradient-to-r from-transparent via-green-500 to-transparent"></div>
 				</div>
-				<p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-300 sm:text-xl">
+				<p className="animate-fade-in-up mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-300 sm:text-xl">
 					Discover competitions, workshops, and seminars at{" "}
 					<span className="font-semibold text-green-400">SRISTI Techfest</span>
 				</p>
@@ -95,7 +109,7 @@ function EventsClient() {
 			{/* Category Pills */}
 			<div className="mx-auto mt-12 max-w-5xl">
 				<div className="flex flex-wrap items-center justify-center gap-3">
-					{categories.map((cat) => (
+					{categories.map((cat, idx) => (
 						<button
 							key={cat}
 							onClick={() => setSelectedCategory(cat)}
@@ -104,6 +118,9 @@ function EventsClient() {
 									? "bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/50"
 									: "bg-gray-800/50 text-gray-300 backdrop-blur-sm hover:bg-gray-700/70 hover:text-white"
 							}`}
+							style={{
+								animation: `fadeInUp 0.6s ease-out ${idx * 0.1}s both`,
+							}}
 						>
 							<span className="relative z-10">{cat}</span>
 							{selectedCategory === cat && (
@@ -122,10 +139,10 @@ function EventsClient() {
 							{/* Navigation Button - Left */}
 							<button
 								onClick={goToPrevious}
-								disabled={!canGoPrevious}
-								className={`absolute left-0 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 sm:left-4 lg:left-8 ${
-									canGoPrevious
-										? "hover:scale-110 hover:shadow-green-500/50"
+								disabled={!canGoPrevious || isAnimating}
+								className={`absolute left-0 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 max-sm:left-1/15 sm:left-4 lg:left-8 ${
+									canGoPrevious && !isAnimating
+										? "hover:scale-110 hover:shadow-green-500/50 active:scale-95"
 										: "cursor-not-allowed opacity-30"
 								}`}
 								aria-label="Previous event"
@@ -149,7 +166,20 @@ function EventsClient() {
 							<div className="flex w-full items-center justify-center gap-6 px-20">
 								{/* Left Card */}
 								{left ? (
-									<div className="hidden w-80 scale-95 opacity-50 lg:block">
+									<div
+										className={`hidden w-80 transition-all duration-500 ease-in-out lg:block ${
+											isAnimating && direction === "right"
+												? "animate-slide-out-left"
+												: "animate-slide-in-left"
+										}`}
+										style={{
+											opacity: isAnimating && direction === "right" ? 0 : 0.5,
+											transform:
+												isAnimating && direction === "right"
+													? "scale(0.9)"
+													: "scale(0.95)",
+										}}
+									>
 										<div className="pointer-events-none">
 											<EventCard event={left} />
 										</div>
@@ -159,7 +189,15 @@ function EventsClient() {
 								)}
 
 								{/* Center Card */}
-								<div className="z-10 w-full max-w-md sm:max-w-lg">
+								<div
+									className={`z-10 w-full max-w-md transition-all duration-500 ease-in-out sm:max-w-lg ${
+										isAnimating
+											? direction === "right"
+												? "animate-slide-in-right"
+												: "animate-slide-in-left"
+											: "animate-scale-in"
+									}`}
+								>
 									<div className="transform transition-transform duration-300 hover:scale-[1.02]">
 										{center && <EventCard event={center} />}
 									</div>
@@ -167,7 +205,20 @@ function EventsClient() {
 
 								{/* Right Card */}
 								{right ? (
-									<div className="hidden w-80 scale-95 opacity-50 lg:block">
+									<div
+										className={`hidden w-80 transition-all duration-500 ease-in-out lg:block ${
+											isAnimating && direction === "left"
+												? "animate-slide-out-right"
+												: "animate-slide-in-right"
+										}`}
+										style={{
+											opacity: isAnimating && direction === "left" ? 0 : 0.5,
+											transform:
+												isAnimating && direction === "left"
+													? "scale(0.9)"
+													: "scale(0.95)",
+										}}
+									>
 										<div className="pointer-events-none">
 											<EventCard event={right} />
 										</div>
@@ -180,10 +231,10 @@ function EventsClient() {
 							{/* Navigation Button - Right */}
 							<button
 								onClick={goToNext}
-								disabled={!canGoNext}
-								className={`absolute right-0 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 sm:right-4 lg:right-8 ${
-									canGoNext
-										? "hover:scale-110 hover:shadow-green-500/50"
+								disabled={!canGoNext || isAnimating}
+								className={`absolute right-0 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 max-sm:right-1/15 sm:right-4 lg:right-8 ${
+									canGoNext && !isAnimating
+										? "hover:scale-110 hover:shadow-green-500/50 active:scale-95"
 										: "cursor-not-allowed opacity-30"
 								}`}
 								aria-label="Next event"
@@ -220,11 +271,12 @@ function EventsClient() {
 							<button
 								key={index}
 								onClick={() => goToIndex(index)}
+								disabled={isAnimating}
 								className={`transition-all duration-300 ${
 									index === currentIndex
-										? "h-2.5 w-8 rounded-full bg-gradient-to-r from-green-400 to-emerald-400 shadow-lg shadow-green-500/50"
+										? "animate-pulse-glow h-2.5 w-8 rounded-full bg-gradient-to-r from-green-400 to-emerald-400 shadow-lg shadow-green-500/50"
 										: "h-2.5 w-2.5 rounded-full bg-gray-600 hover:bg-gray-400"
-								}`}
+								} ${isAnimating ? "cursor-not-allowed" : ""}`}
 								aria-label={`Go to event ${index + 1}`}
 							/>
 						))}
