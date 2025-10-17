@@ -101,7 +101,7 @@ export function ProfileButton() {
 					asChild
 					className="relative z-10 transition-colors duration-200 focus:bg-green-400/20 focus:text-green-300"
 				>
-					<Link href="/events" className="flex cursor-pointer items-center py-2">
+					<Link href="/my-events" className="flex cursor-pointer items-center py-2">
 						<Calendar className="mr-2 h-4 w-4 text-green-400" />
 						<span className="font-mono text-sm tracking-wide text-green-300">
 							MY_EVENTS

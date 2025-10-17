@@ -18,9 +18,9 @@ const UserEventCard: React.FC<UserEventCardProps> = ({
 	return (
 		<div className={`relative ${className}`}>
 			{/* Participation Status Badge */}
-			<div className="absolute top-3 right-3 z-10">
+			<div className="absolute top-3 right-3 z-20 sm:top-4 sm:right-4">
 				<div
-					className={`flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold ${
+					className={`flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold backdrop-blur-sm ${
 						isParticipating
 							? "border border-green-500/50 bg-green-500/20 text-green-400"
 							: "border border-yellow-500/50 bg-yellow-500/20 text-yellow-400"
@@ -28,20 +28,25 @@ const UserEventCard: React.FC<UserEventCardProps> = ({
 				>
 					{isParticipating ? (
 						<>
-							<CheckCircle className="h-3 w-3" />
-							<span>Participating</span>
+							<CheckCircle className="h-3 w-3 sm:h-4 sm:w-4" />
+							<span className="text-xs sm:text-sm">Participating</span>
 						</>
 					) : (
 						<>
-							<Clock className="h-3 w-3" />
-							<span>Registered</span>
+							<Clock className="h-3 w-3 sm:h-4 sm:w-4" />
+							<span className="text-xs sm:text-sm">Registered</span>
 						</>
 					)}
 				</div>
 			</div>
 
-			{/* Event Card */}
-			<EventCard event={event} />
+			{/* Event Card Container with Strict Image Boundaries */}
+			<div className="relative overflow-hidden rounded-xl border-2 border-green-500/30 bg-black shadow-lg shadow-green-500/20 transition-all duration-500 hover:border-green-400/60 hover:shadow-xl hover:shadow-green-500/30 sm:rounded-2xl sm:shadow-xl sm:shadow-green-500/20 sm:hover:shadow-2xl sm:hover:shadow-green-500/40">
+				{/* Custom EventCard implementation to ensure image containment */}
+				<div className="relative h-[350px] sm:h-[500px]">
+					<EventCard event={event} />
+				</div>
+			</div>
 
 			{/* Additional Event Details for My Events */}
 			{/* <div className="mt-3 rounded-lg border border-gray-700 bg-gray-900/50 p-3">

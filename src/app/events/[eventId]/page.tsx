@@ -199,7 +199,7 @@ const EventIdPage = () => {
 						<EventStats
 							date={eventData.date}
 							time={eventData.time}
-							cost={eventData.team_size || 1}
+							size={eventData.team_size || 1}
 							category={eventData.event_category}
 						/>
 
@@ -209,8 +209,8 @@ const EventIdPage = () => {
 							{activeTab === "details" && (
 								<EventDetails
 									description={eventData.description}
-									lead={eventData.lead_id?.name || "horipodo"}
-									contact={eventData.lead_id?.phone}
+									lead={eventData.event_lead || "horipodo"}
+									contact={eventData.event_lead_contact}
 									email={eventData.lead_id?.email}
 								/>
 							)}

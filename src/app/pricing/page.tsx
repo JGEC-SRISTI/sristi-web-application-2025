@@ -22,10 +22,17 @@ const OnlinePaymentPage = () => {
 	const [showPricing, setShowPricing] = useState(true);
 	const [showPaymentModal, setShowPaymentModal] = useState(false);
 	const [hasFullAccess, setHasFullAccess] = useState(false);
-
+	const [loading, setLoading] = useState(false);
 	const { user, loading: sessionLoading } = useSession();
 	const { user: safeUser, loading: userContextLoading } = useSafeUser();
 	const router = useRouter();
+	useEffect(() => {
+		setLoading(true);
+		if (!env.PAGE_ACCESS) {
+			router.push("/");
+		}
+		setLoading(false);
+	}, []);
 
 	// Check if user has full access (paid full package amount or has paid status)
 	useEffect(() => {
@@ -68,7 +75,8 @@ const OnlinePaymentPage = () => {
 		}
 	}, [user]);
 
-	const isLoading = loadingUser || isRedirecting;
+	const isLoading =
+		loadingUser || isRedirecting || loading || sessionLoading || userContextLoading;
 
 	const handlePlanSelect = (planAmount: number, planType: string) => {
 		// Check if user is logged in for payment

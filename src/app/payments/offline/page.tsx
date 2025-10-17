@@ -3,6 +3,8 @@
 import Loading from "@/app/loading";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { db } from "@/constatnts/db-details";
+import { env } from "@/constatnts/env";
 import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import { supabase } from "@/lib/supabase/client";
@@ -24,10 +26,18 @@ const OfflinePaymentPage = () => {
 	const { user: registerdUser } = useSafeUser();
 	const { user: AuthUser } = useSession();
 
-	router.push("/payments/online");
+	useEffect(() => {
+		setLoading(true);
+		if (!env.PAGE_ACCESS) {
+			// console.log("called");
+			router.push("/payments/online");
+		}
+		setLoading(false);
+	}, []);
 	useEffect(() => {
 		if (registerdUser?.paid) {
 			setIsRedirecting(true);
+
 			const transition = setTimeout(() => {
 				router.push("/users/me");
 			}, 600);
@@ -119,7 +129,8 @@ const OfflinePaymentPage = () => {
 		}
 	}
 
-	if (isRedirecting) return <Loading />;
+	if (isRedirecting || loading || !formData.receiptNumber || !formData.amountPaid || !file)
+		return <Loading />;
 
 	return (
 		<div className="flex min-h-[80vh] items-center justify-center px-4 py-12">
