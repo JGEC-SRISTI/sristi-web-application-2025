@@ -37,9 +37,7 @@ const Footer: React.FC = () => {
 	return (
 		<footer
 			// Main container: black bg, mono font, green text, and a scanline effect
-			className="relative overflow-hidden border-t border-green-900/30 bg-background font-[sourcecode] text-green-400
-                       before:pointer-events-none before:absolute before:inset-0 before:z-0
-                       before:bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)]"
+			className="bg-background relative overflow-hidden border-t border-green-900/30 font-[sourcecode] text-green-400 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)]"
 		>
 			<div className="relative z-10 container mx-auto max-w-7xl px-4 py-12 lg:px-0">
 				<div className="grid grid-cols-1 gap-12 text-left md:grid-cols-3">
@@ -142,9 +140,9 @@ const Footer: React.FC = () => {
 									strokeLinecap="round"
 									strokeLinejoin="round"
 								>
-									<path d="M17.472 4.382A13.227 13.227 0 0 0 12 3.5c-1.89 0-3.68.37-5.472 1.382C3.07 6.07 2 8.13 2 10.5c0 4.5 4.5 8.5 10 8.5s10-4 10-8.5c0-2.37-1.07-4.43-2.528-6.118z"></path>
-									<circle cx="9" cy="10" r="1"></circle>
-									<circle cx="15" cy="10" r="1"></circle>
+									<path d="M9 3q-2.5.5-5 2q-3 5-3 12q2 2.5 6 4q1-1.5 1.5-3.5M7 17q5 2 10 0m-1.5.5q.5 2 1.5 3.5q4-1.5 6-4q0-7-3-12q-2.5-1.5-5-2l-1 2q-2-.5-4 0L9 3" />
+									<circle cx="8" cy="12" r="1" />
+									<circle cx="16" cy="12" r="1" />
 								</svg>
 							</SocialIcon>
 						</div>

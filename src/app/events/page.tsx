@@ -104,7 +104,7 @@ function EventsClient() {
 					</h1>
 					<div className="mt-2 h-1 w-full bg-gradient-to-r from-transparent via-green-500 to-transparent"></div>
 				</div>
-				<p className="grenze-gotisch-regular animate-fade-in-up mx-auto mt-6 max-w-2xl text-9xl leading-relaxed text-gray-300 sm:text-xl">
+				<p className="grenze-gotisch-regular animate-fade-in-up mx-auto mt-6 max-w-2xl text-2xl leading-relaxed text-gray-300 sm:text-xl">
 					Discover competitions, workshops, and seminars at{" "}
 					<span className="font-semibold text-green-400">SRISTI Techfest</span>
 				</p>
