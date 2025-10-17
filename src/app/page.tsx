@@ -227,7 +227,7 @@ function Homepage() {
 					</div> */}
 				</div>
 			</section>
-			<section className="w-full h-full" id="about" ref={sectionRefs.about}>
+			<section className="h-full w-full" id="about" ref={sectionRefs.about}>
 				<AboutSection />
 			</section>
 			<Events />
