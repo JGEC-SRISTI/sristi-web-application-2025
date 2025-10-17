@@ -1,7 +1,7 @@
 "use client";
 
 import { useSession } from "@/contexts/SessionContext";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Loading from "./loading";
 import DecryptedText from "@/components/custom/DecryptedText";
 import MatrixCountdown from "@/components/custom/MatrixCountdown";
@@ -14,6 +14,8 @@ import MatrixButton from "@/components/custom/MtxButton";
 import { Button } from "@/components/ui/button";
 import MatrixCountdown2 from "@/components/custom/MatrixCountdown2";
 import VerticalNav from "@/components/common/VerticalNav";
+import { useSafeUser } from "@/contexts/UserContext";
+import RegisterButton from "@/components/auth/register-button";
 
 const Text = React.memo(({ text }: { text: string }) => (
 	<DecryptedText speed={100} maxIterations={20} text={text} />
@@ -32,8 +34,8 @@ export const SECTIONS: { id: SectionId; title: string }[] = [
 ];
 
 function Homepage() {
-	const { loading } = useSession();
-
+	const { user: AuthenticatedUser, signIn, loading } = useSession();
+	const { user: SafeUser } = useSafeUser();
 	useEffect(() => {
 		// ! DO NOT HIDE IT IN PROD
 		console.log(
@@ -152,7 +154,13 @@ function Homepage() {
 			});
 		};
 	}, []); // Empty dependency array ensures this runs only once
-
+	const callRegister = useCallback(async () => {
+		try {
+			await signIn();
+		} catch (error) {
+			console.error("Sign in failed:", error);
+		}
+	}, [signIn]);
 	if (loading) {
 		return <Loading />;
 	}
@@ -213,14 +221,16 @@ function Homepage() {
 								<Text text="2k25" />
 							</span>
 						</h1>
-
-						<Button
-							variant="outline"
-							size={"lg"}
-							className="cursor-pointer border-green-400 font-[sourcecode] text-lg text-green-300 hover:bg-green-400/20"
-						>
-							Register Now
-						</Button>
+						{(!AuthenticatedUser || !SafeUser) && (
+							<Button
+								onClick={callRegister}
+								variant="outline"
+								size={"lg"}
+								className="cursor-pointer border-green-400 font-[sourcecode] text-lg text-green-300 hover:bg-green-400/20"
+							>
+								Register Now
+							</Button>
+						)}
 					</div>
 					{/* <div className="flex w-full flex-col items-center justify-end gap-4 lg:items-end">
 						<MatrixCountdown />
