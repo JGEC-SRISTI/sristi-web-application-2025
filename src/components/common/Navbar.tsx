@@ -43,7 +43,7 @@ export function Navbar() {
 	return (
 		<>
 			{/* Main Header */}
-			<header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 flex w-full items-center justify-center border-b shadow-sm backdrop-blur">
+			<header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 fixed top-0 z-50 flex w-full items-center justify-center border-b shadow-sm backdrop-blur">
 				<div className="container flex w-full max-w-6xl items-center space-x-4 px-4 sm:space-x-6 md:space-x-10 lg:space-x-12 lg:px-0">
 					{/* Logo and site name */}
 					<div className="hidden items-center gap-4 md:flex">

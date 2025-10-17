@@ -73,36 +73,38 @@ const AboutSection = () => {
 			id="about"
 			className="bg-background relative flex w-full flex-col items-center justify-center gap-4 overflow-hidden text-center font-[sharemono] text-white lg:flex-row lg:px-4 lg:py-20"
 		>
-			{screen.width > 1024 && <Cubes rippleColor="#05fd42" borderStyle="1px dashed #0f0" />}
-			<div className="z-10 container mx-auto flex flex-col items-center justify-center px-4 text-center">
-				{/* Heading will be populated by GSAP */}
-				<h2
-					className="mb-6 text-3xl font-bold tracking-widest uppercase md:text-5xl"
-					style={{ textShadow: "0 0 8px #F4EE65, 0 0 12px #F4EE65" }}
-				>
-					<span ref={headingRef}></span>
-					{/* Cursor is now a separate element to control its blinking */}
-					<span
-						ref={cursorRef}
-						className="bg-matrix-yellow ml-2 inline-block h-9 w-4 align-middle"
-					></span>
-				</h2>
-
-				{/* We wrap paragraphs in a ref'd div and split the content into spans for staggered animation */}
-				<div ref={bodyRef} className="text-#F4EE65/80 max-w-3xl text-lg leading-relaxed">
-					<span>
-						SRISTI is the annual technical festival of Jalpaiguri Government Engineering
-						College (JGEC), a prestigious institution known for its excellence in
-						engineering education and research.
-					</span>
-					<span className="mt-4 block">
-						Established in 1961, SRISTI serves as a platform for students to showcase
-						their talents, exchange ideas, and collaborate on cutting-edge projects.
-					</span>
-					<span className="mt-4 block">
-						The festival aims to inspire creativity and promote technical skills among
-						aspiring engineers and technologists.
-					</span>
+			<div className="relative flex w-full max-w-6xl items-center justify-center px-4 py-16 lg:px-0">
+				{screen.width > 1024 && <Cubes rippleColor="#05fd42" borderStyle="1px dashed #0f0" />}
+				<div className="z-10 container mx-auto flex flex-col items-center justify-center px-4 text-center">
+					{/* Heading will be populated by GSAP */}
+					<h2
+						className="mb-6 text-3xl font-bold tracking-widest uppercase md:text-5xl"
+						style={{ textShadow: "0 0 8px #F4EE65, 0 0 12px #F4EE65" }}
+					>
+						<span ref={headingRef}></span>
+						{/* Cursor is now a separate element to control its blinking */}
+						<span
+							ref={cursorRef}
+							className="bg-matrix-yellow ml-2 inline-block h-9 w-4 align-middle"
+						></span>
+					</h2>
+	
+					{/* We wrap paragraphs in a ref'd div and split the content into spans for staggered animation */}
+					<div ref={bodyRef} className="text-#F4EE65/80 max-w-3xl text-lg leading-relaxed">
+						<span>
+							SRISTI is the annual technical festival of Jalpaiguri Government Engineering
+							College (JGEC), a prestigious institution known for its excellence in
+							engineering education and research.
+						</span>
+						<span className="mt-4 block">
+							Established in 1961, SRISTI serves as a platform for students to showcase
+							their talents, exchange ideas, and collaborate on cutting-edge projects.
+						</span>
+						<span className="mt-4 block">
+							The festival aims to inspire creativity and promote technical skills among
+							aspiring engineers and technologists.
+						</span>
+					</div>
 				</div>
 			</div>
 		</section>
