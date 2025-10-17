@@ -119,10 +119,10 @@ function EventsClient() {
 	return (
 		<main className="min-h-screen px-4 py-10 sm:px-6 sm:py-16">
 			<div className="mx-auto max-w-7xl text-center">
-				<h1 className="font-mono text-3xl font-extrabold text-white sm:text-5xl">
+				<h1 className="doto-regular pt-10 font-mono text-3xl font-extrabold text-white sm:text-5xl">
 					My Registered Events
 				</h1>
-				<p className="mt-4 font-mono text-base text-green-300 sm:text-lg">
+				<p className="grenze-gotisch-regular mt-4 font-mono text-base text-green-300 sm:text-lg">
 					Your personalized event dashboard for{" "}
 					<span className="glow font-bold text-green-400">SRISTI Techfest</span>.
 				</p>

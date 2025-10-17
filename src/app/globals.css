@@ -752,3 +752,55 @@
     animation: pulse-glow 2s ease-in-out infinite;
   }
 }
+
+.rubik-glitch-regular {
+  font-family: "Rubik Glitch", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+.rubik-glitch-bold {
+  font-family: "Rubik Glitch", system-ui;
+  font-weight: 700;
+  font-style: normal;
+}
+.metal-mania-regular {
+  font-family: "Metal Mania", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.doto-regular {
+  font-family: "Doto", sans-serif;
+  font-optical-sizing:auto;
+  font-weight: 800;
+  font-style: normal;
+  font-variation-settings:
+    "ROND" 100;
+}
+
+
+.rubik-pixels-regular {
+  font-family: "Rubik Pixels", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+.saira-stencil-one-regular {
+  font-family: "Saira Stencil One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.noto-sans-jp-regular {
+  font-family: "Noto Sans JP", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+
+
+.grenze-gotisch-regular {
+  font-family: "Grenze Gotisch", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}

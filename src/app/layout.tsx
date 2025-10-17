@@ -18,7 +18,14 @@ export default function RootLayout({ children }: { children: Readonly<React.Reac
 		<html lang="en" data-scroll-behavior="smooth" className="dark h-full w-full">
 			<head>
 				<link rel="icon" href="/logo/sristi-logo.png" />
+				<link rel="preconnect" href="https://fonts.googleapis.com" />
+				<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+				<link
+					href="https://fonts.googleapis.com/css2?family=Doto:wght,ROND@800,100&family=Grenze+Gotisch:wght@100..900&family=Metal+Mania&family=Noto+Sans+JP:wght@600&family=Rubik+Glitch&family=Rubik+Pixels&family=Saira+Stencil+One&display=swap"
+					rel="stylesheet"
+				/>
 			</head>
+
 			<body
 				id="root"
 				className={classNames(

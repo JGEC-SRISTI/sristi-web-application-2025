@@ -5,18 +5,22 @@ import { supabase } from "@/lib/supabase/client";
 import { useEffect, useState, useRef } from "react";
 import { EventCard } from "@/components/common/EventCard";
 import { db } from "@/constatnts/db-details";
+import { set } from "zod";
+import Loading from "../loading";
 
 function EventsClient() {
 	const [events, setEvents] = useState<Events[]>([]);
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [isAnimating, setIsAnimating] = useState(false);
 	const [selectedCategory, setSelectedCategory] = useState<string>("");
+	const [loading, setLoading] = useState(false);
 	const [direction, setDirection] = useState<"left" | "right">("right");
 	const prevIndexRef = useRef(0);
 	const categories = useRef<string[]>([]).current;
 
 	useEffect(() => {
 		const fetchEvents = async () => {
+			setLoading(true);
 			const { data, error } = await supabase.from(db.tables.EVENT_TABLE).select("*");
 			if (error) {
 				console.log(error);
@@ -32,6 +36,7 @@ function EventsClient() {
 			if (categories.length > 0 && !selectedCategory) {
 				setSelectedCategory(categories[0]);
 			}
+			setLoading(false);
 		};
 		fetchEvents();
 	}, []);
@@ -42,6 +47,7 @@ function EventsClient() {
 
 	useEffect(() => {
 		setCurrentIndex(0);
+		setIsAnimating(false);
 	}, [selectedCategory]);
 
 	const getVisibleCards = () => {
@@ -59,9 +65,7 @@ function EventsClient() {
 
 	const goToPrevious = () => {
 		if (currentIndex > 0 && !isAnimating) {
-			setDirection("left");
 			setIsAnimating(true);
-			prevIndexRef.current = currentIndex;
 			setCurrentIndex((prevIndex) => prevIndex - 1);
 			setTimeout(() => setIsAnimating(false), 500);
 		}
@@ -69,9 +73,7 @@ function EventsClient() {
 
 	const goToNext = () => {
 		if (currentIndex < filteredEvents.length - 1 && !isAnimating) {
-			setDirection("right");
 			setIsAnimating(true);
-			prevIndexRef.current = currentIndex;
 			setCurrentIndex((prevIndex) => prevIndex + 1);
 			setTimeout(() => setIsAnimating(false), 500);
 		}
@@ -79,9 +81,7 @@ function EventsClient() {
 
 	const goToIndex = (index: number) => {
 		if (index !== currentIndex && !isAnimating) {
-			setDirection(index > currentIndex ? "right" : "left");
 			setIsAnimating(true);
-			prevIndexRef.current = currentIndex;
 			setCurrentIndex(index);
 			setTimeout(() => setIsAnimating(false), 500);
 		}
@@ -90,17 +90,21 @@ function EventsClient() {
 	const canGoPrevious = currentIndex > 0;
 	const canGoNext = currentIndex < filteredEvents.length - 1;
 
+	if (loading) {
+		return <Loading />;
+	}
+
 	return (
 		<main className="min-h-screen bg-transparent px-4 py-12 sm:px-6 lg:px-8">
 			{/* Header Section */}
 			<div className="mx-auto max-w-7xl text-center">
 				<div className="animate-fade-in-up inline-block">
-					<h1 className="bg-gradient-to-r from-green-400 via-emerald-400 to-teal-400 bg-clip-text text-5xl font-bold tracking-tight text-transparent sm:text-6xl lg:text-7xl">
+					<h1 className="doto-regular bg-gradient-to-r from-green-400 via-emerald-400 to-teal-400 bg-clip-text pt-10 text-5xl font-bold tracking-tight text-transparent sm:text-6xl lg:text-7xl">
 						Upcoming Events
 					</h1>
 					<div className="mt-2 h-1 w-full bg-gradient-to-r from-transparent via-green-500 to-transparent"></div>
 				</div>
-				<p className="animate-fade-in-up mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-gray-300 sm:text-xl">
+				<p className="grenze-gotisch-regular animate-fade-in-up mx-auto mt-6 max-w-2xl text-9xl leading-relaxed text-gray-300 sm:text-xl">
 					Discover competitions, workshops, and seminars at{" "}
 					<span className="font-semibold text-green-400">SRISTI Techfest</span>
 				</p>
@@ -168,15 +172,17 @@ function EventsClient() {
 								{left ? (
 									<div
 										className={`hidden w-80 transition-all duration-500 ease-in-out lg:block ${
-											isAnimating && direction === "right"
-												? "animate-slide-out-left"
-												: "animate-slide-in-left"
+											isAnimating
+												? direction === "right"
+													? "animate-slide-out-left"
+													: "animate-slide-in-left"
+												: ""
 										}`}
 										style={{
-											opacity: isAnimating && direction === "right" ? 0 : 0.5,
+											opacity: isAnimating && direction === "right" ? 0 : 0.8,
 											transform:
 												isAnimating && direction === "right"
-													? "scale(0.9)"
+													? "scale(0.8)"
 													: "scale(0.95)",
 										}}
 									>
@@ -195,7 +201,7 @@ function EventsClient() {
 											? direction === "right"
 												? "animate-slide-in-right"
 												: "animate-slide-in-left"
-											: "animate-scale-in"
+											: ""
 									}`}
 								>
 									<div className="transform transition-transform duration-300 hover:scale-[1.02]">
@@ -207,15 +213,17 @@ function EventsClient() {
 								{right ? (
 									<div
 										className={`hidden w-80 transition-all duration-500 ease-in-out lg:block ${
-											isAnimating && direction === "left"
-												? "animate-slide-out-right"
-												: "animate-slide-in-right"
+											isAnimating
+												? direction === "left"
+													? "animate-slide-out-right"
+													: "animate-slide-in-right"
+												: ""
 										}`}
 										style={{
-											opacity: isAnimating && direction === "left" ? 0 : 0.5,
+											opacity: isAnimating && direction === "left" ? 0 : 0.8,
 											transform:
 												isAnimating && direction === "left"
-													? "scale(0.9)"
+													? "scale(0.8)"
 													: "scale(0.95)",
 										}}
 									>
@@ -255,11 +263,19 @@ function EventsClient() {
 							</button>
 						</>
 					) : (
-						<div className="rounded-2xl border border-gray-800 bg-gray-900/50 px-8 py-16 text-center backdrop-blur-sm">
-							<div className="mb-4 text-5xl">🔍</div>
-							<p className="text-lg text-gray-400">
-								No events found in this category
-							</p>
+						<div className="relative overflow-hidden rounded-lg border border-green-500/30 bg-black/90 px-8 py-16 text-center backdrop-blur-md">
+							{/* Glowing border effect */}
+							<div className="absolute inset-0 rounded-lg bg-gradient-to-r from-green-500/10 to-cyan-500/10 blur-sm"></div>
+
+							<div className="relative z-10">
+								<div className="mb-4 animate-pulse text-5xl">🔍</div>
+								<p className="font-mono text-lg tracking-wider text-green-400">
+									No events found in this category
+								</p>
+								<div className="mt-4 font-mono text-sm text-green-500/60">
+									SYSTEM.SCAN_COMPLETE
+								</div>
+							</div>
 						</div>
 					)}
 				</div>
