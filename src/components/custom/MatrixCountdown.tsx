@@ -47,7 +47,7 @@ const MatrixCountdown = () => {
   const formatNumber = (num: number) => num.toString().padStart(2, '0');
 
   return (
-    <div className="flex flex-col items-center justify-center text-green-500 font-[sharemono] p-4">
+    <div className="flex flex-col items-center justify-center text-green-500 font-[sharemono]">
        
       <div className="z-10 text-center" style={{ textShadow: '0 0 8px #0f0' }}>
         <h1 className="text-2xl md:text-3xl uppercase tracking-widest mb-4 animate-pulse">

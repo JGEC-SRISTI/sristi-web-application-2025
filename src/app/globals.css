@@ -20,6 +20,10 @@
 	font-family: sharemono;
 	src: url(/fonts/ShareTechMono-Regular.ttf) format("truetype");
 }
+@font-face {
+	font-family: bbh;
+	src: url(/fonts/bbh.ttf) format("truetype");
+}
 
 @custom-variant dark (&:is(.dark *));
 
