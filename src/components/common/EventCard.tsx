@@ -118,7 +118,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 					priority={false}
 				/>
 				{/* Dark overlay - adapts to mobile/desktop */}
-				<div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-black/70 transition-all duration-500 group-hover:from-black/95 group-hover:via-black/90 group-hover:to-black/85 sm:via-black/75 sm:to-black/60 sm:group-hover:to-black/80" />
+				<div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-black/60 transition-all duration-500 group-hover:from-black/95 group-hover:via-black/90 group-hover:to-black/85 md:from-transparent md:via-transparent md:to-transparent" />
 			</div>
 
 			{/* Status Badge */}
