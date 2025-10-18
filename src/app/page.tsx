@@ -169,7 +169,6 @@ function Homepage() {
 			<VerticalNav activeSection={activeSection} onNavClick={scrollToSection} />
 			<section
 				id="hero"
-<<<<<<< HEAD
 				ref={sectionRefs.hero}
 				className="relative flex h-dvh w-dvw justify-center text-center text-white"
 			>
@@ -182,25 +181,6 @@ function Homepage() {
 						style={{
 							clipPath:
 								"polygon(42% 75%, 47% 91%, 100% 91%, 100% 100%, 0 100%, 0 75%)",
-=======
-				className="relative flex h-full w-dvw justify-center text-center text-white"
-			>
-				{/* <div className="to-background absolute top-0 left-0 -z-1 h-full w-full bg-gradient-to-b from-transparent"></div>
-				<div className="bg-background/20 absolute top-0 left-0 -z-1 h-full w-full overflow-hidden"></div> */}
-				<div className="flex w-full max-w-6xl flex-col items-center justify-center gap-8 px-4 py-10 lg:items-start lg:gap-16 lg:px-0">
-					{/* <motion.div
-						className="flex flex-col lg:items-start"
-						initial={{
-							opacity: 0,
-							x: -20,
-						}}
-						animate={{
-							x: 0,
-							opacity: 1,
-						}}
-						transition={{
-							duration: 2,
->>>>>>> 2e6712d (accomodation page)
 						}}
 						className="relative h-full w-full bg-green-600"
 					>
@@ -241,7 +221,6 @@ function Homepage() {
 								<Text text="2k25" />
 							</span>
 						</h1>
-<<<<<<< HEAD
 						{(!AuthenticatedUser || !SafeUser) && (
 							<Button
 								onClick={callRegister}
@@ -263,21 +242,6 @@ function Homepage() {
 			</section>
 			<Events />
 		</div>
-=======
-						<h1 className="font-[sourcecode] md:text-3xl">
-							<Text text="Jalpaiguri Government Engineering College" />
-						</h1>
-					</motion.div> */}
-					<div className="grid w-full place-items-center lg:gap-6">
-						<MatrixCountdown />
-					</div>
-					{/* <Glassball3d /> */}
-				</div>
-			</div>
-			{/* <AboutSection />
-			<Events /> */}
-		</>
->>>>>>> 2e6712d (accomodation page)
 	);
 }
 

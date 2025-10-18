@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: Readonly<React.Reac
 			<body
 				id="root"
 				className={classNames(
-					"inset-0 m-0 grid min-h-screen grid-cols-1 grid-rows-[auto_auto_1fr_auto] overflow-x-hidden p-0"
+					"inset-0 m-0 grid min-h-screen grid-cols-1 grid-rows-[auto_1fr_auto] overflow-x-hidden p-0"
 				)}
 			>
 				<Providers>
