@@ -37,8 +37,13 @@
 		"classnames": "^2.5.1",
 		"clsx": "^2.1.1",
 		"crypto": "^1.0.1",
+<<<<<<< HEAD
 		"embla-carousel-autoplay": "^8.6.0",
 		"embla-carousel-react": "^8.6.0",
+=======
+		"date-fns": "^4.1.0",
+		"date-fns-tz": "^3.2.0",
+>>>>>>> 2e6712d (accomodation page)
 		"framer-motion": "12.23.24",
 		"googleapis": "162.0.0",
 		"gsap": "^3.13.0",

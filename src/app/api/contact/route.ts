@@ -1,15 +1,20 @@
 import { NextResponse } from "next/server";
 import { google } from "googleapis";
 import { z } from "zod";
+import { supabase } from "@/lib/supabase/client";
 
-// Validation schema for contact form data
-const contactSchema = z.object({
-    firstName: z.string().min(1, 'First name is required'),
-    lastName: z.string().min(1, 'Last name is required'),
-    email: z.string().email('Valid email is required'),
-    phone: z.string().min(10, 'Phone number must be at least 10 characters long'),
-    subject: z.string().min(1, 'Subject is required'),
-    message: z.string().min(10, 'Message must be at least 10 characters long'),
+// Validation schema for accommodation form data
+const accommodationSchema = z.object({
+    userEmail: z.string().email('Valid email is required'), // User identification
+    checkInDate: z.string().optional(),
+    checkOutDate: z.string().optional(),
+    requireBedding: z.boolean().optional(),
+    emergencyContactName: z.string().optional(),
+    emergencyContactNumber: z.string().optional(),
+    specialRequirements: z.string().optional(),
+    agreement: z.boolean().refine(val => val === true, 'Agreement is required'),
+    paymentMode: z.string().min(1, 'Payment mode is required'),
+    upiTransactionId: z.string().optional(),
 });
 
 // Load service account credentials from environment variable
@@ -34,7 +39,7 @@ export async function POST(req: Request) {
         const body = await req.json();
 
         // Validate the request body
-        const result = contactSchema.safeParse(body);
+        const result = accommodationSchema.safeParse(body);
 
         if (!result.success) {
             return NextResponse.json(
@@ -47,29 +52,51 @@ export async function POST(req: Request) {
             );
         }
 
-        const { firstName, lastName, email, phone, subject, message } = result.data;
+        const {
+            userEmail,
+            checkInDate,
+            checkOutDate,
+            requireBedding,
+            emergencyContactName,
+            emergencyContactNumber,
+            specialRequirements,
+            agreement,
+            paymentMode,
+            upiTransactionId
+        } = result.data;
         const timestamp = new Date().toISOString();
-        const fullName = `${firstName} ${lastName}`;
 
-        // Save to Google Sheets with all form fields
+        // Save to Google Sheets with accommodation form data
         await sheets.spreadsheets.values.append({
             spreadsheetId: SPREADSHEET_ID,
-            range: "Sheet1!A:Z", // Updated range to include more columns
+            range: "Sheet1!A:Z",
             valueInputOption: "USER_ENTERED",
             requestBody: {
-                values: [[timestamp, fullName, email, phone, subject, message]],
+                values: [[
+                    timestamp,
+                    userEmail,
+                    checkInDate || '',
+                    checkOutDate || '',
+                    requireBedding ? 'Yes' : 'No',
+                    emergencyContactName || '',
+                    emergencyContactNumber || '',
+                    specialRequirements || '',
+                    agreement ? 'Yes' : 'No',
+                    paymentMode,
+                    upiTransactionId || ''
+                ]],
             },
         });
 
         return NextResponse.json({
             success: true,
-            message: "Contact form submitted successfully!"
+            message: "Accommodation request submitted successfully!"
         });
     } catch (error) {
         console.error('Contact form error:', error);
         return NextResponse.json({
             success: false,
-            error: "Failed to submit contact form"
+            error: "Failed to submit accommodation request"
         }, { status: 500 });
     }
 }
