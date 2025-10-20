@@ -153,7 +153,7 @@ const EventIdPage = () => {
 
 	return (
 		<div
-			className="relative min-h-screen overflow-hidden bg-black/10 p-6 font-mono text-green-400"
+			className="relative mt-20 min-h-screen overflow-hidden bg-black/10 p-6 font-mono text-green-400"
 			onMouseMove={handleMouseMove}
 		>
 			{/* Interactive Background */}

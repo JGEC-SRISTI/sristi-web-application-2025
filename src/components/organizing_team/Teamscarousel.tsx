@@ -16,6 +16,7 @@ const Teamscarousel = ({ data }: { data: Team[] }) => {
 			className="mx-auto w-full max-w-[300px] md:hidden"
 			plugins={[
 				Fade({
+					// active: true,
 					active: true,
 				}),
 			]}

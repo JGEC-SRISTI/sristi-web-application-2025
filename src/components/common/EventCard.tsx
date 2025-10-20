@@ -104,7 +104,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 			initialDelay={0}
 			className="group xs:h-[380px] relative h-[350px] overflow-hidden rounded-xl border-2 border-green-500/30 bg-black shadow-lg shadow-green-500/20 transition-all duration-500 hover:border-green-400/60 hover:shadow-xl hover:shadow-green-500/30 sm:h-[450px] sm:rounded-2xl sm:shadow-xl sm:shadow-green-500/20 sm:hover:shadow-2xl sm:hover:shadow-green-500/40 md:h-[500px]"
 		>
-			{/* Event Image - Full Background */}
+			{/* Event Image - Full Background with Better Positioning */}
 			<div className="absolute inset-0">
 				<Image
 					src={event.image || "/logo/sristi-logo.png"}
@@ -113,12 +113,15 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 					className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
 					sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
 					style={{
-						objectPosition: "center",
+						objectPosition: "center 35%",
 					}}
 					priority={false}
+					quality={90}
 				/>
-				{/* Dark overlay - adapts to mobile/desktop */}
-				<div className="absolute inset-0 bg-gradient-to-t from-black via-black/75 to-black/60 transition-all duration-500 group-hover:from-black/95 group-hover:via-black/90 group-hover:to-black/85 md:from-transparent md:via-transparent md:to-transparent" />
+				{/* Enhanced gradient overlay for better text readability */}
+				<div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent transition-all duration-500 group-hover:from-black/98 group-hover:via-black/75 md:from-black/90 md:via-black/50" />
+				{/* Additional bottom shadow for better text contrast */}
+				<div className="absolute right-0 bottom-0 left-0 h-2/3 bg-gradient-to-t from-black/80 to-transparent" />
 			</div>
 
 			{/* Status Badge */}
@@ -150,10 +153,10 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 			<div className="xs:p-4 relative flex h-full flex-col justify-end p-3 sm:p-5 md:p-6">
 				{/* Title and Description - More visible on mobile, hidden on hover for desktop */}
 				<div className="xs:mb-3 mb-2 opacity-100 transition-all duration-500 sm:mb-4 sm:translate-y-4 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 md:translate-y-6">
-					<h3 className="xs:mb-2 xs:text-lg mb-1.5 font-mono text-base font-bold text-green-400 drop-shadow-[0_0_6px_rgba(34,197,94,0.5)] sm:mb-2 sm:text-xl sm:drop-shadow-[0_0_8px_rgba(34,197,94,0.5)] md:mb-3 md:text-2xl md:drop-shadow-[0_0_10px_rgba(34,197,94,0.5)]">
+					<h3 className="xs:mb-2 xs:text-lg mb-1.5 font-mono text-base font-bold text-green-400 drop-shadow-[0_0_8px_rgba(34,197,94,0.7)] sm:mb-2 sm:text-xl sm:drop-shadow-[0_0_10px_rgba(34,197,94,0.7)] md:mb-3 md:text-2xl md:drop-shadow-[0_0_12px_rgba(34,197,94,0.8)]">
 						{event.title}
 					</h3>
-					<p className="xs:text-xs mb-2 line-clamp-2 font-mono text-[11px] leading-relaxed text-gray-300 sm:mb-3 sm:line-clamp-2 md:mb-4 md:line-clamp-3 md:text-sm">
+					<p className="xs:text-xs mb-2 line-clamp-2 font-mono text-[11px] leading-relaxed break-words wrap-anywhere text-gray-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] sm:mb-3 sm:line-clamp-2 md:mb-4 md:line-clamp-3 md:text-sm">
 						{event.description}
 					</p>
 				</div>
