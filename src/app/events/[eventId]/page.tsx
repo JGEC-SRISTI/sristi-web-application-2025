@@ -39,7 +39,7 @@ const EventIdPage = () => {
 	const eventId = Array.isArray(params.eventId) ? params.eventId[0] : params.eventId;
 
 	useEffect(() => {
-		if (sessionLoading || !eventId || !AuthenticatedUser) return;
+		if (sessionLoading || !eventId) return;
 
 		const fetchEventData = async () => {
 			try {
@@ -50,31 +50,31 @@ const EventIdPage = () => {
 					.select("*")
 					.eq("id", eventId)
 					.single();
-
-				const { data: ParticipatingData, error: user_evenT_error } = await supabase
-					.from(db.tables.USER_EVENT_PAIRS)
-					.select("*")
-					.eq("user_id", AuthenticatedUser?.id)
-					.eq("event_id", eventId)
-					.single();
-
-				if (error || (user_evenT_error && user_evenT_error.code !== "PGRST116")) {
-					console.log(user_evenT_error);
-					throw error;
-				}
-				if (!data) throw new Error("Event not found");
-				// console.log(first)
+				if (error || !data) throw error || new Error("Event not found");
 				setEventData(data);
-				setIsParticipating(ParticipatingData.isParticipating);
+
+				if (AuthenticatedUser) {
+					const { data: ParticipatingData, error: user_evenT_error } = await supabase
+						.from(db.tables.USER_EVENT_PAIRS)
+						.select("*")
+						.eq("user_id", AuthenticatedUser?.id)
+						.eq("event_id", eventId)
+						.maybeSingle();
+
+					if (user_evenT_error && user_evenT_error.code !== "PGRST116") {
+						console.log(user_evenT_error);
+						throw error;
+					}
+					if (ParticipatingData) setIsParticipating(ParticipatingData.isParticipating);
+				}
 			} catch (error) {
 				console.error("Error fetching event:", error);
 			} finally {
 				setLoading(false);
 			}
 		};
-
-		fetchEventData();
-	}, [eventId, AuthenticatedUser?.id]);
+		if (eventId && !sessionLoading) fetchEventData();
+	}, [eventId, AuthenticatedUser?.id, sessionLoading]);
 
 	useEffect(() => {
 		if (!eventData?.date) return;
@@ -148,7 +148,7 @@ const EventIdPage = () => {
 		}
 	};
 
-	if (loading || sessionLoading) return <Loading />;
+	if (loading) return <Loading />;
 	if (!eventData) return <MatrixError onRetry={() => window.location.reload()} />;
 
 	return (
