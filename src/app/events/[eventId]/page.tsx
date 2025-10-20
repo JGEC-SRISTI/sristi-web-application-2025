@@ -175,7 +175,7 @@ const EventIdPage = () => {
 				<div className="mb-8 grid gap-8 lg:grid-cols-2">
 					<div className="space-y-6">
 						<EventVisual
-							image={"/logo/sristi-logo.png"}
+							image={eventData.image || "/logo/sristi-logo.png"}
 							title={eventData.title}
 							onImageLoad={() => setImageLoaded(true)}
 							imageLoaded={imageLoaded}

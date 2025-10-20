@@ -105,7 +105,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 			className="group xs:h-[380px] relative h-[350px] overflow-hidden rounded-xl border-2 border-green-500/30 bg-black shadow-lg shadow-green-500/20 transition-all duration-500 hover:border-green-400/60 hover:shadow-xl hover:shadow-green-500/30 sm:h-[450px] sm:rounded-2xl sm:shadow-xl sm:shadow-green-500/20 sm:hover:shadow-2xl sm:hover:shadow-green-500/40 md:h-[500px]"
 		>
 			{/* Event Image - Full Background with Better Positioning */}
-			<div className="absolute inset-0">
+			<div className="absolute inset-0 aspect-[4/5] w-full overflow-hidden md:aspect-[4/5]">
 				<Image
 					src={event.image || "/logo/sristi-logo.png"}
 					alt={event.title}
