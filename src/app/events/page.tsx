@@ -7,6 +7,7 @@ import { EventCard } from "@/components/common/EventCard";
 import { db } from "@/constatnts/db-details";
 import { set } from "zod";
 import Loading from "../loading";
+import { scale } from "framer-motion";
 
 function EventsClient() {
 	const [events, setEvents] = useState<Events[]>([]);
@@ -171,19 +172,14 @@ function EventsClient() {
 								{/* Left Card */}
 								{left ? (
 									<div
-										className={`hidden w-80 transition-all duration-500 ease-in-out lg:block ${
-											isAnimating
-												? direction === "right"
-													? "animate-slide-out-left"
-													: "animate-slide-in-left"
-												: ""
-										}`}
+										className={`hidden w-80 transition-all duration-500 ease-in-out lg:block`}
 										style={{
-											opacity: isAnimating && direction === "right" ? 0 : 0.8,
-											transform:
-												isAnimating && direction === "right"
-													? "scale(0.8)"
-													: "scale(0.95)",
+											opacity: 0.5,
+											// transform:
+											// 	 direction === "right"
+											// 		? "scale(0.8)"
+											// 		: "scale(0.95)",
+											transform: "scale(0.7)",
 										}}
 									>
 										<div className="pointer-events-none">
@@ -212,19 +208,14 @@ function EventsClient() {
 								{/* Right Card */}
 								{right ? (
 									<div
-										className={`hidden w-80 transition-all duration-500 ease-in-out lg:block ${
-											isAnimating
-												? direction === "left"
-													? "animate-slide-out-right"
-													: "animate-slide-in-right"
-												: ""
-										}`}
+										className={`hidden w-80 transition-all duration-500 ease-in-out lg:block`}
 										style={{
-											opacity: isAnimating && direction === "left" ? 0 : 0.8,
-											transform:
-												isAnimating && direction === "left"
-													? "scale(0.8)"
-													: "scale(0.95)",
+											opacity: 0.5,
+											// transform:
+											// 	isAnimating && direction === "left"
+											// 		? "scale(0.5)"
+											// 		: "scale(0.95)",
+											transform: "scale(0.7)",
 										}}
 									>
 										<div className="pointer-events-none">
