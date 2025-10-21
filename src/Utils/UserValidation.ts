@@ -1,3 +1,4 @@
+import { env } from "@/constatnts/env";
 import { Gender, PaymentType, User } from "@/types/UserTypes";
 
 interface RawUserData {
@@ -30,7 +31,7 @@ export const validateUserData = (data: unknown): data is RawUserData => {
 
 export const safeUserData = (data: unknown): User | null => {
 	if (!validateUserData(data)) {
-		console.log("Error at User Validation returning null");
+		env.ENV_STATE==="dev"&& console.log("Error at User Validation returning null");
 		return null;
 	}
 
