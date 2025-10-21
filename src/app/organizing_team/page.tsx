@@ -5,6 +5,7 @@ import TeamCard, { Team } from "../../components/common/TeamCard";
 import { Animated } from "@/Utils/Animation";
 import { Navbar } from "@/components/common/Navbar";
 import Teamscarousel from "@/components/organizing_team/Teamscarousel";
+import { env } from "@/constatnts/env";
 // import Navbar from "../../components/common/Navbar";
 
 function TeamMembers() {
@@ -48,7 +49,7 @@ function TeamMembers() {
 
 	const filteredEvents = selectedCategory === "Teachers Team" ? teachers : students;
 
-	console.log(filteredEvents);
+	env.ENV_STATE === "dev" && console.log(filteredEvents);
 	return (
 		<>
 			{/* <Navbar /> */}

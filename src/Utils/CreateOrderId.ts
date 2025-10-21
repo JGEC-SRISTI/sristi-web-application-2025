@@ -1,3 +1,4 @@
+import { env } from "@/constatnts/env";
 import axios from "axios";
 
 export async function createOrderId(amount: number, currency: string) {
@@ -7,10 +8,10 @@ export async function createOrderId(amount: number, currency: string) {
 			currency: "INR",
 		});
 
-		console.log("Order Response:", response.data);
+		env.ENV_STATE==="dev"&& console.log("Order Response:", response.data);
 		return response.data.orderId;
 	} catch (error) {
-		console.error(error);
+		env.ENV_STATE==="dev"&& console.error(error);
 		throw new Error("Failed to create order");
 	}
 }

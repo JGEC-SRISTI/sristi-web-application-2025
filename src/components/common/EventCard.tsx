@@ -9,10 +9,11 @@ import { useSafeUser } from "@/contexts/UserContext";
 import { useEffect, useState } from "react";
 import { useSession } from "@/contexts/SessionContext";
 import Loading from "@/app/loading";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
 import { Events } from "@/types/EventTypes";
 import IndividualEventPaymentButton from "../payment/IndividualEventPaymentButton";
+import { env } from "@/constatnts/env";
 
 interface EventCardProps {
 	event: Events;
@@ -28,7 +29,8 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 	const [isRegistered, setIsRegistered] = useState<boolean>(false);
 	const [allowed, setAllowed] = useState(false);
 	const [shouldCheck, setShouldCheck] = useState(false);
-
+	const pathname = usePathname();
+	console.log(pathname);
 	const router = useRouter();
 
 	const canPayForEvent = () => {
@@ -73,7 +75,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 				setIsRegistered(res);
 			} catch (error) {
 				setIsRegistered(false);
-				console.error("Error checking registration:", error);
+				env.ENV_STATE === "dev" && console.error("Error checking registration:", error);
 			}
 		};
 		checkIfRegisteredForEvent();
@@ -88,7 +90,8 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 			setLoadPay(() => validateThatTheUserisNotJolite());
 		} catch (error) {
 			setLoadPay(false);
-			console.error("Error occured loadinfg pay in section 2", error);
+			env.ENV_STATE === "dev" &&
+				console.error("Error occured loadinfg pay in section 2", error);
 		} finally {
 			setLoading(false);
 		}
@@ -165,7 +168,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 				<div className="flex justify-center transition-all duration-500 sm:justify-start sm:group-hover:translate-y-0">
 					{event.id && (
 						<Link
-							href={`/events/${event.id}`}
+							href={`${pathname}/${event.id}`}
 							className="group/link xs:max-w-[220px] xs:gap-2 xs:px-4 xs:py-2.5 xs:text-xs inline-flex w-full max-w-[200px] items-center justify-center gap-1.5 rounded-lg border border-green-500/30 bg-green-500/10 px-3 py-2 font-mono text-[10px] font-bold text-green-400 backdrop-blur-md transition-all duration-300 hover:gap-2 hover:border-green-400/60 hover:bg-green-500/20 hover:text-green-300 hover:shadow-lg hover:shadow-green-500/30 sm:w-auto sm:max-w-none sm:px-5 sm:py-2.5 sm:text-xs md:px-6 md:py-3 md:text-sm"
 						>
 							<span>ACCESS_PROTOCOL</span>

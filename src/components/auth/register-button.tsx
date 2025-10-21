@@ -80,10 +80,9 @@ const RegisterButton = () => {
 			await signIn();
 			// OAuth will handle the redirect from here
 		} catch (error) {
-			console.error("Sign in failed:", error);
+			env.ENV_STATE === "dev" && console.error("Sign in failed:", error);
 			setOpen(true); // Re-open modal on error
 		}
-		
 	}, [signIn]);
 
 	const handleClose = useCallback(() => {

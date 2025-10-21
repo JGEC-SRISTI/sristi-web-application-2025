@@ -21,9 +21,11 @@ function MePage() {
 			return () => clearTimeout(timer);
 		}
 	}, [user, loading]);
-	if (!user) {
-		router.push("/users/register");
-	}
+	useEffect(() => {
+		if (!user) {
+			router.push("/users/register");
+		}
+	}, [user, router]);
 
 	if (loading || AuthLoading || !user) {
 		return (

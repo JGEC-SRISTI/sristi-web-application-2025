@@ -12,6 +12,7 @@ import { registerUser } from "@/services/userService";
 import { supabase } from "@/lib/supabase/client";
 import { db } from "@/constatnts/db-details";
 import { useSafeUser } from "@/contexts/UserContext";
+import { env } from "@/constatnts/env";
 
 function debounce(func: Function, delay: number) {
 	let timeoutId: NodeJS.Timeout;
@@ -78,7 +79,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 				.order("college");
 
 			if (error) {
-				console.error("Error fetching colleges:", error);
+				env.ENV_STATE === "dev" && console.error("Error fetching colleges:", error);
 				return;
 			}
 
@@ -95,7 +96,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			const colleges = Array.from(map.values());
 			setAllColleges(colleges);
 		} catch (error) {
-			console.error("Error fetching all colleges:", error);
+			env.ENV_STATE === "dev" && console.error("Error fetching all colleges:", error);
 		} finally {
 			setIsLoadingColleges(false);
 		}
