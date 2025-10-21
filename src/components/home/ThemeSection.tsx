@@ -5,7 +5,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HeroVideoDialogDemo } from "@/components/custom/VideoDialog";
 import { BGPattern } from "../bg-pattern";
-import { HeroVideoDialog } from "../ui/hero-video-dialog";
 
 // Register the GSAP ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
@@ -69,10 +68,10 @@ const ThemeSection = React.forwardRef<HTMLElement>((props, ref) => {
         {
           x: -100, // Moves "up" since it's rotated -90deg
           opacity: 0,
-          ease: "power2.inOut",
+          ease: "none",
         }
       );
-      
+
       // After the timeline is done (scrolled 500px), 
       // the section will automatically unpin and normal scrolling resumes.
 
@@ -89,7 +88,7 @@ const ThemeSection = React.forwardRef<HTMLElement>((props, ref) => {
       className="relative flex flex-col w-full h-[150vh] items-center justify-center overflow-hidden text-center font-[sharemono] text-white lg:px-4"
     >
       <BGPattern className="bg-background" variant="grid" mask="none" />
-      
+
       {/* 6. Apply the new ref to the text's parent div */}
       <div ref={matrixTextRef} className="absolute top-1/2 left-4 -rotate-90">
         <h1 className="text-3xl">Matrix Reloaded</h1>
@@ -100,22 +99,7 @@ const ThemeSection = React.forwardRef<HTMLElement>((props, ref) => {
           <h1 className="mb-4 text-center font-[bbh] text-3xl tracking-wider text-lime-400">
             Theme Reveal
           </h1>
-          <div className="relative">
-                <HeroVideoDialog
-                  className="dark:hidden block"
-                  animationStyle="top-in-bottom-out"
-                  videoSrc="https://www.youtube.com/embed/TS3SBxpN_KQ?si=F9-PF-0_1qeB8qLF"
-                  thumbnailSrc="/thumbnails/sristi-2k25-thumb.jpg"
-                  thumbnailAlt="Hero Video"
-                />
-                <HeroVideoDialog
-                  className="hidden dark:block"
-                  animationStyle="top-in-bottom-out"
-                  videoSrc="https://www.youtube.com/embed/TS3SBxpN_KQ?si=F9-PF-0_1qeB8qLF"
-                  thumbnailSrc="/thumbnails/sristi-2k25-thumb.jpg"
-                  thumbnailAlt="Hero Video"
-                />
-              </div>
+          <HeroVideoDialogDemo />
         </div>
       </div>
     </section>

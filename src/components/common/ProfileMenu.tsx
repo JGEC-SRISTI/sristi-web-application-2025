@@ -11,6 +11,7 @@ import { Button } from "../ui/button";
 import Link from "next/link";
 import { Calendar, LogOut, User } from "lucide-react";
 import Image from "next/image";
+import { env } from "@/constatnts/env";
 
 export function ProfileButton() {
 	const { user, signOut } = useSession();
@@ -19,7 +20,7 @@ export function ProfileButton() {
 		try {
 			await signOut();
 		} catch (error) {
-			console.error("Error signing out:", error);
+			env.ENV_STATE === "dev" && console.error("Error signing out:", error);
 		}
 	};
 

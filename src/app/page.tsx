@@ -1,20 +1,21 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSession } from "@/contexts/SessionContext";
 import { useSectionObserver } from "@/hooks/useSectionObserver";
 import { ReactLenis, useLenis } from "lenis/react";
 
 //* Import Components
+
 import Loading from "./loading";
 import VerticalNav from "@/components/common/VerticalNav";
+import { useSafeUser } from "@/contexts/UserContext";
+
 import AboutSection from "@/components/home/AboutSection";
 import HeroSection from "@/components/home/HeroSection";
 import ThemeSection from "@/components/home/ThemeSection";
 import ConsoleArtEffect from "@/components/home/ConsoleArtEffect";
 import EventsSection from "@/components/home/EventsSection";
-import { TextRevealByWord } from "@/components/ui/text-reveal";
-import { cn } from "@/lib/utils";
 import GallerySection from "@/components/home/GallerySection";
 
 export type SectionId = "hero" | "theme" | "gallery" | "about" | "events" | "contact";
@@ -29,7 +30,8 @@ export const SECTIONS: { id: SectionId; title: string }[] = [
 ];
 
 function Homepage() {
-	const { loading } = useSession();
+	const { user: AuthenticatedUser, signIn, loading } = useSession();
+	const { user: SafeUser } = useSafeUser();
 	const lenis = useLenis((lenis) => {
 		// called every scroll
 		console.log(lenis);
@@ -55,6 +57,14 @@ function Homepage() {
 			block: "start",
 		});
 	};
+	
+	const callRegister = useCallback(async () => {
+		try {
+			await signIn();
+		} catch (error) {
+			console.error("Sign in failed:", error);
+		}
+	}, [signIn]);
 
 	if (loading) {
 		return <Loading />;
@@ -62,7 +72,7 @@ function Homepage() {
 
 	return (
 		<div className="relative flex w-full flex-col items-center justify-start">
-			<ReactLenis root />
+			{/* <ReactLenis root /> */}
 			<ConsoleArtEffect />
 			<VerticalNav activeSection={activeSection} onNavClick={scrollToSection} />
 
@@ -72,14 +82,8 @@ function Homepage() {
 			<EventsSection ref={sectionRefs.events} />
 			<GallerySection ref={sectionRefs.gallery} />
 			{/* Dummy sections for gallery and contact to make the observer work */}
-			
-			<section
-				id="contact"
-				ref={sectionRefs.contact}
-				className="relative flex h-screen w-full items-center justify-center bg-black text-white"
-			>
-				<h1 className="text-4xl">Contact Section</h1>
-			</section>
+
+			{/* <CodeEditorContact /> */}
 		</div>
 	);
 }

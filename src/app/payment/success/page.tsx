@@ -8,6 +8,7 @@ import { supabase } from "@/lib/supabase/client";
 import { db } from "@/constatnts/db-details";
 import { Events } from "@/types/EventTypes";
 import Loading from "@/app/loading";
+import { env } from "@/constatnts/env";
 
 const PaymentSuccessPage = () => {
 	const router = useRouter();
@@ -32,14 +33,14 @@ const PaymentSuccessPage = () => {
 					.single();
 
 				if (error || !data) {
-					console.error("Error fetching event:", error);
+					env.ENV_STATE === "dev" && console.error("Error fetching event:", error);
 					router.push("/events");
 					return;
 				}
 
 				setEvent(data);
 			} catch (error) {
-				console.error("Error:", error);
+				env.ENV_STATE === "dev" && console.error("Error:", error);
 				router.push("/events");
 			} finally {
 				setLoading(false);

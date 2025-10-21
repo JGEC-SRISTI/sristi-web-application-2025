@@ -1,6 +1,7 @@
 type typeOfCall = "Check" | "Update" | "Insert";
 
 import { db } from "@/constatnts/db-details";
+import { env } from "@/constatnts/env";
 import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import useCheckLocation from "@/hooks/useCheckLocation";
@@ -133,7 +134,7 @@ export const useEventUtilities = () => {
 	async function alreadyRegistered(eventId: string) {
 		try {
 			if (!AutheicatedUser?.id) {
-				console.warn("User not authenticated");
+				env.ENV_STATE==="dev"&& console.warn("User not authenticated");
 				return false;
 			}
 
@@ -144,7 +145,7 @@ export const useEventUtilities = () => {
 				.eq("event_id", eventId);
 
 			if (error) {
-				console.error("Supabase error:", error.message);
+				env.ENV_STATE==="dev"&& console.error("Supabase error:", error.message);
 				return false;
 			}
 
@@ -154,7 +155,7 @@ export const useEventUtilities = () => {
 				return false;
 			}
 		} catch (err) {
-			console.error("Unexpected error:", err);
+			env.ENV_STATE==="dev"&& console.error("Unexpected error:", err);
 			return false;
 		}
 	}

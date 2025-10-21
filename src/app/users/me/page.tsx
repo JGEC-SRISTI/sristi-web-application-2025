@@ -21,9 +21,11 @@ function MePage() {
 			return () => clearTimeout(timer);
 		}
 	}, [user, loading]);
-	if (!user) {
-		router.push("/users/register");
-	}
+	useEffect(() => {
+		if (!user) {
+			router.push("/users/register");
+		}
+	}, [user, router]);
 
 	if (loading || AuthLoading || !user) {
 		return (
@@ -76,50 +78,89 @@ function MePage() {
 	}
 
 	return (
-		<div className="relative mx-auto mt-8 max-w-2xl overflow-hidden rounded-lg border border-green-400 bg-black p-6 shadow-lg shadow-green-500/20 backdrop-blur-sm">
+		<div className="relative mx-auto mt-20 mb-20 max-w-2xl overflow-hidden rounded-lg border border-green-400 bg-black p-10 shadow-lg shadow-green-500/20 backdrop-blur-sm">
 			<div className="relative mb-6 overflow-hidden border-green-400 bg-black p-4">
 				<h2 className="matrix-text font-mono text-2xl font-bold text-green-400">
 					<span className="matrix-fall">[</span>
-					<span className="matrix-fall" style={{ animationDelay: "0.1s" }}>
+					<span
+						className="matrix-fall rubik-glitch-regular"
+						style={{ animationDelay: "0.1s" }}
+					>
 						S
 					</span>
-					<span className="matrix-fall" style={{ animationDelay: "0.2s" }}>
+					<span
+						className="matrix-fall rubik-glitch-regular"
+						style={{ animationDelay: "0.2s" }}
+					>
 						Y
 					</span>
-					<span className="matrix-fall" style={{ animationDelay: "0.3s" }}>
+					<span
+						className="matrix-fall rubik-glitch-regular"
+						style={{ animationDelay: "0.3s" }}
+					>
 						S
 					</span>
-					<span className="matrix-fall" style={{ animationDelay: "0.4s" }}>
+					<span
+						className="matrix-fall rubik-glitch-regular"
+						style={{ animationDelay: "0.4s" }}
+					>
 						T
 					</span>
-					<span className="matrix-fall" style={{ animationDelay: "0.5s" }}>
+					<span
+						className="matrix-fall rubik-glitch-regular"
+						style={{ animationDelay: "0.5s" }}
+					>
 						E
 					</span>
-					<span className="matrix-fall" style={{ animationDelay: "0.6s" }}>
+					<span
+						className="matrix-fall rubik-glitch-regular"
+						style={{ animationDelay: "0.6s" }}
+					>
 						M
 					</span>
 					<span className="matrix-fall" style={{ animationDelay: "0.7s" }}>
 						_
 					</span>
-					<span className="matrix-fall" style={{ animationDelay: "0.8s" }}>
+					<span
+						className="matrix-fall rubik-glitch-regular"
+						style={{ animationDelay: "0.8s" }}
+					>
 						P
 					</span>
-					<span className="matrix-fall" style={{ animationDelay: "0.9s" }}>
+					<span
+						className="matrix-fall rubik-glitch-regular"
+						style={{ animationDelay: "0.9s" }}
+					>
 						R
 					</span>
-					<span className="matrix-fall" style={{ animationDelay: "1.0s" }}>
+					<span
+						className="matrix-fall rubik-glitch-regular"
+						style={{ animationDelay: "1.0s" }}
+					>
 						O
 					</span>
-					<span className="matrix-fall" style={{ animationDelay: "1.1s" }}>
+					<span
+						className="matrix-fall rubik-glitch-regular"
+						style={{ animationDelay: "1.1s" }}
+					>
 						F
 					</span>
-					<span className="matrix-fall" style={{ animationDelay: "1.2s" }}>
+					<span
+						className="matrix-fall rubik-glitch-regular"
+						style={{ animationDelay: "1.2s" }}
+					>
 						I
 					</span>
-					<span className="matrix-fall" style={{ animationDelay: "1.3s" }}>
+					<span
+						className="matrix-fall rubik-glitch-regular"
+						style={{ animationDelay: "1.3s" }}
+					>
 						L
 					</span>
-					<span className="matrix-fall" style={{ animationDelay: "1.4s" }}>
+					<span
+						className="matrix-fall rubik-glitch-regular rubik-glitch-regular"
+						style={{ animationDelay: "1.4s" }}
+					>
 						E
 					</span>
 					<span className="matrix-fall" style={{ animationDelay: "1.5s" }}>
@@ -138,7 +179,7 @@ function MePage() {
 							IDENTITY: FULL_NAME
 						</label>
 						<p
-							className="text-glow matrix-type mt-1 font-mono text-lg text-green-400"
+							className="rubik-pixels-regular text-glow matrix-type mt-1 font-mono text-lg text-green-400"
 							style={{ animationDelay: "0.7s" }}
 						>
 							{user.first_name} {user.last_name}
@@ -153,7 +194,7 @@ function MePage() {
 							CONTACT: EMAIL
 						</label>
 						<p
-							className="text-glow matrix-type mt-1 font-mono text-lg break-all text-green-400"
+							className="rubik-pixels-regular text-glow matrix-type text-md mt-1 font-mono break-all text-green-400"
 							style={{ animationDelay: "0.9s" }}
 						>
 							{user.email}
@@ -168,7 +209,7 @@ function MePage() {
 							COMMUNICATION: MOBILE
 						</label>
 						<p
-							className="text-glow matrix-type mt-1 font-mono text-lg text-green-400"
+							className="rubik-pixels-regular text-glow matrix-type mt-1 font-mono text-lg text-green-400"
 							style={{ animationDelay: "1.1s" }}
 						>
 							{user.mobile_no}
@@ -185,7 +226,7 @@ function MePage() {
 							DIVISION: DEPARTMENT
 						</label>
 						<p
-							className="text-glow matrix-type mt-1 font-mono text-lg text-green-400"
+							className="rubik-pixels-regular text-glow matrix-type mt-1 font-mono text-lg text-green-400"
 							style={{ animationDelay: "0.8s" }}
 						>
 							{user.department}
@@ -200,7 +241,7 @@ function MePage() {
 							CYCLE: YEAR
 						</label>
 						<p
-							className="text-glow matrix-type mt-1 font-mono text-lg text-green-400"
+							className="rubik-pixels-regular text-glow matrix-type mt-1 font-mono text-lg text-green-400"
 							style={{ animationDelay: "1.0s" }}
 						>
 							{user.yearOfStudy}
@@ -215,7 +256,7 @@ function MePage() {
 							INSTITUTION: COLLEGE
 						</label>
 						<p
-							className="text-glow matrix-type mt-1 font-mono text-lg text-green-400"
+							className="rubik-pixels-regular text-glow matrix-type mt-1 font-mono text-lg text-green-400"
 							style={{ animationDelay: "1.2s" }}
 						>
 							{user.college}
@@ -251,7 +292,7 @@ function MePage() {
 							STATUS: PAYMENT_STATUS
 						</label>
 						<p
-							className={`text-glow matrix-type mt-1 font-mono text-lg font-semibold ${
+							className={`text-glow matrix-type saira-stencil-one-regular mt-1 text-lg font-semibold ${
 								user.payment_type?.includes("complete")
 									? "text-green-400"
 									: "text-yellow-400"
@@ -277,17 +318,17 @@ function MePage() {
 					</button>
 				) : user.paid ? (
 					<span
-						className="matrix-button rounded border border-green-400 bg-green-400/10 px-4 py-2 font-mono text-green-400"
+						className="matrix-button rubik-glitch-regular rounded border border-green-400 bg-green-400/10 px-4 py-2 text-green-400"
 						style={{ animationDelay: "1.6s" }}
 					>
-						[VERIFIED]
+						VERIFIED
 					</span>
 				) : (
 					<span
-						className="matrix-button rounded border border-gray-400 bg-gray-400/10 px-4 py-2 font-mono text-gray-400"
+						className="matrix-button rounded border border-gray-400 bg-gray-400/10 px-4 py-2 font-serif text-gray-400"
 						style={{ animationDelay: "1.6s" }}
 					>
-						[VERIFICATION_PENDING]
+						VERIFICATION_PENDING
 					</span>
 				)}
 				<button

@@ -41,9 +41,17 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 
 	const router = useRouter();
 	const { user: RegisterdUser, refetchUser } = useSafeUser();
+	env.ENV_STATE === "dev" && console.log("Checkout btn ", RegisterdUser);
+	useEffect(() => {
+		if (AuthUser?.id && !RegisterdUser) {
+			refetchUser();
+		}
+	}, [AuthUser, RegisterdUser, refetchUser]);
+
 	if (!AuthUser?.id) {
-		return;
+		return null;
 	}
+
 	const handlePayment = async (): Promise<void> => {
 		setIsLoading(true);
 		const price = amount;
@@ -54,6 +62,7 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 				return;
 			}
 			setPaymentInitiantion(true);
+
 			const orderId: string = await createOrderId(price, "INR");
 			const options: RazorpayOptions = {
 				key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
@@ -76,7 +85,8 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 							lastname: RegisterdUser?.last_name,
 							amount: price,
 							eventName: paymentType ?? "Package",
-							eventLink: typeof window !== 'undefined' ? window.location.href : undefined,
+							eventLink:
+								typeof window !== "undefined" ? window.location.href : undefined,
 						});
 						if (!paymentResponse.data.success) {
 							alert("Payment verification failed.");
@@ -104,30 +114,44 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 								},
 							]);
 						if (PaymentError) {
-							console.log("Error in PaYMENTS TABLe");
-							console.log(PaymentError);
+							env.ENV_STATE === "dev" && console.log("Error in PaYMENTS TABLe");
+							env.ENV_STATE === "dev" && console.log(PaymentError);
 						}
+
+						env.ENV_STATE === "dev" && console.log(RegisterdUser);
+						/**
+						 * User Table update
+						 * paid true if payment type online and amount to be paid is 0
+						 * amount to be paid = amount to be paid - price
+						 * if payment type is offline, no changes
+						 *
+						 *
+						 */
 						const { error: UserError } = await supabase
 							.from(db.tables.SAVED_USER_TABLE)
 							.update({
 								paid:
-									(RegisterdUser?.payment_type as string) === "online" &&
-									RegisterdUser?.amount_to_be_paid === price,
+									paymentType && paymentType.startsWith("online")
+										? (RegisterdUser?.amount_to_be_paid ?? 0) - price <= 0
+										: RegisterdUser?.paid,
 								amount_to_be_paid:
 									(RegisterdUser?.amount_to_be_paid ?? env.FULL_PACKAGE_AMOUNT) -
 									price,
 							})
 							.eq("id", AuthUser?.id);
 						if (UserError) {
-							console.log("Paymnet Error (UserError)", UserError);
+							env.ENV_STATE === "dev" &&
+								console.log("Paymnet Error (UserError)", UserError);
 						}
-						console.log("Calling ADD TO USER EVENT");
+						env.ENV_STATE === "dev" && console.log("Calling ADD TO USER EVENT");
+						env.ENV_STATE === "dev" && console.log(RegisterdUser);
 						const addToUserEventPair: UserEvent = await addAllEvent(AuthUser?.id);
 						if (!addToUserEventPair.status) {
-							console.log("FAILED TO ADD ALL USERE TO EVENT");
-							console.log(addToUserEventPair.msg);
+							env.ENV_STATE === "dev" &&
+								console.log("FAILED TO ADD ALL USERE TO EVENT");
+							env.ENV_STATE === "dev" && console.log(addToUserEventPair.msg);
 						}
-						console.log("ALL evenst add tio the isetr ");
+						env.ENV_STATE === "dev" && console.log("ALL evenst add tio the isetr ");
 						// setIsRedirecting(true);
 						await refetchUser();
 						// redirect("/users/me");
@@ -139,10 +163,11 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 						}, 500);
 					} catch (error) {
 						// alert("Payment verification failed. Please contact support.");
-						console.error(
-							"Error occiured during payments initiation pls look into the checkout component",
-							error
-						);
+						env.ENV_STATE === "dev" &&
+							console.error(
+								"Error occiured during payments initiation pls look into the checkout component",
+								error
+							);
 					}
 				},
 				prefill: {
@@ -158,13 +183,13 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 			razorpay.on("payment.failed", function (response: RazorpayErrorResponse): void {
 				alert("Payment failed");
 				setPaymentInitiantion(false);
-				console.error(response.error);
+				env.ENV_STATE === "dev" && console.error(response.error);
 			});
 			razorpay.open();
 		} catch (error) {
 			alert("Payment failed. Please try again.");
 			setPaymentInitiantion(false);
-			console.error(error);
+			env.ENV_STATE === "dev" && console.error(error);
 		} finally {
 			setIsLoading(false);
 		}

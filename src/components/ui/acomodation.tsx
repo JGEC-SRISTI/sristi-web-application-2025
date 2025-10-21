@@ -1,0 +1,651 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+	Dialog,
+	DialogContent,
+	DialogDescription,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+	DialogTrigger,
+} from "@/components/ui/dialog";
+import { useSession } from "@/contexts/SessionContext";
+import { useSafeUser } from "@/contexts/UserContext";
+import classNames from "classnames";
+import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
+
+interface AccommodationFormProps {
+	title?: string;
+	description?: string;
+	contactInfo?: {
+		phone1?: string;
+		phone2?: string;
+		email?: string;
+	};
+	className?: classNames.Argument;
+}
+
+const accommodationInfo = {
+	info: [
+		"Basic beddings and shared washrooms",
+		"24 x 7 Water Access",
+		"Seperate Arrangements for boys and girls",
+		"Proper security and check-in system",
+		"Hygenic Food stalls available in campus (on paid basis)",
+		"Check in from the evening prior to your registered event / workshop date",
+		"Check out by 10 AM next day after your participation ends",
+	],
+};
+
+export const AccommodationForm = ({
+	title = "Accommodation",
+	description = "Welcome to SRISTI 2025 – The Annual Techno-Management Fest! Book your on-campus accommodation at just ₹100 per day per person. Enjoy basic bedding, shared washrooms, 24×7 water access, and proper security arrangements.",
+	contactInfo = {
+		phone1: "8420102512",
+		phone2: "8100466692",
+		email: "support@sristi.tech",
+	},
+	className,
+}: AccommodationFormProps) => {
+	const { user } = useSession();
+	const { user: safeUser } = useSafeUser();
+
+	const [isModalOpen, setIsModalOpen] = useState(false);
+	const [isSubmitting, setIsSubmitting] = useState(false);
+	const [isFormInitialized, setIsFormInitialized] = useState(false);
+	const [formData, setFormData] = useState({
+		fullName: "",
+		email: user?.email || "",
+		phone: "",
+		college: "",
+		department: "",
+		gender: "",
+		yearOfStudy: "",
+		yearOfPassing: "",
+		checkInDate: "",
+		checkOutDate: "",
+		emergencyContactName: "",
+		emergencyContactPhone: "",
+		specialRequirements: "",
+		requireBedding: false,
+		agreement: false,
+	});
+
+	// Auto-populate form data when modal opens
+	useEffect(() => {
+		if (isModalOpen && safeUser && !isFormInitialized) {
+			const userEmail = safeUser.email || user?.email || "";
+			setFormData((prev) => ({
+				...prev,
+				fullName:
+					safeUser.first_name && safeUser.last_name
+						? `${safeUser.first_name} ${safeUser.last_name}`
+						: prev.fullName,
+				email: userEmail || prev.email,
+				phone: safeUser.mobile_no || prev.phone,
+				college: safeUser.college || prev.college,
+				department: safeUser.department || prev.department,
+				gender: safeUser.gender || prev.gender,
+				yearOfStudy: safeUser.yearOfStudy?.toString() || prev.yearOfStudy,
+				yearOfPassing: safeUser.year_of_passing?.toString() || prev.yearOfPassing,
+			}));
+			setIsFormInitialized(true);
+		}
+
+		// Reset form initialized flag when modal closes
+		if (!isModalOpen) {
+			setIsFormInitialized(false);
+		}
+	}, [isModalOpen, safeUser, isFormInitialized]);
+
+	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+		const { name, value, type } = e.target;
+		const checked = (e.target as HTMLInputElement).checked;
+
+		setFormData((prev) => ({
+			...prev,
+			[name]: type === "checkbox" ? checked : value,
+		}));
+	};
+
+	const handleSelectChange = (name: string, value: string) => {
+		setFormData((prev) => ({
+			...prev,
+			[name]: value,
+		}));
+	};
+
+	const handleSubmit = async (e: React.FormEvent) => {
+		e.preventDefault();
+
+		if (!formData.agreement) {
+			alert("Please agree to the terms and conditions");
+			return;
+		}
+
+		setIsSubmitting(true);
+
+		try {
+			const response = await fetch("/api/contact", {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+				},
+				body: JSON.stringify({
+					type: "accommodation",
+					...formData,
+					userEmail: user?.email || safeUser?.email,
+				}),
+			});
+
+			const result = await response.json();
+
+			if (result.success) {
+				alert(
+					"Accommodation application submitted successfully! We will contact you soon."
+				);
+				setIsModalOpen(false);
+				setIsFormInitialized(false);
+				// Reset form but keep user data
+				setFormData({
+					fullName:
+						safeUser?.first_name && safeUser?.last_name
+							? `${safeUser.first_name} ${safeUser.last_name}`
+							: "",
+					email: safeUser?.email || user?.email || "",
+					phone: safeUser?.mobile_no || "",
+					college: safeUser?.college || "",
+					department: safeUser?.department || "",
+					gender: safeUser?.gender || "",
+					yearOfStudy: safeUser?.yearOfStudy?.toString() || "",
+					yearOfPassing: safeUser?.year_of_passing?.toString() || "",
+					checkInDate: "",
+					checkOutDate: "",
+					emergencyContactName: "",
+					emergencyContactPhone: "",
+					specialRequirements: "",
+					requireBedding: false,
+					agreement: false,
+				});
+			} else {
+				alert("Failed to submit application. Please try again.");
+			}
+		} catch (error) {
+			console.error("Error submitting form:", error);
+			alert("Failed to submit application. Please try again.");
+		} finally {
+			setIsSubmitting(false);
+		}
+	};
+
+	return (
+		<section
+			className={classNames(
+				"min-h-screen w-full px-4 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8 lg:px-12 lg:py-12 xl:px-16",
+				className
+			)}
+		>
+			<AnimatePresence>
+				<motion.div
+					className="mx-auto max-w-7xl"
+					initial={{
+						opacity: 0,
+						y: -50,
+					}}
+					animate={{
+						opacity: 1,
+						y: 0,
+					}}
+					transition={{ duration: 0.8, ease: "easeOut" }}
+				>
+					{/* Hero Section */}
+					<div className="relative overflow-hidden rounded-3xl border border-[#008F11]/30 bg-gradient-to-br from-black/75 via-black/90 to-green-900/20 shadow-2xl shadow-green-900/20 backdrop-blur-sm transition-all duration-500 hover:border-[#00FF41]/50 hover:shadow-[0_0_30px_rgba(0,255,65,0.4)]">
+						{/* Background Pattern */}
+						<div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,255,65,0.05)_0%,transparent_50%)]" />
+
+						{/* Header Section */}
+						<div className="relative z-10 px-6 pt-8 pb-6 sm:px-8 sm:pt-12 sm:pb-8 md:px-12 md:pt-16 md:pb-10 lg:px-16 lg:pt-20 lg:pb-12">
+							<div className="space-y-4 text-center sm:space-y-6">
+								<motion.h1
+									initial={{ opacity: 0, y: 20 }}
+									animate={{ opacity: 1, y: 0 }}
+									transition={{ delay: 0.3, duration: 0.6 }}
+									className="font-[sourcecode] text-2xl leading-tight font-bold text-white sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl"
+								>
+									{title}
+								</motion.h1>
+
+								<motion.p
+									initial={{ opacity: 0, y: 20 }}
+									animate={{ opacity: 1, y: 0 }}
+									transition={{ delay: 0.4, duration: 0.6 }}
+									className="mx-auto max-w-4xl text-sm leading-relaxed font-light text-gray-300 sm:text-base md:text-lg lg:text-xl"
+								>
+									{description}
+								</motion.p>
+							</div>
+						</div>
+
+						{/* Main Content Grid */}
+						<div className="relative z-10 px-6 pb-8 sm:px-8 sm:pb-12 md:px-12 md:pb-16 lg:px-16 lg:pb-20">
+							<div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+								{/* Accommodation Features */}
+								<motion.div
+									initial={{ opacity: 0, x: -50 }}
+									animate={{ opacity: 1, x: 0 }}
+									transition={{ delay: 0.5, duration: 0.6 }}
+									className="lg:col-span-7"
+								>
+									<div className="h-full rounded-2xl border border-green-600/30 bg-black/40 p-6 backdrop-blur-sm sm:p-8 md:p-10">
+										<h2 className="mb-6 font-[sourcecode] text-xl font-bold text-green-400 sm:text-2xl md:text-3xl">
+											What We Provide
+										</h2>
+										<div className="grid gap-4 sm:gap-5">
+											{accommodationInfo.info.map((feature, idx) => (
+												<motion.div
+													key={idx}
+													initial={{ opacity: 0, x: -20 }}
+													animate={{ opacity: 1, x: 0 }}
+													transition={{
+														delay: 0.6 + idx * 0.1,
+														duration: 0.5,
+													}}
+													className="group flex items-start gap-4"
+												>
+													<div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-green-400/40 bg-green-500/20 transition-all duration-300 group-hover:bg-green-500/30">
+														<div className="h-2 w-2 rounded-full bg-green-400" />
+													</div>
+													<p className="text-sm leading-relaxed text-gray-200 transition-colors duration-300 group-hover:text-white sm:text-base md:text-lg">
+														{feature}
+													</p>
+												</motion.div>
+											))}
+										</div>
+									</div>
+								</motion.div>
+
+								{/* Logo Section */}
+								<motion.div
+									initial={{ opacity: 0, x: 50 }}
+									animate={{ opacity: 1, x: 0 }}
+									transition={{ delay: 0.6, duration: 0.6 }}
+									className="lg:col-span-5"
+								>
+									<div className="flex h-full flex-col rounded-2xl border border-green-600/30 bg-black/40 p-6 backdrop-blur-sm sm:p-8 md:p-10">
+										{/* Logo */}
+										<div className="mb-6 flex flex-1 justify-center">
+											<div className="group relative">
+												<div className="absolute inset-0 rounded-2xl bg-green-400/20 blur-xl transition-all duration-500 group-hover:bg-green-400/30" />
+												<Image
+													className="relative h-32 w-32 rounded-2xl border border-green-400/30 bg-black/60 object-contain p-4 transition-transform duration-500 group-hover:scale-105 sm:h-40 sm:w-40 md:h-48 md:w-48 lg:h-56 lg:w-56"
+													width={224}
+													height={224}
+													src="/logo/sristi-logo.png"
+													alt="SRISTI Logo"
+													priority
+												/>
+											</div>
+										</div>
+
+										{/* Apply Button */}
+										{safeUser?.first_name && safeUser?.email ? (
+											<Dialog
+												open={isModalOpen}
+												onOpenChange={setIsModalOpen}
+											>
+												<DialogTrigger asChild>
+													<Button className="w-full transform rounded-xl border border-green-400/20 bg-gradient-to-r from-green-600 to-green-500 py-3 text-base font-semibold text-white shadow-lg shadow-green-900/30 transition-all duration-300 hover:scale-105 hover:from-green-500 hover:to-green-400 hover:shadow-xl hover:shadow-green-900/40 sm:py-4 sm:text-lg">
+														Apply for Accommodation
+													</Button>
+												</DialogTrigger>
+											</Dialog>
+										) : (
+											<Button
+												onClick={() =>
+													alert(
+														"Please complete your registration first to apply for accommodation."
+													)
+												}
+												className="w-full transform rounded-xl border border-red-400/20 bg-gradient-to-r from-red-600 to-red-500 py-3 text-base font-semibold text-white shadow-lg shadow-red-900/30 transition-all duration-300 hover:scale-105 hover:from-red-500 hover:to-red-400 hover:shadow-xl hover:shadow-red-900/40 sm:py-4 sm:text-lg"
+											>
+												Registration Required
+											</Button>
+										)}
+									</div>
+								</motion.div>
+							</div>
+						</div>
+
+						{/* Contact Section */}
+						<motion.div
+							initial={{ opacity: 0, y: 50 }}
+							animate={{ opacity: 1, y: 0 }}
+							transition={{ delay: 0.7, duration: 0.6 }}
+							className="relative z-10 px-6 pb-8 sm:px-8 sm:pb-12 md:px-12 md:pb-16 lg:px-16 lg:pb-20"
+						>
+							<div className="rounded-2xl border border-green-600/30 bg-gradient-to-r from-black/60 via-black/40 to-black/60 p-6 backdrop-blur-sm sm:p-8 md:p-10">
+								{/* Contact Details */}
+								<div className="w-full">
+									<h3 className="mb-6 text-center font-[sourcecode] text-xl font-bold text-green-400 sm:text-2xl md:text-3xl">
+										Contact Details
+									</h3>
+									<div className="mx-auto grid max-w-4xl gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+										{/* Phone Contact 1 */}
+										<div className="group flex items-center gap-4 rounded-xl border border-green-600/20 bg-black/30 p-4 transition-all duration-300 hover:border-green-400/40">
+											<div className="flex h-10 w-10 items-center justify-center rounded-full border border-green-400/40 bg-green-500/20 transition-all duration-300 group-hover:bg-green-500/30">
+												<svg
+													className="h-5 w-5 text-green-400"
+													fill="none"
+													stroke="currentColor"
+													viewBox="0 0 24 24"
+												>
+													<path
+														strokeLinecap="round"
+														strokeLinejoin="round"
+														strokeWidth="2"
+														d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+													/>
+												</svg>
+											</div>
+											<div>
+												<p className="text-sm text-gray-300">
+													Sourasish Ghatak
+												</p>
+												<p className="font-medium text-white">
+													+91-{contactInfo.phone1}
+												</p>
+											</div>
+										</div>
+
+										{/* Phone Contact 2 */}
+										<div className="group flex items-center gap-4 rounded-xl border border-green-600/20 bg-black/30 p-4 transition-all duration-300 hover:border-green-400/40">
+											<div className="flex h-10 w-10 items-center justify-center rounded-full border border-green-400/40 bg-green-500/20 transition-all duration-300 group-hover:bg-green-500/30">
+												<svg
+													className="h-5 w-5 text-green-400"
+													fill="none"
+													stroke="currentColor"
+													viewBox="0 0 24 24"
+												>
+													<path
+														strokeLinecap="round"
+														strokeLinejoin="round"
+														strokeWidth="2"
+														d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+													/>
+												</svg>
+											</div>
+											<div>
+												<p className="text-sm text-gray-300">Ankit Ghosh</p>
+												<p className="font-medium text-white">
+													+91-{contactInfo.phone2}
+												</p>
+											</div>
+										</div>
+
+										{/* Email Contact */}
+										<div className="group flex items-center gap-4 rounded-xl border border-green-600/20 bg-black/30 p-4 transition-all duration-300 hover:border-green-400/40 md:col-span-2 lg:col-span-1">
+											<div className="flex h-10 w-10 items-center justify-center rounded-full border border-green-400/40 bg-green-500/20 transition-all duration-300 group-hover:bg-green-500/30">
+												<svg
+													className="h-5 w-5 text-green-400"
+													fill="none"
+													stroke="currentColor"
+													viewBox="0 0 24 24"
+												>
+													<path
+														strokeLinecap="round"
+														strokeLinejoin="round"
+														strokeWidth="2"
+														d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+													/>
+												</svg>
+											</div>
+											<div>
+												<p className="text-sm text-gray-300">
+													Email Support
+												</p>
+												<a
+													href={`mailto:${contactInfo.email}`}
+													className="font-medium text-green-400 underline transition-colors duration-300 hover:text-green-300"
+												>
+													{contactInfo.email}
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</motion.div>
+					</div>
+				</motion.div>
+			</AnimatePresence>
+
+			{/* Accommodation Application Modal */}
+			<Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+				<DialogContent className="max-h-[95vh] w-[95vw] max-w-4xl overflow-y-scroll border-green-600/30 bg-black/95 p-0 font-[sourcecode] sm:max-h-[90vh] sm:w-full sm:max-w-3xl md:max-w-4xl">
+					<div className="flex max-h-full flex-col">
+						<DialogHeader className="flex-shrink-0 border-b border-green-600/20 px-4 py-4 sm:px-6 sm:py-6">
+							<DialogTitle className="font-[sourcecode] text-xl font-bold text-green-400 sm:text-2xl">
+								Apply for Accommodation
+							</DialogTitle>
+							<DialogDescription className="text-sm text-gray-300 sm:text-base">
+								Fill out the form below to apply for accommodation at SRISTI 2025.
+							</DialogDescription>
+						</DialogHeader>
+
+						{/* Scrollable Content */}
+						<div
+							className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-6"
+							style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+						>
+							<style jsx>{`
+								div::-webkit-scrollbar {
+									display: none;
+								}
+							`}</style>
+
+							<form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+								{/* User Info Display */}
+								{safeUser && (
+									<div className="rounded-lg border border-green-600/20 bg-green-900/10 p-3 sm:p-4">
+										<div className="text-xs text-green-300 sm:text-sm">
+											<p className="font-medium text-green-400">
+												Applying as:
+											</p>
+											<p className="text-green-200">
+												{safeUser.first_name} {safeUser.last_name} (
+												{safeUser.email})
+											</p>
+											{safeUser.college && (
+												<p className="text-green-200/80">
+													{safeUser.college}
+												</p>
+											)}
+										</div>
+									</div>
+								)}
+
+								{/* Accommodation Details */}
+								<div className="space-y-3 sm:space-y-4">
+									<h3 className="font-[sourcecode] text-base font-semibold text-green-400 sm:text-lg">
+										Accommodation Details
+									</h3>
+
+									<div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-2">
+										<div className="space-y-2">
+											<Label
+												htmlFor="checkInDate"
+												className="text-sm text-green-300 sm:text-base"
+											>
+												Check-in Date *
+											</Label>
+											<Input
+												id="checkInDate"
+												name="checkInDate"
+												type="date"
+												value={formData.checkInDate}
+												onChange={handleInputChange}
+												required
+												className="h-9 border-green-600/30 bg-black/60 font-[sourcecode] text-xs text-white focus:border-green-400 sm:h-10 sm:text-sm"
+											/>
+										</div>
+
+										<div className="space-y-2">
+											<Label
+												htmlFor="checkOutDate"
+												className="text-sm text-green-300 sm:text-base"
+											>
+												Check-out Date *
+											</Label>
+											<Input
+												id="checkOutDate"
+												name="checkOutDate"
+												type="date"
+												value={formData.checkOutDate}
+												onChange={handleInputChange}
+												required
+												className="h-9 border-green-600/30 bg-black/60 font-[sourcecode] text-xs text-white focus:border-green-400 sm:h-10 sm:text-sm"
+											/>
+										</div>
+									</div>
+								</div>
+
+								{/* Emergency Contact */}
+								<div className="space-y-3 sm:space-y-4">
+									<h3 className="font-[sourcecode] text-base font-semibold text-green-400 sm:text-lg">
+										Emergency Contact
+									</h3>
+
+									<div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-2">
+										<div className="space-y-2">
+											<Label
+												htmlFor="emergencyContactName"
+												className="text-sm text-green-300 sm:text-base"
+											>
+												Emergency Contact Name
+											</Label>
+											<Input
+												id="emergencyContactName"
+												name="emergencyContactName"
+												type="text"
+												value={formData.emergencyContactName}
+												onChange={handleInputChange}
+												className="h-9 border-green-600/30 bg-black/60 font-[sourcecode] text-xs text-white focus:border-green-400 sm:h-10 sm:text-sm"
+												placeholder="Emergency contact name"
+											/>
+										</div>
+
+										<div className="space-y-2">
+											<Label
+												htmlFor="emergencyContactPhone"
+												className="text-sm text-green-300 sm:text-base"
+											>
+												Emergency Contact Phone
+											</Label>
+											<Input
+												id="emergencyContactPhone"
+												name="emergencyContactPhone"
+												type="tel"
+												value={formData.emergencyContactPhone}
+												onChange={handleInputChange}
+												className="h-9 border-green-600/30 bg-black/60 font-[sourcecode] text-xs text-white focus:border-green-400 sm:h-10 sm:text-sm"
+												placeholder="Emergency contact phone"
+											/>
+										</div>
+									</div>
+								</div>
+
+								{/* Special Requirements */}
+								<div className="space-y-2">
+									<Label
+										htmlFor="specialRequirements"
+										className="text-sm text-green-300 sm:text-base"
+									>
+										Special Requirements
+									</Label>
+									<Textarea
+										id="specialRequirements"
+										name="specialRequirements"
+										value={formData.specialRequirements}
+										onChange={handleInputChange}
+										className="min-h-[80px] border-green-600/30 bg-black/60 font-[sourcecode] text-xs text-white focus:border-green-400 sm:min-h-[100px] sm:text-sm"
+										placeholder="Any special requirements or medical conditions..."
+									/>
+								</div>
+
+								{/* Checkboxes */}
+								<div className="space-y-3 sm:space-y-4">
+									<div className="flex items-start space-x-3">
+										<input
+											type="checkbox"
+											id="requireBedding"
+											name="requireBedding"
+											checked={formData.requireBedding}
+											onChange={handleInputChange}
+											aria-label="I require bedding arrangement"
+											className="mt-0.5 h-4 w-4 rounded border-green-600 bg-black text-green-600 focus:ring-2 focus:ring-green-500"
+										/>
+										<Label
+											htmlFor="requireBedding"
+											className="cursor-pointer text-xs text-green-300 sm:text-sm"
+										>
+											I require bedding (mat/blanket) arrangement
+										</Label>
+									</div>
+
+									<div className="flex items-start space-x-3">
+										<input
+											type="checkbox"
+											id="agreement"
+											name="agreement"
+											checked={formData.agreement}
+											onChange={handleInputChange}
+											required
+											aria-label="Agreement to accommodation rules"
+											className="mt-0.5 h-4 w-4 rounded border-green-600 bg-black text-green-600 focus:ring-2 focus:ring-green-500"
+										/>
+										<Label
+											htmlFor="agreement"
+											className="cursor-pointer text-xs leading-relaxed text-green-300 sm:text-sm"
+										>
+											I agree to abide by the hostel and fest accommodation
+											rules, maintain cleanliness, and respect the code of
+											conduct during my stay. *
+										</Label>
+									</div>
+								</div>
+							</form>
+						</div>
+
+						{/* Footer */}
+						<DialogFooter className="flex-shrink-0 border-t border-green-600/20 px-4 py-4 sm:px-6 sm:py-6">
+							<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end sm:gap-3">
+								<Button
+									type="button"
+									variant="outline"
+									onClick={() => setIsModalOpen(false)}
+									className="h-9 border-green-600/30 font-[sourcecode] text-xs text-green-400 hover:bg-green-600/10 sm:h-10 sm:text-sm"
+								>
+									Cancel
+								</Button>
+								<Button
+									type="submit"
+									disabled={isSubmitting}
+									onClick={handleSubmit}
+									className="h-9 bg-gradient-to-r from-green-600 to-green-500 font-[sourcecode] text-xs text-white hover:from-green-500 hover:to-green-400 sm:h-10 sm:text-sm"
+								>
+									{isSubmitting ? "Submitting..." : "Submit Application"}
+								</Button>
+							</div>
+						</DialogFooter>
+					</div>
+				</DialogContent>
+			</Dialog>
+		</section>
+	);
+};

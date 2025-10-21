@@ -3,7 +3,9 @@
 import { useState } from "react";
 import TeamCard, { Team } from "../../components/common/TeamCard";
 import { Animated } from "@/Utils/Animation";
-// import { Navbar } from "@/components/common/Navbar";
+import { Navbar } from "@/components/common/Navbar";
+import Teamscarousel from "@/components/organizing_team/Teamscarousel";
+import { env } from "@/constatnts/env";
 // import Navbar from "../../components/common/Navbar";
 
 function TeamMembers() {
@@ -45,18 +47,14 @@ function TeamMembers() {
 
 	const [selectedCategory, setSelectedCategory] = useState<string>("All");
 
-	const filteredEvents =
-		selectedCategory === "All"
-			? [...teachers, ...students]
-			: selectedCategory === "Teachers Team"
-				? teachers
-				: students;
+	const filteredEvents = selectedCategory === "Teachers Team" ? teachers : students;
 
+	env.ENV_STATE === "dev" && console.log(filteredEvents);
 	return (
 		<>
 			{/* <Navbar /> */}
 
-			<main className="min-h-screen px-6 py-16">
+			<main className="mt-20 mb-20 px-6 py-16">
 				<div className="mx-auto max-w-7xl text-center font-mono">
 					<h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
 						✨ Our Team Members
@@ -93,8 +91,8 @@ function TeamMembers() {
 								<h2 className="mb-8 text-center text-2xl font-bold text-white">
 									👩‍🏫 Teachers Team
 								</h2>
-
-								<div className="flex flex-wrap justify-center gap-8">
+								<Teamscarousel data={teachers} />
+								<div className="hidden flex-wrap justify-center gap-8 md:flex">
 									{teachers.map((team, index) => (
 										<div
 											key={`teacher-${index}`}
@@ -122,8 +120,8 @@ function TeamMembers() {
 								<h2 className="mb-8 text-center text-2xl font-bold text-white">
 									🎓 Students Team
 								</h2>
-
-								<div className="flex flex-wrap justify-center gap-8">
+								<Teamscarousel data={students} />
+								<div className="hidden flex-wrap justify-center gap-8 md:flex">
 									{students.map((team, index) => (
 										<div
 											key={`student-${index}`}
@@ -148,10 +146,11 @@ function TeamMembers() {
 						</>
 					) : (
 						<div className="flex flex-wrap justify-center gap-8">
-							{filteredEvents.length > 0 ? (
-								filteredEvents.map((team, index) => (
+							<Teamscarousel data={filteredEvents} />
+							<div className="hidden flex-wrap justify-center gap-8 md:flex">
+								{filteredEvents.map((team, index) => (
 									<div
-										key={index}
+										key={`student-${index}`}
 										className="flex w-full justify-center sm:w-1/2 md:w-1/3 lg:w-1/5"
 									>
 										<Animated
@@ -160,19 +159,15 @@ function TeamMembers() {
 											transition={{
 												delay: index * 0.1,
 												type: "spring",
-												stiffness: 20,
+												stiffness: 120,
 											}}
 											viewport={{ once: true, amount: 0.3 }}
 										>
 											<TeamCard team={team} />
 										</Animated>
 									</div>
-								))
-							) : (
-								<p className="col-span-full text-center text-gray-400">
-									No events found in this category.
-								</p>
-							)}
+								))}
+							</div>
 						</div>
 					)}
 				</div>

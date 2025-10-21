@@ -9,10 +9,11 @@ import { useSafeUser } from "@/contexts/UserContext";
 import { useEffect, useState } from "react";
 import { useSession } from "@/contexts/SessionContext";
 import Loading from "@/app/loading";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
 import { Events } from "@/types/EventTypes";
 import IndividualEventPaymentButton from "../payment/IndividualEventPaymentButton";
+import { env } from "@/constatnts/env";
 
 interface EventCardProps {
 	event: Events;
@@ -28,7 +29,8 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 	const [isRegistered, setIsRegistered] = useState<boolean>(false);
 	const [allowed, setAllowed] = useState(false);
 	const [shouldCheck, setShouldCheck] = useState(false);
-
+	const pathname = usePathname();
+	console.log(pathname);
 	const router = useRouter();
 
 	const canPayForEvent = () => {
@@ -73,7 +75,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 				setIsRegistered(res);
 			} catch (error) {
 				setIsRegistered(false);
-				console.error("Error checking registration:", error);
+				env.ENV_STATE === "dev" && console.error("Error checking registration:", error);
 			}
 		};
 		checkIfRegisteredForEvent();
@@ -88,7 +90,8 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 			setLoadPay(() => validateThatTheUserisNotJolite());
 		} catch (error) {
 			setLoadPay(false);
-			console.error("Error occured loadinfg pay in section 2", error);
+			env.ENV_STATE === "dev" &&
+				console.error("Error occured loadinfg pay in section 2", error);
 		} finally {
 			setLoading(false);
 		}
@@ -104,8 +107,8 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 			initialDelay={0}
 			className="group xs:h-[380px] relative h-[350px] overflow-hidden rounded-xl border-2 border-green-500/30 bg-black shadow-lg shadow-green-500/20 transition-all duration-500 hover:border-green-400/60 hover:shadow-xl hover:shadow-green-500/30 sm:h-[450px] sm:rounded-2xl sm:shadow-xl sm:shadow-green-500/20 sm:hover:shadow-2xl sm:hover:shadow-green-500/40 md:h-[500px]"
 		>
-			{/* Event Image - Full Background */}
-			<div className="absolute inset-0">
+			{/* Event Image - Full Background with Better Positioning */}
+			<div className="absolute inset-0 aspect-[4/5] w-full overflow-hidden md:aspect-[4/5]">
 				<Image
 					src={event.image || "/logo/sristi-logo.png"}
 					alt={event.title}
@@ -113,12 +116,15 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 					className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
 					sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
 					style={{
-						objectPosition: "center",
+						objectPosition: "center 35%",
 					}}
 					priority={false}
+					quality={90}
 				/>
-				{/* Dark overlay - adapts to mobile/desktop */}
-				<div className="absolute inset-0 bg-gradient-to-t from-black via-black/85 to-black/70 transition-all duration-500 group-hover:from-black/95 group-hover:via-black/90 group-hover:to-black/85 sm:via-black/75 sm:to-black/60 sm:group-hover:to-black/80" />
+				{/* Enhanced gradient overlay for better text readability */}
+				<div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent transition-all duration-500 group-hover:from-black/98 group-hover:via-black/75 md:from-black/90 md:via-black/50" />
+				{/* Additional bottom shadow for better text contrast */}
+				<div className="absolute right-0 bottom-0 left-0 h-2/3 bg-gradient-to-t from-black/80 to-transparent" />
 			</div>
 
 			{/* Status Badge */}
@@ -150,10 +156,10 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 			<div className="xs:p-4 relative flex h-full flex-col justify-end p-3 sm:p-5 md:p-6">
 				{/* Title and Description - More visible on mobile, hidden on hover for desktop */}
 				<div className="xs:mb-3 mb-2 opacity-100 transition-all duration-500 sm:mb-4 sm:translate-y-4 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 md:translate-y-6">
-					<h3 className="xs:mb-2 xs:text-lg mb-1.5 font-mono text-base font-bold text-green-400 drop-shadow-[0_0_6px_rgba(34,197,94,0.5)] sm:mb-2 sm:text-xl sm:drop-shadow-[0_0_8px_rgba(34,197,94,0.5)] md:mb-3 md:text-2xl md:drop-shadow-[0_0_10px_rgba(34,197,94,0.5)]">
+					<h3 className="xs:mb-2 xs:text-lg mb-1.5 font-mono text-base font-bold text-green-400 drop-shadow-[0_0_8px_rgba(34,197,94,0.7)] sm:mb-2 sm:text-xl sm:drop-shadow-[0_0_10px_rgba(34,197,94,0.7)] md:mb-3 md:text-2xl md:drop-shadow-[0_0_12px_rgba(34,197,94,0.8)]">
 						{event.title}
 					</h3>
-					<p className="xs:text-xs mb-2 line-clamp-2 font-mono text-[11px] leading-relaxed text-gray-300 sm:mb-3 sm:line-clamp-2 md:mb-4 md:line-clamp-3 md:text-sm">
+					<p className="xs:text-xs mb-2 line-clamp-2 font-mono text-[11px] leading-relaxed break-words wrap-anywhere text-gray-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] sm:mb-3 sm:line-clamp-2 md:mb-4 md:line-clamp-3 md:text-sm">
 						{event.description}
 					</p>
 				</div>
@@ -162,7 +168,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 				<div className="flex justify-center transition-all duration-500 sm:justify-start sm:group-hover:translate-y-0">
 					{event.id && (
 						<Link
-							href={`/events/${event.id}`}
+							href={`${pathname}/${event.id}`}
 							className="group/link xs:max-w-[220px] xs:gap-2 xs:px-4 xs:py-2.5 xs:text-xs inline-flex w-full max-w-[200px] items-center justify-center gap-1.5 rounded-lg border border-green-500/30 bg-green-500/10 px-3 py-2 font-mono text-[10px] font-bold text-green-400 backdrop-blur-md transition-all duration-300 hover:gap-2 hover:border-green-400/60 hover:bg-green-500/20 hover:text-green-300 hover:shadow-lg hover:shadow-green-500/30 sm:w-auto sm:max-w-none sm:px-5 sm:py-2.5 sm:text-xs md:px-6 md:py-3 md:text-sm"
 						>
 							<span>ACCESS_PROTOCOL</span>

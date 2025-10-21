@@ -39,7 +39,7 @@ const EventIdPage = () => {
 	const eventId = Array.isArray(params.eventId) ? params.eventId[0] : params.eventId;
 
 	useEffect(() => {
-		if (sessionLoading || !eventId || !AuthenticatedUser) return;
+		if (sessionLoading || !eventId) return;
 
 		const fetchEventData = async () => {
 			try {
@@ -50,31 +50,31 @@ const EventIdPage = () => {
 					.select("*")
 					.eq("id", eventId)
 					.single();
-
-				const { data: ParticipatingData, error: user_evenT_error } = await supabase
-					.from(db.tables.USER_EVENT_PAIRS)
-					.select("*")
-					.eq("user_id", AuthenticatedUser?.id)
-					.eq("event_id", eventId)
-					.single();
-
-				if (error || (user_evenT_error && user_evenT_error.code !== "PGRST116")) {
-					console.log(user_evenT_error);
-					throw error;
-				}
-				if (!data) throw new Error("Event not found");
-				// console.log(first)
+				if (error || !data) throw error || new Error("Event not found");
 				setEventData(data);
-				setIsParticipating(ParticipatingData.isParticipating);
+
+				if (AuthenticatedUser) {
+					const { data: ParticipatingData, error: user_evenT_error } = await supabase
+						.from(db.tables.USER_EVENT_PAIRS)
+						.select("*")
+						.eq("user_id", AuthenticatedUser?.id)
+						.eq("event_id", eventId)
+						.maybeSingle();
+
+					if (user_evenT_error && user_evenT_error.code !== "PGRST116") {
+						console.log(user_evenT_error);
+						throw error;
+					}
+					if (ParticipatingData) setIsParticipating(ParticipatingData.isParticipating);
+				}
 			} catch (error) {
 				console.error("Error fetching event:", error);
 			} finally {
 				setLoading(false);
 			}
 		};
-
-		fetchEventData();
-	}, [eventId, AuthenticatedUser?.id]);
+		if (eventId && !sessionLoading) fetchEventData();
+	}, [eventId, AuthenticatedUser?.id, sessionLoading]);
 
 	useEffect(() => {
 		if (!eventData?.date) return;
@@ -148,12 +148,12 @@ const EventIdPage = () => {
 		}
 	};
 
-	if (loading || sessionLoading) return <Loading />;
+	if (loading) return <Loading />;
 	if (!eventData) return <MatrixError onRetry={() => window.location.reload()} />;
 
 	return (
 		<div
-			className="relative min-h-screen overflow-hidden bg-black/10 p-6 font-mono text-green-400"
+			className="relative mt-20 min-h-screen overflow-hidden bg-black/10 p-6 font-mono text-green-400"
 			onMouseMove={handleMouseMove}
 		>
 			{/* Interactive Background */}
@@ -175,7 +175,7 @@ const EventIdPage = () => {
 				<div className="mb-8 grid gap-8 lg:grid-cols-2">
 					<div className="space-y-6">
 						<EventVisual
-							image={"/logo/sristi-logo.png"}
+							image={eventData.image || "/logo/sristi-logo.png"}
 							title={eventData.title}
 							onImageLoad={() => setImageLoaded(true)}
 							imageLoaded={imageLoaded}

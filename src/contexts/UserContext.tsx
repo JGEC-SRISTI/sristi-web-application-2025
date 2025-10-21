@@ -12,6 +12,7 @@ import { useSession } from "./SessionContext";
 import { supabase } from "@/lib/supabase/client";
 import { safeUserData, validateUserData } from "@/Utils/UserValidation";
 import { db } from "@/constatnts/db-details";
+import { env } from "@/constatnts/env";
 
 const initialState: UserState = {
 	user: null,
@@ -94,6 +95,18 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 				.select("*")
 				.eq("id", user.id)
 				.single();
+			if (error?.code === "PGRST116") {
+				// No rows found
+				dispatch({
+					type: "SET_IS_REGISTERED",
+					payload: false,
+				});
+				dispatch({
+					type: "SET_USER",
+					payload: null,
+				});
+				return;
+			}
 			if (error) {
 				throw error;
 			}
@@ -156,7 +169,7 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 				type: "SET_ERROR",
 				payload: (error as Error).message,
 			});
-			console.error("Error fetching user data:", error);
+			env.ENV_STATE === "dev" && console.error("Error fetching user data:", error);
 		} finally {
 			dispatch({
 				type: "SET_LOADING",
@@ -173,7 +186,7 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 		try {
 			await fetchUserInfo();
 		} catch (error) {
-			console.error("Error in refetchUser:", error);
+			env.ENV_STATE === "dev" && console.error("Error in refetchUser:", error);
 		}
 	}, [fetchUserInfo]);
 
