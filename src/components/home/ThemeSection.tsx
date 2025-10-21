@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HeroVideoDialogDemo } from "@/components/custom/VideoDialog";
 import { BGPattern } from "../bg-pattern";
+import { HeroVideoDialog } from "../ui/hero-video-dialog";
 
 // Register the GSAP ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
@@ -99,7 +100,22 @@ const ThemeSection = React.forwardRef<HTMLElement>((props, ref) => {
           <h1 className="mb-4 text-center font-[bbh] text-3xl tracking-wider text-lime-400">
             Theme Reveal
           </h1>
-          <HeroVideoDialogDemo />
+          <div className="relative">
+                <HeroVideoDialog
+                  className="dark:hidden block"
+                  animationStyle="top-in-bottom-out"
+                  videoSrc="https://www.youtube.com/embed/TS3SBxpN_KQ?si=F9-PF-0_1qeB8qLF"
+                  thumbnailSrc="/thumbnails/sristi-2k25-thumb.jpg"
+                  thumbnailAlt="Hero Video"
+                />
+                <HeroVideoDialog
+                  className="hidden dark:block"
+                  animationStyle="top-in-bottom-out"
+                  videoSrc="https://www.youtube.com/embed/TS3SBxpN_KQ?si=F9-PF-0_1qeB8qLF"
+                  thumbnailSrc="/thumbnails/sristi-2k25-thumb.jpg"
+                  thumbnailAlt="Hero Video"
+                />
+              </div>
         </div>
       </div>
     </section>

@@ -21,7 +21,7 @@ export const StickyScroll = ({
     // --- THIS IS THE FIX ---
     target: ref, // Changed from 'container' to 'target'
     // ---
-    offset: ["start center", "end start"],
+    offset: ["start start", "end start"],
   });
   const cardLength = content.length;
 
@@ -79,9 +79,9 @@ export const StickyScroll = ({
                 animate={{
                   opacity: activeCard === index ? 1 : 0.3,
                 }}
-                className="text-2xl font-[bbh] text-slate-100"
+                className="inline text-3xl font-[sharemono] font-bold text-lime-400"
               >
-                {'//'} {item.title}
+                {item.title}
               </motion.h2>
               <motion.p
                 initial={{

@@ -12,19 +12,19 @@ const content = [
 		description:
 			"Work together in real time with your team, clients, and stakeholders. Collaborate on documents, share ideas, and make decisions quickly. With our platform, you can streamline your workflow and increase productivity.",
 		content: (
-			<div className="relative">
+			<div className="relative w-full h-full flex items-center justify-center bg-black">
 				<HeroVideoDialog
 					className="block dark:hidden"
 					animationStyle="from-center"
 					videoSrc="https://www.youtube.com/embed/TS3SBxpN_KQ?si=F9-PF-0_1qeB8qLF"
-					thumbnailSrc="https://startup-template-sage.vercel.app/hero-light.png"
+					thumbnailSrc="/thumbnails/sristi-2k25-thumb.jpg"
 					thumbnailAlt="Hero Video"
 				/>
 				<HeroVideoDialog
 					className="hidden dark:block"
 					animationStyle="from-center"
 					videoSrc="https://www.youtube.com/embed/TS3SBxpN_KQ?si=F9-PF-0_1qeB8qLF"
-					thumbnailSrc="https://startup-template-sage.vercel.app/hero-dark.png"
+					thumbnailSrc="/thumbnails/sristi-2k25-thumb.jpg"
 					thumbnailAlt="Hero Video"
 				/>
 			</div>
@@ -54,7 +54,7 @@ const content = [
 		),
 	},
 	{
-		title: "Sristi 2k19",
+		title: "Sristi 2k22",
 		description:
 			"Experience real-time updates and never stress about version control again. Our platform ensures that you're always working on the most recent version of your project, eliminating the need for constant manual updates. Stay in the loop, keep your team aligned, and maintain the flow of your work without any interruptions.",
 		content: (
@@ -62,15 +62,15 @@ const content = [
 				<HeroVideoDialog
 					className="block dark:hidden"
 					animationStyle="from-center"
-					videoSrc="https://www.youtube.com/embed/TS3SBxpN_KQ?si=F9-PF-0_1qeB8qLF"
-					thumbnailSrc="https://startup-template-sage.vercel.app/hero-light.png"
+					videoSrc="https://www.youtube.com/embed/tbsCrA6t12U?si=t7zYhVioLMl-ADMX"
+					thumbnailSrc="/thumbnails/sristi-2k22-thumb.jpg"
 					thumbnailAlt="Hero Video"
 				/>
 				<HeroVideoDialog
 					className="hidden dark:block"
 					animationStyle="from-center"
-					videoSrc="https://www.youtube.com/embed/TS3SBxpN_KQ?si=F9-PF-0_1qeB8qLF"
-					thumbnailSrc="https://startup-template-sage.vercel.app/hero-dark.png"
+					videoSrc="https://www.youtube.com/embed/tbsCrA6t12U?si=t7zYhVioLMl-ADMX"
+					thumbnailSrc="/thumbnails/sristi-2k22-thumb.jpg"
 					thumbnailAlt="Hero Video"
 				/>
 			</div>
@@ -90,11 +90,9 @@ const content = [
 
 const GallerySection = forwardRef<HTMLElement>((props, ref) => {
 	return (
-		// We keep the section and ref for the page's section observer
-		<section ref={ref} id="gallery" className="bg-background relative w-full">
-			{/* We render the StickyScroll component directly 
-        and pass it the content array.
-      */}
+		<section ref={ref} id="gallery" className="bg-background relative w-full flex items-center justify-center border-t-2 border-green-600">
+			<div style={{ clipPath: "polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%)" }} className="absolute w-1/2 h-16 bg-green-600 -top-16 z-10"></div>
+			<div style={{ clipPath: "polygon(21% 1%, 79% 1%, 99% 100%, 1% 100%)" }} className="absolute w-1/2 h-16 bg-black -top-15 z-10"></div>
 			<StickyScroll content={content} />
 		</section>
 	);

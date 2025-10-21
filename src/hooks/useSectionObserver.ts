@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, RefObject } from "react";
-import { SectionId } from "@/app/page"; // Assuming SectionId is exported from your page
+import { SectionId } from "@/app/page"; // Assuming SectionId is exported
 
 export function useSectionObserver(
     sectionRefs: Record<SectionId, RefObject<HTMLElement | null>>
@@ -11,13 +11,24 @@ export function useSectionObserver(
     useEffect(() => {
         const observerOptions: IntersectionObserverInit = {
             root: null,
-            rootMargin: "0px",
-            threshold: 0.6, // Fire when 60% of the section is visible
+            // THIS IS THE FIX:
+            // We shrink the "root" (viewport) so that the intersection
+            // "line" is exactly at the 50% vertical mark of the screen.
+            // A top margin of -50% pulls the top edge down to the center.
+            // A bottom margin of -50% pulls the bottom edge up to the center.
+            // The result is a 0px-high "line" to check against.
+            rootMargin: "-50% 0px -50% 0px",
+
+            // We set the threshold to 0. This will fire the callback
+            // as soon as *any* part of the section crosses that center line.
+            threshold: 0,
         };
 
         const observerCallback: IntersectionObserverCallback = (entries) => {
             entries.forEach((entry) => {
+                // When the section intersects with our center-line...
                 if (entry.isIntersecting) {
+                    // We set it as the active section.
                     setActiveSection(entry.target.id as SectionId);
                 }
             });

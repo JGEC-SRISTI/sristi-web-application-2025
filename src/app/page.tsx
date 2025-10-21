@@ -76,7 +76,7 @@ function Homepage() {
 			<section
 				id="contact"
 				ref={sectionRefs.contact}
-				className="flex h-screen w-full items-center justify-center bg-black text-white"
+				className="relative flex h-screen w-full items-center justify-center bg-black text-white"
 			>
 				<h1 className="text-4xl">Contact Section</h1>
 			</section>
