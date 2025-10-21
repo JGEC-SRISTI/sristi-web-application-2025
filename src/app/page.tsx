@@ -242,7 +242,7 @@ function Homepage() {
 				<AboutSection />
 			</section>
 			<Events />
-			<CodeEditorContact />
+			{/* <CodeEditorContact /> */}
 		</div>
 	);
 }
