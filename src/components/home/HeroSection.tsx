@@ -45,8 +45,8 @@ const HeroSection = React.forwardRef<HTMLElement>((props, ref) => {
                 </div>
                 <MatrixCountdown2 />
             </div>
-            <div className="flex w-full max-w-6xl flex-col items-center justify-center px-4 lg:items-start lg:px-0">
-                <div className="flex flex-col space-y-4 lg:items-start">
+            <div className="flex w-full max-w-6xl flex-col items-center justify-center px-4 lg:items-center lg:px-0">
+                <div className="flex flex-col space-y-4 lg:items-center">
                     <h1 className="text-left font-[sourcecode] md:text-3xl">
                         <Text text="Jalpaiguri Government Engineering College" />
                     </h1>
