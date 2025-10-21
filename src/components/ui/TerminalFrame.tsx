@@ -1,0 +1,412 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import { File, Folder, Tree } from "@/components/ui/file-tree";
+import { Check, ChevronRight, Copy, Menu, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+interface ContactData {
+	name: string;
+	phone: string;
+	email: string;
+	role: string;
+}
+
+interface FileNode {
+	id: string;
+	name: string;
+	data?: ContactData;
+}
+
+interface EventNode {
+	id: string;
+	name: string;
+	heads: FileNode[];
+}
+
+const eventHeads: EventNode[] = [
+	{
+		id: "coding",
+		name: "Coding Event",
+		heads: [
+			{
+				id: "bitan",
+				name: "Bitan Das",
+				data: {
+					name: "Bitan Das",
+					phone: "+91 98765 43210",
+					email: "bitan.das@event.com",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "codehunt",
+		name: "Code Hunt",
+		heads: [
+			{
+				id: "prajwal",
+				name: "Prajwal Lakra",
+				data: {
+					name: "Prajwal Lakra",
+					phone: "+91 91234 56789",
+					email: "prajwal.lakra@event.com",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "bugbounty",
+		name: "Bug Bounty",
+		heads: [
+			{
+				id: "rajdeep",
+				name: "Rajdeep Pal",
+				data: {
+					name: "Rajdeep Pal",
+					phone: "+91 91234 56789",
+					email: "rajdeep.pal@event.com",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+];
+
+const coordinators: FileNode[] = [
+	{
+		id: "ankit",
+		name: "Ankit Ghosh",
+		data: {
+			name: "Ankit Ghosh",
+			phone: "+91 98765 43211",
+			email: "ankit.ghosh@event.com",
+			role: "Coordinator",
+		},
+	},
+	{
+		id: "sourashihs",
+		name: "Sourashis Ghosh",
+		data: {
+			name: "Sourashis Ghatak",
+			phone: "+91 98765 43212",
+			email: "sourashis.ghatak@event.com",
+			role: "Coordinator",
+		},
+	},
+];
+
+const MatrixRain = () => {
+	return (
+		<div className="pointer-events-none absolute inset-0 overflow-hidden opacity-10 md:opacity-20">
+			<div className="matrix-rain"></div>
+		</div>
+	);
+};
+
+const CodeEditorContact = () => {
+	const [selectedFile, setSelectedFile] = useState<FileNode | null>(null);
+	const [sidebarOpen, setSidebarOpen] = useState(false);
+	const [matrixText, setMatrixText] = useState("");
+	const [copiedField, setCopiedField] = useState<string | null>(null);
+
+	const handleCopy = (text: string, field: string) => {
+		navigator.clipboard.writeText(text);
+		setCopiedField(field);
+		setTimeout(() => setCopiedField(null), 2000);
+	};
+
+	useEffect(() => {
+		// Matrix-style random character generation effect
+		const chars = "01アイウエオカキクケコサシスセソタチツテト";
+		let text = "";
+		for (let i = 0; i < 50; i++) {
+			text += chars[Math.floor(Math.random() * chars.length)];
+		}
+		setMatrixText(text);
+	}, []);
+
+	const handleFileSelect = (file: FileNode) => {
+		if (file.data) {
+			setSelectedFile(file);
+			if (window.innerWidth < 768) {
+				setSidebarOpen(false);
+			}
+		}
+	};
+
+	return (
+		<div className="relative mx-auto mt-10 mb-10 flex h-[400px] w-full max-w-full overflow-hidden rounded-lg border border-green-500 bg-black px-4 shadow-lg shadow-green-500/20 sm:px-6 md:mt-20 md:mb-20 md:h-[550px] md:max-w-5xl">
+			{sidebarOpen && (
+				<div
+					className="fixed inset-0 z-20 bg-black/70 md:hidden"
+					onClick={() => setSidebarOpen(false)}
+				/>
+			)}
+
+			<div
+				className={`border-r border-green-500 bg-black transition-all duration-300 ${
+					sidebarOpen ? "z-30 w-48 sm:w-56 md:w-64" : "w-0 md:z-10"
+				} absolute h-full flex-shrink-0 overflow-hidden md:relative md:z-10`}
+			>
+				<div className="flex items-center justify-between border-b border-green-500 px-3 py-3 md:px-4">
+					<span className="glow-text text-xs font-semibold text-green-400 md:text-sm">
+						SYSTEM_EXPLORER
+					</span>
+					<Button
+						variant="ghost"
+						size="icon"
+						className="h-6 w-6 hover:bg-green-500/20 hover:text-green-400 md:hidden"
+						onClick={() => setSidebarOpen(false)}
+					>
+						<X className="h-4 w-4" />
+					</Button>
+				</div>
+				<div className="h-[calc(100%-3rem)] overflow-auto p-2">
+					<Tree
+						className="matrix-tree w-full text-xs md:text-sm"
+						initialSelectedId="system_contacts"
+						initialExpandedItems={["system_contacts", "coordinators,event_heads"]}
+					>
+						<Folder element="system_contacts" value="system_contacts">
+							<Folder element="coordinators" value="coordinators">
+								{coordinators.map((coordinator) => (
+									<File
+										key={coordinator.id}
+										value={coordinator.id}
+										fileIcon={
+											<span className="glow-text text-green-400">▸</span>
+										}
+										onClick={() => handleFileSelect(coordinator)}
+									>
+										<p className="font-mono text-green-300">
+											{coordinator.id}.sys
+										</p>
+									</File>
+								))}
+							</Folder>
+							<Folder element="event_heads" value="event_heads">
+								{eventHeads.map((head) => (
+									<Folder key={head.id} element={head.name} value={head.id}>
+										<File
+											key={head.heads[0].id}
+											value={head.heads[0].id}
+											fileIcon={
+												<span className="glow-text text-green-400">▸</span>
+											}
+											onClick={() => handleFileSelect(head.heads[0])}
+										>
+											<p className="font-mono text-green-300">
+												{head.heads[0].id}.sys
+											</p>
+										</File>
+									</Folder>
+								))}
+							</Folder>
+						</Folder>
+					</Tree>
+				</div>
+			</div>
+
+			{/* Main Editor Area */}
+			<div className="relative z-10 flex min-w-0 flex-1 flex-col">
+				{/* Top Bar */}
+				<div className="flex flex-shrink-0 items-center gap-2 border-b border-green-500 bg-black px-2 py-2 md:gap-3 md:px-4">
+					<Button
+						variant="ghost"
+						size="icon"
+						className="h-7 w-7 hover:bg-green-500/20 hover:text-green-400 md:h-8 md:w-8"
+						onClick={() => setSidebarOpen(!sidebarOpen)}
+					>
+						{sidebarOpen ? (
+							<ChevronRight className="h-3 w-3 md:h-4 md:w-4" />
+						) : (
+							<Menu className="h-3 w-3 md:h-4 md:w-4" />
+						)}
+					</Button>
+					{selectedFile && (
+						<div className="flex items-center gap-1 rounded border border-green-500/30 bg-green-500/10 px-2 py-1 md:gap-2 md:px-3">
+							<span className="glow-text text-sm text-green-400 md:text-base">▸</span>
+							<span className="max-w-[120px] truncate font-mono text-xs text-green-300 sm:max-w-none md:text-sm">
+								{selectedFile.name}.sys
+							</span>
+						</div>
+					)}
+				</div>
+
+				{/* Editor Content */}
+				<div className="relative flex-1 overflow-auto bg-black">
+					{selectedFile && selectedFile.data ? (
+						<div className="relative z-0 p-3 font-mono text-xs md:p-6 md:text-sm">
+							<div className="mb-3 text-green-500 opacity-70 md:mb-4">
+								// SYSTEM_CONTACT_PROTOCOL
+							</div>
+							<div className="space-y-2 md:space-y-3">
+								<div className="flex flex-wrap">
+									<span className="text-green-400">const</span>
+									<span className="ml-2 text-green-300">agent_name</span>
+									<span className="ml-2 text-green-500">=</span>
+									<span className="ml-2 break-all text-green-200">
+										"{selectedFile.data.name}"
+									</span>
+									<span className="text-green-500">;</span>
+								</div>
+								<div className="flex flex-wrap">
+									<span className="text-green-400">const</span>
+									<span className="ml-2 text-green-300">clearance_level</span>
+									<span className="ml-2 text-green-500">=</span>
+									<span className="ml-2 break-all text-green-200">
+										"{selectedFile.data.role}"
+									</span>
+									<span className="text-green-500">;</span>
+								</div>
+								<div className="flex flex-wrap">
+									<span className="text-green-400">const</span>
+									<span className="ml-2 text-green-300">comm_channel</span>
+									<span className="ml-2 text-green-500">=</span>
+									<span className="ml-2 break-all text-green-200">
+										"{selectedFile.data.phone}"
+									</span>
+									<span className="text-green-500">;</span>
+								</div>
+								<div className="flex flex-wrap">
+									<span className="text-green-400">const</span>
+									<span className="ml-2 text-green-300">data_stream</span>
+									<span className="ml-2 text-green-500">=</span>
+									<span className="ml-2 break-all text-green-200">
+										"{selectedFile.data.email}"
+									</span>
+									<span className="text-green-500">;</span>
+								</div>
+
+								<div className="mt-6 border-t border-green-500/30 pt-4 md:mt-8 md:pt-6">
+									<div className="mb-3 text-green-500 opacity-70 md:mb-4">
+										// AGENT_PROFILE_CARD
+									</div>
+									<div className="glow-border w-full rounded-lg border border-green-500 bg-black p-4 md:max-w-md md:p-6">
+										<h3 className="glow-text mb-1 text-lg font-bold text-green-300 md:text-xl">
+											{selectedFile.data.name}
+										</h3>
+										<p className="mb-3 text-xs text-green-500 md:mb-4 md:text-sm">
+											{selectedFile.data.role}
+										</p>
+										<div className="space-y-2">
+											<div className="flex items-center gap-2">
+												<span className="text-green-500">Phone</span>
+												<span className="font-mono text-xs break-all text-green-300 md:text-sm">
+													{selectedFile.data.phone}
+												</span>
+												<Button
+													variant="ghost"
+													size="icon"
+													className="h-5 w-5 min-w-5 hover:bg-green-500/20 hover:text-green-400"
+													onClick={() =>
+														handleCopy(
+															selectedFile.data?.phone || "",
+															"phone"
+														)
+													}
+												>
+													{copiedField === "phone" ? (
+														<Check className="h-3 w-3 text-green-400" />
+													) : (
+														<Copy className="h-3 w-3" />
+													)}
+												</Button>
+											</div>
+											<div className="flex items-center gap-2">
+												<span className="text-green-500">Email</span>
+												<span className="font-mono text-xs break-all text-green-300 md:text-sm">
+													{selectedFile.data.email}
+												</span>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					) : (
+						<div className="relative z-0 flex h-full items-center justify-center text-green-500">
+							<div className="px-4 text-center">
+								<p className="font-mono text-xs md:text-sm">
+									リスクを取らなければ、未来を創れない。
+									<br />
+									モンキー・D・ルフィ
+								</p>
+								<div className="mt-4 text-xs text-green-500/50">SYSTEM_READY</div>
+							</div>
+						</div>
+					)}
+				</div>
+			</div>
+
+			{/* Custom CSS for Matrix effects */}
+			<style jsx>{`
+				.glow-text {
+					text-shadow:
+						0 0 5px #00ff00,
+						0 0 10px #00ff00;
+				}
+
+				.glow-border {
+					box-shadow:
+						0 0 10px rgba(0, 255, 0, 0.3),
+						inset 0 0 10px rgba(0, 255, 0, 0.1);
+				}
+
+				.matrix-rain {
+					position: absolute;
+					top: -100%;
+					left: 0;
+					width: 100%;
+					height: 200%;
+					background: linear-gradient(
+						to bottom,
+						transparent 0%,
+						rgba(0, 255, 0, 0.1) 50%,
+						transparent 100%
+					);
+					animation: matrixRain 3s linear infinite;
+				}
+
+				@keyframes matrixRain {
+					0% {
+						transform: translateY(-100%);
+					}
+					100% {
+						transform: translateY(100%);
+					}
+				}
+
+				.matrix-tree :global(.file) {
+					color: #00ff00;
+					font-family: monospace;
+				}
+
+				.matrix-tree :global(.folder) {
+					color: #00ff00;
+					font-family: monospace;
+				}
+
+				/* Reduce glow intensity on mobile */
+				@media (max-width: 768px) {
+					.glow-text {
+						text-shadow:
+							0 0 3px #00ff00,
+							0 0 6px #00ff00;
+					}
+
+					.glow-border {
+						box-shadow:
+							0 0 5px rgba(0, 255, 0, 0.2),
+							inset 0 0 5px rgba(0, 255, 0, 0.05);
+					}
+				}
+			`}</style>
+		</div>
+	);
+};
+
+export default CodeEditorContact;

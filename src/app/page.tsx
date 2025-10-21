@@ -16,6 +16,7 @@ import MatrixCountdown2 from "@/components/custom/MatrixCountdown2";
 import VerticalNav from "@/components/common/VerticalNav";
 import { useSafeUser } from "@/contexts/UserContext";
 import RegisterButton from "@/components/auth/register-button";
+import CodeEditorContact from "@/components/ui/TerminalFrame";
 
 const Text = React.memo(({ text }: { text: string }) => (
 	<DecryptedText speed={100} maxIterations={20} text={text} />
@@ -241,6 +242,7 @@ function Homepage() {
 				<AboutSection />
 			</section>
 			<Events />
+			{/* <CodeEditorContact /> */}
 		</div>
 	);
 }
