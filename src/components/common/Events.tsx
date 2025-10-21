@@ -1,12 +1,12 @@
-import React from "react";
+import React, { forwardRef } from "react";
 import MagicBento from "../custom/MagicBento";
 import MtxButton from "../custom/MtxButton";
 import Link from "next/link";
 import { MoveRight } from "lucide-react";
 
-const Events = () => {
+const Events = forwardRef<HTMLElement>((props, ref) => {
 	return (
-		<section className="relative flex w-full items-center justify-center overflow-hidden py-20 text-center font-[sharemono] text-white lg:px-4">
+		<section ref={ref} id="events" className="relative flex w-full items-center justify-center overflow-hidden py-20 text-center font-[sharemono] text-white lg:px-4">
 			<div className="from-background to-background/20 absolute inset-0 z-0 overflow-hidden rounded-[inherit] bg-gradient-to-b"></div>
 			<div className="from-background to-background/20 absolute inset-0 z-0 overflow-hidden rounded-[inherit] bg-gradient-to-t"></div>
 			<div className="z-10 container mx-auto flex max-w-6xl flex-col items-center justify-center text-center">
@@ -25,6 +25,8 @@ const Events = () => {
 			</div>
 		</section>
 	);
-};
+});
+
+Events.displayName = "Events";
 
 export default Events;

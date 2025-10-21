@@ -271,6 +271,21 @@
 		0 0 20px currentColor;
 }
 
+.border-btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+    transition: background-color .5s ease;
+    --b: 1px;
+    --c: #9AE600;
+    --w: 8px;
+    border: var(--b) solid #0000;
+    --_g: #0000 90deg,var(--c) 0;
+    --_p: var(--w) var(--w) border-box no-repeat;
+    background: conic-gradient(from 90deg at top var(--b) left var(--b),var(--_g)) 0 0 / var(--_p),conic-gradient(from 180deg at top var(--b) right var(--b),var(--_g)) 100% 0 / var(--_p),conic-gradient(from 0deg at bottom var(--b) left var(--b),var(--_g)) 0 100% / var(--_p),conic-gradient(from -90deg at bottom var(--b) right var(--b),var(--_g)) 100% 100% / var(--_p);
+    transition-duration: .3s
+}
+
 /*  */
 
 .matrix-rain {
