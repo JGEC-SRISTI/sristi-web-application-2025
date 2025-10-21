@@ -427,7 +427,7 @@ export const AccommodationForm = ({
 
 			{/* Accommodation Application Modal */}
 			<Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-				<DialogContent className="max-h-[95vh] w-[95vw] max-w-4xl overflow-hidden border-green-600/30 bg-black/95 p-0 font-[sourcecode] sm:max-h-[90vh] sm:w-full sm:max-w-3xl md:max-w-4xl">
+				<DialogContent className="max-h-[95vh] w-[95vw] max-w-4xl overflow-y-scroll border-green-600/30 bg-black/95 p-0 font-[sourcecode] sm:max-h-[90vh] sm:w-full sm:max-w-3xl md:max-w-4xl">
 					<div className="flex max-h-full flex-col">
 						<DialogHeader className="flex-shrink-0 border-b border-green-600/20 px-4 py-4 sm:px-6 sm:py-6">
 							<DialogTitle className="font-[sourcecode] text-xl font-bold text-green-400 sm:text-2xl">
