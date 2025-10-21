@@ -583,8 +583,6 @@
 	}
 }
 
-
-
 .glass-card {
   background: rgba(0, 20, 0, 0.2);
   backdrop-filter: blur(12px);
@@ -778,7 +776,6 @@
     "ROND" 100;
 }
 
-
 .rubik-pixels-regular {
   font-family: "Rubik Pixels", system-ui;
   font-weight: 400;
@@ -796,7 +793,6 @@
   font-weight: 600;
   font-style: normal;
 }
-
 
 .grenze-gotisch-regular {
   font-family: "Grenze Gotisch", serif;
