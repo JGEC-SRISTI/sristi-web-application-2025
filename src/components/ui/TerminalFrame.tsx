@@ -98,14 +98,6 @@ const coordinators: FileNode[] = [
 	},
 ];
 
-const MatrixRain = () => {
-	return (
-		<div className="pointer-events-none absolute inset-0 overflow-hidden opacity-10 md:opacity-20">
-			<div className="matrix-rain"></div>
-		</div>
-	);
-};
-
 const CodeEditorContact = () => {
 	const [selectedFile, setSelectedFile] = useState<FileNode | null>(null);
 	const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -138,7 +130,7 @@ const CodeEditorContact = () => {
 	};
 
 	return (
-		<div className="relative mx-auto mt-10 mb-10 flex h-[400px] w-full max-w-full overflow-hidden rounded-lg border border-green-500 bg-black px-4 shadow-lg shadow-green-500/20 sm:px-6 md:mt-20 md:mb-20 md:h-[550px] md:max-w-5xl">
+		<div className="relative mx-auto mt-20 mb-20 flex h-[400px] w-full max-w-full overflow-hidden rounded-lg border border-green-500 bg-black px-4 shadow-lg shadow-green-500/20 sm:px-6 md:mt-20 md:mb-20 md:h-[550px] md:max-w-5xl">
 			{sidebarOpen && (
 				<div
 					className="fixed inset-0 z-20 bg-black/70 md:hidden"

@@ -32,6 +32,7 @@ const navItems = [
 	// { name: "Pricing", path: "/pricing", icon: Users },
 	// { name: "Sponsers", path: "/sponsors", icon: Handshak
 	{ name: "Contact", path: "/contact", icon: Mail },
+	{ name: "Accommodation", path: "/accomodation", icon: Users },
 ] as const;
 
 export type IconProps = React.HTMLAttributes<SVGElement>;
