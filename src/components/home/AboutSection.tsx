@@ -31,7 +31,7 @@ const AboutSection = forwardRef<HTMLElement>((props, ref) => {
 	}, []);
 
 	useEffect(() => {
-        // Use the forwarded `ref` as the scope for GSAP animations
+		// Use the forwarded `ref` as the scope for GSAP animations
 		const ctx = gsap.context(() => {
 			const tl = gsap.timeline({
 				scrollTrigger: {
@@ -43,7 +43,6 @@ const AboutSection = forwardRef<HTMLElement>((props, ref) => {
 			});
 
 			tl.to(headingRef.current, { duration: 2.5, text: headingText, ease: "none" });
-			tl.to(cursorRef.current, { opacity: 0, repeat: -1, yoyo: true, duration: 0.5, ease: "steps(1)" });
 			if (bodyRef.current) {
 				tl.from(
 					gsap.utils.toArray(bodyRef.current.children),
@@ -57,11 +56,11 @@ const AboutSection = forwardRef<HTMLElement>((props, ref) => {
 	}, [ref]); // Rerun effect if the ref changes
 
 	return (
-        // Apply the forwarded ref and id directly to the section
+		// Apply the forwarded ref and id directly to the section
 		<section
 			ref={ref}
 			id="about"
-			className="bg-background relative flex w-full h-screen flex-col items-center justify-center gap-4 overflow-hidden text-center font-[sharemono] text-white lg:flex-row lg:px-4 lg:py-20"
+			className="bg-background relative flex h-screen w-full flex-col items-center justify-center gap-4 overflow-hidden text-center font-[sharemono] text-white lg:flex-row lg:px-4 lg:py-20"
 		>
 			<div className="relative flex w-full max-w-6xl items-center justify-center px-4 py-16 lg:px-0">
 				{isDesktop && <Cubes rippleColor="#05fd42" borderStyle="1px dashed #0f0" />}
@@ -73,12 +72,12 @@ const AboutSection = forwardRef<HTMLElement>((props, ref) => {
 						<span ref={headingRef}></span>
 						<span
 							ref={cursorRef}
-							className="bg-yellow-300 ml-2 inline-block h-9 w-4 align-middle"
+							className="blinking-cursor ml-2 inline-block h-9 w-4 bg-yellow-300 align-middle"
 						></span>
 					</h2>
 					<div
 						ref={bodyRef}
-						className="text-yellow-300/80 max-w-3xl text-lg leading-relaxed"
+						className="max-w-3xl text-lg leading-relaxed text-yellow-300/80"
 					>
 						{bodyParagraphs.map((paragraph, index) => (
 							<span key={index} className={index > 0 ? "mt-4 block" : "block"}>

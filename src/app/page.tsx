@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { useSession } from "@/contexts/SessionContext";
 import { useSectionObserver } from "@/hooks/useSectionObserver";
 import { ReactLenis, useLenis } from "lenis/react";
@@ -14,7 +15,10 @@ import { useSafeUser } from "@/contexts/UserContext";
 import AboutSection from "@/components/home/AboutSection";
 import HeroSection from "@/components/home/HeroSection";
 import ThemeSection from "@/components/home/ThemeSection";
-import ConsoleArtEffect from "@/components/home/ConsoleArtEffect";
+const ConsoleArtEffect = dynamic(
+    () => import("@/components/home/ConsoleArtEffect"),
+    { ssr: false }
+);
 import EventsSection from "@/components/home/EventsSection";
 import GallerySection from "@/components/home/GallerySection";
 
@@ -32,10 +36,6 @@ export const SECTIONS: { id: SectionId; title: string }[] = [
 function Homepage() {
 	const { user: AuthenticatedUser, signIn, loading } = useSession();
 	const { user: SafeUser } = useSafeUser();
-	const lenis = useLenis((lenis) => {
-		// called every scroll
-		console.log(lenis);
-	});
 
 	// Create refs for each section
 	const sectionRefs = {
@@ -72,7 +72,7 @@ function Homepage() {
 
 	return (
 		<div className="relative flex w-full flex-col items-center justify-start">
-			{/* <ReactLenis root /> */}
+			<ReactLenis root />
 			<ConsoleArtEffect />
 			<VerticalNav activeSection={activeSection} onNavClick={scrollToSection} />
 

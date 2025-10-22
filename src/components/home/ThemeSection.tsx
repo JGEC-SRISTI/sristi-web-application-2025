@@ -6,26 +6,20 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HeroVideoDialogDemo } from "@/components/custom/VideoDialog";
 import { BGPattern } from "../bg-pattern";
 
-// Register the GSAP ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 
 const ThemeSection = React.forwardRef<HTMLElement>((props, ref) => {
   const videoContainerRef = useRef<HTMLDivElement | null>(null);
-  // 1. Add a new ref for the text you want to animate
   const matrixTextRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    // 2. Get all the elements we need to animate
     const sectionEl = ref && "current" in ref ? ref.current : null;
     const videoEl = videoContainerRef.current;
     const textEl = matrixTextRef.current;
 
-    // Guard clause to make sure all elements are available
     if (!sectionEl || !videoEl || !textEl) return;
 
     const ctx = gsap.context(() => {
-      // --- ANIMATION 1: The Original Video Scale-in ---
-      // This animation plays as the section scrolls into view
       gsap.fromTo(
         videoEl,
         {
@@ -39,57 +33,40 @@ const ThemeSection = React.forwardRef<HTMLElement>((props, ref) => {
           scrollTrigger: {
             trigger: sectionEl,
             start: "top bottom",
-            end: "center center", // It finishes when the section center hits the viewport center
+            end: "center center",
             scrub: 1,
           },
         }
       );
 
-      // --- ANIMATION 2: Pinning and Text Animation ---
-      // This creates a new timeline for the pinned animation
       const pinTl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionEl,
-          // 3. Start this animation exactly when the first one ends
           start: "center center",
-          // 4. Pin the section
           pin: true,
-          // Pin for a scroll distance of 500px
           end: "+=150vh",
           scrub: 1,
-          // markers: true, // Uncomment this to debug ScrollTrigger start/end points
         },
       });
 
-      // 5. Add the text animation to the new timeline
-      // This animation will scrub as the user scrolls 500px
-      pinTl.from(
-        textEl,
-        {
-          x: -100, // Moves "up" since it's rotated -90deg
-          opacity: 0,
-          ease: "none",
-        }
-      );
-
-      // After the timeline is done (scrolled 500px), 
-      // the section will automatically unpin and normal scrolling resumes.
-
+      pinTl.from(textEl, {
+        x: -100,
+        opacity: 0,
+        ease: "none",
+      });
     }, ref as React.RefObject<Element>);
 
     return () => ctx.revert();
-  }, [ref]); // Dependencies remain the same
+  }, [ref]);
 
   return (
     <section
       id="theme"
       ref={ref}
-      // Increased min-height to give the scroll animation more room to play out
       className="relative flex flex-col w-full h-[150vh] items-center justify-center overflow-hidden text-center font-[sharemono] text-white lg:px-4"
     >
       <BGPattern className="bg-background" variant="grid" mask="none" />
 
-      {/* 6. Apply the new ref to the text's parent div */}
       <div ref={matrixTextRef} className="absolute top-1/2 left-4 -rotate-90">
         <h1 className="text-3xl">Matrix Reloaded</h1>
       </div>

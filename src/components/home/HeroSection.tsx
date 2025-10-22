@@ -2,13 +2,9 @@
 
 import React from "react";
 import { Button } from "@/components/ui/button";
-import DecryptedText from "@/components/custom/DecryptedText";
 import MatrixCountdown2 from "@/components/custom/MatrixCountdown2";
+import Text from "../custom/Text";
 
-const Text = React.memo(({ text }: { text: string }) => (
-	<DecryptedText speed={100} maxIterations={20} text={text} />
-));
-Text.displayName = "Text";
 
 const HeroSection = React.forwardRef<HTMLElement>((props, ref) => {
     return (
@@ -47,13 +43,13 @@ const HeroSection = React.forwardRef<HTMLElement>((props, ref) => {
             </div>
             <div className="flex w-full max-w-6xl flex-col items-center justify-center px-4 lg:items-center lg:px-0">
                 <div className="flex flex-col space-y-4 lg:items-center">
-                    <h1 className="text-left font-[sourcecode] md:text-3xl">
+                    <h1 className="text-center font-[bbh] md:text-3xl">
                         <Text text="Jalpaiguri Government Engineering College" />
                     </h1>
                     <h1 className="font-[bbh] text-zinc-300/75 md:text-3xl">
                         <Text text="Presents" />
                     </h1>
-                    <h1 className="text-center font-[neo] text-5xl font-bold tracking-wider text-lime-300 md:text-8xl lg:text-left">
+                    <h1 className="text-center font-[nero] text-5xl font-bold tracking-wider text-lime-300 md:text-8xl lg:text-left">
                         <Text text="SRISTI" />
                         <span className="font-[bbh] text-5xl font-semibold text-white">
                             <Text text="2k25" />

@@ -79,9 +79,9 @@ export const StickyScroll = ({
                 animate={{
                   opacity: activeCard === index ? 1 : 0.3,
                 }}
-                className="inline text-3xl font-[sharemono] font-bold text-lime-400"
+                className="inline-flex text-3xl font-[sharemono] font-bold text-green-400 border-green-400 border-[2px] px-4 py-2 rounded-lg hover:bg-green-400/20 items-center gap-2"
               >
-                {item.title}
+                <div className="h-[10px] w-[10px] bg-green-400 rounded-full shadow-green-600 shadow"></div>{item.title}
               </motion.h2>
               <motion.p
                 initial={{
