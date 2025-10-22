@@ -31,7 +31,7 @@ const OfflinePaymentPage = () => {
 			// console.log("called");
 			router.push("/payments/online");
 		}
-		setLoading(false);
+		// setLoading(false);
 	}, []);
 	useEffect(() => {
 		if (registerdUser?.paid) {
@@ -148,7 +148,7 @@ const OfflinePaymentPage = () => {
 	if (isRedirecting || loading) return <Loading />;
 
 	return (
-		<div className="flex min-h-[80vh] items-center justify-center px-4 py-12">
+		<div className="mt-20 flex min-h-[80vh] items-center justify-center px-4 py-12">
 			<form
 				onSubmit={handleSubmit}
 				className="w-full max-w-md rounded-2xl border border-gray-800 bg-gray-900/60 p-8 text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:shadow-emerald-700/20"
