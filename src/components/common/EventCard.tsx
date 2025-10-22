@@ -30,7 +30,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 	const [allowed, setAllowed] = useState(false);
 	const [shouldCheck, setShouldCheck] = useState(false);
 	const pathname = usePathname();
-	console.log(pathname);
+	env.ENV_STATE === "dev" && console.log(pathname);
 	const router = useRouter();
 
 	const canPayForEvent = () => {

@@ -57,7 +57,7 @@ function TeamMembers() {
 			<main className="mt-20 mb-20 px-6 py-16">
 				<div className="mx-auto max-w-7xl text-center font-mono">
 					<h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
-						✨ Our Team Members
+						Our Team Members
 					</h1>
 					<p className="mt-4 text-lg text-gray-300">
 						Discover competitions, workshops, and seminars at{" "}
@@ -89,7 +89,7 @@ function TeamMembers() {
 							{/* Teachers Section */}
 							<div>
 								<h2 className="mb-8 text-center text-2xl font-bold text-white">
-									👩‍🏫 Teachers Team
+									Teachers Team
 								</h2>
 								<Teamscarousel data={teachers} />
 								<div className="hidden flex-wrap justify-center gap-8 md:flex">
@@ -118,7 +118,7 @@ function TeamMembers() {
 							{/* Students Section */}
 							<div className="mt-20">
 								<h2 className="mb-8 text-center text-2xl font-bold text-white">
-									🎓 Students Team
+									Students Team
 								</h2>
 								<Teamscarousel data={students} />
 								<div className="hidden flex-wrap justify-center gap-8 md:flex">

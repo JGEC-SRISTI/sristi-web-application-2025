@@ -21,6 +21,7 @@ const ConsoleArtEffect = dynamic(
 );
 import EventsSection from "@/components/home/EventsSection";
 import GallerySection from "@/components/home/GallerySection";
+import CodeEditorContact from "@/components/ui/TerminalFrame";
 
 export type SectionId = "hero" | "theme" | "gallery" | "about" | "events" | "contact";
 
@@ -57,7 +58,7 @@ function Homepage() {
 			block: "start",
 		});
 	};
-	
+
 	const callRegister = useCallback(async () => {
 		try {
 			await signIn();

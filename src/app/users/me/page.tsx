@@ -179,7 +179,7 @@ function MePage() {
 							IDENTITY: FULL_NAME
 						</label>
 						<p
-							className="rubik-pixels-regular text-glow matrix-type mt-1 font-mono text-lg text-green-400"
+							className="text-glow matrix-type mt-1 font-mono text-lg text-green-400"
 							style={{ animationDelay: "0.7s" }}
 						>
 							{user.first_name} {user.last_name}
@@ -194,7 +194,7 @@ function MePage() {
 							CONTACT: EMAIL
 						</label>
 						<p
-							className="rubik-pixels-regular text-glow matrix-type text-md mt-1 font-mono break-all text-green-400"
+							className="text-glow matrix-type text-md mt-1 font-mono break-all text-green-400"
 							style={{ animationDelay: "0.9s" }}
 						>
 							{user.email}
@@ -209,7 +209,7 @@ function MePage() {
 							COMMUNICATION: MOBILE
 						</label>
 						<p
-							className="rubik-pixels-regular text-glow matrix-type mt-1 font-mono text-lg text-green-400"
+							className="text-glow matrix-type mt-1 font-mono text-lg text-green-400"
 							style={{ animationDelay: "1.1s" }}
 						>
 							{user.mobile_no}
@@ -226,7 +226,7 @@ function MePage() {
 							DIVISION: DEPARTMENT
 						</label>
 						<p
-							className="rubik-pixels-regular text-glow matrix-type mt-1 font-mono text-lg text-green-400"
+							className="text-glow matrix-type mt-1 font-mono text-lg text-green-400"
 							style={{ animationDelay: "0.8s" }}
 						>
 							{user.department}
@@ -241,7 +241,7 @@ function MePage() {
 							CYCLE: YEAR
 						</label>
 						<p
-							className="rubik-pixels-regular text-glow matrix-type mt-1 font-mono text-lg text-green-400"
+							className="text-glow matrix-type mt-1 font-mono text-lg text-green-400"
 							style={{ animationDelay: "1.0s" }}
 						>
 							{user.yearOfStudy}
@@ -256,7 +256,7 @@ function MePage() {
 							INSTITUTION: COLLEGE
 						</label>
 						<p
-							className="rubik-pixels-regular text-glow matrix-type mt-1 font-mono text-lg text-green-400"
+							className="text-glow matrix-type mt-1 font-mono text-lg text-green-400"
 							style={{ animationDelay: "1.2s" }}
 						>
 							{user.college}
