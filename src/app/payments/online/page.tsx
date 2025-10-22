@@ -19,7 +19,7 @@ const OnlinePaymentPage = () => {
 	const [amount, setAmount] = useState<number>(0);
 	const [selectedPlan, setSelectedPlan] = useState<string>("");
 	const [showPricing, setShowPricing] = useState(true);
-	const [showPaymentModal, setShowPaymentModal] = useState(false);
+	const [showPaymentModal, setShowPaymentModal] = useState(true);
 
 	const { user, loading: sessionLoading } = useSession();
 	const { user: safeUser, loading: userContextLoading } = useSafeUser();
@@ -56,8 +56,6 @@ const OnlinePaymentPage = () => {
 		getUser();
 	}, [user]);
 
-	const isLoading = sessionLoading || loadingUser || userContextLoading || isRedirecting;
-
 	const handlePlanSelect = (planAmount: number, planType: string) => {
 		setAmount(planAmount);
 		setSelectedPlan(planType);
@@ -69,16 +67,19 @@ const OnlinePaymentPage = () => {
 	};
 
 	const handleCloseModal = () => {
+		setIsRedirecting(true);
+		router.push("/users/me");
 		setShowPaymentModal(false);
 		setSelectedPlan("");
-		setAmount(0);
+		// setAmount(0);
 	};
+	const isLoading = sessionLoading || loadingUser || userContextLoading || isRedirecting;
 
 	if (isLoading) return <Loading />;
 
 	return (
 		<PaymentModal
-			isOpen={true}
+			isOpen={showPaymentModal}
 			onClose={handleCloseModal}
 			amount={1000}
 			planTitle={selectedPlan}
