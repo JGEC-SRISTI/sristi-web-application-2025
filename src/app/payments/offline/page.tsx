@@ -124,8 +124,8 @@ const OfflinePaymentPage = () => {
 				.update({
 					payment_type: "offline",
 
-					amount_to_be_paid:
-						(registerdUser?.amount_to_be_paid ?? 1000) - formData.amountPaid,
+					// amount_to_be_paid:
+					// 	(registerdUser?.amount_to_be_paid ?? 1000) - formData.amountPaid,
 				})
 				.eq("id", AuthUser?.id);
 
