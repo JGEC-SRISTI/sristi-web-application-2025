@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import { File, Folder, Tree } from "@/components/ui/file-tree";
-import { Check, ChevronRight, Copy, Menu, X } from "lucide-react";
+import { Check, ChevronRight, Copy, Menu, Rabbit, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import RabbitSVG from "../Rabbit";
 
 interface ContactData {
 	name: string;
@@ -209,13 +210,13 @@ const CodeEditorContact = () => {
 					<Button
 						variant="ghost"
 						size="icon"
-						className="h-7 w-7 hover:bg-green-500/20 hover:text-green-400 md:h-8 md:w-8"
+						className="h-8 w-8 cursor-pointer hover:bg-green-500/20 hover:text-green-400 md:h-10 md:w-10"
 						onClick={() => setSidebarOpen(!sidebarOpen)}
 					>
 						{sidebarOpen ? (
-							<ChevronRight className="h-3 w-3 md:h-4 md:w-4" />
+							<ChevronRight className="h-4 w-4 md:h-5 md:w-5" />
 						) : (
-							<Menu className="h-3 w-3 md:h-4 md:w-4" />
+							<RabbitSVG className="h-8 w-8 md:h-10 md:w-10" />
 						)}
 					</Button>
 					{selectedFile && (
@@ -224,6 +225,14 @@ const CodeEditorContact = () => {
 							<span className="max-w-[120px] truncate font-mono text-xs text-green-300 sm:max-w-none md:text-sm">
 								{selectedFile.name}.sys
 							</span>
+							<Button
+								variant="ghost"
+								size="icon"
+								className="h-5 w-5 min-w-5 hover:bg-green-500/20 hover:text-green-400"
+								onClick={() => setSelectedFile(null)}
+							>
+								<X className="h-4 w-4 text-red-500" />
+							</Button>
 						</div>
 					)}
 				</div>
@@ -322,11 +331,12 @@ const CodeEditorContact = () => {
 					) : (
 						<div className="relative z-0 flex h-full items-center justify-center text-green-500">
 							<div className="px-4 text-center">
-								<p className="font-mono text-xs md:text-sm">
-									リスクを取らなければ、未来を創れない。
-									<br />
-									モンキー・D・ルフィ
+								<p className="mb-4 text-sm text-green-400 md:text-base">
+									Follow the white-rabbit{" "}
+									<RabbitSVG className="top-1 bottom-2.5 mx-1 inline-block size-10 bg-black" />{" "}
+									to decrypt the AGENTS_CONTACT.
 								</p>
+
 								<div className="mt-4 text-xs text-green-500/50">SYSTEM_READY</div>
 							</div>
 						</div>

@@ -15,13 +15,12 @@ import React, { useEffect, useState } from "react";
 const OfflinePaymentPage = () => {
 	const [isRedirecting, setIsRedirecting] = useState(false);
 	const [loading, setLoading] = useState(false);
-	const [file, setFile] = useState<File | null>(null);
+	const [file, setFile] = useState<File[] | null>(null);
 	const [formData, setFormData] = useState<OfflinePayment>({
 		receiptNumber: "",
 		receiptURL: "",
 		amountPaid: 0,
 	});
-
 	const router = useRouter();
 	const { user: registerdUser } = useSafeUser();
 	const { user: AuthUser } = useSession();
@@ -64,16 +63,29 @@ const OfflinePaymentPage = () => {
 		if (!file) {
 			return null;
 		}
-		const filePath = `sristi-offline-payments/${registerdUser?.email}-${formData.receiptNumber}.png`;
+		const filePath = `sristi-offline-payments/${registerdUser?.email}-${formData.receiptNumber}`;
 		const { error } = await supabase.storage
 			.from("recipt_images")
-			.upload(filePath, file, { upsert: true });
+			.upload(`${filePath}/front.png`, file[0], { upsert: true });
 		if (error) {
-			console.log("Error uploading images", error);
+			console.log("Error uploading front images", error);
 			throw error;
 		}
-		const { data } = await supabase.storage.from("recipt_images").getPublicUrl(filePath);
-		return data.publicUrl || null;
+		const { error: backError } = await supabase.storage
+			.from("recipt_images")
+			.upload(`${filePath}/back.png`, file[1], { upsert: true });
+		if (backError) {
+			console.log("Error uploading back images", backError);
+			throw backError;
+		}
+		const { data: frontData } = supabase.storage
+			.from("recipt_images")
+			.getPublicUrl(`${filePath}/front.png`);
+
+		const { data: backData } = supabase.storage
+			.from("recipt_images")
+			.getPublicUrl(`${filePath}/back.png`);
+		return { frontUrl: frontData.publicUrl, backUrl: backData.publicUrl };
 	}
 	async function handleSubmit(e: React.FormEvent) {
 		e.preventDefault();
@@ -83,6 +95,9 @@ const OfflinePaymentPage = () => {
 				alert("Please Provide the details ");
 				return;
 			}
+			if (!file[0]) throw new Error("Front image missing");
+			if (!file[1]) throw new Error("Back image missing");
+
 			const PUBLIC_URL = await uploadFile();
 			if (!PUBLIC_URL) {
 				alert("Failed to upload receipt image.");
@@ -97,7 +112,8 @@ const OfflinePaymentPage = () => {
 			const { error } = await supabase.from("payments_offline").insert([
 				{
 					user_id: AuthUser?.id,
-					recipt_url: PUBLIC_URL,
+					recipt_front: PUBLIC_URL.frontUrl,
+					recipt_back: PUBLIC_URL.backUrl,
 					recipt_number: formData.receiptNumber,
 					amount_paid: formData.amountPaid,
 				},
@@ -129,8 +145,7 @@ const OfflinePaymentPage = () => {
 		}
 	}
 
-	if (isRedirecting || loading || !formData.receiptNumber || !formData.amountPaid || !file)
-		return <Loading />;
+	if (isRedirecting || loading) return <Loading />;
 
 	return (
 		<div className="flex min-h-[80vh] items-center justify-center px-4 py-12">
@@ -163,25 +178,54 @@ const OfflinePaymentPage = () => {
 
 				{/* Receipt URL */}
 				<div className="mt-4 space-y-2">
-					<label className="text-sm font-medium text-gray-300">Receipt Image</label>
+					<label className="text-sm font-medium text-gray-300">
+						Upload Front Side of the Recipt
+					</label>
 					{/* <label className="text-sm font-medium text-gray-300">Receipt Image URL</label> */}
 					<Input
 						type="file"
 						accept="image/*"
-						onChange={(e) => setFile(e.target.files?.[0] || null)}
+						onChange={(e) =>
+							setFile(
+								e.target.files?.[0] ? [...(file || []), e.target.files[0]] : file
+							)
+						}
 						disabled={loading}
 						required
 						className="border-gray-700 bg-gray-800 text-white focus-visible:ring-emerald-500"
 					/>
-					{file && (
+					{file?.[0] && (
 						<p className="text-xs text-gray-400">
-							Selected: {file.name} ({(file.size / 1024).toFixed(1)} KB)
+							Selected: {file[0].name} ({(file[0].size / 1024).toFixed(1)} KB)
+						</p>
+					)}
+				</div>
+				<div className="mt-4 space-y-2">
+					<label className="text-sm font-medium text-gray-300">
+						Upload Back Side of the Recipt
+					</label>
+					{/* <label className="text-sm font-medium text-gray-300">Receipt Image URL</label> */}
+					<Input
+						type="file"
+						accept="image/*"
+						onChange={(e) =>
+							setFile(
+								e.target.files?.[0] ? [...(file || []), e.target.files[0]] : file
+							)
+						}
+						disabled={loading}
+						required
+						className="border-gray-700 bg-gray-800 text-white focus-visible:ring-emerald-500"
+					/>
+					{file?.[1] && (
+						<p className="text-xs text-gray-400">
+							Selected: {file[1].name} ({(file[1].size / 1024).toFixed(1)} KB)
 						</p>
 					)}
 				</div>
 
 				{/* Amount */}
-				{/* <div className="mt-4 space-y-2">
+				<div className="mt-4 space-y-2">
 					<label className="text-sm font-medium text-gray-300">Amount Paid (₹)</label>
 					<Input
 						type="number"
@@ -210,7 +254,7 @@ const OfflinePaymentPage = () => {
 							Remaining: ₹{registerdUser?.amount_to_be_paid}
 						</p>
 					)}
-				</div> */}
+				</div>
 
 				{/* Button */}
 				<Button
@@ -221,9 +265,10 @@ const OfflinePaymentPage = () => {
 					{loading ? "Processing..." : "Submit Payment"}
 				</Button>
 
-				<p className="mt-4 text-center text-xs text-gray-500">
-					After submission, your payment will be verified by an admin.
-				</p>
+				<div className="mt-4 rounded-lg border border-yellow-400 bg-yellow-50/10 p-3 text-center text-xs text-yellow-400">
+					⚠️ After submission, your payment will be reviewed by an admin. Verification may
+					take <span className="font-semibold">48–72 hours</span>.
+				</div>
 			</form>
 		</div>
 	);

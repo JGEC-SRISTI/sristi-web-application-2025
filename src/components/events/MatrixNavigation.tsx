@@ -1,3 +1,4 @@
+import { env } from "@/constatnts/env";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
@@ -15,7 +16,7 @@ export const MatrixNavigation = () => {
 			setPath("/events");
 		}
 	}, [pathname]);
-	console.log(path);
+	env.ENV_STATE === "dev" && console.log(path);
 	return (
 		<nav className="mb-8 flex items-center justify-between">
 			<Link
