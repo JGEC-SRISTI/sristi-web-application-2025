@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
 const OfflinePaymentPage = () => {
-	const [isRedirecting, setIsRedirecting] = useState(false);
+	const [gigaNigga, setGigaNigga] = useState(false);
 	const [loading, setLoading] = useState(false);
 	const [file, setFile] = useState<File[] | null>(null);
 	const [formData, setFormData] = useState<OfflinePayment>({
@@ -24,25 +24,34 @@ const OfflinePaymentPage = () => {
 	const router = useRouter();
 	const { user: registerdUser } = useSafeUser();
 	const { user: AuthUser } = useSession();
-
+	console.log(registerdUser?.token);
 	useEffect(() => {
-		setLoading(true);
 		if (!env.PAGE_ACCESS) {
+			setLoading(true);
 			// console.log("called");
 			router.push("/payments/online");
 		}
-		// setLoading(false);
 	}, []);
 	useEffect(() => {
-		if (registerdUser?.paid) {
-			setIsRedirecting(true);
-
-			const transition = setTimeout(() => {
-				router.push("/users/me");
-			}, 600);
-			return () => clearTimeout(transition);
+		if (!registerdUser) {
+			setGigaNigga(true);
+		} else {
+			setGigaNigga(false);
 		}
-	}, [registerdUser, router]);
+		if (registerdUser?.paid) {
+			env.ENV_STATE === "dev" && console.log("Part 2 eexecuted");
+			setLoading(true);
+
+			router.push("/users/me");
+		}
+		if (registerdUser?.token) {
+			setLoading(true);
+			alert(
+				"You have already submitted the offline payment details. Redirecting to your dashboard."
+			);
+			router.push("/users/me");
+		}
+	}, [registerdUser]);
 
 	async function isUniquereciptNumber() {
 		if (!formData.receiptNumber) {
@@ -123,7 +132,7 @@ const OfflinePaymentPage = () => {
 				.from("saved_user_data")
 				.update({
 					payment_type: "offline",
-
+					token: formData.receiptNumber,
 					// amount_to_be_paid:
 					// 	(registerdUser?.amount_to_be_paid ?? 1000) - formData.amountPaid,
 				})
@@ -137,15 +146,13 @@ const OfflinePaymentPage = () => {
 				amountPaid: 0,
 			});
 			setFile(null);
+			router.push("/users/me");
 		} catch (error) {
 			console.error(error);
-		} finally {
-			setLoading(false);
-			router.push("/users/me");
 		}
 	}
 
-	if (isRedirecting || loading) return <Loading />;
+	if (gigaNigga || loading) return <Loading />;
 
 	return (
 		<div className="mt-20 flex min-h-[80vh] items-center justify-center px-4 py-12">

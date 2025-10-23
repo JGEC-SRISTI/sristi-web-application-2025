@@ -10,7 +10,7 @@ export function useUserCheck() {
 		if (!loading && user) {
 			checkForAlreadyRegisteredUser(user?.id || "").then((isRegistered) => {
 				if (isRegistered) {
-					redirect("/");
+					redirect("/users/me");
 				} else {
 					setChecking(false);
 				}

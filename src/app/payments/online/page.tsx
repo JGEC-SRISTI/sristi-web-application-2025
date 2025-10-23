@@ -27,7 +27,7 @@ const OnlinePaymentPage = () => {
 	// console.log("call from onlinepay");
 	// Redirect if already paid
 	useEffect(() => {
-		if (safeUser?.paid || safeUser?.amount_to_be_paid === 0) {
+		if (safeUser?.paid || safeUser?.amount_to_be_paid === 0 || safeUser?.token) {
 			setIsRedirecting(true);
 			router.push("/users/me");
 		}
