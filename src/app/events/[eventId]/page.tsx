@@ -12,13 +12,14 @@ import { MatrixError } from "@/components/events/MatrixEventError";
 import { MatrixNavigation } from "@/components/events/MatrixNavigation";
 import { TabNavigation } from "@/components/events/TabNavigation";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { db } from "@/constatnts/db-details";
 import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import { supabase } from "@/lib/supabase/client";
 import { Events } from "@/types/EventTypes";
 import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
-import { FileText, Share2, Users } from "lucide-react";
+import { FileText, Plus, Share2, User, Users } from "lucide-react";
 
 import { redirect, useParams, useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useState, useCallback } from "react";
@@ -34,6 +35,7 @@ const EventIdPage = () => {
 	const [activeTab, setActiveTab] = useState("details");
 	const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 	const [timeUntilEvent, setTimeUntilEvent] = useState("");
+	const [openDialog, setOpenDialog] = useState(false);
 	const router = useRouter();
 
 	const eventId = Array.isArray(params.eventId) ? params.eventId[0] : params.eventId;
@@ -129,7 +131,7 @@ const EventIdPage = () => {
 	};
 
 	// handle partcipant
-	const handleParticipate = async () => {
+	const handleSoloParticipate = async () => {
 		try {
 			setIsParticipating(true);
 			const { error } = await supabase.from(db.tables.USER_EVENT_PAIRS).upsert({
@@ -181,18 +183,34 @@ const EventIdPage = () => {
 							imageLoaded={imageLoaded}
 						/>
 
-						{SafeUser?.paid && !isParticipating && (
-							<div className="p-6 backdrop-blur-sm">
-								<div className="flex flex-col items-center gap-3">
-									<MatrixButton
-										onClick={handleParticipate}
-										icon={<Users size={20} />}
-										label="PARTICIPATE_NOW"
-										variant="primary"
-									/>
+						{SafeUser?.paid &&
+							!isParticipating &&
+							eventData.team_category === "solo" && (
+								<div className="p-6 backdrop-blur-sm">
+									<div className="flex flex-col items-center gap-3">
+										<MatrixButton
+											onClick={handleSoloParticipate}
+											icon={<User size={20} />}
+											label="PARTICIPATE_NOW"
+											variant="primary"
+										/>
+									</div>
 								</div>
-							</div>
-						)}
+							)}
+						{SafeUser?.paid &&
+							!isParticipating &&
+							eventData.team_category === "team" && (
+								<div className="p-6 backdrop-blur-sm">
+									<div className="flex flex-col items-center gap-3">
+										<MatrixButton
+											onClick={() => setOpenDialog(true)}
+											icon={<Users size={20} />}
+											label="PARTICIPATE_NOW"
+											variant="primary"
+										/>
+									</div>
+								</div>
+							)}
 					</div>
 
 					<div className="space-y-6">
@@ -239,6 +257,51 @@ const EventIdPage = () => {
 						</div>
 					</div>
 				</div>
+				<Dialog open={openDialog} onOpenChange={setOpenDialog}>
+					<DialogContent className="border-0 bg-black/50 backdrop-blur-md sm:max-w-md">
+						<div className="relative z-10 flex flex-col space-y-6">
+							<div className="space-y-3 border-b border-green-500/30 pb-4 text-center">
+								<DialogTitle className="font-mono text-2xl font-bold tracking-wider text-green-400">
+									&gt; TEAM_ACCESS
+								</DialogTitle>
+								<p className="animate-pulse font-mono text-sm text-green-300/80">
+									// SELECT_INITIATION_PROTOCOL
+								</p>
+							</div>
+
+							<div className="flex flex-col space-y-4">
+								<Button
+									onClick={() => {
+										setLoading(true);
+										router.push("/teams/join");
+									}}
+									className="group h-12 rounded-none border border-green-500 bg-black/80 px-4 font-mono font-medium text-green-400 transition-all duration-300 hover:bg-green-500 hover:text-black hover:shadow-lg hover:shadow-green-500/50"
+								>
+									<Users className="mr-3 h-4 w-4 transition-transform group-hover:scale-110" />
+									<span className="tracking-wider">[JOIN_TEAM]</span>
+									<span className="ml-2 text-green-300 opacity-0 transition-opacity group-hover:opacity-100">
+										→
+									</span>
+								</Button>
+
+								<Button
+									onClick={() => {
+										setLoading(true);
+										router.push("/teams/create");
+									}}
+									variant="secondary"
+									className="group h-12 rounded-none border border-cyan-500 bg-black/80 px-4 font-mono font-medium text-cyan-400 transition-all duration-300 hover:bg-cyan-500 hover:text-black hover:shadow-lg hover:shadow-cyan-500/50"
+								>
+									<Plus className="mr-3 h-4 w-4 transition-transform group-hover:scale-110" />
+									<span className="tracking-wider">[CREATE_TEAM]</span>
+									<span className="ml-2 text-cyan-300 opacity-0 transition-opacity group-hover:opacity-100">
+										→
+									</span>
+								</Button>
+							</div>
+						</div>
+					</DialogContent>
+				</Dialog>
 			</div>
 		</div>
 	);
