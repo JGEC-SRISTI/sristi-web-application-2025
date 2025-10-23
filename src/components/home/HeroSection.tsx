@@ -6,10 +6,10 @@ import MatrixCountdown2 from "@/components/custom/MatrixCountdown2";
 import Text from "../custom/Text";
 
 
-const HeroSection = React.forwardRef<HTMLElement>((props, ref) => {
+const HeroSection = React.forwardRef<HTMLElement, {id: string}>(({id}, ref) => {
     return (
         <section
-            id="hero"
+            id={id}
             ref={ref}
             className="relative flex h-dvh w-dvw justify-center text-center text-white"
         >

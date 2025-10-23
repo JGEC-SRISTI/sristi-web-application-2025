@@ -88,9 +88,9 @@ const content = [
 	},
 ];
 
-const GallerySection = forwardRef<HTMLElement>((props, ref) => {
+const GallerySection = forwardRef<HTMLElement, {id: string}>(({id}, ref) => {
 	return (
-		<section ref={ref} id="gallery" className="bg-background relative w-full flex items-center justify-center border-t-2 border-green-600">
+		<section ref={ref} id={id} className="bg-background relative w-full flex items-center justify-center border-t-2 border-green-600">
 			<div style={{ clipPath: "polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%)" }} className="absolute w-1/2 h-16 bg-green-600 -top-16 z-10"></div>
 			<div style={{ clipPath: "polygon(21% 1%, 79% 1%, 99% 100%, 1% 100%)" }} className="absolute w-1/2 h-16 bg-black -top-15 z-10"></div>
 			<StickyScroll content={content} />
