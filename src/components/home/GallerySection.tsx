@@ -128,7 +128,7 @@ const GallerySection = forwardRef<HTMLElement, { id: string }>(({ id }, ref) => 
 					</ToggleGroupItem>
 				</ToggleGroup>
 				<FlipReveal
-					className="grid grid-cols-4 gap-3 sm:gap-4"
+					className="grid md:grid-cols-4 grid-cols-2 gap-3 sm:gap-4"
 					keys={[key]}
 					showClass="flex"
 					hideClass="hidden"
@@ -137,63 +137,63 @@ const GallerySection = forwardRef<HTMLElement, { id: string }>(({ id }, ref) => 
 						<img
 							src="https://images.unsplash.com/photo-1696086152504-4843b2106ab4?q=80&w=300"
 							alt="Shirt"
-							className="size-20 rounded-md sm:size-24 xl:size-52"
+							className="size-36 rounded-md sm:size-24 xl:size-52"
 						/>
 					</FlipRevealItem>
 					<FlipRevealItem flipKey="goggles">
 						<img
 							src="https://images.unsplash.com/photo-1648688135643-2716ec8f4b24?q=80&w=300"
 							alt="Goggles"
-							className="size-20 rounded-md sm:size-24 xl:size-52"
+							className="size-36 rounded-sm border-[1px] border-green-500 sm:size-24 xl:size-52"
 						/>
 					</FlipRevealItem>
 					<FlipRevealItem flipKey="shoes">
 						<img
 							src="https://images.unsplash.com/photo-1631984564919-1f6b2313a71c?q=80&w=300"
 							alt="Shoes"
-							className="size-20 rounded-md sm:size-24 xl:size-52"
+							className="size-36 rounded-md sm:size-24 xl:size-52"
 						/>
 					</FlipRevealItem>
 					<FlipRevealItem flipKey="goggles">
 						<img
 							src="https://images.unsplash.com/photo-1632168844625-b22d7b1053c0?q=80&w=300"
 							alt="Goggles"
-							className="size-20 rounded-md sm:size-24 xl:size-52"
+							className="size-36 rounded-md sm:size-24 xl:size-52"
 						/>
 					</FlipRevealItem>
 					<FlipRevealItem flipKey="shirt">
 						<img
 							src="https://images.unsplash.com/photo-1583656346517-4716a62e27b7?q=80&w=300"
 							alt="Shirt"
-							className="size-20 rounded-md sm:size-24 xl:size-52"
+							className="size-36 rounded-md sm:size-24 xl:size-52"
 						/>
 					</FlipRevealItem>
 					<FlipRevealItem flipKey="shoes">
 						<img
 							src="https://images.unsplash.com/photo-1596480370804-cff0eed14888?q=80&w=300"
 							alt="Shoes"
-							className="size-20 rounded-md sm:size-24 xl:size-52"
+							className="size-36 rounded-md sm:size-24 xl:size-52"
 						/>
 					</FlipRevealItem>
 					<FlipRevealItem flipKey="shirt">
 						<img
 							src="https://images.unsplash.com/photo-1740711152088-88a009e877bb?q=80&w=300"
 							alt="Goggles"
-							className="size-20 rounded-md sm:size-24 xl:size-52"
+							className="size-36 rounded-md sm:size-24 xl:size-52"
 						/>
 					</FlipRevealItem>{" "}
 					<FlipRevealItem flipKey="shoes">
 						<img
 							src="https://images.unsplash.com/photo-1696086152508-1711cc7bcc9d?q=80&w=300"
 							alt="Shoes"
-							className="size-20 rounded-md sm:size-24 xl:size-52"
+							className="size-36 rounded-md sm:size-24 xl:size-52"
 						/>
 					</FlipRevealItem>
 					<FlipRevealItem flipKey="goggles">
 						<img
 							src="https://images.unsplash.com/photo-1684790369514-f292d2dffc11?q=80&w=300"
 							alt="Goggles"
-							className="size-20 rounded-md sm:size-24 xl:size-52"
+							className="size-36 rounded-md sm:size-24 xl:size-52"
 						/>
 					</FlipRevealItem>
 				</FlipReveal>

@@ -84,60 +84,107 @@ function Homepage() {
 		});
 	};
 
-	// --- 5. Horizontal Scroll Animation (Updated with Spy Logic) ---
-	useEffect(() => {
-		const horizontalEl = horizontalPinRef.current;
-		const trackEl = horizontalTrackRef.current;
-		if (!horizontalEl || !trackEl) return;
+	// In page.tsx, update your horizontal scroll useEffect
 
-		const setPinHeight = () => {
-			const numSlides = trackEl.children.length;
-			horizontalEl.style.height = `${numSlides * 100}vh`;
-		};
-		setPinHeight();
-		window.addEventListener("resize", setPinHeight);
+// --- 5. Horizontal Scroll Animation (Updated with Spy Logic) ---
+useEffect(() => {
+    const horizontalEl = horizontalPinRef.current;
+    const trackEl = horizontalTrackRef.current;
+    if (!horizontalEl || !trackEl) return;
 
-		const ctx = gsap.context(() => {
-			const numSlides = trackEl.children.length;
-			const tl = gsap.timeline({
-				scrollTrigger: {
-					trigger: horizontalEl,
-					pin: true,
-					scrub: 1,
-					start: "top top",
-					end: `+=${window.innerHeight * (numSlides - 1)}`,
-					// markers: false,
-					// snap: 1 / (numSlides - 1),
-					// --- ADDED SPY LOGIC ---
-					onUpdate: (self) => {
-						const progress = self.progress;
-						// 3 slides: 0-0.33 (theme), 0.33-0.66 (about), 0.66-1 (testimonials)
-						if (progress < 1 / 3) {
-							setActiveSection("theme");
-						} else if (progress < 2 / 3) {
-							setActiveSection("about");
-						} else {
-							setActiveSection("testimonials");
-						}
-					},
-					onLeave: () => setActiveSection("events"),
-					onEnterBack: () => setActiveSection("testimonials"),
-					onLeaveBack: () => setActiveSection("hero"),
-					// --- END SPY LOGIC ---
-				},
-			});
+    // Use a context for easy cleanup
+    const ctx = gsap.context(() => {
+        
+        // --- Use matchMedia for responsive animations ---
+        ScrollTrigger.matchMedia({
+            
+            // --- A) DESKTOP (lg and up) ---
+            "(min-width: 1024px)": function () {
+                const numSlides = trackEl.children.length;
 
-			tl.to(trackEl, {
-				// xPercent: () => -100 * (numSlides - 1),
-				x: () => `-${trackEl.scrollWidth - window.innerWidth}px`,
-			});
-		}, horizontalPinRef);
+                // --- Pin Height (Only for desktop) ---
+                const setPinHeight = () => {
+                    horizontalEl.style.height = `${numSlides * 100}vh`;
+                };
+                setPinHeight();
+                window.addEventListener("resize", setPinHeight);
 
-		return () => {
-			window.removeEventListener("resize", setPinHeight);
-			ctx.revert();
-		};
-	}, []);
+                // --- GSAP Timeline (Only for desktop) ---
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: horizontalEl,
+                        pin: true,
+                        scrub: 1,
+                        start: "top top",
+                        end: `+=${window.innerHeight * (numSlides - 1)}`,
+                        // ... same spy logic as before
+                        onUpdate: (self) => {
+                            const progress = self.progress;
+                            if (progress < 1 / 3) {
+                                setActiveSection("theme");
+                            } else if (progress < 2 / 3) {
+                                setActiveSection("about");
+                            } else {
+                                setActiveSection("testimonials");
+                            }
+                        },
+                        onLeave: () => setActiveSection("events"),
+                        onEnterBack: () => setActiveSection("testimonials"),
+                        onLeaveBack: () => setActiveSection("hero"),
+                    },
+                });
+
+                tl.to(trackEl, {
+                    x: () => `-${trackEl.scrollWidth - window.innerWidth}px`,
+                });
+
+                // Return cleanup function for this media query
+                return () => {
+                    window.removeEventListener("resize", setPinHeight);
+                    horizontalEl.style.height = ""; // Reset height
+                    // GSAP context will handle reverting timelines/triggers
+                };
+            },
+            
+            // --- B) MOBILE (all other sizes) ---
+            "(max-width: 1023px)": function () {
+                // On mobile, the sections are vertical.
+                // We just need simple ScrollTriggers to update the active state.
+                // These are now part of your "Vertical Scroll Spy" logic.
+                
+                // You can add these to your existing "Vertical Scroll Spy" useEffect
+                // or create them here.
+                
+                // Example (if not already handled in your other useEffect):
+                ScrollTrigger.create({
+                    trigger: sectionRefs.theme.current,
+                    start: "top center",
+                    end: "bottom center",
+                    onToggle: (self) => self.isActive && setActiveSection("theme"),
+                });
+                
+                ScrollTrigger.create({
+                    trigger: sectionRefs.about.current,
+                    start: "top center",
+                    end: "bottom center",
+                    onToggle: (self) => self.isActive && setActiveSection("about"),
+                });
+
+                ScrollTrigger.create({
+                    trigger: sectionRefs.testimonials.current,
+                    start: "top center",
+                    end: "bottom center",
+                    onToggle: (self) => self.isActive && setActiveSection("testimonials"),
+                });
+            }
+        }); // end matchMedia
+
+    }, horizontalPinRef); // end context
+
+    // Cleanup
+    return () => ctx.revert();
+    
+}, []); // Empty dependency array, runs once
 
 	// --- 6. Vertical Scroll Spy (NEW) ---
 	useEffect(() => {
@@ -198,7 +245,7 @@ function Homepage() {
 			<section ref={horizontalPinRef} className="relative w-full overflow-hidden">
 				<div
 					ref={horizontalTrackRef}
-					className="relative flex h-screen"
+					className="relative flex flex-col lg:flex-row"
 					// style={{ width: "100vw" }}
 				>
 					<ThemeSection ref={sectionRefs.theme} id="theme" />
