@@ -259,7 +259,7 @@ const EventIdPage = () => {
 				</div>
 				<Dialog open={openDialog} onOpenChange={setOpenDialog}>
 					<DialogContent className="border-0 bg-black/50 backdrop-blur-md sm:max-w-md">
-						<div className="relative z-10 flex flex-col space-y-6">
+						{/* <div className="relative z-10 flex flex-col space-y-6">
 							<div className="space-y-3 border-b border-green-500/30 pb-4 text-center">
 								<DialogTitle className="font-mono text-2xl font-bold tracking-wider text-green-400">
 									&gt; TEAM_ACCESS
@@ -299,7 +299,12 @@ const EventIdPage = () => {
 									</span>
 								</Button>
 							</div>
-						</div>
+						</div> */}
+						<DialogTitle className="font-mono text-2xl font-bold tracking-wider text-green-400">
+							<div className="relative z-10 flex flex-col space-y-6">
+								&gt;Team participation feature coming soon!
+							</div>
+						</DialogTitle>
 					</DialogContent>
 				</Dialog>
 			</div>

@@ -9,13 +9,15 @@ import {
 import { useSession } from "@/contexts/SessionContext";
 import { Button } from "../ui/button";
 import Link from "next/link";
-import { Calendar, LogOut, User } from "lucide-react";
+import { Calendar, LogOut, User, Users } from "lucide-react";
 import Image from "next/image";
 import { env } from "@/constatnts/env";
+import { useSafeUser } from "@/contexts/UserContext";
+import Loading from "@/app/loading";
 
 export function ProfileButton() {
 	const { user, signOut } = useSession();
-
+	const { user: safeUser, loading } = useSafeUser();
 	const handleSignOut = async () => {
 		try {
 			await signOut();
@@ -23,7 +25,9 @@ export function ProfileButton() {
 			env.ENV_STATE === "dev" && console.error("Error signing out:", error);
 		}
 	};
-
+	if (loading) {
+		return <Loading />;
+	}
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
@@ -109,6 +113,20 @@ export function ProfileButton() {
 						</span>
 					</Link>
 				</DropdownMenuItem>
+
+				{safeUser?.paid && (
+					<DropdownMenuItem
+						asChild
+						className="relative z-10 transition-colors duration-200 focus:bg-green-400/20 focus:text-green-300"
+					>
+						<Link href="/my-teams" className="flex cursor-pointer items-center py-2">
+							<Users className="mr-2 h-4 w-4 text-green-400" />
+							<span className="font-mono text-sm tracking-wide text-green-300">
+								MY_TEAMS
+							</span>
+						</Link>
+					</DropdownMenuItem>
+				)}
 
 				<DropdownMenuSeparator className="relative z-10 bg-green-400/30" />
 
