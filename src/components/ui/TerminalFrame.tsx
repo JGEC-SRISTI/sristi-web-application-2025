@@ -242,7 +242,7 @@ const CodeEditorContact = () => {
 					{selectedFile && selectedFile.data ? (
 						<div className="relative z-0 p-3 font-mono text-xs md:p-6 md:text-sm">
 							<div className="mb-3 text-green-500 opacity-70 md:mb-4">
-								// SYSTEM_CONTACT_PROTOCOL
+								{/* SYSTEM_CONTACT_PROTOCOL */}
 							</div>
 							<div className="space-y-2 md:space-y-3">
 								<div className="flex flex-wrap">
@@ -250,7 +250,7 @@ const CodeEditorContact = () => {
 									<span className="ml-2 text-green-300">agent_name</span>
 									<span className="ml-2 text-green-500">=</span>
 									<span className="ml-2 break-all text-green-200">
-										"{selectedFile.data.name}"
+										&quot;{selectedFile.data.name}&quot;
 									</span>
 									<span className="text-green-500">;</span>
 								</div>
@@ -259,7 +259,7 @@ const CodeEditorContact = () => {
 									<span className="ml-2 text-green-300">clearance_level</span>
 									<span className="ml-2 text-green-500">=</span>
 									<span className="ml-2 break-all text-green-200">
-										"{selectedFile.data.role}"
+										&quot;{selectedFile.data.role}&quot;
 									</span>
 									<span className="text-green-500">;</span>
 								</div>
@@ -268,7 +268,7 @@ const CodeEditorContact = () => {
 									<span className="ml-2 text-green-300">comm_channel</span>
 									<span className="ml-2 text-green-500">=</span>
 									<span className="ml-2 break-all text-green-200">
-										"{selectedFile.data.phone}"
+										&quot;{selectedFile.data.phone}&quot;
 									</span>
 									<span className="text-green-500">;</span>
 								</div>
@@ -277,14 +277,14 @@ const CodeEditorContact = () => {
 									<span className="ml-2 text-green-300">data_stream</span>
 									<span className="ml-2 text-green-500">=</span>
 									<span className="ml-2 break-all text-green-200">
-										"{selectedFile.data.email}"
+										&quot;{selectedFile.data.email}&quot;
 									</span>
 									<span className="text-green-500">;</span>
 								</div>
 
 								<div className="mt-6 border-t border-green-500/30 pt-4 md:mt-8 md:pt-6">
 									<div className="mb-3 text-green-500 opacity-70 md:mb-4">
-										// AGENT_PROFILE_CARD
+										{/* AGENT_PROFILE_CARD */}
 									</div>
 									<div className="glow-border w-full rounded-lg border border-green-500 bg-black p-4 md:max-w-md md:p-6">
 										<h3 className="glow-text mb-1 text-lg font-bold text-green-300 md:text-xl">

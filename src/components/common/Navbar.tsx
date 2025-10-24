@@ -27,7 +27,7 @@ const navItems = [
 	{ name: "Home", path: "/", icon: Home },
 	// { name: "About", path: "/about", icon: Info },
 	{ name: "Events", path: "/events", icon: Calendar },
-	// { name: "Teams", path: "/teams", icon: Users },
+	{ name: "Teams", path: "/teams", icon: Users },
 	{ name: "Organizing Team", path: "/organizing_team", icon: UserCheck },
 	// { name: "Pricing", path: "/pricing", icon: Users },
 	// { name: "Sponsers", path: "/sponsors", icon: Handshak

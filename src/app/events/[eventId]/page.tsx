@@ -18,7 +18,7 @@ import { useSafeUser } from "@/contexts/UserContext";
 import { supabase } from "@/lib/supabase/client";
 import { Events } from "@/types/EventTypes";
 import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
-import { FileText, Share2, Users } from "lucide-react";
+import { FileText, Plus, Share2, User, Users } from "lucide-react";
 
 import { redirect, useParams, useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useState, useCallback } from "react";
@@ -181,15 +181,45 @@ const EventIdPage = () => {
 							imageLoaded={imageLoaded}
 						/>
 
-						{SafeUser?.paid && !isParticipating && (
-							<div className="p-6 backdrop-blur-sm">
-								<div className="flex flex-col items-center gap-3">
-									<MatrixButton
-										onClick={handleParticipate}
-										icon={<Users size={20} />}
-										label="PARTICIPATE_NOW"
-										variant="primary"
-									/>
+						{SafeUser?.paid &&
+							!isParticipating &&
+							eventData.team_category === "solo" && (
+								<div className="p-6 backdrop-blur-sm">
+									<div className="flex flex-col items-center gap-3">
+										<MatrixButton
+											onClick={handleParticipate}
+											icon={<User size={20} />}
+											label="PARTICIPATE_NOW"
+											variant="primary"
+										/>
+									</div>
+								</div>
+							)}
+						{SafeUser?.paid && eventData.team_category === "team" && (
+							<div className="rounded-lg border border-cyan-500/30 bg-cyan-500/5 p-6 backdrop-blur-sm">
+								<div className="flex flex-col items-center gap-3 text-center">
+									<Users className="h-8 w-8 text-cyan-400" />
+									<h3 className="font-mono text-lg font-bold text-cyan-400">
+										TEAM EVENT
+									</h3>
+									<p className="font-mono text-sm leading-relaxed text-cyan-300/80">
+										This is a team event. Please register through your team
+										page.
+									</p>
+									<div className="mt-2 flex flex-col gap-2 sm:flex-row sm:gap-3">
+										<MatrixButton
+											onClick={() => router.push("/teams")}
+											icon={<Users size={16} />}
+											label="VIEW_TEAMS"
+											variant="secondary"
+										/>
+										<MatrixButton
+											onClick={() => router.push("/teams/create")}
+											icon={<Plus size={16} />}
+											label="CREATE_TEAM"
+											variant="secondary"
+										/>
+									</div>
 								</div>
 							</div>
 						)}
