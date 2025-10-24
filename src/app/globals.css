@@ -24,6 +24,14 @@
 	font-family: bbh;
 	src: url(/fonts/bbh.ttf) format("truetype");
 }
+@font-face {
+	font-family: nero;
+	src: url(/fonts/Nero.otf) format("opentype");
+}
+@font-face {
+	font-family: melete;
+	src: url(/fonts/Melete-Regular.otf) format("opentype");
+}
 
 @custom-variant dark (&:is(.dark *));
 
@@ -829,6 +837,15 @@
   transform: rotateY(180deg);
 }
 
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.blinking-cursor {
+  animation: blink 1s steps(1) infinite;
+}
 /* Smooth transitions for the flip */
 /* * {
   transition: transform 0.5s ease-in-out;
