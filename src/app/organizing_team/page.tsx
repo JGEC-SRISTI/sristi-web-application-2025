@@ -6,10 +6,13 @@ import { Animated } from "@/Utils/Animation";
 import { Navbar } from "@/components/common/Navbar";
 import Teamscarousel from "@/components/organizing_team/Teamscarousel";
 import { env } from "@/constatnts/env";
+import Loading from "../loading";
+import { useSession } from "@/contexts/SessionContext";
 // import Navbar from "../../components/common/Navbar";
 
 function TeamMembers() {
 	// 🎯 Team Data
+	const { loading } = useSession();
 
 	const teachers: Team[] = [
 		// Row 1
@@ -50,6 +53,7 @@ function TeamMembers() {
 	const filteredEvents = selectedCategory === "Teachers Team" ? teachers : students;
 
 	env.ENV_STATE === "dev" && console.log(filteredEvents);
+	if (loading) return <Loading />;
 	return (
 		<>
 			{/* <Navbar /> */}

@@ -10,6 +10,7 @@ function MePage() {
 	const { user, loading, isRegistered, error, refetchUser } = useSafeUser();
 	const { loading: AuthLoading } = useSession();
 	const router = useRouter();
+	const [loadingState, setLoadingState] = useState(false);
 
 	const [isDataStreamComplete, setIsDataStreamComplete] = useState(false);
 
@@ -23,11 +24,12 @@ function MePage() {
 	}, [user, loading]);
 	useEffect(() => {
 		if (!user) {
+			setLoadingState(true);
 			router.push("/users/register");
 		}
 	}, [user, router]);
 
-	if (loading || AuthLoading || !user) {
+	if (loading || loadingState || AuthLoading || !user) {
 		return (
 			<div className="flex min-h-64 items-center justify-center">
 				<Loading />
