@@ -31,14 +31,14 @@ const ThemeSection = React.forwardRef<HTMLElement, {id: string}>(({id}, ref) => 
 						className="block dark:hidden"
 						animationStyle="from-center"
 						videoSrc="https://www.youtube.com/embed/TS3SBxpN_KQ?si=F9-PF-0_1qeB8qLF"
-						thumbnailSrc="https://wzuevbkilhnsvmfurcoj.supabase.co/storage/v1/object/public/others/other%20/Screenshot%202025-10-22%20124630.png"
+						thumbnailSrc="thumbnails/sristi-sk25-thumb.jpg"
 						thumbnailAlt="Hero Video"
 					/>
 					<HeroVideoDialog
-						className="hidden dark:block"
+						className="hidden dark:block border-2 border-lime-400 rounded-md"
 						animationStyle="from-center"
 						videoSrc="https://www.youtube.com/embed/TS3SBxpN_KQ?si=F9-PF-0_1qeB8qLF"
-						thumbnailSrc="https://wzuevbkilhnsvmfurcoj.supabase.co/storage/v1/object/public/others/other%20/Screenshot%202025-10-22%20124630.png"
+						thumbnailSrc="thumbnails/sristi-2k25-thumb.jpg"
 						thumbnailAlt="Hero Video"
 					/>
 				</div>

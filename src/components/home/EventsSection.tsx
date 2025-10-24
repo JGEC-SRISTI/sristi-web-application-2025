@@ -24,9 +24,9 @@ const EventsSection = forwardRef<HTMLElement, { id: SectionId }>(({ id }, ref) =
         trigger: sectionEl,
         start: "bottom bottom",
         pin: true,
-        end: "+=200vh", // Pin for 100vh
+        end: "+=300vh", // Pin for 100vh
         pinSpacing: false, // This is correct for the overlap effect
-        markers: true
+        markers: false
       });
     }, ref as React.RefObject<Element>);
 

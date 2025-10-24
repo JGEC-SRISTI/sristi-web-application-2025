@@ -28,11 +28,11 @@ const VerticalNav: React.FC<VerticalNavProps> = ({
           if (isActive) {
             // --- ACTIVE STATE ---
             // 1. Link is bright, bold, and glowing
-            linkClasses = "text-lime-400 font-bold";
+            linkClasses = "text-lime-400 font-bold bg-lime-900";
             // 2. Prefix is a selector arrow
             prefixSymbol = ">";
             // 3. Brackets are bright
-            bracketClasses = "text-lime-400";
+            bracketClasses = "text-lime-100";
             // 4. Suffix is a blinking cursor
             suffixCursor = <span className="blinking-cursor text-lime-400">_</span>;
 

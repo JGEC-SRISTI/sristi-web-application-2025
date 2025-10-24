@@ -1,9 +1,11 @@
 "use client";
 
-import { forwardRef } from "react";
+import { forwardRef, useState } from "react";
 import Image from "next/image";
 import { StickyScroll } from "../ui/sticky-scroll-reveal";
 import { HeroVideoDialog } from "../ui/hero-video-dialog";
+import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
+import { FlipReveal, FlipRevealItem } from "../flip-reveal";
 
 // The content you defined is used directly by StickyScroll
 const content = [
@@ -12,7 +14,7 @@ const content = [
 		description:
 			"Work together in real time with your team, clients, and stakeholders. Collaborate on documents, share ideas, and make decisions quickly. With our platform, you can streamline your workflow and increase productivity.",
 		content: (
-			<div className="relative w-full h-full flex items-center justify-center bg-black">
+			<div className="relative flex h-full w-full items-center justify-center bg-black">
 				<HeroVideoDialog
 					className="block dark:hidden"
 					animationStyle="from-center"
@@ -88,12 +90,114 @@ const content = [
 	},
 ];
 
-const GallerySection = forwardRef<HTMLElement, {id: string}>(({id}, ref) => {
+const GallerySection = forwardRef<HTMLElement, { id: string }>(({ id }, ref) => {
+	const [key, setKey] = useState("all");
 	return (
-		<section ref={ref} id={id} className="bg-background relative w-full flex items-center justify-center border-t-2 border-green-600">
-			<div style={{ clipPath: "polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%)" }} className="absolute w-1/2 h-16 bg-green-600 -top-16 z-10"></div>
-			<div style={{ clipPath: "polygon(21% 1%, 79% 1%, 99% 100%, 1% 100%)" }} className="absolute w-1/2 h-16 bg-black -top-15 z-10"></div>
-			<StickyScroll content={content} />
+		<section
+			ref={ref}
+			id={id}
+			className="bg-background relative flex w-full min-h-screen items-center justify-center border-t-2 border-green-600 py-10"
+		>
+			<div
+				style={{ clipPath: "polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%)" }}
+				className="absolute -top-16 z-10 h-16 w-1/2 bg-green-600"
+			></div>
+			<div
+				style={{ clipPath: "polygon(21% 1%, 79% 1%, 99% 100%, 1% 100%)" }}
+				className="absolute -top-15 z-10 h-16 w-1/2 bg-background"
+			></div>
+			{/* <StickyScroll content={content} /> */}
+			<div className="w-full max-w-6xl flex flex-col items-center gap-8">
+				<ToggleGroup
+					type="single"
+					className="bg-green-500/5 rounded-md border-2 border-green-500 p-1"
+					value={key}
+					onValueChange={(e) => setKey(e)}
+				>
+					<ToggleGroupItem value="25" className="sm:px-4">
+						2k25
+					</ToggleGroupItem>
+					<ToggleGroupItem value="23" className="sm:px-4">
+						2k23
+					</ToggleGroupItem>
+					<ToggleGroupItem value="goggles" className="sm:px-4">
+						Goggles
+					</ToggleGroupItem>
+					<ToggleGroupItem value="shoes" className="sm:px-4">
+						Shoes
+					</ToggleGroupItem>
+				</ToggleGroup>
+				<FlipReveal
+					className="grid grid-cols-4 gap-3 sm:gap-4"
+					keys={[key]}
+					showClass="flex"
+					hideClass="hidden"
+				>
+					<FlipRevealItem flipKey="shirt">
+						<img
+							src="https://images.unsplash.com/photo-1696086152504-4843b2106ab4?q=80&w=300"
+							alt="Shirt"
+							className="size-20 rounded-md sm:size-24 xl:size-52"
+						/>
+					</FlipRevealItem>
+					<FlipRevealItem flipKey="goggles">
+						<img
+							src="https://images.unsplash.com/photo-1648688135643-2716ec8f4b24?q=80&w=300"
+							alt="Goggles"
+							className="size-20 rounded-md sm:size-24 xl:size-52"
+						/>
+					</FlipRevealItem>
+					<FlipRevealItem flipKey="shoes">
+						<img
+							src="https://images.unsplash.com/photo-1631984564919-1f6b2313a71c?q=80&w=300"
+							alt="Shoes"
+							className="size-20 rounded-md sm:size-24 xl:size-52"
+						/>
+					</FlipRevealItem>
+					<FlipRevealItem flipKey="goggles">
+						<img
+							src="https://images.unsplash.com/photo-1632168844625-b22d7b1053c0?q=80&w=300"
+							alt="Goggles"
+							className="size-20 rounded-md sm:size-24 xl:size-52"
+						/>
+					</FlipRevealItem>
+					<FlipRevealItem flipKey="shirt">
+						<img
+							src="https://images.unsplash.com/photo-1583656346517-4716a62e27b7?q=80&w=300"
+							alt="Shirt"
+							className="size-20 rounded-md sm:size-24 xl:size-52"
+						/>
+					</FlipRevealItem>
+					<FlipRevealItem flipKey="shoes">
+						<img
+							src="https://images.unsplash.com/photo-1596480370804-cff0eed14888?q=80&w=300"
+							alt="Shoes"
+							className="size-20 rounded-md sm:size-24 xl:size-52"
+						/>
+					</FlipRevealItem>
+					<FlipRevealItem flipKey="shirt">
+						<img
+							src="https://images.unsplash.com/photo-1740711152088-88a009e877bb?q=80&w=300"
+							alt="Goggles"
+							className="size-20 rounded-md sm:size-24 xl:size-52"
+						/>
+					</FlipRevealItem>{" "}
+					<FlipRevealItem flipKey="shoes">
+						<img
+							src="https://images.unsplash.com/photo-1696086152508-1711cc7bcc9d?q=80&w=300"
+							alt="Shoes"
+							className="size-20 rounded-md sm:size-24 xl:size-52"
+						/>
+					</FlipRevealItem>
+					<FlipRevealItem flipKey="goggles">
+						<img
+							src="https://images.unsplash.com/photo-1684790369514-f292d2dffc11?q=80&w=300"
+							alt="Goggles"
+							className="size-20 rounded-md sm:size-24 xl:size-52"
+						/>
+					</FlipRevealItem>
+				</FlipReveal>
+			</div>
 		</section>
 	);
 });

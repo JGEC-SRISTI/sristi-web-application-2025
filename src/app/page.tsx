@@ -23,14 +23,23 @@ const ConsoleArtEffect = dynamic(() => import("@/components/home/ConsoleArtEffec
 });
 import EventsSection from "@/components/home/EventsSection";
 import GallerySection from "@/components/home/GallerySection";
+import PopupTestimonials from "@/components/custom/testimonial";
 // import CodeEditorContact from "@/components/ui/TerminalFrame"; // This was commented out
 
-export type SectionId = "hero" | "theme" | "gallery" | "about" | "events" | "contact";
+export type SectionId =
+	| "hero"
+	| "theme"
+	| "gallery"
+	| "about"
+	| "events"
+	| "testimonials"
+	| "contact";
 
 export const SECTIONS: { id: SectionId; title: string }[] = [
 	{ id: "hero", title: "Transmission" },
 	{ id: "theme", title: "Theme Reveal" },
 	{ id: "about", title: "About" },
+	{ id: "testimonials", title: "Testimonials" },
 	{ id: "events", title: "Workshops" },
 	{ id: "gallery", title: "Gallery" },
 	// { id: "contact", title: "Get In Touch" }, // Uncomment if you add contact section
@@ -46,6 +55,7 @@ function Homepage() {
 		theme: useRef<HTMLElement | null>(null),
 		gallery: useRef<HTMLElement | null>(null),
 		about: useRef<HTMLElement | null>(null),
+		testimonials: useRef<HTMLElement | null>(null),
 		events: useRef<HTMLElement | null>(null),
 		contact: useRef<HTMLElement | null>(null),
 	};
@@ -96,28 +106,30 @@ function Homepage() {
 					scrub: 1,
 					start: "top top",
 					end: `+=${window.innerHeight * (numSlides - 1)}`,
-					// markers: true,
-
+					// markers: false,
+					// snap: 1 / (numSlides - 1),
 					// --- ADDED SPY LOGIC ---
 					onUpdate: (self) => {
 						const progress = self.progress;
-						// 2 slides: 0-0.5 is 'theme', 0.5-1 is 'about'
-						if (progress < 0.5) {
+						// 3 slides: 0-0.33 (theme), 0.33-0.66 (about), 0.66-1 (testimonials)
+						if (progress < 1 / 3) {
 							setActiveSection("theme");
-						} else {
+						} else if (progress < 2 / 3) {
 							setActiveSection("about");
+						} else {
+							setActiveSection("testimonials");
 						}
 					},
 					onLeave: () => setActiveSection("events"),
-					onEnterBack: () => setActiveSection("about"),
+					onEnterBack: () => setActiveSection("testimonials"),
 					onLeaveBack: () => setActiveSection("hero"),
 					// --- END SPY LOGIC ---
 				},
 			});
 
 			tl.to(trackEl, {
+				// xPercent: () => -100 * (numSlides - 1),
 				x: () => `-${trackEl.scrollWidth - window.innerWidth}px`,
-				ease: "none",
 			});
 		}, horizontalPinRef);
 
@@ -182,15 +194,16 @@ function Homepage() {
 			<VerticalNav activeSection={activeSection} onNavClick={scrollToSection} />
 
 			<HeroSection ref={sectionRefs.hero} id="hero" />
-			
+
 			<section ref={horizontalPinRef} className="relative w-full overflow-hidden">
 				<div
 					ref={horizontalTrackRef}
 					className="relative flex h-screen"
-					style={{ width: "200vw" }}
+					// style={{ width: "100vw" }}
 				>
 					<ThemeSection ref={sectionRefs.theme} id="theme" />
 					<AboutSection ref={sectionRefs.about} id="about" />
+					<PopupTestimonials ref={sectionRefs.testimonials} id="testimonials" isActive={activeSection === "testimonials"} />
 				</div>
 			</section>
 			<EventsSection ref={sectionRefs.events} id="events" />
