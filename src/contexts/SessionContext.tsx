@@ -130,10 +130,17 @@ const SessionProvider: React.FC<SessionProviderProps> = ({ children }) => {
 			dispatchSession({ type: "loading", payload: true });
 			dispatchSession({ type: "error", payload: null });
 
+			// Prefer the browser origin in client runtime so production doesn't redirect to localhost
+			const origin =
+				typeof window !== "undefined" && window.location?.origin
+					? window.location.origin
+					: env.BASE_URL;
+			const redirectTo = `${origin.replace(/\/$/, "")}/auth/callback`;
+
 			const { data, error: signInError } = await supabase.auth.signInWithOAuth({
 				provider,
 				options: {
-					redirectTo: `${env.BASE_URL}/auth/callback`,
+					redirectTo,
 					queryParams: {
 						access_type: "offline",
 						prompt: "consent",
