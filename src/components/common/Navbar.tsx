@@ -31,7 +31,7 @@ const navItems = [
 	{ name: "Organizing Team", path: "/organizing_team", icon: UserCheck },
 	// { name: "Pricing", path: "/pricing", icon: Users },
 	// { name: "Sponsers", path: "/sponsors", icon: Handshak
-	{ name: "Contact", path: "/contact", icon: Mail },
+	// { name: "Contact", path: "/contact", icon: Mail },
 	{ name: "Accommodation", path: "/accomodation", icon: Users },
 ] as const;
 
