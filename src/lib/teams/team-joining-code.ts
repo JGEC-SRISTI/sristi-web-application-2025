@@ -1,11 +1,27 @@
-const generateTeamJoiningCode = (): string => {
-    let res: string = '';
-    const length = 16;
-    for (let i = 0; i < (length / 4); i++) {
-        res += Math.random().toString(36).substring(2, 6).toUpperCase();
-        if (i !== (length / 4) - 1) res += '-';
-    }
-    return res;
-}
+import { generateTeamAccessCode } from "./team-access-code";
 
-export { generateTeamJoiningCode };
+/**
+ * Generates a unique team joining code
+ * Format: XXXX-XXXX-XXXX-XXXX (4 segments of 4 characters each)
+ */
+export const generateTeamJoiningCode = (): string => {
+    return generateTeamAccessCode({
+        length: 16,
+        breakpoints: [4, 8, 12]
+    });
+};
+
+/**
+ * Validates the format of a team joining code
+ */
+export const isValidJoiningCodeFormat = (code: string): boolean => {
+    const pattern = /^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+    return pattern.test(code);
+};
+
+/**
+ * Normalizes a joining code by removing spaces and converting to uppercase
+ */
+export const normalizeJoiningCode = (code: string): string => {
+    return code.replace(/\s/g, '').toUpperCase();
+};

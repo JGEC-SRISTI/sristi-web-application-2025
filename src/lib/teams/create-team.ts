@@ -13,11 +13,10 @@ const createTeam = async (data: {
         team_name: data.name,
         total_members: 1,
         maximum_members: data.maximum_members,
-        joining_code: generateTeamJoiningCode(),
+        access_code: generateTeamJoiningCode(),
         leader_id: data.leader_id
     }]).select().single();
 
-    console.log(team);
     if (error || !team) {
         console.error("Error creating team:", error);
         throw new Error(error?.message || "Failed to create team");

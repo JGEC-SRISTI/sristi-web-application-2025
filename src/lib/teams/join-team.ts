@@ -11,7 +11,7 @@ const joinTeam = async ({ users_id, joining_code }: {
         supabase
             .from(db.tables.TEAMS_TABLE)
             .select("team_id, total_members, maximum_members")
-            .eq("joining_code", joining_code)
+            .eq("access_code", joining_code)
             .single();
 
     if (error) {
