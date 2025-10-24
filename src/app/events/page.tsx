@@ -100,10 +100,9 @@ function EventsClient() {
 			{/* Header Section */}
 			<div className="mx-auto max-w-7xl text-center">
 				<div className="animate-fade-in-up inline-block">
-					<h1 className="doto-regular bg-gradient-to-r from-green-400 via-emerald-400 to-teal-400 bg-clip-text pt-10 text-5xl font-bold tracking-tight text-transparent sm:text-6xl lg:text-7xl">
+					<h1 className="bg-gradient-to-r from-green-400 via-emerald-400 to-teal-400 bg-clip-text pt-10 font-[sharemono] text-5xl font-bold tracking-tight text-transparent sm:text-6xl lg:text-7xl">
 						Upcoming Events
 					</h1>
-					<div className="mt-2 h-1 w-full bg-gradient-to-r from-transparent via-green-500 to-transparent"></div>
 				</div>
 				<p className="grenze-gotisch-regular animate-fade-in-up mx-auto mt-6 max-w-2xl text-2xl leading-relaxed text-gray-300 sm:text-xl">
 					Discover competitions, workshops, and seminars at{" "}
