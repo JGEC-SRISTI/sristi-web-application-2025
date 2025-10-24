@@ -189,7 +189,7 @@ const EventIdPage = () => {
 								<div className="p-6 backdrop-blur-sm">
 									<div className="flex flex-col items-center gap-3">
 										<MatrixButton
-											onClick={handleParticipate}
+											onClick={handleSoloParticipate}
 											icon={<User size={20} />}
 											label="PARTICIPATE_NOW"
 											variant="primary"
