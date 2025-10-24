@@ -28,6 +28,10 @@
 	font-family: nero;
 	src: url(/fonts/Nero.otf) format("opentype");
 }
+@font-face {
+	font-family: melete;
+	src: url(/fonts/Melete-Regular.otf) format("opentype");
+}
 
 @custom-variant dark (&:is(.dark *));
 

@@ -49,7 +49,7 @@ const HeroSection = React.forwardRef<HTMLElement, {id: string}>(({id}, ref) => {
                     <h1 className="font-[bbh] text-zinc-300/75 md:text-3xl">
                         <Text text="Presents" />
                     </h1>
-                    <h1 className="text-center font-[nero] text-5xl font-bold tracking-wider text-lime-300 md:text-8xl lg:text-left">
+                    <h1 className="text-center font-[melete] text-5xl font-bold text-lime-300 md:text-8xl lg:text-left">
                         <Text text="SRISTI" />
                         <span className="font-[bbh] text-5xl font-semibold text-white">
                             <Text text="2k25" />
