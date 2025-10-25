@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState, useCallback } from "react";
 import { gsap } from "gsap";
+import { useRouter } from "next/navigation";
 
 export interface BentoCardProps {
 	color?: string;
@@ -38,6 +39,7 @@ const cardData: BentoCardProps[] = [
 		description: "Engage in workshops, competitions, and seminars.",
 		label: "Skill-Up",
 		image: "/events/tech-event-bg.png",
+		link: "/events/category/TECHNICAL",
 	},
 	{
 		color: "#060010",
@@ -45,7 +47,7 @@ const cardData: BentoCardProps[] = [
 		description: "Design, build, and program the machines of the future.",
 		label: "Automation",
 		image: "/events/robotics-event-bg.png",
-		link: "/events/automation",
+		link: "/events/category/AUTOMATION",
 	},
 	{
 		color: "#060010",
@@ -53,6 +55,7 @@ const cardData: BentoCardProps[] = [
 		description: "Construct and design the infrastructure of tomorrow.",
 		label: "Infrastructure",
 		image: "/events/civilized-event-bg.png",
+		link: "/events/category/CIVILIZED",
 	},
 	{
 		color: "#060010",
@@ -60,6 +63,7 @@ const cardData: BentoCardProps[] = [
 		description: "Explore the future of flight and aerospace technology.",
 		label: "Aerospace",
 		image: "/events/aeronautical-event-bg.png",
+		link: "/events/category/AERONAUTICAL",
 	},
 	{
 		color: "#060010",
@@ -128,6 +132,7 @@ const ParticleCard: React.FC<{
 	glowColor?: string;
 	enableTilt?: boolean;
 	clickEffect?: boolean;
+	clickedCard?: string;
 	enableMagnetism?: boolean;
 }> = ({
 	children,
@@ -138,6 +143,7 @@ const ParticleCard: React.FC<{
 	glowColor = DEFAULT_GLOW_COLOR,
 	enableTilt = true,
 	clickEffect = false,
+	clickedCard = "",
 	enableMagnetism = false,
 }) => {
 	const cardRef = useRef<HTMLDivElement>(null);
@@ -147,6 +153,8 @@ const ParticleCard: React.FC<{
 	const memoizedParticles = useRef<HTMLDivElement[]>([]);
 	const particlesInitialized = useRef(false);
 	const magnetismAnimationRef = useRef<gsap.core.Tween | null>(null);
+
+	const router = useRouter();
 
 	const initializeParticles = useCallback(() => {
 		if (particlesInitialized.current || !cardRef.current) return;
@@ -301,7 +309,7 @@ const ParticleCard: React.FC<{
 
 		const handleClick = (e: MouseEvent) => {
 			if (!clickEffect) return;
-
+			router.push(clickedCard);
 			const rect = element.getBoundingClientRect();
 			const x = e.clientX - rect.left;
 			const y = e.clientY - rect.top;
@@ -742,8 +750,8 @@ const MagicBento: React.FC<BentoProps> = ({
 									glowColor={glowColor}
 									enableTilt={enableTilt}
 									clickEffect={clickEffect}
+									clickedCard={card.link || ""}
 									enableMagnetism={enableMagnetism}
-									
 								>
 									<div className="particle-container bg-background/40 absolute inset-0 z-[-1] overflow-hidden rounded-[inherit]"></div>
 									<div className="card__header relative flex justify-between gap-3 text-white">
@@ -832,7 +840,7 @@ const MagicBento: React.FC<BentoProps> = ({
 
 									const handleClick = (e: MouseEvent) => {
 										if (!clickEffect || shouldDisableAnimations) return;
-
+										// console.log("Card clicked:", card.title);
 										const rect = el.getBoundingClientRect();
 										const x = e.clientX - rect.left;
 										const y = e.clientY - rect.top;
