@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState, forwardRef } from "react";
 import Cubes from "../custom/Cubes";
+import { BGPattern } from "../bg-pattern";
 
 const headingText = "> Query: About SRISTI";
 const bodyParagraphs = [
@@ -31,9 +32,10 @@ const AboutSection = forwardRef<HTMLElement, {id: string}>(({id}, ref) => {
 			ref={ref}
 			id={id}
 			// --- CRITICAL CHANGES HERE ---
-			className="bg-background relative flex h-screen w-screen flex-shrink-0 flex-col items-center justify-center gap-4 overflow-hidden text-center font-[sharemono] text-white lg:flex-row lg:px-4 lg:py-20"
+			className="relative flex h-screen w-screen flex-shrink-0 flex-col items-center justify-center gap-4 overflow-hidden text-center font-[sharemono] text-white lg:flex-row lg:px-4 lg:py-20"
 		>
-			<div className="relative flex w-full max-w-6xl items-center justify-center py-16 lg:px-0">
+			<BGPattern className="bg-background" variant="grid" mask="none" />
+			<div className="flex w-full max-w-6xl items-center justify-center py-16 lg:px-0">
 				{isDesktop && <Cubes rippleColor="#05fd42" borderStyle="1px dashed #0f0" />}
 				<div className="container mx-auto flex flex-col items-center justify-center px-4 md:text-center text-left">
 					<h2
