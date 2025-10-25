@@ -213,7 +213,7 @@ function EventsClient() {
 							<button
 								onClick={goToPrevious}
 								disabled={!canGoPrevious || isAnimating}
-								className={`absolute -left-6 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 max-sm:left-1/15 sm:left-4 lg:left-8 ${
+								className={`absolute -left-6 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 max-sm:left-1/45 sm:left-4 lg:left-8 ${
 									canGoPrevious && !isAnimating
 										? "hover:scale-110 hover:shadow-green-500/50 active:scale-95"
 										: "cursor-not-allowed opacity-30"
@@ -236,7 +236,7 @@ function EventsClient() {
 							</button>
 
 							{/* Cards Container */}
-							<div className="flex w-full items-center justify-center gap-6 px-12">
+							<div className="flex w-full items-center justify-center gap-6 px-6">
 								{/* Left Card */}
 								{left ? (
 									<div
@@ -299,7 +299,7 @@ function EventsClient() {
 							<button
 								onClick={goToNext}
 								disabled={!canGoNext || isAnimating}
-								className={`absolute right-0 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 max-sm:right-1/15 sm:right-4 lg:right-8 ${
+								className={`absolute right-0 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 max-sm:right-1/45 sm:right-4 lg:right-8 ${
 									canGoNext && !isAnimating
 										? "hover:scale-110 hover:shadow-green-500/50 active:scale-95"
 										: "cursor-not-allowed opacity-30"

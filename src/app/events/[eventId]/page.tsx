@@ -246,14 +246,14 @@ const EventIdPage = () => {
 									email={eventData.lead_id?.email}
 								/>
 							)}
-							{activeTab === "brochure" && eventData.brochure && (
+							{/* {activeTab === "brochure" && eventData.brochure && (
 								<BrochureSection brochureUrl={eventData.brochure} />
-							)}
+							)} */}
 						</div>
 
 						{/* Other Action Buttons */}
 						<div className="flex flex-col gap-4 sm:flex-row">
-							{/* {eventData.brochure && (
+							{eventData.brochure && (
 								<MatrixButton
 									href={eventData.brochure}
 									icon={<FileText size={18} />}
@@ -261,7 +261,7 @@ const EventIdPage = () => {
 									variant="primary"
 									external
 								/>
-							)} */}
+							)}
 							<MatrixButton
 								onClick={handleShare}
 								icon={<Share2 size={18} />}
