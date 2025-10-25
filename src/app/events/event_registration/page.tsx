@@ -41,7 +41,7 @@ const EventRegister = () => {
 		brochure: "",
 		date: "",
 		event_category: "MISCELLANEOUS",
-		min_team_size: 1,
+		// min_team_size: 1,
 		team_size: 1,
 	});
 	const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -83,6 +83,7 @@ const EventRegister = () => {
 			.replace(/[^\w\-]/g, "");
 		const filePath = `event-images/event_image-${safeTitle}.png`;
 		const brochurePath = `event-brochures/event_brochure-${safeTitle}.pdf`;
+		console.log(filePath);
 		const { error: ImageUploadErr } = await supabase.storage
 			.from(db.tables.EVENT_IMAGES)
 			.upload(filePath, file, { upsert: true });
@@ -143,7 +144,7 @@ const EventRegister = () => {
 					event_category: formData.event_category,
 					event_lead: formData.event_lead,
 					event_lead_contact: formData.event_lead_contact,
-					min_team_size: formData.min_team_size || 1,
+					// min_team_size: formData.min_team_size || 1,
 					cost: formData.cost,
 					date: formData.date,
 					brochure: PUBLIC_URL.brochure,
@@ -168,7 +169,7 @@ const EventRegister = () => {
 				brochure: "",
 				date: "",
 				event_category: "MISCELLANEOUS",
-				min_team_size: 1,
+				// min_team_size: 1,
 				team_size: 1,
 			});
 			setFile(null);
@@ -189,7 +190,7 @@ const EventRegister = () => {
 		{ type: "text", name: "title", placeholder: "Enter the Event Title" },
 		{ type: "date", name: "date", placeholder: "Select Date" },
 		{ type: "time", name: "time", placeholder: "Select Time" },
-		{ type: "number", name: "min_team_size", placeholder: "Select Minimum Team Size" },
+		// { type: "number", name: "min_team_size", placeholder: "Select Minimum Team Size" },
 		{ type: "text", name: "team_size", placeholder: "Select Maximum Team Size" },
 
 		{ type: "text", name: "description", placeholder: "Enter the Event Description" },

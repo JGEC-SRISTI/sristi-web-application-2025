@@ -138,32 +138,6 @@ function EventsClient() {
 			{events.length > 0 && (
 				<div className="mx-auto mt-8 max-w-5xl sm:mt-10">
 					<div className="relative flex items-center justify-center gap-4">
-						{/* Left Navigation Button */}
-						<button
-							onClick={goToPrevCategory}
-							disabled={!canGoPrevious || isAnimating}
-							className={`absolute left-0 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 sm:left-2 lg:left-4 ${
-								canGoPrevious && !isAnimating
-									? "hover:scale-110 hover:shadow-green-500/50 active:scale-95"
-									: "cursor-not-allowed opacity-30"
-							}`}
-							aria-label="Previous event"
-						>
-							<svg
-								className="h-6 w-6"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									strokeLinecap="round"
-									strokeLinejoin="round"
-									strokeWidth={2.5}
-									d="M15 19l-7-7 7-7"
-								/>
-							</svg>
-						</button>
-
 						{/* Category Buttons */}
 						<div className="flex flex-1 flex-wrap items-center justify-center gap-2 sm:gap-3">
 							{visibleCategories.map((cat, idx) => (
@@ -186,50 +160,44 @@ function EventsClient() {
 								</button>
 							))}
 						</div>
-
-						{/* Right Navigation Button */}
-						<button
-							onClick={goToNextCategory}
-							disabled={!canGoNext || isAnimating}
-							className={`absolute right-0 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 sm:right-2 lg:right-4 ${
-								canGoNext && !isAnimating
-									? "hover:scale-110 hover:shadow-green-500/50 active:scale-95"
-									: "cursor-not-allowed opacity-30"
-							}`}
-							aria-label="Next event"
-						>
-							<svg
-								className="h-6 w-6"
-								fill="none"
-								stroke="currentColor"
-								viewBox="0 0 24 24"
-							>
-								<path
-									strokeLinecap="round"
-									strokeLinejoin="round"
-									strokeWidth={2.5}
-									d="M9 5l7 7-7 7"
-								/>
-							</svg>
-						</button>
 					</div>
 
 					{/* Dot Indicators */}
 					{categories.length > 3 && (
-						<div className="mt-4 flex items-center justify-center gap-2">
+						<div className="mt-4 flex items-center justify-center gap-3">
 							{Array.from({ length: Math.ceil(categories.length / 3) }).map(
-								(_, index) => (
-									<button
-										key={index}
-										onClick={() => setCategoryCarouselIndex(index * 3)}
-										className={`transition-all duration-300 ${
-											Math.floor(categoryCarouselIndex / 3) === index
-												? "h-2 w-6 rounded-full bg-gradient-to-r from-green-400 to-emerald-400 shadow-lg shadow-green-500/50"
-												: "h-2 w-2 rounded-full bg-gray-600 hover:bg-gray-400"
-										}`}
-										aria-label={`Go to category group ${index + 1}`}
-									/>
-								)
+								(_, index) => {
+									const active = Math.floor(categoryCarouselIndex / 3) === index;
+									return (
+										<button
+											key={index}
+											onClick={() => setCategoryCarouselIndex(index * 3)}
+											className={`relative flex items-center justify-center transition-all duration-200 focus:outline-none ${
+												active
+													? "h-9 w-9 scale-110 transform rounded-full bg-gradient-to-r from-green-400 to-emerald-400 shadow-lg shadow-green-500/50"
+													: "h-8 w-8 rounded-full bg-gray-600 hover:bg-gray-500"
+											}`}
+											aria-label={`Go to category group ${index + 1}`}
+											aria-current={active ? "true" : "false"}
+										>
+											{/* visible index inside the circular button */}
+											<span
+												className={`pointer-events-none select-none ${
+													active
+														? "text-[0.75rem] font-semibold text-white"
+														: "text-[0.65rem] text-gray-200"
+												}`}
+											>
+												{index + 1}
+											</span>
+
+											{/* subtle focus / pulse ring for active */}
+											{active && (
+												<span className="animate-pulse-fast pointer-events-none absolute inset-0 rounded-full ring-2 ring-green-400/25"></span>
+											)}
+										</button>
+									);
+								}
 							)}
 						</div>
 					)}

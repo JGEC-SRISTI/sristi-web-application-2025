@@ -17,7 +17,7 @@ export interface EventRegister {
 	cost: number;
 	brochure: string;
 	lead_id?: UUID;
-	min_team_size?: number;
+	// min_team_size?: number;
 	team_size?: number;
 }
 

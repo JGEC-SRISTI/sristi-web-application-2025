@@ -286,26 +286,28 @@ function MePage() {
 						</div>
 					)}
 
-					<div
-						className={`matrix-reveal rounded border border-green-600/50 bg-black/80 p-3 backdrop-blur-sm ${isDataStreamComplete ? "data-stream-complete" : ""}`}
-						style={{ animationDelay: "0.7s" }}
-					>
-						<label className="matrix-glitch block font-mono text-sm font-medium text-green-300">
-							STATUS: PAYMENT_STATUS
-						</label>
-						<p
-							className={`text-glow matrix-type saira-stencil-one-regular mt-1 text-lg font-semibold ${
-								user.payment_type?.includes("complete")
-									? "text-green-400"
-									: "text-yellow-400"
-							}`}
-							style={{ animationDelay: "1.4s" }}
+					{user.payment_type && (
+						<div
+							className={`matrix-reveal rounded border border-green-600/50 bg-black/80 p-3 backdrop-blur-sm ${isDataStreamComplete ? "data-stream-complete" : ""}`}
+							style={{ animationDelay: "0.7s" }}
 						>
-							{user.payment_type
-								? user.payment_type.toUpperCase()
-								: "PENDING_VERIFICATION"}
-						</p>
-					</div>
+							<label className="matrix-glitch block font-mono text-sm font-medium text-green-300">
+								STATUS: PAYMENT_STATUS
+							</label>
+							<p
+								className={`text-glow matrix-type saira-stencil-one-regular mt-1 text-lg font-semibold ${
+									user.payment_type?.includes("complete")
+										? "text-green-400"
+										: "text-yellow-400"
+								}`}
+								style={{ animationDelay: "1.4s" }}
+							>
+								{user.payment_type
+									? user.payment_type.toUpperCase()
+									: "PENDING_VERIFICATION"}
+							</p>
+						</div>
+					)}
 				</div>
 			</div>
 
