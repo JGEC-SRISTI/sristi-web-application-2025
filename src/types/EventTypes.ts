@@ -17,6 +17,7 @@ export interface EventRegister {
 	cost: number;
 	brochure: string;
 	lead_id?: UUID;
+	// min_team_size?: number;
 	team_size?: number;
 }
 
@@ -40,5 +41,6 @@ export interface Events {
 		phone: string,
 		email: string | null,
 	}
+	min_team_size?: number;
 	team_size?: number;
 }

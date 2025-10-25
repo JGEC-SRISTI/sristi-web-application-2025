@@ -286,33 +286,35 @@ function MePage() {
 						</div>
 					)}
 
-					<div
-						className={`matrix-reveal rounded border border-green-600/50 bg-black/80 p-3 backdrop-blur-sm ${isDataStreamComplete ? "data-stream-complete" : ""}`}
-						style={{ animationDelay: "0.7s" }}
-					>
-						<label className="matrix-glitch block font-mono text-sm font-medium text-green-300">
-							STATUS: PAYMENT_STATUS
-						</label>
-						<p
-							className={`text-glow matrix-type saira-stencil-one-regular mt-1 text-lg font-semibold ${
-								user.payment_type?.includes("complete")
-									? "text-green-400"
-									: "text-yellow-400"
-							}`}
-							style={{ animationDelay: "1.4s" }}
+					{user.payment_type && (
+						<div
+							className={`matrix-reveal rounded border border-green-600/50 bg-black/80 p-3 backdrop-blur-sm ${isDataStreamComplete ? "data-stream-complete" : ""}`}
+							style={{ animationDelay: "0.7s" }}
 						>
-							{user.payment_type
-								? user.payment_type.toUpperCase()
-								: "PENDING_VERIFICATION"}
-						</p>
-					</div>
+							<label className="matrix-glitch block font-mono text-sm font-medium text-green-300">
+								STATUS: PAYMENT_STATUS
+							</label>
+							<p
+								className={`text-glow matrix-type saira-stencil-one-regular mt-1 text-lg font-semibold ${
+									user.payment_type?.includes("complete")
+										? "text-green-400"
+										: "text-yellow-400"
+								}`}
+								style={{ animationDelay: "1.4s" }}
+							>
+								{user.payment_type
+									? user.payment_type.toUpperCase()
+									: "PENDING_VERIFICATION"}
+							</p>
+						</div>
+					)}
 				</div>
 			</div>
 
 			<div className="relative z-10 mt-6 flex flex-wrap gap-3">
 				{user.amount_to_be_paid > 0 ? (
 					<button
-						onClick={() => router.push("/payments/online")}
+						onClick={() => router.push("/payments")}
 						className="matrix-button rounded border border-yellow-400 bg-black px-4 py-2 font-mono text-yellow-400 transition-all hover:bg-yellow-400 hover:text-black hover:shadow-lg hover:shadow-yellow-400/30"
 						style={{ animationDelay: "1.6s" }}
 					>

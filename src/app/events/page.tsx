@@ -17,6 +17,7 @@ function EventsClient() {
 	const [loading, setLoading] = useState(false);
 	const [direction, setDirection] = useState<"left" | "right">("right");
 	const prevIndexRef = useRef(0);
+	const [categoryCarouselIndex, setCategoryCarouselIndex] = useState(0);
 	const categories = useRef<string[]>([]).current;
 
 	useEffect(() => {
@@ -60,6 +61,28 @@ function EventsClient() {
 			currentIndex < filteredEvents.length - 1 ? filteredEvents[currentIndex + 1] : null;
 
 		return { left, center, right };
+	};
+
+	const getVisibleCategories = () => {
+		const start = categoryCarouselIndex;
+		const end = start + 3;
+		return categories.slice(start, end);
+	};
+
+	const visibleCategories = getVisibleCategories();
+	const canGoPrevCategory = categoryCarouselIndex > 0;
+	const canGoNextCategory = categoryCarouselIndex + 3 < categories.length;
+
+	const goToPrevCategory = () => {
+		if (canGoPrevCategory) {
+			setCategoryCarouselIndex((prev) => prev - 1);
+		}
+	};
+
+	const goToNextCategory = () => {
+		if (canGoNextCategory) {
+			setCategoryCarouselIndex((prev) => prev + 1);
+		}
 	};
 
 	const { left, center, right } = getVisibleCards();
@@ -111,33 +134,79 @@ function EventsClient() {
 			</div>
 
 			{/* Category Pills */}
-			<div className="mx-auto mt-12 max-w-5xl">
-				<div className="flex flex-wrap items-center justify-center gap-3">
-					{categories.map((cat, idx) => (
-						<button
-							key={cat}
-							onClick={() => setSelectedCategory(cat)}
-							className={`group relative overflow-hidden rounded-t-sm px-4 py-2.5 font-medium transition-all duration-300 ${
-								selectedCategory === cat
-									? "bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/50"
-									: "bg-gray-800/50 text-gray-300 backdrop-blur-sm hover:bg-gray-700/70 hover:text-white"
-							}`}
-							style={{
-								animation: `fadeInUp 0.6s ease-out ${idx * 0.1}s both`,
-							}}
-						>
-							<span className="relative z-10">{cat}</span>
-							{selectedCategory === cat && (
-								<div className="absolute inset-0 bg-gradient-to-r from-green-400 to-emerald-400 opacity-20 blur-xl"></div>
+			{/* Category Carousel */}
+			{events.length > 0 && (
+				<div className="mx-auto mt-8 max-w-5xl sm:mt-10">
+					<div className="relative flex items-center justify-center gap-4">
+						{/* Category Buttons */}
+						<div className="flex flex-1 flex-wrap items-center justify-center gap-2 sm:gap-3">
+							{visibleCategories.map((cat, idx) => (
+								<button
+									key={cat}
+									onClick={() => setSelectedCategory(cat)}
+									className={`group relative overflow-hidden rounded-md border-2 px-4 py-2 font-mono text-sm font-medium transition-all duration-300 sm:px-5 sm:text-base ${
+										selectedCategory === cat
+											? "border-green-500 bg-green-600/50 text-white shadow-lg shadow-green-500/50"
+											: "border-gray-700 bg-[#0D0D0D]/60 text-gray-300 hover:border-green-500/50 hover:bg-gray-700 hover:text-white"
+									}`}
+									style={{
+										animation: `fadeInUp 0.6s ease-out ${idx * 0.1}s both`,
+									}}
+								>
+									<span className="relative z-10">{cat}</span>
+									{selectedCategory === cat && (
+										<div className="absolute inset-0 bg-gradient-to-r from-green-400 to-emerald-400 opacity-20 blur-xl"></div>
+									)}
+								</button>
+							))}
+						</div>
+					</div>
+
+					{/* Dot Indicators */}
+					{categories.length > 3 && (
+						<div className="mt-4 flex items-center justify-center gap-3">
+							{Array.from({ length: Math.ceil(categories.length / 3) }).map(
+								(_, index) => {
+									const active = Math.floor(categoryCarouselIndex / 3) === index;
+									return (
+										<button
+											key={index}
+											onClick={() => setCategoryCarouselIndex(index * 3)}
+											className={`relative flex items-center justify-center transition-all duration-200 focus:outline-none ${
+												active
+													? "h-9 w-9 scale-110 transform rounded-full bg-gradient-to-r from-green-400 to-emerald-400 shadow-lg shadow-green-500/50"
+													: "h-8 w-8 rounded-full bg-gray-600 hover:bg-gray-500"
+											}`}
+											aria-label={`Go to category group ${index + 1}`}
+											aria-current={active ? "true" : "false"}
+										>
+											{/* visible index inside the circular button */}
+											<span
+												className={`pointer-events-none select-none ${
+													active
+														? "text-[0.75rem] font-semibold text-white"
+														: "text-[0.65rem] text-gray-200"
+												}`}
+											>
+												{index + 1}
+											</span>
+
+											{/* subtle focus / pulse ring for active */}
+											{active && (
+												<span className="animate-pulse-fast pointer-events-none absolute inset-0 rounded-full ring-2 ring-green-400/25"></span>
+											)}
+										</button>
+									);
+								}
 							)}
-						</button>
-					))}
+						</div>
+					)}
 				</div>
-			</div>
+			)}
 
 			{/* Carousel Section */}
 			<div className="relative mx-auto mt-16 max-w-7xl">
-				<div className="relative flex min-h-[500px] items-center justify-center overflow-hidden">
+				<div className="overflow-none relative flex min-h-[500px] items-center justify-center">
 					{filteredEvents.length > 0 ? (
 						<>
 							{/* Navigation Button - Left */}
@@ -199,7 +268,7 @@ function EventsClient() {
 											: ""
 									}`}
 								>
-									<div className="transform transition-transform duration-300 hover:scale-[1.02]">
+									<div className="transform transition-transform duration-300">
 										{center && <EventCard event={center} />}
 									</div>
 								</div>
