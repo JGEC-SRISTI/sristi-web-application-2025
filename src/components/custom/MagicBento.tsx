@@ -579,7 +579,7 @@ const MagicBento: React.FC<BentoProps> = ({
 	const gridRef = useRef<HTMLDivElement>(null);
 	const isMobile = useMobileDetection();
 	const shouldDisableAnimations = disableAnimations || isMobile;
-
+	console.log(clickEffect);
 	return (
 		<>
 			<style>
@@ -740,6 +740,7 @@ const MagicBento: React.FC<BentoProps> = ({
 						} as React.CSSProperties;
 
 						if (enableStars) {
+							console.log(enableStars);
 							return (
 								<ParticleCard
 									key={index}
@@ -840,7 +841,7 @@ const MagicBento: React.FC<BentoProps> = ({
 
 									const handleClick = (e: MouseEvent) => {
 										if (!clickEffect || shouldDisableAnimations) return;
-										// console.log("Card clicked:", card.title);
+
 										const rect = el.getBoundingClientRect();
 										const x = e.clientX - rect.left;
 										const y = e.clientY - rect.top;

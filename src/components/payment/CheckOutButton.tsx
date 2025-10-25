@@ -130,6 +130,7 @@ export default function PurchaseButton({ amount, email, name, paymentType }: Pay
 						const { error: UserError } = await supabase
 							.from(db.tables.SAVED_USER_TABLE)
 							.update({
+								payment_type: "online",
 								paid:
 									paymentType && paymentType.startsWith("online")
 										? (RegisterdUser?.amount_to_be_paid ?? 0) - price <= 0
