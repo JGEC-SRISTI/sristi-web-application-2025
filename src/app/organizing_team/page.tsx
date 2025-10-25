@@ -46,9 +46,9 @@ function TeamMembers() {
 		{ name: "Student", designation: "Member", image: "/Teams/student.jpg" },
 	];
 
-	const categories = ["All", "Teachers Team", "Students Team"];
+	const categories = ["Students Team", "Teachers Team"];
 
-	const [selectedCategory, setSelectedCategory] = useState<string>("All");
+	const [selectedCategory, setSelectedCategory] = useState<string>("Students Team");
 
 	const filteredEvents = selectedCategory === "Teachers Team" ? teachers : students;
 
