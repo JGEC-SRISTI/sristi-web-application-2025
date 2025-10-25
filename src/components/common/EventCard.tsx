@@ -114,7 +114,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 			)}
 
 			{/* Event Image - Matrix Style Overlay */}
-			<div className="absolute inset-0 aspect-[4/5] w-full overflow-hidden md:aspect-[4/5]">
+			<div className="absolute inset-0 aspect-[4/5] w-full overflow-hidden md:aspect-[1]">
 				<Image
 					src={event.image || "/logo/sristi-logo.png"}
 					alt={event.title}
