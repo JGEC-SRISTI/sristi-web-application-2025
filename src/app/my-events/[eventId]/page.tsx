@@ -221,7 +221,7 @@ const EventIdPage = () => {
 
 						{/* Other Action Buttons */}
 						<div className="flex flex-col gap-4 sm:flex-row">
-							{eventData.brochure && (
+							{/* {eventData.brochure && (
 								<MatrixButton
 									href={eventData.brochure}
 									icon={<FileText size={18} />}
@@ -229,7 +229,7 @@ const EventIdPage = () => {
 									variant="primary"
 									external
 								/>
-							)}
+							)} */}
 							<MatrixButton
 								onClick={handleShare}
 								icon={<Share2 size={18} />}
