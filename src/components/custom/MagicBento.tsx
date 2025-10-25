@@ -743,7 +743,7 @@ const MagicBento: React.FC<BentoProps> = ({
 									enableTilt={enableTilt}
 									clickEffect={clickEffect}
 									enableMagnetism={enableMagnetism}
-									link={card.link}
+									
 								>
 									<div className="particle-container bg-background/40 absolute inset-0 z-[-1] overflow-hidden rounded-[inherit]"></div>
 									<div className="card__header relative flex justify-between gap-3 text-white">
