@@ -54,7 +54,7 @@ const GallerySection = forwardRef<HTMLElement, { id: string }>(({ id }, ref) => 
 		<section
 			ref={ref}
 			id={id}
-			className="bg-background relative flex min-h-screen w-full items-center justify-center border-t-2 border-green-600 py-10"
+			className="bg-background hidden relative md:flex min-h-screen w-full items-center justify-center border-t-2 border-green-600 py-10"
 		>
 			<div
 				style={{ clipPath: "polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%)" }}
