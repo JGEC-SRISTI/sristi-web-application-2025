@@ -33,9 +33,9 @@ const AboutSection = forwardRef<HTMLElement, {id: string}>(({id}, ref) => {
 			// --- CRITICAL CHANGES HERE ---
 			className="bg-background relative flex h-screen w-screen flex-shrink-0 flex-col items-center justify-center gap-4 overflow-hidden text-center font-[sharemono] text-white lg:flex-row lg:px-4 lg:py-20"
 		>
-			<div className="relative flex w-full max-w-6xl items-center justify-center px-4 py-16 lg:px-0">
+			<div className="relative flex w-full max-w-6xl items-center justify-center py-16 lg:px-0">
 				{isDesktop && <Cubes rippleColor="#05fd42" borderStyle="1px dashed #0f0" />}
-				<div className="container mx-auto flex flex-col items-center justify-center px-4 text-center">
+				<div className="container mx-auto flex flex-col items-center justify-center px-4 md:text-center text-left">
 					<h2
 						className="mb-6 text-3xl font-bold tracking-widest uppercase md:text-5xl"
 						style={{ textShadow: "0 0 8px #F4EE65, 0 0 12px #F4EE65" }}
