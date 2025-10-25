@@ -117,7 +117,7 @@ function EventsClient() {
 						<button
 							key={cat}
 							onClick={() => setSelectedCategory(cat)}
-							className={`group relative overflow-hidden rounded-full px-6 py-2.5 font-medium transition-all duration-300 ${
+							className={`group relative overflow-hidden rounded-t-sm px-4 py-2.5 font-medium transition-all duration-300 ${
 								selectedCategory === cat
 									? "bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/50"
 									: "bg-gray-800/50 text-gray-300 backdrop-blur-sm hover:bg-gray-700/70 hover:text-white"
@@ -144,7 +144,7 @@ function EventsClient() {
 							<button
 								onClick={goToPrevious}
 								disabled={!canGoPrevious || isAnimating}
-								className={`absolute left-0 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 max-sm:left-1/15 sm:left-4 lg:left-8 ${
+								className={`absolute -left-6 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 max-sm:left-1/15 sm:left-4 lg:left-8 ${
 									canGoPrevious && !isAnimating
 										? "hover:scale-110 hover:shadow-green-500/50 active:scale-95"
 										: "cursor-not-allowed opacity-30"
@@ -167,7 +167,7 @@ function EventsClient() {
 							</button>
 
 							{/* Cards Container */}
-							<div className="flex w-full items-center justify-center gap-6 px-20">
+							<div className="flex w-full items-center justify-center gap-6 px-12">
 								{/* Left Card */}
 								{left ? (
 									<div
@@ -230,7 +230,7 @@ function EventsClient() {
 							<button
 								onClick={goToNext}
 								disabled={!canGoNext || isAnimating}
-								className={`absolute right-0 z-20 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 max-sm:right-1/15 sm:right-4 lg:right-8 ${
+								className={`absolute right-0 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 max-sm:right-1/15 sm:right-4 lg:right-8 ${
 									canGoNext && !isAnimating
 										? "hover:scale-110 hover:shadow-green-500/50 active:scale-95"
 										: "cursor-not-allowed opacity-30"
