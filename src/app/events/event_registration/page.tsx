@@ -16,7 +16,16 @@ import type { EventRegister } from "@/types/EventTypes";
 import { Loader2 } from "lucide-react";
 import React, { useState } from "react";
 
-const eventCategoryArr = ["miscellaneous", "dev", "coding", "hackathon", "robotics"];
+const eventCategoryArr = [
+	"MISCELLANEOUS",
+	"TECHNICAL",
+	"CIVILIZED",
+	"MANAGERIAL",
+	"AUTOMATION",
+	"AERONAUTICAL",
+	"GAMIACS",
+	"ONSITE",
+];
 
 const EventRegister = () => {
 	const [formData, setFormData] = useState<EventRegister>({
@@ -31,7 +40,7 @@ const EventRegister = () => {
 		cost: 0,
 		brochure: "",
 		date: "",
-		event_category: "miscellaneous",
+		event_category: "MISCELLANEOUS",
 		team_size: 1,
 	});
 	const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -156,7 +165,7 @@ const EventRegister = () => {
 				cost: 0,
 				brochure: "",
 				date: "",
-				event_category: "miscellaneous",
+				event_category: "MISCELLANEOUS",
 				team_size: 1,
 			});
 			setFile(null);

@@ -1,7 +1,7 @@
 import { UUID } from "uuidv7";
 
 export type TeamCategory = "solo" | "team";
-export type EventCategory = "miscellaneous" | "dev" | "hackathon" | "coding" | "robotics";
+export type EventCategory = "MISCELLANEOUS" | "TECHNICAL" | "CIVILIZED" | "MANAGERIAL" | "AUTOMATION" | "AERONAUTICAL"|"GAMIACS"|"ONSITE";
 
 export interface EventRegister {
 	title: string;
@@ -9,7 +9,7 @@ export interface EventRegister {
 	description: string;
 	image: string;
 	team_category: TeamCategory | "";
-	event_category: EventCategory | "miscellaneous";
+	event_category: EventCategory | "MISCELLANEOUS";
 	// slug: string;
 	date: string;
 	event_lead: string;
