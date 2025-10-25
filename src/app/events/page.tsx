@@ -17,6 +17,7 @@ function EventsClient() {
 	const [loading, setLoading] = useState(false);
 	const [direction, setDirection] = useState<"left" | "right">("right");
 	const prevIndexRef = useRef(0);
+	const [categoryCarouselIndex, setCategoryCarouselIndex] = useState(0);
 	const categories = useRef<string[]>([]).current;
 
 	useEffect(() => {
@@ -60,6 +61,28 @@ function EventsClient() {
 			currentIndex < filteredEvents.length - 1 ? filteredEvents[currentIndex + 1] : null;
 
 		return { left, center, right };
+	};
+
+	const getVisibleCategories = () => {
+		const start = categoryCarouselIndex;
+		const end = start + 3;
+		return categories.slice(start, end);
+	};
+
+	const visibleCategories = getVisibleCategories();
+	const canGoPrevCategory = categoryCarouselIndex > 0;
+	const canGoNextCategory = categoryCarouselIndex + 3 < categories.length;
+
+	const goToPrevCategory = () => {
+		if (canGoPrevCategory) {
+			setCategoryCarouselIndex((prev) => prev - 1);
+		}
+	};
+
+	const goToNextCategory = () => {
+		if (canGoNextCategory) {
+			setCategoryCarouselIndex((prev) => prev + 1);
+		}
 	};
 
 	const { left, center, right } = getVisibleCards();
@@ -111,33 +134,111 @@ function EventsClient() {
 			</div>
 
 			{/* Category Pills */}
-			<div className="mx-auto mt-12 max-w-5xl">
-				<div className="flex flex-wrap items-center justify-center gap-3">
-					{categories.map((cat, idx) => (
+			{/* Category Carousel */}
+			{events.length > 0 && (
+				<div className="mx-auto mt-8 max-w-5xl sm:mt-10">
+					<div className="relative flex items-center justify-center gap-4">
+						{/* Left Navigation Button */}
 						<button
-							key={cat}
-							onClick={() => setSelectedCategory(cat)}
-							className={`group relative overflow-hidden rounded-t-sm px-4 py-2.5 font-medium transition-all duration-300 ${
-								selectedCategory === cat
-									? "bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/50"
-									: "bg-gray-800/50 text-gray-300 backdrop-blur-sm hover:bg-gray-700/70 hover:text-white"
+							onClick={goToPrevCategory}
+							disabled={!canGoPrevious || isAnimating}
+							className={`absolute left-0 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 sm:left-2 lg:left-4 ${
+								canGoPrevious && !isAnimating
+									? "hover:scale-110 hover:shadow-green-500/50 active:scale-95"
+									: "cursor-not-allowed opacity-30"
 							}`}
-							style={{
-								animation: `fadeInUp 0.6s ease-out ${idx * 0.1}s both`,
-							}}
+							aria-label="Previous event"
 						>
-							<span className="relative z-10">{cat}</span>
-							{selectedCategory === cat && (
-								<div className="absolute inset-0 bg-gradient-to-r from-green-400 to-emerald-400 opacity-20 blur-xl"></div>
-							)}
+							<svg
+								className="h-6 w-6"
+								fill="none"
+								stroke="currentColor"
+								viewBox="0 0 24 24"
+							>
+								<path
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									strokeWidth={2.5}
+									d="M15 19l-7-7 7-7"
+								/>
+							</svg>
 						</button>
-					))}
+
+						{/* Category Buttons */}
+						<div className="flex flex-1 flex-wrap items-center justify-center gap-2 sm:gap-3">
+							{visibleCategories.map((cat, idx) => (
+								<button
+									key={cat}
+									onClick={() => setSelectedCategory(cat)}
+									className={`group relative overflow-hidden rounded-md border-2 px-4 py-2 font-mono text-sm font-medium transition-all duration-300 sm:px-5 sm:text-base ${
+										selectedCategory === cat
+											? "border-green-500 bg-green-600/50 text-white shadow-lg shadow-green-500/50"
+											: "border-gray-700 bg-[#0D0D0D]/60 text-gray-300 hover:border-green-500/50 hover:bg-gray-700 hover:text-white"
+									}`}
+									style={{
+										animation: `fadeInUp 0.6s ease-out ${idx * 0.1}s both`,
+									}}
+								>
+									<span className="relative z-10">{cat}</span>
+									{selectedCategory === cat && (
+										<div className="absolute inset-0 bg-gradient-to-r from-green-400 to-emerald-400 opacity-20 blur-xl"></div>
+									)}
+								</button>
+							))}
+						</div>
+
+						{/* Right Navigation Button */}
+						<button
+							onClick={goToNextCategory}
+							disabled={!canGoNext || isAnimating}
+							className={`absolute right-0 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 sm:right-2 lg:right-4 ${
+								canGoNext && !isAnimating
+									? "hover:scale-110 hover:shadow-green-500/50 active:scale-95"
+									: "cursor-not-allowed opacity-30"
+							}`}
+							aria-label="Next event"
+						>
+							<svg
+								className="h-6 w-6"
+								fill="none"
+								stroke="currentColor"
+								viewBox="0 0 24 24"
+							>
+								<path
+									strokeLinecap="round"
+									strokeLinejoin="round"
+									strokeWidth={2.5}
+									d="M9 5l7 7-7 7"
+								/>
+							</svg>
+						</button>
+					</div>
+
+					{/* Dot Indicators */}
+					{categories.length > 3 && (
+						<div className="mt-4 flex items-center justify-center gap-2">
+							{Array.from({ length: Math.ceil(categories.length / 3) }).map(
+								(_, index) => (
+									<button
+										key={index}
+										onClick={() => setCategoryCarouselIndex(index * 3)}
+										className={`transition-all duration-300 ${
+											Math.floor(categoryCarouselIndex / 3) === index
+												? "h-2 w-6 rounded-full bg-gradient-to-r from-green-400 to-emerald-400 shadow-lg shadow-green-500/50"
+												: "h-2 w-2 rounded-full bg-gray-600 hover:bg-gray-400"
+										}`}
+										aria-label={`Go to category group ${index + 1}`}
+									/>
+								)
+							)}
+						</div>
+					)}
 				</div>
-			</div>
+			)}
 
 			{/* Carousel Section */}
 			<div className="relative mx-auto mt-16 max-w-7xl">
-				<div className="relative flex min-h-[500px] items-center justify-center overflow-hidden">
+				<div className="overflow-none relative flex min-h-[500px] items-center justify-center">
 					{filteredEvents.length > 0 ? (
 						<>
 							{/* Navigation Button - Left */}
@@ -199,7 +300,7 @@ function EventsClient() {
 											: ""
 									}`}
 								>
-									<div className="transform transition-transform duration-300 hover:scale-[1.02]">
+									<div className="transform transition-transform duration-300">
 										{center && <EventCard event={center} />}
 									</div>
 								</div>
