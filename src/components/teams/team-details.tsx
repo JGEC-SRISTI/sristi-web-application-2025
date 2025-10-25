@@ -15,7 +15,7 @@ const TeamDetails = ({
 		created_at: string;
 		members_count: number;
 	};
-	members?: Array<{ id: string; name: string; email: string }>;
+	members?: Array<{ users_id: string; name: string; email: string }>;
 }) => {
 	const router = useRouter();
 
@@ -33,8 +33,8 @@ const TeamDetails = ({
 				{members && members.length > 0 ? (
 					members.map((member) => (
 						<li
-							key={member.id}
-							onClick={() => router.push(`/users/${member.id}`)}
+							key={member.users_id}
+							onClick={() => router.push(`/users/${member.users_id}`)}
 							className="cursor-pointer hover:underline"
 						>
 							{member.name} ({member.email})

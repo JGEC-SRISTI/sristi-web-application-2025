@@ -20,6 +20,7 @@ export async function checkForAlreadyRegisteredUser(id: string) {
 export async function registerUser(user: User, formData: userForm) {
 	const { error } = await supabase.from(db.tables.SAVED_USER_TABLE).insert([
 		{
+			id: user.id, // Store the Supabase User ID
 			username: formData.username,
 			first_name: formData.firstName,
 			last_name: formData.lastName,
@@ -35,7 +36,7 @@ export async function registerUser(user: User, formData: userForm) {
 	]);
 
 	if (error) {
-		throw new Error("Error Occurred in Register Service: " + error.message); 
+		throw new Error("Error Occurred in Register Service: " + error.message);
 	}
 	return true;
 }
