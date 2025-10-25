@@ -55,7 +55,8 @@ const Footer: React.FC = () => {
 
 export default Footer;
 
-{/* <div className="grid grid-cols-1 gap-12 text-left md:grid-cols-3">
+{
+	/* <div className="grid grid-cols-1 gap-12 text-left md:grid-cols-3">
 	<div className="grid justify-items-center">
 		<Image
 			src={SristiLogo}
@@ -130,4 +131,5 @@ export default Footer;
 			</SocialIcon>
 		</div>
 	</div>
-</div>; */}
+</div>; */
+}
