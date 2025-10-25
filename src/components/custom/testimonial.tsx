@@ -39,7 +39,7 @@ const generateEvenRandomPositions = (count: number) => {
 	return positions;
 };
 
-const positionSet = generateEvenRandomPositions(100);
+const positionSet = generateEvenRandomPositions(10);
 
 // ✨ 1. Add `isActive` to the props
 const PopupTestimonials = React.forwardRef<

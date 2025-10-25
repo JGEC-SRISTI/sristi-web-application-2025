@@ -24,11 +24,11 @@ const ThemeSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref)
 
 			{/* --- RESPONSIVE CHANGE: Hide on mobile, show on desktop --- */}
 			<div ref={matrixTextRef} className="absolute top-1/2 left-4 -rotate-90 hidden lg:block">
-				<h1 className="text-3xl">Matrix Reloaded</h1>
+				<h1 className="text-3xl">Follow The White Rabbit ↴</h1>
 			</div>
 
 			<div className="mx-auto flex max-w-6xl items-center justify-center text-center">
-				<div ref={videoContainerRef} className="relative max-w-3xl">
+				<div ref={videoContainerRef} className="relative max-w-3xl space-y-6">
 					{/* --- RESPONSIVE CHANGE: Added mobile text size --- */}
 					<h1 className="mb-4 text-center font-[bbh] text-3xl tracking-wider text-lime-400 md:text-4xl">
 						Theme Reveal
@@ -47,6 +47,9 @@ const ThemeSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref)
 						thumbnailSrc="thumbnails/sristi-2k25-thumb.jpg"
 						thumbnailAlt="Hero Video"
 					/>
+					<h1 className="mb-4 text-center font-[bbh] text-3xl tracking-wider md:text-4xl">
+						Matrix Reloaded
+					</h1>
 				</div>
 			</div>
 		</section>

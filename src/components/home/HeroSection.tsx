@@ -13,7 +13,7 @@ const HeroSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref) 
 			className="relative flex h-dvh w-dvw justify-center text-center text-white"
 		>
 			<div className="bg-background/20 absolute top-0 left-0 -z-1 h-full w-full overflow-hidden"></div>
-			<div className="absolute hidden md:block top-0 left-0 -z-1 h-full w-full">
+			<div className="absolute top-0 left-0 -z-1 hidden h-full w-full md:block">
 				<div
 					style={{
 						clipPath: "polygon(42% 78%, 47% 91%, 100% 91%, 100% 100%, 0 100%, 0 78%)",
@@ -55,13 +55,13 @@ const HeroSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref) 
 						className="text-center font-[bbh] text-xl md:text-3xl"
 						//  ^--- CHANGED: Added base `text-2xl`
 					>
-						<Text text="Jalpaiguri Government Engineering College" />
+						Jalpaiguri Government Engineering College
 					</h1>
 					<h1
 						className="font-[bbh] text-2xl text-zinc-300/75 md:text-3xl"
 						//  ^--- CHANGED: Added base `text-2xl`
 					>
-						<Text text="Presents" />
+						Presents
 					</h1>
 					<h1
 						className="text-center font-[melete] text-5xl font-bold text-lime-300 sm:text-5xl md:text-8xl lg:text-left"
