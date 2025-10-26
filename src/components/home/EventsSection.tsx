@@ -13,31 +13,31 @@ import { SectionId } from "@/app/page";
 gsap.registerPlugin(ScrollTrigger);
 
 const EventsSection = forwardRef<HTMLElement, { id: SectionId }>(({ id }, ref) => {
-  useEffect(() => {
-    const sectionEl = ref && "current" in ref ? ref.current : null;
-    if (!sectionEl) return;
+  // useEffect(() => {
+  //   const sectionEl = ref && "current" in ref ? ref.current : null;
+  //   if (!sectionEl) return;
 
-    // create ScrollTrigger and use the element's height for the end value
-    const st = ScrollTrigger.create({
-      trigger: sectionEl,
-      start: "bottom bottom",
-      pin: true,
-      end: () => `+=${sectionEl.getBoundingClientRect().height}px`,
-      pinSpacing: false,
-      markers: false,
-    });
+  //   // create ScrollTrigger and use the element's height for the end value
+  //   const st = ScrollTrigger.create({
+  //     trigger: sectionEl,
+  //     start: "bottom bottom",
+  //     pin: true,
+  //     end: () => `+=${sectionEl.getBoundingClientRect().height}px`,
+  //     pinSpacing: false,
+  //     markers: false,
+  //   });
 
-    // ensure ScrollTrigger recalculates when the section size changes
-    const ro = new ResizeObserver(() => {
-      ScrollTrigger.refresh();
-    });
-    ro.observe(sectionEl);
+  //   // ensure ScrollTrigger recalculates when the section size changes
+  //   const ro = new ResizeObserver(() => {
+  //     ScrollTrigger.refresh();
+  //   });
+  //   ro.observe(sectionEl);
 
-    return () => {
-      st.kill();
-      ro.disconnect();
-    };
-  }, [ref]);
+  //   return () => {
+  //     st.kill();
+  //     ro.disconnect();
+  //   };
+  // }, [ref]);
 
   return (
     <section

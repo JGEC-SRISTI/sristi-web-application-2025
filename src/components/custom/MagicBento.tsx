@@ -590,7 +590,7 @@ const MagicBento: React.FC<BentoProps> = ({
             --glow-intensity: 0;
             --glow-radius: 200px;
             --glow-color: ${glowColor};
-            --border-color: #F4EE65;
+            --border-color: green;
             --background-dark: #060010;
             --white: hsl(0, 0%, 100%);
             --purple-primary: rgba(132, 0, 255, 1);
@@ -729,7 +729,7 @@ const MagicBento: React.FC<BentoProps> = ({
 						const cardStyle = {
 							backgroundColor: card.color || "var(--background-dark)",
 							borderColor: "var(--border-color)",
-							borderWidth: "2px",
+							borderWidth: "1px",
 							color: "var(--white)",
 							"--glow-x": "50%",
 							"--glow-y": "50%",

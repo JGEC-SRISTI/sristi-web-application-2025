@@ -75,14 +75,14 @@ const HeroSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref) 
 							<Text text="2k25" />
 						</span>
 					</h1>
-					<Button
+					{/* <Button
 						variant="outline"
 						size={"lg"}
 						className="cursor-pointer border-green-400 font-[sourcecode] text-base text-green-300 hover:bg-green-400/20 md:text-lg"
 						//  ^--- CHANGED: Added base `text-base`
 					>
 						Register Now
-					</Button>
+					</Button> */}
 				</div>
 			</div>
 		</section>
