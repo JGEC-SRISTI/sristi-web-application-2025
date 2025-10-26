@@ -46,6 +46,42 @@ const galleryImages = [
 		alt: "img6",
 		className: "size-36 rounded-md sm:size-24 xl:size-52",
 	},
+	{
+		flipKey: "2020",
+		src: "/gallery/2020/img1.jpg",
+		alt: "img1",
+		className: "size-36 rounded-md sm:size-24 xl:size-52",
+	},
+	{
+		flipKey: "2020",
+		src: "/gallery/2020/img2.jpg",
+		alt: "img2",
+		className: "size-36 rounded-md sm:size-24 xl:size-52",
+	},
+	{
+		flipKey: "2020",
+		src: "/gallery/2020/img3.jpg",
+		alt: "img3",
+		className: "size-36 rounded-md sm:size-24 xl:size-52",
+	},
+	{
+		flipKey: "2020",
+		src: "/gallery/2020/img4.jpg",
+		alt: "img4",
+		className: "size-36 rounded-md sm:size-24 xl:size-52",
+	},
+	{
+		flipKey: "2020",
+		src: "/gallery/2020/img5.jpg",
+		alt: "img5",
+		className: "size-36 rounded-md sm:size-24 xl:size-52",
+	},
+	{
+		flipKey: "2020",
+		src: "/gallery/2020/img6.jpg",
+		alt: "img6",
+		className: "size-36 rounded-md sm:size-24 xl:size-52",
+	},
 ];
 
 const GallerySection = forwardRef<HTMLElement, { id: string }>(({ id }, ref) => {
@@ -54,7 +90,7 @@ const GallerySection = forwardRef<HTMLElement, { id: string }>(({ id }, ref) => 
 		<section
 			ref={ref}
 			id={id}
-			className="bg-background hidden relative md:flex min-h-screen w-full items-center justify-center border-t-2 border-green-600 py-10"
+			className="bg-background hidden relative md:flex min-h-screen w-full items-center justify-center border-t-2 border-green-600 py-10 z-10"
 		>
 			<div
 				style={{ clipPath: "polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%)" }}
@@ -83,11 +119,8 @@ const GallerySection = forwardRef<HTMLElement, { id: string }>(({ id }, ref) => 
 					<ToggleGroupItem value="2023" className="sm:px-4 data-[state=on]:bg-green-500/20">
 						2k23
 					</ToggleGroupItem>
-					<ToggleGroupItem value="goggles" className="data-[state=on]:bg-green-500/20 sm:px-4">
-						Goggles
-					</ToggleGroupItem>
-					<ToggleGroupItem value="shoes" className="data-[state=on]:bg-green-500/20 sm:px-4">
-						Shoes
+					<ToggleGroupItem value="2020" className="data-[state=on]:bg-green-500/20 sm:px-4">
+						2020
 					</ToggleGroupItem>
 				</ToggleGroup>
 				<FlipReveal

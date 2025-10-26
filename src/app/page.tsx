@@ -48,7 +48,7 @@ export const SECTIONS: { id: SectionId; title: string }[] = [
 function Homepage() {
 	const { user: AuthenticatedUser, signIn, loading } = useSession();
 
-	const horizontalPinRef = useRef<HTMLSelectElement | null>(null);
+	const horizontalPinRef = useRef<HTMLElement | null>(null); // --- UPDATED: Changed to HTMLElement ---
 	const horizontalTrackRef = useRef<HTMLDivElement | null>(null);
 	const sectionRefs = {
 		hero: useRef<HTMLElement | null>(null),
@@ -57,7 +57,7 @@ function Homepage() {
 		about: useRef<HTMLElement | null>(null),
 		testimonials: useRef<HTMLElement | null>(null),
 		events: useRef<HTMLElement | null>(null),
-		contact: useRef<HTMLElement | null>(null),
+		contact: useRef<HTMLElement | null>(null), // Keep ref even if section is commented out
 	};
 
 	const [activeSection, setActiveSection] = useState<SectionId>("hero");
@@ -66,17 +66,57 @@ function Homepage() {
 		Record<string, ScrollTrigger | undefined>
 	>({});
 
+	// --- NEW: Refs to store the desktop horizontal animation ---
+	const horizontalTlRef = useRef<gsap.core.Timeline | null>(null);
+	const horizontalTriggerRef = useRef<ScrollTrigger | null>(null);
+
+	// --- UPDATED: scrollToSection logic ---
 	const scrollToSection = (sectionId: SectionId) => {
 		const trigger = sectionTriggers[sectionId];
 		if (!trigger) {
+			console.warn(`No trigger found for section: ${sectionId}`);
 			const el = document.getElementById(sectionId);
 			if (el) el.scrollIntoView({ behavior: "smooth" });
 			return;
 		}
 
+		const isHorizontal =
+			sectionId === "theme" || sectionId === "about" || sectionId === "testimonials";
+
+		let targetY: number;
+
+		// Check if we're on desktop (horizontal.current exists) and scrolling to a horizontal section
+		if (isHorizontal && horizontalTlRef.current && horizontalTriggerRef.current) {
+			// --- DESKTOP HORIZONTAL SCROLL ---
+			const mainTrigger = horizontalTriggerRef.current;
+			// Calculate the total scrollable distance of the pinned animation
+			const triggerDuration = mainTrigger.end - mainTrigger.start;
+
+			switch (sectionId) {
+				case "theme":
+					targetY = mainTrigger.start;
+					break;
+				case "about":
+					// Scroll to 1/3 of the way through the pinned animation
+					targetY = mainTrigger.start + triggerDuration * (1 / 3);
+					break;
+				case "testimonials":
+					// Scroll to 2/3 of the way
+					targetY = mainTrigger.start + triggerDuration * (2 / 3);
+					break;
+				default:
+					targetY = mainTrigger.start;
+			}
+		} else {
+			// --- VERTICAL OR MOBILE SCROLL ---
+			// This works for 'hero', 'events', 'gallery' on desktop
+			// AND *all* sections on mobile (since they all get vertical triggers)
+			targetY = trigger.start;
+		}
+
 		gsap.to(window, {
 			scrollTo: {
-				y: trigger.start,
+				y: targetY,
 				autoKill: false,
 			},
 			duration: 1,
@@ -84,113 +124,18 @@ function Homepage() {
 		});
 	};
 
-	// In page.tsx, update your horizontal scroll useEffect
-
-// --- 5. Horizontal Scroll Animation (Updated with Spy Logic) ---
-useEffect(() => {
-    const horizontalEl = horizontalPinRef.current;
-    const trackEl = horizontalTrackRef.current;
-    if (!horizontalEl || !trackEl) return;
-
-    // Use a context for easy cleanup
-    const ctx = gsap.context(() => {
-        
-        // --- Use matchMedia for responsive animations ---
-        ScrollTrigger.matchMedia({
-            
-            // --- A) DESKTOP (lg and up) ---
-            "(min-width: 1024px)": function () {
-                const numSlides = trackEl.children.length;
-
-                // --- Pin Height (Only for desktop) ---
-                const setPinHeight = () => {
-                    horizontalEl.style.height = `${numSlides * 100}vh`;
-                };
-                setPinHeight();
-                window.addEventListener("resize", setPinHeight);
-
-                // --- GSAP Timeline (Only for desktop) ---
-                const tl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: horizontalEl,
-                        pin: true,
-                        scrub: 1,
-                        start: "top top",
-                        end: `+=${window.innerHeight * (numSlides - 1)}`,
-                        // ... same spy logic as before
-                        onUpdate: (self) => {
-                            const progress = self.progress;
-                            if (progress < 1 / 3) {
-                                setActiveSection("theme");
-                            } else if (progress < 2 / 3) {
-                                setActiveSection("about");
-                            } else {
-                                setActiveSection("testimonials");
-                            }
-                        },
-                        onLeave: () => setActiveSection("events"),
-                        onEnterBack: () => setActiveSection("testimonials"),
-                        onLeaveBack: () => setActiveSection("hero"),
-                    },
-                });
-
-                tl.to(trackEl, {
-                    x: () => `-${trackEl.scrollWidth - window.innerWidth}px`,
-                });
-
-                // Return cleanup function for this media query
-                return () => {
-                    window.removeEventListener("resize", setPinHeight);
-                    horizontalEl.style.height = ""; // Reset height
-                    // GSAP context will handle reverting timelines/triggers
-                };
-            },
-            
-            // --- B) MOBILE (all other sizes) ---
-            "(max-width: 1023px)": function () {
-                // On mobile, the sections are vertical.
-                // We just need simple ScrollTriggers to update the active state.
-                // These are now part of your "Vertical Scroll Spy" logic.
-                
-                // You can add these to your existing "Vertical Scroll Spy" useEffect
-                // or create them here.
-                
-                // Example (if not already handled in your other useEffect):
-                ScrollTrigger.create({
-                    trigger: sectionRefs.theme.current,
-                    start: "top center",
-                    end: "bottom center",
-                    onToggle: (self) => self.isActive && setActiveSection("theme"),
-                });
-                
-                ScrollTrigger.create({
-                    trigger: sectionRefs.about.current,
-                    start: "top center",
-                    end: "bottom center",
-                    onToggle: (self) => self.isActive && setActiveSection("about"),
-                });
-
-                ScrollTrigger.create({
-                    trigger: sectionRefs.testimonials.current,
-                    start: "top center",
-                    end: "bottom center",
-                    onToggle: (self) => self.isActive && setActiveSection("testimonials"),
-                });
-            }
-        }); // end matchMedia
-
-    }, horizontalPinRef); // end context
-
-    // Cleanup
-    return () => ctx.revert();
-    
-}, []); // Empty dependency array, runs once
-
-	// --- 6. Vertical Scroll Spy (NEW) ---
+	// --- UPDATED: Combined GSAP & ScrollTrigger Setup ---
+	// This single useEffect now handles all scroll-spying and animations
 	useEffect(() => {
+		const horizontalEl = horizontalPinRef.current;
+		const trackEl = horizontalTrackRef.current;
+
+		// This object will hold all triggers we create
 		const triggers: Record<string, ScrollTrigger | undefined> = {};
+
 		const ctx = gsap.context(() => {
-			// --- Hero Section ---
+			// --- 1. Vertical Sections (Always active) ---
+			// These triggers are for sections *outside* the horizontal pin.
 			triggers.hero = ScrollTrigger.create({
 				trigger: sectionRefs.hero.current,
 				start: "top center",
@@ -198,7 +143,6 @@ useEffect(() => {
 				onToggle: (self) => self.isActive && setActiveSection("hero"),
 			});
 
-			// --- Events Section ---
 			triggers.events = ScrollTrigger.create({
 				trigger: sectionRefs.events.current,
 				start: "top center",
@@ -206,7 +150,6 @@ useEffect(() => {
 				onToggle: (self) => self.isActive && setActiveSection("events"),
 			});
 
-			// --- Gallery Section ---
 			triggers.gallery = ScrollTrigger.create({
 				trigger: sectionRefs.gallery.current,
 				start: "top center",
@@ -214,17 +157,109 @@ useEffect(() => {
 				onToggle: (self) => self.isActive && setActiveSection("gallery"),
 			});
 
-			// Store triggers in state so scrollToSection can use them
-			setSectionTriggers(triggers);
-		});
+			// --- 2. Responsive Logic for Horizontal/Vertical Sections ---
+			ScrollTrigger.matchMedia({
+				// --- A) DESKTOP (lg and up) ---
+				"(min-width: 1024px)": function () {
+					if (!horizontalEl || !trackEl) return;
 
+					const numSlides = trackEl.children.length;
+
+					const setPinHeight = () => {
+						horizontalEl.style.height = `${numSlides * 100}vh`;
+					};
+					setPinHeight();
+					window.addEventListener("resize", setPinHeight);
+
+					const tl = gsap.timeline({
+						scrollTrigger: {
+							trigger: horizontalEl,
+							pin: true,
+							scrub: 1,
+							start: "top top",
+							end: `+=${window.innerHeight * (numSlides - 1)}`,
+
+							// --- SPY LOGIC (moved here) ---
+							onUpdate: (self) => {
+								const progress = self.progress;
+								if (progress < 1 / 3) {
+									setActiveSection("theme");
+								} else if (progress < 2 / 3) {
+									setActiveSection("about");
+								} else {
+									setActiveSection("testimonials");
+								}
+							},
+							onLeave: () => setActiveSection("events"),
+							onEnterBack: () => setActiveSection("testimonials"),
+							onLeaveBack: () => setActiveSection("hero"),
+						},
+					});
+
+					tl.to(trackEl, {
+						x: () => `-${trackEl.scrollWidth - window.innerWidth}px`,
+						ease: "none", // Use 'none' for a linear scrub
+					});
+
+					// --- NEW: Store the timeline and trigger in refs ---
+					horizontalTlRef.current = tl;
+					horizontalTriggerRef.current = tl.scrollTrigger;
+
+					// --- NEW: Store the *main* horizontal trigger for our nav ---
+					// The scrollTo logic will handle the *position*
+					triggers.theme = tl.scrollTrigger;
+					triggers.about = tl.scrollTrigger;
+					triggers.testimonials = tl.scrollTrigger;
+
+					// Return cleanup function for this media query
+					return () => {
+						window.removeEventListener("resize", setPinHeight);
+						if (horizontalEl) horizontalEl.style.height = ""; // Reset height
+					};
+				},
+
+				// --- B) MOBILE (all other sizes) ---
+				"(max-width: 1023px)": function () {
+					// On mobile, the "horizontal" sections are now vertical.
+					// We create simple vertical triggers for them.
+					triggers.theme = ScrollTrigger.create({
+						trigger: sectionRefs.theme.current,
+						start: "top center",
+						end: "bottom center",
+						onToggle: (self) => self.isActive && setActiveSection("theme"),
+					});
+
+					triggers.about = ScrollTrigger.create({
+						trigger: sectionRefs.about.current,
+						start: "top center",
+						end: "bottom center",
+						onToggle: (self) => self.isActive && setActiveSection("about"),
+					});
+
+					triggers.testimonials = ScrollTrigger.create({
+						trigger: sectionRefs.testimonials.current,
+						start: "top center",
+						end: "bottom center",
+						onToggle: (self) => self.isActive && setActiveSection("testimonials"),
+					});
+				},
+			}); // end matchMedia
+
+			// --- NEW: Set the state with ALL triggers ---
+			setSectionTriggers(triggers);
+		}, horizontalPinRef); // Use main ref for context
+
+		// Cleanup
 		return () => {
-			ctx.revert();
-			// Clean up triggers
+			ctx.revert(); // Revert all GSAP animations and triggers
+			// --- NEW: Clear refs on cleanup ---
+			horizontalTlRef.current = null;
+			horizontalTriggerRef.current = null;
+			// Clean up triggers manually (extra safety)
 			Object.values(triggers).forEach((trigger) => trigger?.kill());
+			setSectionTriggers({});
 		};
-		// No dependencies, so it runs once on mount
-	}, []);
+	}, []); // Empty dependency array, runs once on mount
 
 	const callRegister = useCallback(async () => {
 		/* ... */
@@ -236,23 +271,27 @@ useEffect(() => {
 
 	return (
 		<div className="relative flex w-full flex-col items-center justify-start">
-			<ReactLenis root />
+			{/* <ReactLenis root /> */}
 			<ConsoleArtEffect />
 			<VerticalNav activeSection={activeSection} onNavClick={scrollToSection} />
 
 			<HeroSection ref={sectionRefs.hero} id="hero" />
 
+			{/* --- This is the horizontal pinning container --- */}
 			<section ref={horizontalPinRef} className="relative w-full overflow-hidden">
-				<div
-					ref={horizontalTrackRef}
-					className="relative flex flex-col lg:flex-row"
-					// style={{ width: "100vw" }}
-				>
+				<div ref={horizontalTrackRef} className="relative flex flex-col lg:flex-row">
+					{/* These are the "slides" */}
 					<ThemeSection ref={sectionRefs.theme} id="theme" />
 					<AboutSection ref={sectionRefs.about} id="about" />
-					<PopupTestimonials ref={sectionRefs.testimonials} id="testimonials" isActive={activeSection === "testimonials"} />
+					<PopupTestimonials
+						ref={sectionRefs.testimonials}
+						id="testimonials"
+						isActive={activeSection === "testimonials"}
+					/>
 				</div>
 			</section>
+
+			{/* --- Back to vertical sections --- */}
 			<EventsSection ref={sectionRefs.events} id="events" />
 			<GallerySection ref={sectionRefs.gallery} id="gallery" />
 		</div>
