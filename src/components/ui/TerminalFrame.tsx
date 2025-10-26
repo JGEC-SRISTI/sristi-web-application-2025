@@ -131,7 +131,7 @@ const CodeEditorContact = () => {
 	};
 
 	return (
-		<div className="relative mx-auto mt-20 mb-20 flex h-[400px] w-full max-w-full overflow-hidden rounded-lg border border-green-500 bg-black px-4 shadow-lg shadow-green-500/20 sm:px-6 md:mt-20 md:mb-20 md:h-[550px] md:max-w-5xl">
+		<div className="relative mx-auto mt-25 mb-20 flex h-[400px] w-full max-w-full overflow-hidden rounded-lg border border-green-500 bg-black px-4 shadow-lg shadow-green-500/20 sm:px-6 md:mt-20 md:mb-20 md:h-[550px] md:max-w-5xl">
 			{sidebarOpen && (
 				<div
 					className="fixed inset-0 z-20 bg-black/70 md:hidden"
@@ -338,6 +338,11 @@ const CodeEditorContact = () => {
 								</p>
 
 								<div className="mt-4 text-xs text-green-500/50">SYSTEM_READY</div>
+							</div>
+
+							<div className="absolute bottom-0 w-full text-center text-xs text-green-500/70">
+								In Case of issues, reach out to{" "}
+								<span className="font-mono text-green-300">sristi.gmail.com</span>
 							</div>
 						</div>
 					)}

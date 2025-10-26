@@ -70,6 +70,7 @@ function EventsClient() {
 	};
 
 	const visibleCategories = getVisibleCategories();
+	const allCategories = categories;
 	const canGoPrevCategory = categoryCarouselIndex > 0;
 	const canGoNextCategory = categoryCarouselIndex + 3 < categories.length;
 
@@ -136,7 +137,7 @@ function EventsClient() {
 			{/* Category Pills */}
 			{/* Category Carousel */}
 			{events.length > 0 && (
-				<div className="mx-auto mt-8 max-w-5xl sm:mt-10">
+				<div className="mx-auto mt-8 max-w-5xl sm:mt-10 md:hidden">
 					<div className="relative flex items-center justify-center gap-4">
 						{/* Category Buttons */}
 						<div className="flex flex-1 flex-wrap items-center justify-center gap-2 sm:gap-3">
@@ -203,7 +204,30 @@ function EventsClient() {
 					)}
 				</div>
 			)}
-
+			<div className="relative mx-auto mt-8 hidden max-w-full items-center justify-center gap-4 md:block">
+				{/* Category Buttons */}
+				<div className="flex flex-1 flex-wrap items-center justify-center gap-2 sm:gap-3">
+					{allCategories.map((cat, idx) => (
+						<button
+							key={cat}
+							onClick={() => setSelectedCategory(cat)}
+							className={`group relative overflow-hidden rounded-md border-2 px-4 py-2 font-mono text-sm font-medium transition-all duration-300 sm:px-5 sm:text-base ${
+								selectedCategory === cat
+									? "border-green-500 bg-green-600/50 text-white shadow-lg shadow-green-500/50"
+									: "border-gray-700 bg-[#0D0D0D]/60 text-gray-300 hover:border-green-500/50 hover:bg-gray-700 hover:text-white"
+							}`}
+							style={{
+								animation: `fadeInUp 0.6s ease-out ${idx * 0.1}s both`,
+							}}
+						>
+							<span className="relative z-10">{cat}</span>
+							{selectedCategory === cat && (
+								<div className="absolute inset-0 bg-gradient-to-r from-green-400 to-emerald-400 opacity-20 blur-xl"></div>
+							)}
+						</button>
+					))}
+				</div>
+			</div>
 			{/* Carousel Section */}
 			<div className="relative mx-auto mt-16 max-w-7xl">
 				<div className="overflow-none relative flex min-h-[500px] items-center justify-center">
@@ -213,7 +237,7 @@ function EventsClient() {
 							<button
 								onClick={goToPrevious}
 								disabled={!canGoPrevious || isAnimating}
-								className={`absolute -left-6 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 max-sm:left-1/15 sm:left-4 lg:left-8 ${
+								className={`absolute -left-6 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 max-sm:left-1/45 sm:left-4 lg:left-8 ${
 									canGoPrevious && !isAnimating
 										? "hover:scale-110 hover:shadow-green-500/50 active:scale-95"
 										: "cursor-not-allowed opacity-30"
@@ -236,7 +260,7 @@ function EventsClient() {
 							</button>
 
 							{/* Cards Container */}
-							<div className="flex w-full items-center justify-center gap-6 px-12">
+							<div className="flex w-full items-center justify-center gap-6 px-6">
 								{/* Left Card */}
 								{left ? (
 									<div
@@ -299,7 +323,7 @@ function EventsClient() {
 							<button
 								onClick={goToNext}
 								disabled={!canGoNext || isAnimating}
-								className={`absolute right-0 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 max-sm:right-1/15 sm:right-4 lg:right-8 ${
+								className={`absolute right-0 z-20 flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-green-500 to-emerald-500 text-white shadow-lg shadow-green-500/30 transition-all duration-300 max-sm:right-1/45 sm:right-4 lg:right-8 ${
 									canGoNext && !isAnimating
 										? "hover:scale-110 hover:shadow-green-500/50 active:scale-95"
 										: "cursor-not-allowed opacity-30"

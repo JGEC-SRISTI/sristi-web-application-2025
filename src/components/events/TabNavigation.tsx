@@ -8,7 +8,7 @@ export const TabNavigation = ({
 	<div className="flex border-b border-green-400/20">
 		{[
 			{ id: "details", label: "MISSION_DETAILS" },
-			{ id: "brochure", label: "BROCHURE_DATA" },
+			// { id: "brochure", label: "BROCHURE_DATA" },
 			// { id: "location", label: "LOCATION_DATA" },
 		].map((tab) => (
 			<button

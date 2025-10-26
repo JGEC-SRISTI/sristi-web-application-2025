@@ -38,7 +38,7 @@ const Footer: React.FC = () => {
 	return (
 		<footer
 			// Main container: black bg, mono font, green text, and a scanline effect
-			className="bg-background relative overflow-hidden border-t border-green-900/30 font-[sourcecode] text-green-400 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)]"
+			className="bg-background relative hidden overflow-hidden border-t border-green-900/30 font-[sourcecode] text-green-400 before:pointer-events-none before:absolute before:inset-0 before:z-0 before:bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)] md:block"
 		>
 			<div className="relative z-10 container mx-auto max-w-7xl px-4 py-6 lg:px-0">
 				{/* Bottom Copyright Notice */}
