@@ -120,7 +120,7 @@ function EventsClient() {
 	}
 
 	return (
-		<main className="min-h-screen bg-transparent px-4 py-12 sm:px-6 lg:px-8">
+		<main className="mb-4 min-h-screen bg-transparent px-4 py-12 sm:px-6 lg:px-8">
 			{/* Header Section */}
 			<div className="mx-auto max-w-7xl text-center">
 				<div className="animate-fade-in-up inline-block">

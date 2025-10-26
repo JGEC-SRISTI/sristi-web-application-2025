@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export interface Team {
 	name: string;
@@ -18,12 +18,21 @@ const TeamCard: React.FC<TeamCardProps> = ({ team }) => {
 	const [isFlipped, setIsFlipped] = useState(false);
 	const [isAnimating, setIsAnimating] = useState(false);
 
+	useEffect(() => {
+		setImg(team.image);
+		setIsFlipped(false);
+		setIsAnimating(false);
+	}, [team.image, team.name]);
+
 	const handleFlip = () => {
 		if (!isAnimating) {
 			setIsAnimating(true);
-			setIsFlipped(!isFlipped);
-			// Switch image when flip starts
-			setImg(isFlipped ? team.image : "/organizing-team/agent.jpg");
+
+			setIsFlipped((prev) => {
+				const next = !prev;
+				setImg(next ? "/organizing-team/agent.jpg" : team.image);
+				return next;
+			});
 		}
 	};
 
@@ -68,7 +77,7 @@ const TeamCard: React.FC<TeamCardProps> = ({ team }) => {
 						style={{ backfaceVisibility: "hidden" }}
 					>
 						<Image
-							src={team.image}
+							src={img}
 							alt={team.name}
 							fill
 							className="object-cover"

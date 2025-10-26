@@ -29,7 +29,7 @@ const OfflinePaymentPage = () => {
 		if (!env.PAGE_ACCESS) {
 			setLoading(true);
 			// console.log("called");
-			router.push("/payments/online");
+			router.push("/users/me");
 		}
 	}, []);
 	useEffect(() => {
