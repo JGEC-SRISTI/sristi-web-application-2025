@@ -16,7 +16,7 @@ const ThemeSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref)
 			// --- RESPONSIVE CHANGES ---
 			className="relative flex w-full flex-col items-center justify-center 
                        overflow-hidden text-center font-[sharemono] text-white 
-                       px-4 min-h-screen 
+                       px-4 py-4 lg:py-0
                        lg:h-screen lg:w-screen lg:flex-shrink-0"
             //  ^--- w-full & min-h-screen for mobile, lg:w-screen & lg:h-screen for desktop
 		>
