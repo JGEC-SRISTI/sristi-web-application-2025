@@ -14,6 +14,7 @@ import { db } from "@/constatnts/db-details";
 import { useSafeUser } from "@/contexts/UserContext";
 import { env } from "@/constatnts/env";
 import { useToast } from "../ui/toast-1";
+import { en } from "zod/v4/locales";
 
 function debounce(func: Function, delay: number) {
 	let timeoutId: NodeJS.Timeout;
@@ -65,8 +66,9 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 	const { user: RegisteredUser } = useSafeUser();
 	const { showToast } = useToast();
 	useEffect(() => {
+		if (isLoading) return;
 		if (RegisteredUser) {
-			router.push("/");
+			router.replace("/users/me");
 		}
 	}, [RegisteredUser, router]);
 
@@ -245,7 +247,11 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 				});
 				console.log(res);
 				if (result) {
-					router.push("/payments/online");
+					if (env.PAGE_ACCESS) {
+						router.push("/payments/online");
+					} else {
+						router.push("/");
+					}
 				}
 			}
 		} catch (error) {

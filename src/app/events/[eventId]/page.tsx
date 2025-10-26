@@ -11,6 +11,8 @@ import { MatrixButton } from "@/components/events/MatrixButton";
 import { MatrixError } from "@/components/events/MatrixEventError";
 import { MatrixNavigation } from "@/components/events/MatrixNavigation";
 import { TabNavigation } from "@/components/events/TabNavigation";
+import { TabNavigationSolo } from "@/components/events/TabNavigationSolo";
+import { TeamEventBanner } from "@/components/events/TeamFormation";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { db } from "@/constatnts/db-details";
@@ -197,34 +199,6 @@ const EventIdPage = () => {
 									</div>
 								</div>
 							)}
-						{SafeUser?.paid && eventData.team_category === "team" && (
-							<div className="rounded-lg border border-cyan-500/30 bg-cyan-500/5 p-6 backdrop-blur-sm">
-								<div className="flex flex-col items-center gap-3 text-center">
-									<Users className="h-8 w-8 text-cyan-400" />
-									<h3 className="font-mono text-lg font-bold text-cyan-400">
-										TEAM EVENT
-									</h3>
-									<p className="font-mono text-sm leading-relaxed text-cyan-300/80">
-										This is a team event. Please register through your team
-										page.
-									</p>
-									<div className="mt-2 flex flex-col gap-2 sm:flex-row sm:gap-3">
-										<MatrixButton
-											onClick={() => router.push("/teams")}
-											icon={<Users size={16} />}
-											label="VIEW_TEAMS"
-											variant="secondary"
-										/>
-										<MatrixButton
-											onClick={() => router.push("/teams/create")}
-											icon={<Plus size={16} />}
-											label="CREATE_TEAM"
-											variant="secondary"
-										/>
-									</div>
-								</div>
-							</div>
-						)}
 					</div>
 
 					<div className="space-y-6">
@@ -235,7 +209,12 @@ const EventIdPage = () => {
 							category={eventData.event_category}
 						/>
 
-						<TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
+						{eventData.team_category === "team" && (
+							<TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
+						)}
+						{eventData.team_category === "solo" && (
+							<TabNavigationSolo activeTab={activeTab} onTabChange={setActiveTab} />
+						)}
 
 						<div className="terminal-frame rounded-lg bg-black/60 p-6 backdrop-blur-sm">
 							{activeTab === "details" && (
@@ -246,9 +225,13 @@ const EventIdPage = () => {
 									email={eventData.lead_id?.email}
 								/>
 							)}
-							{/* {activeTab === "brochure" && eventData.brochure && (
-								<BrochureSection brochureUrl={eventData.brochure} />
-							)} */}
+							{activeTab === "team_formation" && eventData.brochure && (
+								<TeamEventBanner
+									isPaid={SafeUser?.paid ?? false}
+									teamCategory={eventData.team_category}
+									className="mb-4" // optional additional classes
+								/>
+							)}
 						</div>
 
 						{/* Other Action Buttons */}
