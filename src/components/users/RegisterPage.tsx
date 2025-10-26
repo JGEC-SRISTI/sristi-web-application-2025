@@ -13,6 +13,7 @@ import { supabase } from "@/lib/supabase/client";
 import { db } from "@/constatnts/db-details";
 import { useSafeUser } from "@/contexts/UserContext";
 import { env } from "@/constatnts/env";
+import { useToast } from "../ui/toast-1";
 
 function debounce(func: Function, delay: number) {
 	let timeoutId: NodeJS.Timeout;
@@ -62,7 +63,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 	const [isLoading, setIsLoading] = useState(false);
 	const [isRegisterting, setIsRegisterting] = useState(false);
 	const { user: RegisteredUser } = useSafeUser();
-
+	const { showToast } = useToast();
 	useEffect(() => {
 		if (RegisteredUser) {
 			router.push("/");
@@ -207,21 +208,22 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 
 		try {
 			if (formData.mobileNumber.length !== 10) {
-				alert("Please enter a valid 10-digit mobile number");
+				showToast("Please enter a valid 10-digit mobile number", "error", "top-right");
 				throw new Error("Invalid mobile number");
 			}
 			if (formData.yearOfStudy === 0) {
-				alert("Please select your year of study");
+				showToast("Please select your year of study", "error", "top-right");
 				throw new Error("Year of study not selected");
 			}
 			if (formData.yearOfPassing === 0) {
-				alert("Please enter your year of passing");
+				showToast("Please enter your year of passing", "error", "top-right");
 				throw new Error("Year of passing not entered");
 			}
 			if (!formData.collegeName) {
-				alert("Please select or enter a college name");
+				showToast("Please select or enter a college name", "error", "top-right");
 				throw new Error("College name not entered");
 			}
+
 			const cleanedCollege = toTitleCase(formData.collegeName.trim());
 			const payload: typeof formData = {
 				...formData,
@@ -247,7 +249,20 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 				}
 			}
 		} catch (error) {
-			console.log(error);
+			if (error instanceof Error) {
+				// env.ENV_STATE === "dev" && console.error("Registration error:", error);
+				if (
+					error.message.includes(
+						'duplicate key value violates unique constraint "saved_user_data_mobile_no_key"'
+					)
+				) {
+					showToast(
+						"Mobile number already registered. Please use a different number.",
+						"error",
+						"top-right"
+					);
+				}
+			}
 		} finally {
 			setIsRegisterting(false);
 		}
@@ -453,13 +468,13 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 		{
 			title: "SYSTEM INTEGRATION",
 			content: (
-				<div className="flex h-40 w-full items-center justify-center">
+				<div className="flex h-20 w-full items-center justify-center md:h-40">
 					<Button
 						onClick={handleRegister}
 						disabled={isRegisterting}
 						className="matrix-button relative overflow-hidden rounded-none border-2 border-green-500 bg-black px-8 py-4 font-mono text-green-400 transition-all duration-300 hover:border-green-300 hover:text-black hover:shadow-lg hover:shadow-green-500/20 disabled:cursor-not-allowed disabled:opacity-50"
 					>
-						<span className="text-lg font-bold tracking-wider">
+						<span className="text-sm font-bold tracking-wider">
 							{isRegisterting ? "INITIALIZING PROFILE..." : "EXECUTE REGISTRATION"}
 						</span>
 						<div className="matrix-button-glitch"></div>

@@ -135,7 +135,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 							transition={{ duration: 0.5, delay: index * 0.1 }}
 							viewport={{ once: true }}
 						>
-							<h3 className="mb-4 block text-left font-mono text-2xl font-bold text-green-400 drop-shadow-[0_0_10px_rgba(0,255,0,0.5)] md:hidden">
+							<h3 className="mb-4 block text-left font-mono text-xl font-bold text-green-400 drop-shadow-[0_0_10px_rgba(0,255,0,0.5)] md:hidden">
 								<span className="text-green-600">[</span>
 								{item.title}
 								<span className="text-green-600">]</span>
