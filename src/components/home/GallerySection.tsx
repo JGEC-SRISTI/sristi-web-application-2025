@@ -10,78 +10,32 @@ import { cn } from "@/lib/utils";
 
 // Paste the galleryImages array here
 const galleryImages = [
-	{
-		flipKey: "2023",
-		src: "/gallery/2023/img1.jpg",
-		alt: "img1",
-		className: "size-36 rounded-md sm:size-24 xl:size-52",
-	},
-	{
-		flipKey: "2023",
-		src: "/gallery/2023/img2.jpg",
-		alt: "img2",
-		className: "size-36 rounded-sm sm:size-24 xl:size-52",
-	},
-	{
-		flipKey: "2023",
-		src: "/gallery/2023/img3.jpg",
-		alt: "img3",
-		className: "size-36 rounded-md sm:size-24 xl:size-52",
-	},
-	{
-		flipKey: "2023",
-		src: "/gallery/2023/img4.jpg",
-		alt: "img4",
-		className: "size-36 rounded-md sm:size-24 xl:size-52",
-	},
-	{
-		flipKey: "2023",
-		src: "/gallery/2023/img5.jpg",
-		alt: "img5",
-		className: "size-36 rounded-md sm:size-24 xl:size-52",
-	},
-	{
-		flipKey: "2023",
-		src: "/gallery/2023/img6.jpg",
-		alt: "img6",
-		className: "size-36 rounded-md sm:size-24 xl:size-52",
-	},
-	{
-		flipKey: "2020",
-		src: "/gallery/2020/img1.jpg",
-		alt: "img1",
-		className: "size-36 rounded-md sm:size-24 xl:size-52",
-	},
-	{
-		flipKey: "2020",
-		src: "/gallery/2020/img2.jpg",
-		alt: "img2",
-		className: "size-36 rounded-md sm:size-24 xl:size-52",
-	},
-	{
-		flipKey: "2020",
-		src: "/gallery/2020/img3.jpg",
-		alt: "img3",
-		className: "size-36 rounded-md sm:size-24 xl:size-52",
-	},
-	{
-		flipKey: "2020",
-		src: "/gallery/2020/img4.jpg",
-		alt: "img4",
-		className: "size-36 rounded-md sm:size-24 xl:size-52",
-	},
-	{
-		flipKey: "2020",
-		src: "/gallery/2020/img5.jpg",
-		alt: "img5",
-		className: "size-36 rounded-md sm:size-24 xl:size-52",
-	},
-	{
-		flipKey: "2020",
-		src: "/gallery/2020/img6.jpg",
-		alt: "img6",
-		className: "size-36 rounded-md sm:size-24 xl:size-52",
-	},
+	// 2023 - img1 to img8
+	{ flipKey: "2023", src: "/gallery/2023/img1.jpg", alt: "img1", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2023", src: "/gallery/2023/img2.jpg", alt: "img2", className: "size-36 rounded-sm sm:size-24 xl:size-52" },
+	{ flipKey: "2023", src: "/gallery/2023/img3.jpg", alt: "img3", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2023", src: "/gallery/2023/img4.jpg", alt: "img4", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2023", src: "/gallery/2023/img5.jpg", alt: "img5", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2023", src: "/gallery/2023/img6.jpg", alt: "img6", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	
+	// 2020 - img1 to img8
+	{ flipKey: "2020", src: "/gallery/2020/img1.jpg", alt: "img1", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2020", src: "/gallery/2020/img2.jpg", alt: "img2", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2020", src: "/gallery/2020/img3.jpg", alt: "img3", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2020", src: "/gallery/2020/img4.jpg", alt: "img4", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2020", src: "/gallery/2020/img5.jpg", alt: "img5", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2020", src: "/gallery/2020/img6.jpg", alt: "img6", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2020", src: "/gallery/2020/img7.jpg", alt: "img7", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	
+	// 2019 - img1 to img8
+	{ flipKey: "2019", src: "/gallery/2019/img1.jpg", alt: "img1", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2019", src: "/gallery/2019/img2.jpg", alt: "img2", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2019", src: "/gallery/2019/img3.jpg", alt: "img3", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2019", src: "/gallery/2019/img4.jpg", alt: "img4", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2019", src: "/gallery/2019/img5.jpg", alt: "img5", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2019", src: "/gallery/2019/img6.jpg", alt: "img6", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2019", src: "/gallery/2019/img7.jpg", alt: "img7", className: "size-36 rounded-md sm:size-24 xl:size-52" },
+	{ flipKey: "2019", src: "/gallery/2019/img8.jpg", alt: "img8", className: "size-36 rounded-md sm:size-24 xl:size-52" },
 ];
 
 const GallerySection = forwardRef<HTMLElement, { id: string }>(({ id }, ref) => {
@@ -120,7 +74,10 @@ const GallerySection = forwardRef<HTMLElement, { id: string }>(({ id }, ref) => 
 						2k23
 					</ToggleGroupItem>
 					<ToggleGroupItem value="2020" className="data-[state=on]:bg-green-500/20 sm:px-4">
-						2020
+						2k20
+					</ToggleGroupItem>
+					<ToggleGroupItem value="2019" className="data-[state=on]:bg-green-500/20 sm:px-4">
+						2k19
 					</ToggleGroupItem>
 				</ToggleGroup>
 				<FlipReveal
