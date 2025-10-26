@@ -41,7 +41,7 @@ const Footer: React.FC = () => {
 		>
 			<div className="relative z-10 container mx-auto max-w-7xl px-4 py-6 lg:px-0">
 				{/* Bottom Copyright Notice & Socials */}
-				<div className="flex flex-col items-center justify-between gap-6 border-t border-green-900/50 pt-8 text-sm opacity-70 md:flex-row">
+				<div className="flex flex-col items-center justify-between gap-6 text-sm opacity-70 md:flex-row">
 					{/* Copyright Info (Left) */}
 					<div className="text-center md:text-left">
 						<p>
