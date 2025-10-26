@@ -11,7 +11,9 @@ function ContactPage() {
 	if (loading) return <Loading />;
 	return (
 		<div>
-			<h1 className="mb-20 text-2xl font-bold">Contact Us</h1>
+			<h1 className="mt-20 flex justify-center text-2xl font-bold text-green-400 backdrop-blur-2xl">
+				contact_us.sys
+			</h1>
 			<CodeEditorContact />
 		</div>
 	);
