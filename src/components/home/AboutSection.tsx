@@ -44,12 +44,12 @@ const bodyParagraph =
 // We now use <strong> tags to highlight key numbers.
 // These will be styled with Tailwind's `strong:` utility.
 const listItems = [
-  "<strong>13</strong> Years of Excellence in Tech & Innovation",
-  "<strong>20+</strong> unique events with attractive prizes.",
-  "Above <strong>₹2,00,000</strong> worth prizes & gifts.",
-  "<strong>07</strong>, A Week-long of Workshops & Pre-events",
-  "<strong>05</strong> Days of technological grandeur.",
-  "<strong>15+</strong> partner colleges involved.",
+  "<strong class='font-bold text-yellow-300'>13</strong> Years of Excellence in Tech & Innovation",
+  "<strong class='font-bold text-yellow-300'>20+</strong> unique events with attractive prizes.",
+  "Above <strong class='font-bold text-yellow-300'>₹2,00,000</strong> worth prizes & gifts.",
+  "<strong class='font-bold text-yellow-300'>07</strong>, A Week-long of Workshops & Pre-events",
+  "<strong class='font-bold text-yellow-300'>05</strong> Days of technological grandeur.",
+  "<strong class='font-bold text-yellow-300'>15+</strong> partner colleges involved.",
 ];
 
 const AboutSection = forwardRef<HTMLElement, { id: string }>(({ id }, ref) => {
@@ -156,10 +156,7 @@ const AboutSection = forwardRef<HTMLElement, { id: string }>(({ id }, ref) => {
                   key={index}
                   className="relative pl-6 
                              before:content-['>'] before:absolute before:left-0 before:top-0 
-                             before:font-bold before:text-yellow-300
-                             
-                             // This styles the <strong> tags we added
-                             strong:font-bold strong:text-yellow-300"
+                             before:font-bold before:text-yellow-300 strong:font-bold strong:text-yellow-300"
                   // We use dangerouslySetInnerHTML to render the <strong> tags
                   dangerouslySetInnerHTML={{ __html: item }}
                 />
