@@ -16,7 +16,7 @@ export const EventDetails = ({
 			<h3 className="mb-3 border-b border-green-400/20 pb-2 text-lg font-bold text-green-300">
 				{`// MISSION_BRIEFING`}
 			</h3>
-			<p className="terminal-text text-sm leading-relaxed tracking-wide break-words wrap-anywhere text-green-400/90">
+			<p className="terminal-text text-sm leading-relaxed tracking-wide wrap-anywhere text-green-400/90">
 				{description}
 			</p>
 		</div>

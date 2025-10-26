@@ -31,8 +31,7 @@ const PaymentPage = () => {
 	useEffect(() => {
 		setIsRedirecting(true);
 
-		!env.PAGE_ACCESS && router.push("/payments/online");
-		setIsRedirecting(false);
+		!env.PAGE_ACCESS && router.push("/users/me");
 	}, [router]);
 	useEffect(() => {
 		if (safeUser?.paid) {

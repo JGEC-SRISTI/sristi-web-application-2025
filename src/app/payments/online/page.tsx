@@ -11,6 +11,7 @@ import { useSafeUser } from "@/contexts/UserContext";
 import { useRouter } from "next/navigation";
 import Loading from "@/app/loading";
 import { db } from "@/constatnts/db-details";
+import { env } from "@/constatnts/env";
 
 const OnlinePaymentPage = () => {
 	const [registeredUser, setRegisteredUser] = useState<User | null>(null);
@@ -25,7 +26,14 @@ const OnlinePaymentPage = () => {
 	const { user: safeUser, loading: userContextLoading } = useSafeUser();
 	const router = useRouter();
 	// console.log("call from onlinepay");
-	// Redirect if already paid
+	// Redirect if already paid\
+	useEffect(() => {
+		if (!env.PAGE_ACCESS) {
+			setIsRedirecting(true);
+			// console.log("called");
+			router.push("/users/me");
+		}
+	}, []);
 	useEffect(() => {
 		if (safeUser?.paid || safeUser?.amount_to_be_paid === 0 || safeUser?.token) {
 			setIsRedirecting(true);

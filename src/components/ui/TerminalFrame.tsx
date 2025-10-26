@@ -25,50 +25,21 @@ interface EventNode {
 	heads: FileNode[];
 }
 
-const civilized: EventNode[] = [
+// Categories array
+
+// Each event category — placeholder data for now
+const miscellaneous: EventNode[] = [
 	{
-		id: "coding",
-		name: "Coding Event",
+		id: "misc1",
+		name: "Misc Event",
 		heads: [
 			{
-				id: "bitan",
-				name: "Bitan Das",
+				id: "misc_head",
+				name: "John Doe",
 				data: {
-					name: "Bitan Das",
-					phone: "+91 98765 43210",
-					email: "bitan.das@event.com",
-					role: "Event Head",
-				},
-			},
-		],
-	},
-	{
-		id: "codehunt",
-		name: "Code Hunt",
-		heads: [
-			{
-				id: "prajwal",
-				name: "Prajwal Lakra",
-				data: {
-					name: "Prajwal Lakra",
-					phone: "+91 91234 56789",
-					email: "prajwal.lakra@event.com",
-					role: "Event Head",
-				},
-			},
-		],
-	},
-	{
-		id: "bugbounty",
-		name: "Bug Bounty",
-		heads: [
-			{
-				id: "rajdeep",
-				name: "Rajdeep Pal",
-				data: {
-					name: "Rajdeep Pal",
-					phone: "+91 91234 56789",
-					email: "rajdeep.pal@event.com",
+					name: "John Doe",
+					phone: "+91 99999 99999",
+					email: "john.doe@event.com",
 					role: "Event Head",
 				},
 			},
@@ -120,6 +91,120 @@ const technical: EventNode[] = [
 					name: "Rajdeep Pal",
 					phone: "+91 91234 56789",
 					email: "rajdeep.pal@event.com",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+];
+
+const civilized: EventNode[] = [
+	{
+		id: "civil1",
+		name: "Civil Project Expo",
+		heads: [
+			{
+				id: "civil_head",
+				name: "Jane Doe",
+				data: {
+					name: "Jane Doe",
+					phone: "+91 91234 56789",
+					email: "jane.doe@event.com",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+];
+
+const managerial: EventNode[] = [
+	{
+		id: "mng1",
+		name: "Business Challenge",
+		heads: [
+			{
+				id: "mng_head",
+				name: "Ravi Sharma",
+				data: {
+					name: "Ravi Sharma",
+					phone: "+91 91234 56788",
+					email: "ravi.sharma@event.com",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+];
+
+const automation: EventNode[] = [
+	{
+		id: "auto1",
+		name: "Automation Hackathon",
+		heads: [
+			{
+				id: "auto_head",
+				name: "Priya Nair",
+				data: {
+					name: "Priya Nair",
+					phone: "+91 91234 56777",
+					email: "priya.nair@event.com",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+];
+
+const aeronautical: EventNode[] = [
+	{
+		id: "aero1",
+		name: "Aero Model Challenge",
+		heads: [
+			{
+				id: "aero_head",
+				name: "Arjun Rao",
+				data: {
+					name: "Arjun Rao",
+					phone: "+91 91234 56776",
+					email: "arjun.rao@event.com",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+];
+
+const gamiacs: EventNode[] = [
+	{
+		id: "game1",
+		name: "E-Sports Arena",
+		heads: [
+			{
+				id: "game_head",
+				name: "Kiran Patel",
+				data: {
+					name: "Kiran Patel",
+					phone: "+91 91234 56775",
+					email: "kiran.patel@event.com",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+];
+
+const onsite: EventNode[] = [
+	{
+		id: "onsite1",
+		name: "Onsite Showdown",
+		heads: [
+			{
+				id: "onsite_head",
+				name: "Sneha Das",
+				data: {
+					name: "Sneha Das",
+					phone: "+91 91234 56774",
+					email: "sneha.das@event.com",
 					role: "Event Head",
 				},
 			},
@@ -192,7 +277,7 @@ const CodeEditorContact = () => {
 
 			<div
 				className={`border-r border-green-500 bg-black transition-all duration-300 ${
-					sidebarOpen ? "z-30 w-48 sm:w-56 md:w-64" : "w-0 md:z-10"
+					sidebarOpen ? "z-30 w-60 sm:w-56 md:w-64" : "w-0 md:z-10"
 				} absolute h-full flex-shrink-0 overflow-hidden md:relative md:z-10`}
 			>
 				<div className="flex items-center justify-between border-b border-green-500 px-3 py-3 md:px-4">
@@ -212,7 +297,7 @@ const CodeEditorContact = () => {
 					<Tree
 						className="matrix-tree w-full text-xs md:text-sm"
 						initialSelectedId="system_contacts"
-						initialExpandedItems={["system_contacts", "coordinators,event_heads"]}
+						initialExpandedItems={["system_contacts", "event_heads"]}
 					>
 						<Folder element="system_contacts" value="system_contacts">
 							<Folder element="coordinators" value="coordinators">
@@ -231,8 +316,9 @@ const CodeEditorContact = () => {
 									</File>
 								))}
 							</Folder>
-
-							<Folder element="TECHNICAL" value="event_heads">
+						</Folder>
+						<Folder element="event_heads" value="event_heads">
+							<Folder element="TECHNICAL" value="TECHNICAL">
 								{technical.map((head) => (
 									<Folder key={head.id} element={head.name} value={head.id}>
 										<File
@@ -250,8 +336,122 @@ const CodeEditorContact = () => {
 									</Folder>
 								))}
 							</Folder>
-							<Folder element="CIVILIZED" value="event_heads">
+							<Folder element="CIVILIZED" value="CIVILIZED">
 								{civilized.map((head) => (
+									<Folder key={head.id} element={head.name} value={head.id}>
+										<File
+											key={head.heads[0].id}
+											value={head.heads[0].id}
+											fileIcon={
+												<span className="glow-text text-green-400">▸</span>
+											}
+											onClick={() => handleFileSelect(head.heads[0])}
+										>
+											<p className="font-mono text-green-300">
+												{head.heads[0].id}.sys
+											</p>
+										</File>
+									</Folder>
+								))}
+							</Folder>
+
+							<Folder element="MANAGERIAL" value="MANAGERIAL">
+								{managerial.map((head) => (
+									<Folder key={head.id} element={head.name} value={head.id}>
+										<File
+											key={head.heads[0].id}
+											value={head.heads[0].id}
+											fileIcon={
+												<span className="glow-text text-green-400">▸</span>
+											}
+											onClick={() => handleFileSelect(head.heads[0])}
+										>
+											<p className="font-mono text-green-300">
+												{head.heads[0].id}.sys
+											</p>
+										</File>
+									</Folder>
+								))}
+							</Folder>
+
+							<Folder element="AUTOMATION" value="AUTOMATION">
+								{automation.map((head) => (
+									<Folder key={head.id} element={head.name} value={head.id}>
+										<File
+											key={head.heads[0].id}
+											value={head.heads[0].id}
+											fileIcon={
+												<span className="glow-text text-green-400">▸</span>
+											}
+											onClick={() => handleFileSelect(head.heads[0])}
+										>
+											<p className="font-mono text-green-300">
+												{head.heads[0].id}.sys
+											</p>
+										</File>
+									</Folder>
+								))}
+							</Folder>
+
+							<Folder element="AERONAUTICAL" value="AERONAUTICAL">
+								{aeronautical.map((head) => (
+									<Folder key={head.id} element={head.name} value={head.id}>
+										<File
+											key={head.heads[0].id}
+											value={head.heads[0].id}
+											fileIcon={
+												<span className="glow-text text-green-400">▸</span>
+											}
+											onClick={() => handleFileSelect(head.heads[0])}
+										>
+											<p className="font-mono text-green-300">
+												{head.heads[0].id}.sys
+											</p>
+										</File>
+									</Folder>
+								))}
+							</Folder>
+
+							<Folder element="GAMIACS" value="GAMIACS">
+								{gamiacs.map((head) => (
+									<Folder key={head.id} element={head.name} value={head.id}>
+										<File
+											key={head.heads[0].id}
+											value={head.heads[0].id}
+											fileIcon={
+												<span className="glow-text text-green-400">▸</span>
+											}
+											onClick={() => handleFileSelect(head.heads[0])}
+										>
+											<p className="font-mono text-green-300">
+												{head.heads[0].id}.sys
+											</p>
+										</File>
+									</Folder>
+								))}
+							</Folder>
+
+							<Folder element="ONSITE" value="ONSITE">
+								{onsite.map((head) => (
+									<Folder key={head.id} element={head.name} value={head.id}>
+										<File
+											key={head.heads[0].id}
+											value={head.heads[0].id}
+											fileIcon={
+												<span className="glow-text text-green-400">▸</span>
+											}
+											onClick={() => handleFileSelect(head.heads[0])}
+										>
+											<p className="font-mono text-green-300">
+												{head.heads[0].id}.sys
+											</p>
+										</File>
+									</Folder>
+								))}
+							</Folder>
+
+							<Folder element="MISCELLANEOUS" value="MISCELLANEOUS">
+								{miscellaneous.map((head) => (
 									<Folder key={head.id} element={head.name} value={head.id}>
 										<File
 											key={head.heads[0].id}
@@ -442,7 +642,7 @@ const CodeEditorContact = () => {
 
 							<div className="absolute bottom-0 w-full text-center text-xs text-green-500/70">
 								In Case of issues, reach out to{" "}
-								<span className="font-mono text-green-300">sristi.gmail.com</span>
+								<span className="font-mono text-green-300">sristi@jgec.ac.in</span>
 							</div>
 						</div>
 					)}

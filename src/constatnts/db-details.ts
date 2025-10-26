@@ -13,6 +13,7 @@ const env_schema = zod.object({
 		LEADS_USERS_TABLE: zod.string().min(1),
 		EVENT_IMAGES: zod.string().min(1),
 		EVENT_BROCHURE: zod.string().min(1),
+		DISCOUNT_COUPONS: zod.string().min(1),
 	}),
 });
 
@@ -29,6 +30,7 @@ const _env = env_schema.safeParse({
 		LEADS_USERS_TABLE: process.env.NEXT_PUBLIC_EVENT_LEADS_TABLE,
 		EVENT_IMAGES: process.env.NEXT_PUBLIC_EVENT_IMAGES,
 		EVENT_BROCHURE: process.env.NEXT_PUBLIC_EVENT_BROCHURE,
+		DISCOUNT_COUPONS: process.env.NEXT_PUBLIC_DISCOUNT_COUPONS || "discount_coupons",
 	},
 });
 
