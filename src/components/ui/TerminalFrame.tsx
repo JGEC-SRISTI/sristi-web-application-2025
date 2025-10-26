@@ -27,127 +27,98 @@ interface EventNode {
 
 // Categories array
 
-// Each event category — placeholder data for now
-const miscellaneous: EventNode[] = [
-	{
-		id: "misc1",
-		name: "Misc Event",
-		heads: [
-			{
-				id: "misc_head",
-				name: "John Doe",
-				data: {
-					name: "John Doe",
-					phone: "+91 99999 99999",
-					email: "john.doe@event.com",
-					role: "Event Head",
-				},
-			},
-		],
-	},
-];
-
 const technical: EventNode[] = [
 	{
-		id: "coding",
-		name: "Coding Event",
+		id: "code_chronicles",
+		name: "Code Chronicles",
 		heads: [
 			{
 				id: "bitan",
 				name: "Bitan Das",
 				data: {
 					name: "Bitan Das",
-					phone: "+91 98765 43210",
-					email: "bitan.das@event.com",
+					phone: "+91 9434852935",
+					email: "bd2709@cse.jgec.ac.in",
 					role: "Event Head",
 				},
 			},
 		],
 	},
 	{
-		id: "codehunt",
-		name: "Code Hunt",
+		id: "j_ctf",
+		name: "J-CTF",
 		heads: [
 			{
-				id: "prajwal",
-				name: "Prajwal Lakra",
+				id: "amrik",
+				name: "Amrik Hore",
 				data: {
-					name: "Prajwal Lakra",
-					phone: "+91 91234 56789",
-					email: "prajwal.lakra@event.com",
+					name: "Amrik Hore",
+					phone: "+91 8670647294",
+					email: "ah2724@ece.jgec.ac.in",
 					role: "Event Head",
 				},
 			},
 		],
 	},
 	{
-		id: "bugbounty",
-		name: "Bug Bounty",
+		id: "css_battle",
+		name: "CSS Battle",
 		heads: [
 			{
-				id: "rajdeep",
-				name: "Rajdeep Pal",
+				id: "sumit",
+				name: "Sumit Prasad Gupta",
 				data: {
-					name: "Rajdeep Pal",
-					phone: "+91 91234 56789",
-					email: "rajdeep.pal@event.com",
+					name: "Sumit Prasad Gupta",
+					phone: "+91 8617447257",
+					email: "sp2717@it.jgec.ac.in",
 					role: "Event Head",
 				},
 			},
 		],
 	},
-];
-
-const civilized: EventNode[] = [
 	{
-		id: "civil1",
-		name: "Civil Project Expo",
+		id: "bug_bounty",
+		name: "Bug bounty",
 		heads: [
 			{
-				id: "civil_head",
-				name: "Jane Doe",
+				id: "rajdip",
+				name: "Rajdip Pal",
 				data: {
-					name: "Jane Doe",
-					phone: "+91 91234 56789",
-					email: "jane.doe@event.com",
+					name: "Rajdip Pal",
+					phone: "+91 8509768930",
+					email: "rp2759@cse.jgec.ac.in",
 					role: "Event Head",
 				},
 			},
 		],
 	},
-];
-
-const managerial: EventNode[] = [
 	{
-		id: "mng1",
-		name: "Business Challenge",
+		id: "j_icpc",
+		name: "J ICPC",
 		heads: [
 			{
-				id: "mng_head",
-				name: "Ravi Sharma",
+				id: "pritam",
+				name: "Pritam Mohanta",
 				data: {
-					name: "Ravi Sharma",
-					phone: "+91 91234 56788",
-					email: "ravi.sharma@event.com",
+					name: "Pritam Mohanta",
+					phone: "+91 7478449766",
+					email: "pm2721@it.jgec.ac.in",
 					role: "Event Head",
 				},
 			},
 		],
 	},
-];
-
-const automation: EventNode[] = [
 	{
-		id: "auto1",
-		name: "Automation Hackathon",
+		id: "paradigm_shift",
+		name: "Paradigm Shift",
 		heads: [
 			{
-				id: "auto_head",
-				name: "Priya Nair",
+				id: "nirman",
+				name: "Nirman Dey",
 				data: {
-					name: "Priya Nair",
-					phone: "+91 91234 56777",
-					email: "priya.nair@event.com",
+					name: "Nirman Dey",
+					phone: "+91 9679188422",
+					email: "nd2719@ece.jgec.ac.in",
 					role: "Event Head",
 				},
 			},
@@ -157,16 +128,32 @@ const automation: EventNode[] = [
 
 const aeronautical: EventNode[] = [
 	{
-		id: "aero1",
-		name: "Aero Model Challenge",
+		id: "aerotwist",
+		name: "AeroTwist",
 		heads: [
 			{
-				id: "aero_head",
-				name: "Arjun Rao",
+				id: "rupam",
+				name: "Rupam  Sharma",
 				data: {
-					name: "Arjun Rao",
-					phone: "+91 91234 56776",
-					email: "arjun.rao@event.com",
+					name: "Rupam  Sharma",
+					phone: "+91 7478367694",
+					email: "",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "sputnik",
+		name: "Sputnik",
+		heads: [
+			{
+				id: "subham",
+				name: "Subham Dasgupta",
+				data: {
+					name: "Subham Dasgupta",
+					phone: "+91 9836691271",
+					email: "sd2713@me.jgec.ac.in",
 					role: "Event Head",
 				},
 			},
@@ -174,18 +161,117 @@ const aeronautical: EventNode[] = [
 	},
 ];
 
-const gamiacs: EventNode[] = [
+const managerial: EventNode[] = [
 	{
-		id: "game1",
-		name: "E-Sports Arena",
+		id: "shark_tank_jolu",
+		name: "Shark Tank Jolu",
 		heads: [
 			{
-				id: "game_head",
-				name: "Kiran Patel",
+				id: "md.",
+				name: "Md. Moudud Khan",
 				data: {
-					name: "Kiran Patel",
-					phone: "+91 91234 56775",
-					email: "kiran.patel@event.com",
+					name: "Md. Moudud Khan",
+					phone: "+91 7439332808",
+					email: "mm2760@ece.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "stratedgex",
+		name: "Stratedgex",
+		heads: [
+			{
+				id: "ayantika",
+				name: "Ayantika Ghosh",
+				data: {
+					name: "Ayantika Ghosh",
+					phone: "+91 9883632717",
+					email: "ag2760@ce.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+];
+
+const miscellaneous: EventNode[] = [
+	{
+		id: "mathemania",
+		name: "Mathemania",
+		heads: [
+			{
+				id: "sarbik",
+				name: "Sarbik Chatterjee",
+				data: {
+					name: "Sarbik Chatterjee",
+					phone: "+91 7439468772",
+					email: "sc2712@cse.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "techxibition",
+		name: "Techxibition",
+		heads: [
+			{
+				id: "suvayu",
+				name: "Suvayu Nandy",
+				data: {
+					name: "Suvayu Nandy",
+					phone: "+91 9382702232",
+					email: "sn2729@cse.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "trade_rush",
+		name: "Trade Rush",
+		heads: [
+			{
+				id: "narayan",
+				name: "Narayan Paul",
+				data: {
+					name: "Narayan Paul",
+					phone: "+91 9851318831",
+					email: "np2762@ee.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "seance",
+		name: "Seance",
+		heads: [
+			{
+				id: "sudatta",
+				name: "Sudatta Pradhan",
+				data: {
+					name: "Sudatta Pradhan",
+					phone: "+91 8967523085",
+					email: "sp2728@ece.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "verbatium",
+		name: "Verbatium",
+		heads: [
+			{
+				id: "ankit",
+				name: "Ankit Saha",
+				data: {
+					name: "Ankit Saha",
+					phone: "+91 9062090523",
+					email: "as2703@ee.jgec.ac.in",
 					role: "Event Head",
 				},
 			},
@@ -195,16 +281,32 @@ const gamiacs: EventNode[] = [
 
 const onsite: EventNode[] = [
 	{
-		id: "onsite1",
-		name: "Onsite Showdown",
+		id: "capture_it",
+		name: "Capture It",
 		heads: [
 			{
-				id: "onsite_head",
-				name: "Sneha Das",
+				id: "soham",
+				name: "Soham Sarkar",
 				data: {
-					name: "Sneha Das",
-					phone: "+91 91234 56774",
-					email: "sneha.das@event.com",
+					name: "Soham Sarkar",
+					phone: "+91 9735787049",
+					email: "ss2737@cse.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "code_hunt",
+		name: "Code Hunt",
+		heads: [
+			{
+				id: "prajwal",
+				name: "Prajwal lakra",
+				data: {
+					name: "Prajwal lakra",
+					phone: "+91 6290135829",
+					email: "pl2748@cse.jgec.ac.in",
 					role: "Event Head",
 				},
 			},
@@ -212,6 +314,254 @@ const onsite: EventNode[] = [
 	},
 ];
 
+const civilized: EventNode[] = [
+	{
+		id: "bridge_the_gap",
+		name: "Bridge The Gap",
+		heads: [
+			{
+				id: "pratik",
+				name: "Pratik Mondal",
+				data: {
+					name: "Pratik Mondal",
+					phone: "+91 8637097283",
+					email: "pm2720@ce.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "instridge",
+		name: "Instridge",
+		heads: [
+			{
+				id: "khandakar",
+				name: "Khandakar Parvez Ahamed",
+				data: {
+					name: "Khandakar Parvez Ahamed",
+					phone: "+9J1 9002624261",
+					email: "kp2727@ce.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "rotolare",
+		name: "Rotolare",
+		heads: [
+			{
+				id: "sayam",
+				name: "Sayam Majumder",
+				data: {
+					name: "Sayam Majumder",
+					phone: "+91 8972900972",
+					email: "sm2758@ce.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "rise_n_build",
+		name: "Rise ‘n’ Build",
+		heads: [
+			{
+				id: "krishanu",
+				name: "Krishanu Biswas",
+				data: {
+					name: "Krishanu Biswas",
+					phone: "+91 7865964920",
+					email: "kb2739@ce.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "level_zero",
+		name: "Level Zero",
+		heads: [
+			{
+				id: "rahul",
+				name: "Rahul Ghosh",
+				data: {
+					name: "Rahul Ghosh",
+					phone: "+91 9907728956",
+					email: "rg2763@ce.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+];
+
+const gamiacs: EventNode[] = [
+	{
+		id: "pes",
+		name: "PES",
+		heads: [
+			{
+				id: "shuvadeep",
+				name: "Shuvadeep Biswas",
+				data: {
+					name: "Shuvadeep Biswas",
+					phone: "+91 8637507067",
+					email: "sb2764@it.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "bgmi",
+		name: "BGMI",
+		heads: [
+			{
+				id: "subham",
+				name: "Subham Raul",
+				data: {
+					name: "Subham Raul",
+					phone: "+91 7439675245",
+					email: "sr2760@cse.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "free_fire",
+		name: "Free Fire",
+		heads: [
+			{
+				id: "faizan",
+				name: "Faizan Khan",
+				data: {
+					name: "Faizan Khan",
+					phone: "+91 7209950069",
+					email: "fk2726@me.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "valorant",
+		name: "Valorant",
+		heads: [
+			{
+				id: "shirshak",
+				name: "Shirshak Pal",
+				data: {
+					name: "Shirshak Pal",
+					phone: "+91 9123835048",
+					email: "sp2759@it.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "chess",
+		name: "Chess",
+		heads: [
+			{
+				id: "agniva",
+				name: "Agniva Shee",
+				data: {
+					name: "Agniva Shee",
+					phone: "+91 8961464262",
+					email: "as2705@ee.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+];
+
+const automation: EventNode[] = [
+	{
+		id: "robo_soccer",
+		name: "Robo Soccer",
+		heads: [
+			{
+				id: "rahul",
+				name: "Rahul Das",
+				data: {
+					name: "Rahul Das",
+					phone: "+91 7044400678",
+					email: "rd2745@ee.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "robowar",
+		name: "Robowar",
+		heads: [
+			{
+				id: "md",
+				name: "Md Toufique",
+				data: {
+					name: "Md Toufique",
+					phone: "+91 9093408662",
+					email: "mt2755@ece.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "mazemarize",
+		name: "Mazemarize",
+		heads: [
+			{
+				id: "biswadip",
+				name: "Biswadip Adak",
+				data: {
+					name: "Biswadip Adak",
+					phone: "+91 9775416981",
+					email: "ba2721@ece.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "circuitrix",
+		name: "Circuitrix",
+		heads: [
+			{
+				id: "sounak",
+				name: "Sounak Chaudhury",
+				data: {
+					name: "Sounak Chaudhury",
+					phone: "+91 9831816534",
+					email: "sc2701@ee.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "takeshis_castle",
+		name: "Takeshi's Castle",
+		heads: [
+			{
+				id: "debasis",
+				name: "Debasis Mazumder",
+				data: {
+					name: "Debasis Mazumder",
+					phone: "+91 9679639384",
+					email: "dm2743@ee.jgec.ac.in",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+];
 const coordinators: FileNode[] = [
 	{
 		id: "ankit",
@@ -475,7 +825,10 @@ const CodeEditorContact = () => {
 								value="social_media"
 								fileIcon={<span className="glow-text text-green-400">▸</span>}
 								onClick={() => {
-									window.open("https://sristi.tech", "_blank");
+									window.open(
+										"https://www.instagram.com/sristi.jgec?igsh=MWd1MmVmb3ZvdTFyNw==",
+										"_blank"
+									);
 								}}
 							>
 								<p className="font-mono text-green-300">instagram.sys</p>
@@ -493,10 +846,25 @@ const CodeEditorContact = () => {
 								value="social_media"
 								fileIcon={<span className="glow-text text-green-400">▸</span>}
 								onClick={() => {
-									window.open("https://sristi.tech", "_blank");
+									window.open(
+										"https://www.facebook.com/share/1D6E7kurKG/",
+										"_blank"
+									);
 								}}
 							>
 								<p className="font-mono text-green-300">facebook.sys</p>
+							</File>
+							<File
+								value="social_media"
+								fileIcon={<span className="glow-text text-green-400">▸</span>}
+								onClick={() => {
+									window.open(
+										"https://www.linkedin.com/company/sristi-jgec/",
+										"_blank"
+									);
+								}}
+							>
+								<p className="font-mono text-green-300">linkedin.sys</p>
 							</File>
 						</Folder>
 					</Tree>
