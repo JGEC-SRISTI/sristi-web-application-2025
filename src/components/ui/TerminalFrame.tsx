@@ -277,7 +277,7 @@ const CodeEditorContact = () => {
 
 			<div
 				className={`border-r border-green-500 bg-black transition-all duration-300 ${
-					sidebarOpen ? "z-30 w-48 sm:w-56 md:w-64" : "w-0 md:z-10"
+					sidebarOpen ? "z-30 w-60 sm:w-56 md:w-64" : "w-0 md:z-10"
 				} absolute h-full flex-shrink-0 overflow-hidden md:relative md:z-10`}
 			>
 				<div className="flex items-center justify-between border-b border-green-500 px-3 py-3 md:px-4">
@@ -297,7 +297,7 @@ const CodeEditorContact = () => {
 					<Tree
 						className="matrix-tree w-full text-xs md:text-sm"
 						initialSelectedId="system_contacts"
-						initialExpandedItems={["system_contacts", "coordinators,event_heads"]}
+						initialExpandedItems={["system_contacts", "event_heads"]}
 					>
 						<Folder element="system_contacts" value="system_contacts">
 							<Folder element="coordinators" value="coordinators">
@@ -316,7 +316,8 @@ const CodeEditorContact = () => {
 									</File>
 								))}
 							</Folder>
-
+						</Folder>
+						<Folder element="event_heads" value="event_heads">
 							<Folder element="TECHNICAL" value="TECHNICAL">
 								{technical.map((head) => (
 									<Folder key={head.id} element={head.name} value={head.id}>
