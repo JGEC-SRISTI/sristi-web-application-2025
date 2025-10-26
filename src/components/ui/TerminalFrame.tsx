@@ -25,7 +25,58 @@ interface EventNode {
 	heads: FileNode[];
 }
 
-const eventHeads: EventNode[] = [
+const civilized: EventNode[] = [
+	{
+		id: "coding",
+		name: "Coding Event",
+		heads: [
+			{
+				id: "bitan",
+				name: "Bitan Das",
+				data: {
+					name: "Bitan Das",
+					phone: "+91 98765 43210",
+					email: "bitan.das@event.com",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "codehunt",
+		name: "Code Hunt",
+		heads: [
+			{
+				id: "prajwal",
+				name: "Prajwal Lakra",
+				data: {
+					name: "Prajwal Lakra",
+					phone: "+91 91234 56789",
+					email: "prajwal.lakra@event.com",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+	{
+		id: "bugbounty",
+		name: "Bug Bounty",
+		heads: [
+			{
+				id: "rajdeep",
+				name: "Rajdeep Pal",
+				data: {
+					name: "Rajdeep Pal",
+					phone: "+91 91234 56789",
+					email: "rajdeep.pal@event.com",
+					role: "Event Head",
+				},
+			},
+		],
+	},
+];
+
+const technical: EventNode[] = [
 	{
 		id: "coding",
 		name: "Coding Event",
@@ -131,7 +182,7 @@ const CodeEditorContact = () => {
 	};
 
 	return (
-		<div className="relative mx-auto mt-25 mb-20 flex h-[400px] w-full max-w-full overflow-hidden rounded-lg border border-green-500 bg-black px-4 shadow-lg shadow-green-500/20 sm:px-6 md:mt-20 md:mb-20 md:h-[550px] md:max-w-5xl">
+		<div className="relative mx-auto mt-5 mb-15 flex h-[400px] w-[90%] max-w-full overflow-hidden rounded-lg border border-green-500 bg-black px-4 shadow-lg shadow-green-500/20 sm:px-6 md:mt-20 md:mb-20 md:h-[550px] md:max-w-5xl">
 			{sidebarOpen && (
 				<div
 					className="fixed inset-0 z-20 bg-black/70 md:hidden"
@@ -180,8 +231,9 @@ const CodeEditorContact = () => {
 									</File>
 								))}
 							</Folder>
-							<Folder element="event_heads" value="event_heads">
-								{eventHeads.map((head) => (
+
+							<Folder element="TECHNICAL" value="event_heads">
+								{technical.map((head) => (
 									<Folder key={head.id} element={head.name} value={head.id}>
 										<File
 											key={head.heads[0].id}
@@ -198,6 +250,54 @@ const CodeEditorContact = () => {
 									</Folder>
 								))}
 							</Folder>
+							<Folder element="CIVILIZED" value="event_heads">
+								{civilized.map((head) => (
+									<Folder key={head.id} element={head.name} value={head.id}>
+										<File
+											key={head.heads[0].id}
+											value={head.heads[0].id}
+											fileIcon={
+												<span className="glow-text text-green-400">▸</span>
+											}
+											onClick={() => handleFileSelect(head.heads[0])}
+										>
+											<p className="font-mono text-green-300">
+												{head.heads[0].id}.sys
+											</p>
+										</File>
+									</Folder>
+								))}
+							</Folder>
+						</Folder>
+
+						<Folder element="follow_us" value="follow_us">
+							<File
+								value="social_media"
+								fileIcon={<span className="glow-text text-green-400">▸</span>}
+								onClick={() => {
+									window.open("https://sristi.tech", "_blank");
+								}}
+							>
+								<p className="font-mono text-green-300">instagram.sys</p>
+							</File>
+							<File
+								value="social_media"
+								fileIcon={<span className="glow-text text-green-400">▸</span>}
+								onClick={() => {
+									window.open("https://sristi.tech", "_blank");
+								}}
+							>
+								<p className="font-mono text-green-300">discord.sys</p>
+							</File>
+							<File
+								value="social_media"
+								fileIcon={<span className="glow-text text-green-400">▸</span>}
+								onClick={() => {
+									window.open("https://sristi.tech", "_blank");
+								}}
+							>
+								<p className="font-mono text-green-300">facebook.sys</p>
+							</File>
 						</Folder>
 					</Tree>
 				</div>

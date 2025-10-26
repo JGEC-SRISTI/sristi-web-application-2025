@@ -58,7 +58,7 @@ function TeamMembers() {
 		<>
 			{/* <Navbar /> */}
 
-			<main className="mt-20 mb-20 px-6 py-16">
+			<main className="mt-2 mb-2 px-6 py-16 md:mt-10 md:mb-10">
 				<div className="mx-auto max-w-7xl text-center font-mono">
 					<h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
 						Our Team Members
