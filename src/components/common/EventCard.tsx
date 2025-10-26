@@ -155,7 +155,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 			)}
 
 			{/* Content Container */}
-			<div className="xs:p-4 relative flex h-full flex-col justify-end p-3 hover:backdrop-blur-sm sm:p-5 md:p-6">
+			<div className="xs:p-4 relative flex h-full flex-col justify-end p-3 hover:bg-black/50 hover:backdrop-blur-lg sm:p-5 md:p-6">
 				{/* Title and Description - Terminal Text Style */}
 				<div className="xs:mb-3 mb-2 hidden opacity-100 transition-all duration-500 sm:mb-4 sm:translate-y-4 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 md:translate-y-6 lg:block">
 					<h3 className="xs:mb-2 xs:text-lg mb-1.5 font-mono text-base font-bold text-green-400 drop-shadow-[0_0_8px_rgba(0,255,0,0.6)] sm:mb-2 sm:text-xl sm:drop-shadow-[0_0_10px_rgba(0,255,0,0.7)] md:mb-3 md:text-2xl md:drop-shadow-[0_0_12px_rgba(0,255,0,0.8)]">

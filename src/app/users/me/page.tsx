@@ -315,10 +315,11 @@ function MePage() {
 				{user.amount_to_be_paid > 0 ? (
 					<button
 						onClick={() => router.push("/payments")}
-						className="matrix-button rounded border border-yellow-400 bg-black px-4 py-2 font-mono text-yellow-400 transition-all hover:bg-yellow-400 hover:text-black hover:shadow-lg hover:shadow-yellow-400/30"
+						disabled
+						className="matrix-button cursor-not-allowed rounded border border-yellow-400 bg-black px-4 py-2 font-mono text-yellow-400 transition-all hover:bg-yellow-400 hover:text-black hover:shadow-lg hover:shadow-yellow-400/30"
 						style={{ animationDelay: "1.6s" }}
 					>
-						[BUY_PACKAGE]
+						[PAYMENT_SYSTEM_INCOMING]
 					</button>
 				) : user.paid ? (
 					<span
@@ -342,6 +343,10 @@ function MePage() {
 				>
 					REFRESH_DATA
 				</button>
+			</div>
+			<div className="mt-4 text-center text-sm text-gray-400">
+				In-case of any doubts or queries, please reach out to{" "}
+				<span className="font-mono text-green-400">sristi@jgec.ac.in</span>.
 			</div>
 		</div>
 	);

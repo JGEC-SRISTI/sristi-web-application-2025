@@ -10,8 +10,8 @@ function ContactPage() {
 	const { loading } = useSession();
 	if (loading) return <Loading />;
 	return (
-		<div>
-			<h1 className="mt-20 flex justify-center text-2xl font-bold text-green-400 backdrop-blur-2xl">
+		<div className="grid grid-cols-1 items-center justify-center">
+			<h1 className="mt-20 flex justify-center text-2xl font-bold text-green-400 backdrop-blur-2xl md:mt-25">
 				contact_us.sys
 			</h1>
 			<CodeEditorContact />
