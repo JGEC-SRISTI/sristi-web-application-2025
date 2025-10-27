@@ -14,6 +14,7 @@ import { db } from "@/constatnts/db-details";
 import { useSafeUser } from "@/contexts/UserContext";
 import { env } from "@/constatnts/env";
 import { useToast } from "../ui/toast-1";
+import { en } from "zod/v4/locales";
 
 function debounce(func: Function, delay: number) {
 	let timeoutId: NodeJS.Timeout;
@@ -65,8 +66,9 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 	const { user: RegisteredUser } = useSafeUser();
 	const { showToast } = useToast();
 	useEffect(() => {
+		if (isLoading) return;
 		if (RegisteredUser) {
-			router.push("/");
+			router.replace("/users/me");
 		}
 	}, [RegisteredUser, router]);
 
@@ -244,8 +246,13 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 					subject: "Welcome To SRISTI",
 				});
 				console.log(res);
+				showToast("Registration successful! Welcome to SRISTI", "success", "top-right");
 				if (result) {
-					router.push("/payments/online");
+					if (env.PAGE_ACCESS) {
+						router.push("/payments/online");
+					} else {
+						router.push("/");
+					}
 				}
 			}
 		} catch (error) {
@@ -258,6 +265,16 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 				) {
 					showToast(
 						"Mobile number already registered. Please use a different number.",
+						"error",
+						"top-right"
+					);
+				} else if (
+					error.message.includes(
+						' duplicate key value violates unique constraint "saved_user_data_username_key"'
+					)
+				) {
+					showToast(
+						"Username already taken. Please choose a different username.",
 						"error",
 						"top-right"
 					);

@@ -114,10 +114,14 @@ const RegisterButton = () => {
 			<Button
 				onClick={() => setOpen(true)}
 				variant="outline"
-				className="rounded-none border-[#00FF41] bg-transparent font-[sharemono] text-lg text-[#00FF41] transition-all duration-300 hover:bg-[#00FF41]/10 hover:text-white hover:shadow-[0_0_15px_rgba(0,255,65,0.6)]"
+				className="group relative h-9 rounded-none border-[#00FF41] bg-transparent px-3 font-[sharemono] text-sm text-[#00FF41] transition-all duration-300 hover:scale-105 hover:bg-[#00FF41]/10 hover:text-white hover:shadow-[0_0_15px_rgba(0,255,65,0.6)] sm:h-10 sm:px-4 sm:text-base md:h-11 md:px-5 md:text-lg"
 			>
-				<Binary className="mr-2 h-5 w-5 animate-pulse" />
-				Register
+				<Binary className="mr-1.5 h-4 w-4 animate-pulse sm:mr-2 sm:h-5 sm:w-5" />
+				<span className="hidden sm:inline">Register</span>
+				<span className="sm:hidden">Join</span>
+				
+				{/* Glow effect on hover */}
+				<span className="absolute inset-0 -z-10 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100 bg-[#00FF41]/20"></span>
 			</Button>
 
 			<DialogContent

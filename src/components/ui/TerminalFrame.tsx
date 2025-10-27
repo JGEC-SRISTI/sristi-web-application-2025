@@ -27,128 +27,99 @@ interface EventNode {
 
 // Categories array
 
-// Each event category — placeholder data for now
-const miscellaneous: EventNode[] = [
-	{
-		id: "misc1",
-		name: "Misc Event",
-		heads: [
-			{
-				id: "misc_head",
-				name: "John Doe",
-				data: {
-					name: "John Doe",
-					phone: "+91 99999 99999",
-					email: "john.doe@event.com",
-					role: "Event Head",
-				},
-			},
-		],
-	},
-];
-
 const technical: EventNode[] = [
 	{
-		id: "coding",
-		name: "Coding Event",
+		id: "code_chronicles",
+		name: "Code Chronicles",
 		heads: [
 			{
 				id: "bitan",
 				name: "Bitan Das",
 				data: {
 					name: "Bitan Das",
-					phone: "+91 98765 43210",
-					email: "bitan.das@event.com",
-					role: "Event Head",
+					phone: "+91 9434852935",
+					email: "bd2709@cse.jgec.ac.in",
+					role: "Event Lead",
 				},
 			},
 		],
 	},
 	{
-		id: "codehunt",
-		name: "Code Hunt",
+		id: "j_ctf",
+		name: "J-CTF",
 		heads: [
 			{
-				id: "prajwal",
-				name: "Prajwal Lakra",
+				id: "amrik",
+				name: "Amrik Hore",
 				data: {
-					name: "Prajwal Lakra",
-					phone: "+91 91234 56789",
-					email: "prajwal.lakra@event.com",
-					role: "Event Head",
+					name: "Amrik Hore",
+					phone: "+91 8670647294",
+					email: "ah2724@ece.jgec.ac.in",
+					role: "Event Lead",
 				},
 			},
 		],
 	},
 	{
-		id: "bugbounty",
-		name: "Bug Bounty",
+		id: "css_battle",
+		name: "CSS Battle",
 		heads: [
 			{
-				id: "rajdeep",
-				name: "Rajdeep Pal",
+				id: "sumit",
+				name: "Sumit Prasad Gupta",
 				data: {
-					name: "Rajdeep Pal",
-					phone: "+91 91234 56789",
-					email: "rajdeep.pal@event.com",
-					role: "Event Head",
+					name: "Sumit Prasad Gupta",
+					phone: "+91 8617447257",
+					email: "sp2717@it.jgec.ac.in",
+					role: "Event Lead",
 				},
 			},
 		],
 	},
-];
-
-const civilized: EventNode[] = [
 	{
-		id: "civil1",
-		name: "Civil Project Expo",
+		id: "bug_bounty",
+		name: "Bug bounty",
 		heads: [
 			{
-				id: "civil_head",
-				name: "Jane Doe",
+				id: "rajdip",
+				name: "Rajdip Pal",
 				data: {
-					name: "Jane Doe",
-					phone: "+91 91234 56789",
-					email: "jane.doe@event.com",
-					role: "Event Head",
+					name: "Rajdip Pal",
+					phone: "+91 8509768930",
+					email: "rp2759@cse.jgec.ac.in",
+					role: "Event Lead",
 				},
 			},
 		],
 	},
-];
-
-const managerial: EventNode[] = [
 	{
-		id: "mng1",
-		name: "Business Challenge",
+		id: "j_icpc",
+		name: "J ICPC",
 		heads: [
 			{
-				id: "mng_head",
-				name: "Ravi Sharma",
+				id: "pritam",
+				name: "Pritam Mohanta",
 				data: {
-					name: "Ravi Sharma",
-					phone: "+91 91234 56788",
-					email: "ravi.sharma@event.com",
-					role: "Event Head",
+					name: "Pritam Mohanta",
+					phone: "+91 7478449766",
+					email: "pm2721@it.jgec.ac.in",
+					role: "Event Lead",
 				},
 			},
 		],
 	},
-];
-
-const automation: EventNode[] = [
 	{
-		id: "auto1",
-		name: "Automation Hackathon",
+		id: "paradigm_shift",
+		name: "Paradigm Shift",
 		heads: [
 			{
-				id: "auto_head",
-				name: "Priya Nair",
+				id: "nirman",
+				name: "Nirman Dey",
 				data: {
-					name: "Priya Nair",
-					phone: "+91 91234 56777",
-					email: "priya.nair@event.com",
-					role: "Event Head",
+					name: "Nirman Dey",
+					phone: "+91 9679188422",
+					email: "nd2719@ece.jgec.ac.in",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -157,36 +128,151 @@ const automation: EventNode[] = [
 
 const aeronautical: EventNode[] = [
 	{
-		id: "aero1",
-		name: "Aero Model Challenge",
+		id: "aerotwist",
+		name: "AeroTwist",
 		heads: [
 			{
-				id: "aero_head",
-				name: "Arjun Rao",
+				id: "rupam",
+				name: "Rupam  Sharma",
 				data: {
-					name: "Arjun Rao",
-					phone: "+91 91234 56776",
-					email: "arjun.rao@event.com",
-					role: "Event Head",
+					name: "Rupam  Sharma",
+					phone: "+91 7478367694",
+					email: "rs2761@me.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "sputnik",
+		name: "Sputnik",
+		heads: [
+			{
+				id: "subham",
+				name: "Subham Dasgupta",
+				data: {
+					name: "Subham Dasgupta",
+					phone: "+91 9836691271",
+					email: "sd2713@me.jgec.ac.in",
+					role: "Event Lead",
 				},
 			},
 		],
 	},
 ];
 
-const gamiacs: EventNode[] = [
+const managerial: EventNode[] = [
 	{
-		id: "game1",
-		name: "E-Sports Arena",
+		id: "shark_tank_jolu",
+		name: "Shark Tank Jolu",
 		heads: [
 			{
-				id: "game_head",
-				name: "Kiran Patel",
+				id: "md.",
+				name: "Md. Moudud Khan",
 				data: {
-					name: "Kiran Patel",
-					phone: "+91 91234 56775",
-					email: "kiran.patel@event.com",
-					role: "Event Head",
+					name: "Md. Moudud Khan",
+					phone: "+91 7439332808",
+					email: "mm2760@ece.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "stratedgex",
+		name: "Stratedgex",
+		heads: [
+			{
+				id: "ayantika",
+				name: "Ayantika Ghosh",
+				data: {
+					name: "Ayantika Ghosh",
+					phone: "+91 9883632717",
+					email: "ag2760@ce.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+];
+
+const miscellaneous: EventNode[] = [
+	{
+		id: "mathemania",
+		name: "Mathemania",
+		heads: [
+			{
+				id: "sarbik",
+				name: "Sarbik Chatterjee",
+				data: {
+					name: "Sarbik Chatterjee",
+					phone: "+91 7439468772",
+					email: "sc2712@cse.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "techxibition",
+		name: "Techxibition",
+		heads: [
+			{
+				id: "suvayu",
+				name: "Suvayu Nandy",
+				data: {
+					name: "Suvayu Nandy",
+					phone: "+91 9382702232",
+					email: "sn2729@cse.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "trade_rush",
+		name: "Trade Rush",
+		heads: [
+			{
+				id: "narayan",
+				name: "Narayan Paul",
+				data: {
+					name: "Narayan Paul",
+					phone: "+91 9851318831",
+					email: "np2762@ee.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "seance",
+		name: "Seance",
+		heads: [
+			{
+				id: "sudatta",
+				name: "Sudatta Pradhan",
+				data: {
+					name: "Sudatta Pradhan",
+					phone: "+91 8967523085",
+					email: "sp2728@ece.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "verbatium",
+		name: "Verbatium",
+		heads: [
+			{
+				id: "ankit",
+				name: "Ankit Saha",
+				data: {
+					name: "Ankit Saha",
+					phone: "+91 9062090523",
+					email: "as2703@ee.jgec.ac.in",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -195,49 +281,347 @@ const gamiacs: EventNode[] = [
 
 const onsite: EventNode[] = [
 	{
-		id: "onsite1",
-		name: "Onsite Showdown",
+		id: "capture_it",
+		name: "Capture It",
 		heads: [
 			{
-				id: "onsite_head",
-				name: "Sneha Das",
+				id: "soham",
+				name: "Soham Sarkar",
 				data: {
-					name: "Sneha Das",
-					phone: "+91 91234 56774",
-					email: "sneha.das@event.com",
-					role: "Event Head",
+					name: "Soham Sarkar",
+					phone: "+91 9735787049",
+					email: "ss2737@cse.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "code_hunt",
+		name: "Code Hunt",
+		heads: [
+			{
+				id: "prajwal",
+				name: "Prajwal lakra",
+				data: {
+					name: "Prajwal lakra",
+					phone: "+91 6290135829",
+					email: "pl2748@cse.jgec.ac.in",
+					role: "Event Lead",
 				},
 			},
 		],
 	},
 ];
 
+const civilized: EventNode[] = [
+	{
+		id: "bridge_the_gap",
+		name: "Bridge The Gap",
+		heads: [
+			{
+				id: "pratik",
+				name: "Pratik Mondal",
+				data: {
+					name: "Pratik Mondal",
+					phone: "+91 8637097283",
+					email: "pm2720@ce.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "instridge",
+		name: "Instridge",
+		heads: [
+			{
+				id: "khandakar",
+				name: "Khandakar Parvez Ahamed",
+				data: {
+					name: "Khandakar Parvez Ahamed",
+					phone: "+91 9002624261",
+					email: "kp2727@ce.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "rotolare",
+		name: "Rotolare",
+		heads: [
+			{
+				id: "sayam",
+				name: "Sayam Majumder",
+				data: {
+					name: "Sayam Majumder",
+					phone: "+91 8972900972",
+					email: "sm2758@ce.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "rise_n_build",
+		name: "Rise ‘n’ Build",
+		heads: [
+			{
+				id: "krishanu",
+				name: "Krishanu Biswas",
+				data: {
+					name: "Krishanu Biswas",
+					phone: "+91 7865964920",
+					email: "kb2739@ce.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "level_zero",
+		name: "Level Zero",
+		heads: [
+			{
+				id: "rahul",
+				name: "Rahul Ghosh",
+				data: {
+					name: "Rahul Ghosh",
+					phone: "+91 9907728956",
+					email: "rg2763@ce.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+];
+
+const gamiacs: EventNode[] = [
+	{
+		id: "pes",
+		name: "PES",
+		heads: [
+			{
+				id: "shuvadeep",
+				name: "Shuvadeep Biswas",
+				data: {
+					name: "Shuvadeep Biswas",
+					phone: "+91 8637507067",
+					email: "sb2764@it.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "bgmi",
+		name: "BGMI",
+		heads: [
+			{
+				id: "subham",
+				name: "Subham Raul",
+				data: {
+					name: "Subham Raul",
+					phone: "+91 7439675245",
+					email: "sr2760@cse.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "free_fire",
+		name: "Free Fire",
+		heads: [
+			{
+				id: "faizan",
+				name: "Faizan Khan",
+				data: {
+					name: "Faizan Khan",
+					phone: "+91 7209950069",
+					email: "fk2726@me.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "valorant",
+		name: "Valorant",
+		heads: [
+			{
+				id: "shirshak",
+				name: "Shirshak Pal",
+				data: {
+					name: "Shirshak Pal",
+					phone: "+91 9123835048",
+					email: "sp2759@it.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "chess",
+		name: "Chess",
+		heads: [
+			{
+				id: "agniva",
+				name: "Agniva Shee",
+				data: {
+					name: "Agniva Shee",
+					phone: "+91 8961464262",
+					email: "as2705@ee.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+];
+
+const automation: EventNode[] = [
+	{
+		id: "robo_soccer",
+		name: "Robo Soccer",
+		heads: [
+			{
+				id: "rahul",
+				name: "Rahul Das",
+				data: {
+					name: "Rahul Das",
+					phone: "+91 7044400678",
+					email: "rd2745@ee.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "robowar",
+		name: "Robowar",
+		heads: [
+			{
+				id: "md",
+				name: "Md Toufique",
+				data: {
+					name: "Md Toufique",
+					phone: "+91 9093408662",
+					email: "mt2755@ece.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "mazemarize",
+		name: "Mazemarize",
+		heads: [
+			{
+				id: "biswadip",
+				name: "Biswadip Adak",
+				data: {
+					name: "Biswadip Adak",
+					phone: "+91 9775416981",
+					email: "ba2721@ece.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "circuitrix",
+		name: "Circuitrix",
+		heads: [
+			{
+				id: "sounak",
+				name: "Sounak Chaudhury",
+				data: {
+					name: "Sounak Chaudhury",
+					phone: "+91 9831816534",
+					email: "sc2701@ee.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "takeshis_castle",
+		name: "Takeshi's Castle",
+		heads: [
+			{
+				id: "debasis",
+				name: "Debasis Mazumder",
+				data: {
+					name: "Debasis Mazumder",
+					phone: "+91 9679639384",
+					email: "dm2743@ee.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+];
 const coordinators: FileNode[] = [
 	{
 		id: "ankit",
-		name: "Ankit Ghosh",
+		name: "",
 		data: {
 			name: "Ankit Ghosh",
-			phone: "+91 98765 43211",
-			email: "ankit.ghosh@event.com",
+			phone: "+91 81004 66692",
+			email: "ag2726@cse.jgec.ac.in",
 			role: "Coordinator",
 		},
 	},
 	{
-		id: "sourashihs",
-		name: "Sourashis Ghosh",
+		id: "sourasish",
+		name: "",
 		data: {
-			name: "Sourashis Ghatak",
-			phone: "+91 98765 43212",
+			name: "Sourasish Ghatak",
+			phone: "+91 84201 02512",
 			email: "sourashis.ghatak@event.com",
 			role: "Coordinator",
 		},
 	},
 ];
 
+const eventDirector: FileNode[] = [
+	{
+		id: "sanglap",
+		name: "",
+		data: {
+			name: "Sanglap  Halder",
+			phone: "+91 93398 42205",
+			email: "sh2720@ece.jgec.ac.in",
+			role: "Event Director",
+		},
+	},
+	{
+		id: "avik",
+		name: "",
+		data: {
+			name: "Avik  Halder",
+			phone: "+91 86706 64710",
+			email: "ah2761@ce.jgec.ac.in",
+			role: "Event Director",
+		},
+	},
+	{
+		id: "aman",
+		name: "",
+		data: {
+			name: "Aman  Mishra",
+			phone: "+91 98046 52071",
+			email: "am2706@it.jgec.ac.in",
+			role: "Event Director",
+		},
+	},
+];
+
 const CodeEditorContact = () => {
 	const [selectedFile, setSelectedFile] = useState<FileNode | null>(null);
-	const [sidebarOpen, setSidebarOpen] = useState(false);
+	const [selectedEvent, setSelectedEvent] = useState<string | null>(null);
+	const [sidebarOpen, setSidebarOpen] = useState(true);
 	const [matrixText, setMatrixText] = useState("");
 	const [copiedField, setCopiedField] = useState<string | null>(null);
 
@@ -257,9 +641,10 @@ const CodeEditorContact = () => {
 		setMatrixText(text);
 	}, []);
 
-	const handleFileSelect = (file: FileNode) => {
+	const handleFileSelect = (file: FileNode, event: string) => {
 		if (file.data) {
 			setSelectedFile(file);
+			setSelectedEvent(event);
 			if (window.innerWidth < 768) {
 				setSidebarOpen(false);
 			}
@@ -290,14 +675,14 @@ const CodeEditorContact = () => {
 						className="h-6 w-6 hover:bg-green-500/20 hover:text-green-400 md:hidden"
 						onClick={() => setSidebarOpen(false)}
 					>
-						<X className="h-4 w-4" />
+						<X className="h-4 w-4 text-red-500" />
 					</Button>
 				</div>
 				<div className="h-[calc(100%-3rem)] overflow-auto p-2">
 					<Tree
 						className="matrix-tree w-full text-xs md:text-sm"
 						initialSelectedId="system_contacts"
-						initialExpandedItems={["system_contacts", "event_heads"]}
+						initialExpandedItems={["system_contacts", "event_leads"]}
 					>
 						<Folder element="system_contacts" value="system_contacts">
 							<Folder element="coordinators" value="coordinators">
@@ -308,7 +693,9 @@ const CodeEditorContact = () => {
 										fileIcon={
 											<span className="glow-text text-green-400">▸</span>
 										}
-										onClick={() => handleFileSelect(coordinator)}
+										onClick={() =>
+											handleFileSelect(coordinator, coordinator.name)
+										}
 									>
 										<p className="font-mono text-green-300">
 											{coordinator.id}.sys
@@ -316,8 +703,24 @@ const CodeEditorContact = () => {
 									</File>
 								))}
 							</Folder>
+							<Folder element="event_directors" value="event_directors">
+								{eventDirector.map((director) => (
+									<File
+										key={director.id}
+										value={director.id}
+										fileIcon={
+											<span className="glow-text text-green-400">▸</span>
+										}
+										onClick={() => handleFileSelect(director, director.name)}
+									>
+										<p className="font-mono text-green-300">
+											{director.id}.sys
+										</p>
+									</File>
+								))}
+							</Folder>
 						</Folder>
-						<Folder element="event_heads" value="event_heads">
+						<Folder element="event_leads" value="event_leads">
 							<Folder element="TECHNICAL" value="TECHNICAL">
 								{technical.map((head) => (
 									<Folder key={head.id} element={head.name} value={head.id}>
@@ -327,7 +730,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -345,7 +750,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -364,7 +771,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -383,7 +792,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -402,7 +813,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -421,7 +834,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -440,7 +855,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -459,7 +876,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -475,7 +894,10 @@ const CodeEditorContact = () => {
 								value="social_media"
 								fileIcon={<span className="glow-text text-green-400">▸</span>}
 								onClick={() => {
-									window.open("https://sristi.tech", "_blank");
+									window.open(
+										"https://www.instagram.com/sristi.jgec?igsh=MWd1MmVmb3ZvdTFyNw==",
+										"_blank"
+									);
 								}}
 							>
 								<p className="font-mono text-green-300">instagram.sys</p>
@@ -493,10 +915,25 @@ const CodeEditorContact = () => {
 								value="social_media"
 								fileIcon={<span className="glow-text text-green-400">▸</span>}
 								onClick={() => {
-									window.open("https://sristi.tech", "_blank");
+									window.open(
+										"https://www.facebook.com/share/1D6E7kurKG/",
+										"_blank"
+									);
 								}}
 							>
 								<p className="font-mono text-green-300">facebook.sys</p>
+							</File>
+							<File
+								value="social_media"
+								fileIcon={<span className="glow-text text-green-400">▸</span>}
+								onClick={() => {
+									window.open(
+										"https://www.linkedin.com/company/sristi-jgec/",
+										"_blank"
+									);
+								}}
+							>
+								<p className="font-mono text-green-300">linkedin.sys</p>
 							</File>
 						</Folder>
 					</Tree>
@@ -523,7 +960,7 @@ const CodeEditorContact = () => {
 						<div className="flex items-center gap-1 rounded border border-green-500/30 bg-green-500/10 px-2 py-1 md:gap-2 md:px-3">
 							<span className="glow-text text-sm text-green-400 md:text-base">▸</span>
 							<span className="max-w-[120px] truncate font-mono text-xs text-green-300 sm:max-w-none md:text-sm">
-								{selectedFile.name}.sys
+								{selectedFile.id}.sys
 							</span>
 							<Button
 								variant="ghost"
@@ -558,9 +995,19 @@ const CodeEditorContact = () => {
 									<span className="text-green-400">const</span>
 									<span className="ml-2 text-green-300">clearance_level</span>
 									<span className="ml-2 text-green-500">=</span>
-									<span className="ml-2 break-all text-green-200">
-										&quot;{selectedFile.data.role}&quot;
-									</span>
+									{selectedEvent !== "" ? (
+										<span className="ml-2 break-all text-green-200">
+											&quot;
+											{selectedEvent}-{selectedFile.data.role}
+											&quot;
+										</span>
+									) : (
+										<span className="ml-2 break-all text-green-200">
+											&quot;
+											{selectedFile.data.role}
+											&quot;
+										</span>
+									)}
 									<span className="text-green-500">;</span>
 								</div>
 								<div className="flex flex-wrap">
@@ -590,9 +1037,15 @@ const CodeEditorContact = () => {
 										<h3 className="glow-text mb-1 text-lg font-bold text-green-300 md:text-xl">
 											{selectedFile.data.name}
 										</h3>
-										<p className="mb-3 text-xs text-green-500 md:mb-4 md:text-sm">
-											{selectedFile.data.role}
-										</p>
+										{selectedEvent === "" ? (
+											<p className="mb-3 text-xs text-green-500 md:mb-4 md:text-sm">
+												{selectedFile.data.role}
+											</p>
+										) : (
+											<p className="mb-3 text-xs text-green-500 md:mb-4 md:text-sm">
+												{selectedFile.data.role}: {selectedEvent}
+											</p>
+										)}
 										<div className="space-y-2">
 											<div className="flex items-center gap-2">
 												<span className="text-green-500">Phone</span>

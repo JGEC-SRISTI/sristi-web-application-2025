@@ -8,12 +8,12 @@ import { useRouter } from "next/navigation";
 
 function MePage() {
 	const { user, loading, isRegistered, error, refetchUser } = useSafeUser();
-	const { loading: AuthLoading } = useSession();
+	const { user: SessionUser, loading: AuthLoading } = useSession();
 	const router = useRouter();
-	const [loadingState, setLoadingState] = useState(false);
 
 	const [isDataStreamComplete, setIsDataStreamComplete] = useState(false);
-
+	const [hasAttemptedFetch, setHasAttemptedFetch] = useState(false);
+	const isLoading = loading || AuthLoading;
 	useEffect(() => {
 		if (user && !loading) {
 			const timer = setTimeout(() => {
@@ -23,13 +23,18 @@ function MePage() {
 		}
 	}, [user, loading]);
 	useEffect(() => {
-		if (!user) {
-			setLoadingState(true);
+		if (isLoading || error || hasAttemptedFetch) {
+			return;
+		}
+
+		if (SessionUser && !user) {
+			refetchUser();
+			setHasAttemptedFetch(true);
+		} else if (!SessionUser) {
 			router.push("/users/register");
 		}
-	}, [user, router]);
-
-	if (loading || loadingState || AuthLoading || !user) {
+	}, [isLoading, SessionUser, user, error, router, refetchUser, hasAttemptedFetch]);
+	if (isLoading || (!user && !SessionUser)) {
 		return (
 			<div className="flex min-h-64 items-center justify-center">
 				<Loading />
@@ -56,7 +61,7 @@ function MePage() {
 
 	if (loading || AuthLoading || !isRegistered || !user) {
 		return (
-			<div className="mx-auto mt-8 max-w-md rounded-lg border border-blue-400 bg-black p-6 text-center font-mono">
+			<div className="mx-auto mt-20 grid max-w-md rounded-lg border border-blue-400 bg-black p-6 text-center font-mono">
 				<h2 className="matrix-glitch mb-2 text-xl font-semibold text-blue-400">
 					PROFILE_NOT_FOUND
 				</h2>

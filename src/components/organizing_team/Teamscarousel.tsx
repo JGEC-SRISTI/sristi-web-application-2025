@@ -13,7 +13,7 @@ import Fade from "embla-carousel-fade";
 const Teamscarousel = ({ data }: { data: Team[] }) => {
 	return (
 		<Carousel
-			className="mx-auto w-full max-w-[300px] md:hidden"
+			className="xs:max-w-[200px] relative mx-auto w-full max-w-[180px] sm:hidden"
 			plugins={[
 				Fade({
 					// active: true,
@@ -28,10 +28,9 @@ const Teamscarousel = ({ data }: { data: Team[] }) => {
 					</CarouselItem>
 				))}
 			</CarouselContent>
-			<CarouselPrevious />
-			<CarouselNext />
+			<CarouselPrevious className="absolute top-1/2 -left-12 -translate-y-1/2" />
+			<CarouselNext className="absolute top-1/2 -right-12 -translate-y-1/2" />
 		</Carousel>
 	);
 };
-
 export default Teamscarousel;
