@@ -49,7 +49,7 @@ const HeroSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref) 
 				<MatrixCountdown2 />
 			</div>
 
-			<div className="flex w-full max-w-6xl flex-col items-center justify-center px-4 lg:items-center lg:px-0">
+			<div className="raltive z-10 flex w-full max-w-6xl flex-col items-center justify-center px-4 lg:items-center lg:px-0">
 				<div className="flex flex-col space-y-4 lg:items-center">
 					<h1
 						className="text-center font-[bbh] text-xl md:text-3xl"

@@ -112,7 +112,7 @@ const PopupTestimonials = React.forwardRef<
 	}, [isActive]); // Only dependency is the prop
 
 	return (
-		<div ref={sectionRef} className="h-screen w-screen flex-shrink-0 relative">
+		<div ref={sectionRef} className="h-screen w-screen flex-shrink-0 relative backdrop-blur-sm md:backdrop-blur-none">
 			{messages.map((msg) => (
 				<motion.div
 					key={msg.id}
