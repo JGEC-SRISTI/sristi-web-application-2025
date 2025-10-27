@@ -203,7 +203,7 @@ function Homepage() {
 
 					// --- NEW: Store the timeline and trigger in refs ---
 					horizontalTlRef.current = tl;
-					horizontalTriggerRef.current = tl.scrollTrigger;
+					horizontalTriggerRef.current = tl.scrollTrigger ? tl.scrollTrigger : null;
 
 					// --- NEW: Store the *main* horizontal trigger for our nav ---
 					// The scrollTo logic will handle the *position*

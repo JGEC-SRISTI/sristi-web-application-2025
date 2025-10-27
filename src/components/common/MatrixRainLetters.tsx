@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 
 const MatrixRainLetters = ({ alphabet }: { alphabet?: string }) => {
 	const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -93,11 +93,13 @@ const MatrixRainLetters = ({ alphabet }: { alphabet?: string }) => {
 	}, []);
 
 	return (
+		// <div className="fixed top-0 left-0 z-[-2] bg-transparent backdrop-blur-sm">
 		<canvas
-			className="matrix-canvas fixed top-0 left-0 z-[-2] opacity-40"
 			ref={canvasRef}
+			className="matrix-canvas pointer-events-none fixed blur-xs"
 		></canvas>
+		// </div>
 	);
 };
 
-export default MatrixRainLetters;
+export default memo(MatrixRainLetters);
