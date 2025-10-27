@@ -14,11 +14,11 @@ export default function NotFound() {
 					<section className="space-y-4 text-center">
 						<h1 className="text-5xl font-extrabold text-[#00FF41]">404</h1>
 						<h2 className="text-2xl font-semibold text-gray-100">
-							We couldn't find that page
+							We couldn&apos;t find that page
 						</h2>
 						<p className="text-sm text-gray-400">
-							Looks like the page you were trying to reach doesn't exist anymore or
-							was moved. You can go back home or try browsing the site.
+							Looks like the page you were trying to reach doesn&apos;t exist anymore
+							or was moved. You can go back home or try browsing the site.
 						</p>
 
 						<div className="sm: mt-4 flex flex-col justify-center gap-3 sm:flex-row">
