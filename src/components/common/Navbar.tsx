@@ -40,63 +40,78 @@ export type IconProps = React.HTMLAttributes<SVGElement>;
 export function Navbar() {
 	const pathname = usePathname();
 	const { user } = useSession();
+	const [hoveredItem, setHoveredItem] = React.useState<string | null>(null);
 	env.ENV_STATE === "dev" && console.log(user);
 
 	return (
 		<>
 			{/* Main Header */}
-			<header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 fixed top-0 z-50 flex w-full items-center justify-center border-b shadow-sm backdrop-blur">
-				<div className="container flex w-full max-w-6xl items-center space-x-4 px-4 sm:space-x-6 md:space-x-10 lg:space-x-12 lg:px-0">
-					{/* Logo and site name */}
-					<div className="hidden items-center gap-4 md:flex">
-						<div className="flex items-center justify-center rounded-full object-cover">
-							<Image
-								src="/logo/college-logo3.png"
-								alt="Logo"
-								className="h-full w-full"
-								width={40}
-								height={60}
-							/>
+			<header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 fixed top-0 z-50 flex w-full items-center justify-center border-b shadow-sm backdrop-blur-sm transition-all duration-300">
+				<div className="container flex w-full max-w-7xl items-center justify-between px-4 py-2 md:py-2.5 lg:px-6">
+					{/* Logo Section - Left */}
+					<div className="flex items-center gap-3 md:gap-4">
+						{/* Desktop Logos */}
+						<div className="hidden items-center gap-3 md:flex">
+							<div className="flex items-center justify-center rounded-full object-cover transition-transform duration-300 hover:scale-110">
+								<Image
+									src="/logo/college-logo3.png"
+									alt="Logo"
+									className="h-full w-full"
+									width={40}
+									height={60}
+								/>
+							</div>
+							<div className="flex items-center justify-center rounded-full object-cover transition-transform duration-300 hover:scale-110">
+								<Image
+									src="/logo/sristi-logo.png"
+									alt="Logo"
+									className="h-full w-full"
+									width={80}
+									height={40}
+								/>
+							</div>
 						</div>
-						<div className="flex items-center justify-center rounded-full object-cover">
-							<Image
-								src="/logo/sristi-logo.png"
-								alt="Logo"
-								className="h-full w-full"
-								width={80}
-								height={40}
-							/>
+
+						{/* Mobile Logo */}
+						<div className="flex items-center gap-2 md:hidden">
+							<div className="flex items-center justify-center rounded-full object-cover transition-transform duration-300 active:scale-95">
+								<Image
+									src="/logo/sristi-logo.png"
+									alt="Logo"
+									className="h-full w-full"
+									width={60}
+									height={30}
+								/>
+							</div>
 						</div>
 					</div>
 
-					{/* Mobile Logo (simplified) */}
-					<div className="flex items-center gap-2 md:hidden">
-						<div className="flex items-center justify-center rounded-full object-cover">
-							<Image
-								src="/logo/sristi-logo.png"
-								alt="Logo"
-								className="h-full w-full"
-								width={60}
-								height={30}
-							/>
-						</div>
-					</div>
-
-					{/* Desktop Navigation Menu */}
-					<div className="flex flex-1 justify-center md:justify-start">
-						<NavigationMenu className="hidden md:flex">
-							<NavigationMenuList>
-								{navItems.map((item) => (
-									<NavigationMenuItem key={item.path}>
+					{/* Navigation Menu - Center (Desktop only) */}
+					<div className="hidden flex-1 items-center justify-center md:flex">
+						<NavigationMenu>
+							<NavigationMenuList className="gap-1">
+								{navItems.map((item, idx) => (
+									<NavigationMenuItem
+										key={item.path}
+										onMouseEnter={() => setHoveredItem(item.path)}
+										onMouseLeave={() => setHoveredItem(null)}
+									>
 										<NavigationMenuLink
-											className={navigationMenuTriggerStyle()}
-											active={pathname === item.path}
 											href={item.path}
+											active={pathname === item.path}
 											aria-current={
 												pathname === item.path ? "page" : undefined
 											}
+											className={`${navigationMenuTriggerStyle()} relative overflow-hidden transition-all duration-300`}
 										>
-											{item.name}
+											<span className="relative z-10">{item.name}</span>
+
+											{/* Animated underline — expands only on this link's hover */}
+											<span
+												className={`absolute bottom-1 left-1/2 h-[2px] -translate-x-1/2 bg-[#00FF41] transition-all duration-500 ease-out ${
+													hoveredItem === item.path ? "w-[85%]" : "w-0"
+												}`}
+											/>
 										</NavigationMenuLink>
 									</NavigationMenuItem>
 								))}
@@ -104,7 +119,8 @@ export function Navbar() {
 						</NavigationMenu>
 					</div>
 
-					<div className="flex items-center justify-end space-x-4">
+					{/* Register/Profile Button - Right */}
+					<div className="flex items-center justify-end">
 						{!user ? <RegisterButton /> : <ProfileButton />}
 					</div>
 				</div>

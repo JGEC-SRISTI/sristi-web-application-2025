@@ -19,6 +19,7 @@ import { useSafeUser } from "@/contexts/UserContext";
 import classNames from "classnames";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
+import { Calendar } from "lucide-react";
 import { useToast } from "./toast-1";
 
 interface AccommodationFormProps {
@@ -42,6 +43,55 @@ const accommodationInfo = {
 		"Check in from the evening prior to your registered event / workshop date",
 		"Check out by 10 AM next day after your participation ends",
 	],
+};
+
+// Custom DateInput component with calendar icon
+interface DateInputProps {
+	id: string;
+	name: string;
+	value: string;
+	onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+	required?: boolean;
+	className?: string;
+	placeholder?: string;
+}
+
+const DateInput: React.FC<DateInputProps> = ({
+	id,
+	name,
+	value,
+	onChange,
+	required = false,
+	className = "",
+	placeholder,
+}) => {
+	const inputRef = React.useRef<HTMLInputElement>(null);
+
+	const handleContainerClick = () => {
+		if (inputRef.current) {
+			inputRef.current.showPicker?.(); // Modern browsers
+			inputRef.current.focus(); // Fallback
+		}
+	};
+
+	return (
+		<div className={`relative cursor-pointer ${className}`} onClick={handleContainerClick}>
+			<Input
+				ref={inputRef}
+				id={id}
+				name={name}
+				type="date"
+				value={value}
+				onChange={onChange}
+				required={required}
+				placeholder={placeholder}
+				className="h-9 cursor-pointer border-green-600/30 bg-black/60 pr-10 font-[sourcecode] text-xs text-white focus:border-green-400 sm:h-10 sm:text-sm"
+			/>
+			<div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2">
+				<Calendar className="h-4 w-4 text-green-400" />
+			</div>
+		</div>
+	);
 };
 
 export const AccommodationForm = ({
@@ -124,6 +174,64 @@ export const AccommodationForm = ({
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
+
+		// Validate required fields from profile
+		if (!formData.fullName.trim()) {
+			alert("Your profile is missing full name. Please update your profile first.");
+			return;
+		}
+
+		if (!formData.email.trim()) {
+			alert("Your profile is missing email address. Please update your profile first.");
+			return;
+		}
+
+		if (!formData.phone.trim()) {
+			alert("Your profile is missing phone number. Please update your profile first.");
+			return;
+		}
+
+		if (formData.phone.length < 10) {
+			alert("Your profile phone number is invalid. Please update your profile first.");
+			return;
+		}
+
+		if (!formData.college.trim()) {
+			alert("Your profile is missing college information. Please update your profile first.");
+			return;
+		}
+
+		if (!formData.gender.trim()) {
+			alert("Your profile is missing gender information. Please update your profile first.");
+			return;
+		}
+
+		if (!formData.checkInDate) {
+			alert("Please select a check-in date");
+			return;
+		}
+
+		if (!formData.checkOutDate) {
+			alert("Please select a check-out date");
+			return;
+		}
+
+		// Validate date range
+		const checkIn = new Date(formData.checkInDate + "T00:00:00");
+		const checkOut = new Date(formData.checkOutDate + "T00:00:00");
+		const today = new Date();
+		today.setHours(0, 0, 0, 0);
+
+		// Allow today and future dates
+		if (checkIn < today) {
+			alert("Check-in date cannot be in the past");
+			return;
+		}
+
+		if (checkOut <= checkIn) {
+			alert("Check-out date must be after check-in date");
+			return;
+		}
 
 		if (!formData.agreement) {
 			showToast("Please agree to the terms and conditions", "error", "top-right");
@@ -475,6 +583,7 @@ export const AccommodationForm = ({
 									</div>
 								)}
 
+								{/* Personal Information */}
 								{/* Accommodation Details */}
 								<div className="space-y-3 sm:space-y-4">
 									<h3 className="font-[sourcecode] text-base font-semibold text-green-400 sm:text-lg">
@@ -489,14 +598,13 @@ export const AccommodationForm = ({
 											>
 												Check-in Date *
 											</Label>
-											<Input
+											<DateInput
 												id="checkInDate"
 												name="checkInDate"
-												type="date"
 												value={formData.checkInDate}
 												onChange={handleInputChange}
 												required
-												className="h-9 border-green-600/30 bg-black/60 font-[sourcecode] text-xs text-white focus:border-green-400 sm:h-10 sm:text-sm"
+												placeholder="Select check-in date"
 											/>
 										</div>
 
@@ -507,14 +615,13 @@ export const AccommodationForm = ({
 											>
 												Check-out Date *
 											</Label>
-											<Input
+											<DateInput
 												id="checkOutDate"
 												name="checkOutDate"
-												type="date"
 												value={formData.checkOutDate}
 												onChange={handleInputChange}
 												required
-												className="h-9 border-green-600/30 bg-black/60 font-[sourcecode] text-xs text-white focus:border-green-400 sm:h-10 sm:text-sm"
+												placeholder="Select check-out date"
 											/>
 										</div>
 									</div>
