@@ -188,7 +188,7 @@ function TeamMembers() {
 		},
 	];
 
-	const categories = ["Students Team", "Teachers Team"];
+	const categories = ["Students Team"];
 
 	const [selectedCategory, setSelectedCategory] = useState<string>("Students Team");
 
