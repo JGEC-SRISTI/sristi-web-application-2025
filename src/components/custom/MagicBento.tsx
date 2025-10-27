@@ -38,7 +38,7 @@ const cardData: BentoCardProps[] = [
 		title: "Technical Events",
 		description: "Engage in workshops, competitions, and seminars.",
 		label: "Skill-Up",
-		image: "/events/tech-event-bg.png",
+		image: "/Events/tech-event-bg.png",
 		link: "/events/category/TECHNICAL",
 	},
 	{
@@ -46,7 +46,7 @@ const cardData: BentoCardProps[] = [
 		title: "Robotics",
 		description: "Design, build, and program the machines of the future.",
 		label: "Automation",
-		image: "/events/robotics-event-bg.png",
+		image: "/Events/robotics-event-bg.png",
 		link: "/events/category/AUTOMATION",
 	},
 	{
@@ -54,7 +54,7 @@ const cardData: BentoCardProps[] = [
 		title: "Civilized",
 		description: "Construct and design the infrastructure of tomorrow.",
 		label: "Infrastructure",
-		image: "/events/civilized-event-bg.png",
+		image: "/Events/civilized-event-bg.png",
 		link: "/events/category/CIVILIZED",
 	},
 	{
@@ -62,7 +62,7 @@ const cardData: BentoCardProps[] = [
 		title: "Aeronautical",
 		description: "Explore the future of flight and aerospace technology.",
 		label: "Aerospace",
-		image: "/events/aeronautical-event-bg.png",
+		image: "/Events/aeronautical-event-bg.png",
 		link: "/events/category/AERONAUTICAL",
 	},
 	{
