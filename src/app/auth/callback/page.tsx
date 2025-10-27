@@ -99,6 +99,7 @@ function AuthCallbackPage() {
 	}
 
 	if (status === "success") {
+		// showToast("Authentication completed successfully.", "success", "top-right");
 		return (
 			<div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-gray-900 via-black to-gray-950">
 				<div className="rounded-lg border border-green-500/30 bg-green-900/20 p-8 text-center backdrop-blur-sm">

@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: Readonly<React.Reac
 					<ToastProvider>
 						<MatrixRainLetters />
 						<Navbar />
-						<main className="relative w-full">{children}</main>
+						<main className="relative min-h-[87vh] w-full">{children}</main>
 						<Footer />
 					</ToastProvider>
 				</Providers>

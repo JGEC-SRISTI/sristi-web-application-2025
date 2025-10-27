@@ -39,7 +39,7 @@ const technical: EventNode[] = [
 					name: "Bitan Das",
 					phone: "+91 9434852935",
 					email: "bd2709@cse.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -55,7 +55,7 @@ const technical: EventNode[] = [
 					name: "Amrik Hore",
 					phone: "+91 8670647294",
 					email: "ah2724@ece.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -71,7 +71,7 @@ const technical: EventNode[] = [
 					name: "Sumit Prasad Gupta",
 					phone: "+91 8617447257",
 					email: "sp2717@it.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -87,7 +87,7 @@ const technical: EventNode[] = [
 					name: "Rajdip Pal",
 					phone: "+91 8509768930",
 					email: "rp2759@cse.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -103,7 +103,7 @@ const technical: EventNode[] = [
 					name: "Pritam Mohanta",
 					phone: "+91 7478449766",
 					email: "pm2721@it.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -119,7 +119,7 @@ const technical: EventNode[] = [
 					name: "Nirman Dey",
 					phone: "+91 9679188422",
 					email: "nd2719@ece.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -137,8 +137,8 @@ const aeronautical: EventNode[] = [
 				data: {
 					name: "Rupam  Sharma",
 					phone: "+91 7478367694",
-					email: "",
-					role: "Event Head",
+					email: "rs2761@me.jgec.ac.in",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -154,7 +154,7 @@ const aeronautical: EventNode[] = [
 					name: "Subham Dasgupta",
 					phone: "+91 9836691271",
 					email: "sd2713@me.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -173,7 +173,7 @@ const managerial: EventNode[] = [
 					name: "Md. Moudud Khan",
 					phone: "+91 7439332808",
 					email: "mm2760@ece.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -189,7 +189,7 @@ const managerial: EventNode[] = [
 					name: "Ayantika Ghosh",
 					phone: "+91 9883632717",
 					email: "ag2760@ce.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -208,7 +208,7 @@ const miscellaneous: EventNode[] = [
 					name: "Sarbik Chatterjee",
 					phone: "+91 7439468772",
 					email: "sc2712@cse.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -224,7 +224,7 @@ const miscellaneous: EventNode[] = [
 					name: "Suvayu Nandy",
 					phone: "+91 9382702232",
 					email: "sn2729@cse.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -240,7 +240,7 @@ const miscellaneous: EventNode[] = [
 					name: "Narayan Paul",
 					phone: "+91 9851318831",
 					email: "np2762@ee.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -256,7 +256,7 @@ const miscellaneous: EventNode[] = [
 					name: "Sudatta Pradhan",
 					phone: "+91 8967523085",
 					email: "sp2728@ece.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -272,7 +272,7 @@ const miscellaneous: EventNode[] = [
 					name: "Ankit Saha",
 					phone: "+91 9062090523",
 					email: "as2703@ee.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -291,7 +291,7 @@ const onsite: EventNode[] = [
 					name: "Soham Sarkar",
 					phone: "+91 9735787049",
 					email: "ss2737@cse.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -307,7 +307,7 @@ const onsite: EventNode[] = [
 					name: "Prajwal lakra",
 					phone: "+91 6290135829",
 					email: "pl2748@cse.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -326,7 +326,7 @@ const civilized: EventNode[] = [
 					name: "Pratik Mondal",
 					phone: "+91 8637097283",
 					email: "pm2720@ce.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -340,9 +340,9 @@ const civilized: EventNode[] = [
 				name: "Khandakar Parvez Ahamed",
 				data: {
 					name: "Khandakar Parvez Ahamed",
-					phone: "+9J1 9002624261",
+					phone: "+91 9002624261",
 					email: "kp2727@ce.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -358,7 +358,7 @@ const civilized: EventNode[] = [
 					name: "Sayam Majumder",
 					phone: "+91 8972900972",
 					email: "sm2758@ce.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -374,7 +374,7 @@ const civilized: EventNode[] = [
 					name: "Krishanu Biswas",
 					phone: "+91 7865964920",
 					email: "kb2739@ce.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -390,7 +390,7 @@ const civilized: EventNode[] = [
 					name: "Rahul Ghosh",
 					phone: "+91 9907728956",
 					email: "rg2763@ce.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -409,7 +409,7 @@ const gamiacs: EventNode[] = [
 					name: "Shuvadeep Biswas",
 					phone: "+91 8637507067",
 					email: "sb2764@it.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -425,7 +425,7 @@ const gamiacs: EventNode[] = [
 					name: "Subham Raul",
 					phone: "+91 7439675245",
 					email: "sr2760@cse.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -441,7 +441,7 @@ const gamiacs: EventNode[] = [
 					name: "Faizan Khan",
 					phone: "+91 7209950069",
 					email: "fk2726@me.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -457,7 +457,7 @@ const gamiacs: EventNode[] = [
 					name: "Shirshak Pal",
 					phone: "+91 9123835048",
 					email: "sp2759@it.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -473,7 +473,7 @@ const gamiacs: EventNode[] = [
 					name: "Agniva Shee",
 					phone: "+91 8961464262",
 					email: "as2705@ee.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -492,7 +492,7 @@ const automation: EventNode[] = [
 					name: "Rahul Das",
 					phone: "+91 7044400678",
 					email: "rd2745@ee.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -508,7 +508,7 @@ const automation: EventNode[] = [
 					name: "Md Toufique",
 					phone: "+91 9093408662",
 					email: "mt2755@ece.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -524,7 +524,7 @@ const automation: EventNode[] = [
 					name: "Biswadip Adak",
 					phone: "+91 9775416981",
 					email: "ba2721@ece.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -540,7 +540,7 @@ const automation: EventNode[] = [
 					name: "Sounak Chaudhury",
 					phone: "+91 9831816534",
 					email: "sc2701@ee.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -556,7 +556,7 @@ const automation: EventNode[] = [
 					name: "Debasis Mazumder",
 					phone: "+91 9679639384",
 					email: "dm2743@ee.jgec.ac.in",
-					role: "Event Head",
+					role: "Event Lead",
 				},
 			},
 		],
@@ -565,29 +565,63 @@ const automation: EventNode[] = [
 const coordinators: FileNode[] = [
 	{
 		id: "ankit",
-		name: "Ankit Ghosh",
+		name: "",
 		data: {
 			name: "Ankit Ghosh",
-			phone: "+91 98765 43211",
-			email: "ankit.ghosh@event.com",
+			phone: "+91 81004 66692",
+			email: "ag2726@cse.jgec.ac.in",
 			role: "Coordinator",
 		},
 	},
 	{
-		id: "sourashihs",
-		name: "Sourashis Ghosh",
+		id: "sourasish",
+		name: "",
 		data: {
-			name: "Sourashis Ghatak",
-			phone: "+91 98765 43212",
+			name: "Sourasish Ghatak",
+			phone: "+91 84201 02512",
 			email: "sourashis.ghatak@event.com",
 			role: "Coordinator",
 		},
 	},
 ];
 
+const eventDirector: FileNode[] = [
+	{
+		id: "sanglap",
+		name: "",
+		data: {
+			name: "Sanglap  Halder",
+			phone: "+91 93398 42205",
+			email: "sh2720@ece.jgec.ac.in",
+			role: "Event Director",
+		},
+	},
+	{
+		id: "avik",
+		name: "",
+		data: {
+			name: "Avik  Halder",
+			phone: "+91 86706 64710",
+			email: "ah2761@ce.jgec.ac.in",
+			role: "Event Director",
+		},
+	},
+	{
+		id: "aman",
+		name: "",
+		data: {
+			name: "Aman  Mishra",
+			phone: "+91 98046 52071",
+			email: "am2706@it.jgec.ac.in",
+			role: "Event Director",
+		},
+	},
+];
+
 const CodeEditorContact = () => {
 	const [selectedFile, setSelectedFile] = useState<FileNode | null>(null);
-	const [sidebarOpen, setSidebarOpen] = useState(false);
+	const [selectedEvent, setSelectedEvent] = useState<string | null>(null);
+	const [sidebarOpen, setSidebarOpen] = useState(true);
 	const [matrixText, setMatrixText] = useState("");
 	const [copiedField, setCopiedField] = useState<string | null>(null);
 
@@ -607,9 +641,10 @@ const CodeEditorContact = () => {
 		setMatrixText(text);
 	}, []);
 
-	const handleFileSelect = (file: FileNode) => {
+	const handleFileSelect = (file: FileNode, event: string) => {
 		if (file.data) {
 			setSelectedFile(file);
+			setSelectedEvent(event);
 			if (window.innerWidth < 768) {
 				setSidebarOpen(false);
 			}
@@ -640,14 +675,14 @@ const CodeEditorContact = () => {
 						className="h-6 w-6 hover:bg-green-500/20 hover:text-green-400 md:hidden"
 						onClick={() => setSidebarOpen(false)}
 					>
-						<X className="h-4 w-4" />
+						<X className="h-4 w-4 text-red-500" />
 					</Button>
 				</div>
 				<div className="h-[calc(100%-3rem)] overflow-auto p-2">
 					<Tree
 						className="matrix-tree w-full text-xs md:text-sm"
 						initialSelectedId="system_contacts"
-						initialExpandedItems={["system_contacts", "event_heads"]}
+						initialExpandedItems={["system_contacts", "event_leads"]}
 					>
 						<Folder element="system_contacts" value="system_contacts">
 							<Folder element="coordinators" value="coordinators">
@@ -658,7 +693,9 @@ const CodeEditorContact = () => {
 										fileIcon={
 											<span className="glow-text text-green-400">▸</span>
 										}
-										onClick={() => handleFileSelect(coordinator)}
+										onClick={() =>
+											handleFileSelect(coordinator, coordinator.name)
+										}
 									>
 										<p className="font-mono text-green-300">
 											{coordinator.id}.sys
@@ -666,8 +703,24 @@ const CodeEditorContact = () => {
 									</File>
 								))}
 							</Folder>
+							<Folder element="event_directors" value="event_directors">
+								{eventDirector.map((director) => (
+									<File
+										key={director.id}
+										value={director.id}
+										fileIcon={
+											<span className="glow-text text-green-400">▸</span>
+										}
+										onClick={() => handleFileSelect(director, director.name)}
+									>
+										<p className="font-mono text-green-300">
+											{director.id}.sys
+										</p>
+									</File>
+								))}
+							</Folder>
 						</Folder>
-						<Folder element="event_heads" value="event_heads">
+						<Folder element="event_leads" value="event_leads">
 							<Folder element="TECHNICAL" value="TECHNICAL">
 								{technical.map((head) => (
 									<Folder key={head.id} element={head.name} value={head.id}>
@@ -677,7 +730,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -695,7 +750,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -714,7 +771,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -733,7 +792,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -752,7 +813,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -771,7 +834,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -790,7 +855,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -809,7 +876,9 @@ const CodeEditorContact = () => {
 											fileIcon={
 												<span className="glow-text text-green-400">▸</span>
 											}
-											onClick={() => handleFileSelect(head.heads[0])}
+											onClick={() =>
+												handleFileSelect(head.heads[0], head.name)
+											}
 										>
 											<p className="font-mono text-green-300">
 												{head.heads[0].id}.sys
@@ -891,7 +960,7 @@ const CodeEditorContact = () => {
 						<div className="flex items-center gap-1 rounded border border-green-500/30 bg-green-500/10 px-2 py-1 md:gap-2 md:px-3">
 							<span className="glow-text text-sm text-green-400 md:text-base">▸</span>
 							<span className="max-w-[120px] truncate font-mono text-xs text-green-300 sm:max-w-none md:text-sm">
-								{selectedFile.name}.sys
+								{selectedFile.id}.sys
 							</span>
 							<Button
 								variant="ghost"
@@ -926,9 +995,19 @@ const CodeEditorContact = () => {
 									<span className="text-green-400">const</span>
 									<span className="ml-2 text-green-300">clearance_level</span>
 									<span className="ml-2 text-green-500">=</span>
-									<span className="ml-2 break-all text-green-200">
-										&quot;{selectedFile.data.role}&quot;
-									</span>
+									{selectedEvent !== "" ? (
+										<span className="ml-2 break-all text-green-200">
+											&quot;
+											{selectedEvent}-{selectedFile.data.role}
+											&quot;
+										</span>
+									) : (
+										<span className="ml-2 break-all text-green-200">
+											&quot;
+											{selectedFile.data.role}
+											&quot;
+										</span>
+									)}
 									<span className="text-green-500">;</span>
 								</div>
 								<div className="flex flex-wrap">
@@ -959,7 +1038,7 @@ const CodeEditorContact = () => {
 											{selectedFile.data.name}
 										</h3>
 										<p className="mb-3 text-xs text-green-500 md:mb-4 md:text-sm">
-											{selectedFile.data.role}
+											{selectedFile.data.role}: {selectedEvent}
 										</p>
 										<div className="space-y-2">
 											<div className="flex items-center gap-2">

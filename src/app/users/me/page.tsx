@@ -61,7 +61,7 @@ function MePage() {
 
 	if (loading || AuthLoading || !isRegistered || !user) {
 		return (
-			<div className="mx-auto mt-20 max-w-md rounded-lg border border-blue-400 bg-black p-6 text-center font-mono">
+			<div className="mx-auto mt-20 grid max-w-md rounded-lg border border-blue-400 bg-black p-6 text-center font-mono">
 				<h2 className="matrix-glitch mb-2 text-xl font-semibold text-blue-400">
 					PROFILE_NOT_FOUND
 				</h2>
