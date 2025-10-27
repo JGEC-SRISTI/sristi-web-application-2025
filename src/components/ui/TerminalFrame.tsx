@@ -1037,9 +1037,15 @@ const CodeEditorContact = () => {
 										<h3 className="glow-text mb-1 text-lg font-bold text-green-300 md:text-xl">
 											{selectedFile.data.name}
 										</h3>
-										<p className="mb-3 text-xs text-green-500 md:mb-4 md:text-sm">
-											{selectedFile.data.role}: {selectedEvent}
-										</p>
+										{selectedEvent === "" ? (
+											<p className="mb-3 text-xs text-green-500 md:mb-4 md:text-sm">
+												{selectedFile.data.role}
+											</p>
+										) : (
+											<p className="mb-3 text-xs text-green-500 md:mb-4 md:text-sm">
+												{selectedFile.data.role}: {selectedEvent}
+											</p>
+										)}
 										<div className="space-y-2">
 											<div className="flex items-center gap-2">
 												<span className="text-green-500">Phone</span>
