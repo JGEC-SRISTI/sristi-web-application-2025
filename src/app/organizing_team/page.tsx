@@ -19,47 +19,51 @@ function TeamMembers() {
 	const teachers: Team[] = [
 		// Row 1
 		{
-			name: "Teacher",
-			designation: "Member",
-			original: "/Teams/teacher.jpg",
+			name: "Dr. Sudip Mondal",
+			designation: "Co-ordinator",
+			original: "/teachers-team/sudip-mondal.jpeg",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
-			name: "Teacher",
+			name: "Smt. Gopa Mondal",
 			designation: "Member",
-			original: "/Teams/teacher.jpg",
+			original: "/teachers-team/gopa-mondal.jpeg",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
-			name: "Teacher",
+			name: "Dr. Samir Das",
 			designation: "Member",
-			original: "/Teams/teacher.jpg",
+			original: "/teachers-team/samir-das.jpg",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
-			name: "Teacher",
+			name: "Sri Somnath Dhibar",
 			designation: "Member",
-			original: "/Teams/teacher.jpg",
+			original: "/teachers-team/somnath-dhibar.png",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
-			name: "Teacher",
+			name: "Dr. Ayan Pramanick",
 			designation: "Member",
-			original: "/Teams/teacher.jpg",
-			agent: "/organizing-team/agent.jpg",
-		},
-
-		// Row 2
-		{
-			name: "Teacher",
-			designation: "Member",
-			original: "/Teams/teacher.jpg",
+			original: "/teachers-team/ayan-pramanick.jpeg",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
-			name: "Teacher",
+			name: "Dr. Sobhraj Halder",
 			designation: "Member",
-			original: "/Teams/teacher.jpg",
+			original: "/teachers-team/sobhraj-halder.jpeg",
+			agent: "/organizing-team/agent.jpg",
+		},
+		{
+			name: "Sri Ujjal Dey",
+			designation: "Member",
+			original: "/teachers-team/ujjal-dey.jpg",
+			agent: "/organizing-team/agent.jpg",
+		},
+		{
+			name: "Sri Debjyoti Chatterjee",
+			designation: "Member",
+			original: "/teachers-team/debjyoti-chatterjee.jpg",
 			agent: "/organizing-team/agent.jpg",
 		},
 	];

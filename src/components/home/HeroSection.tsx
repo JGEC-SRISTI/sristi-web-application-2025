@@ -13,7 +13,7 @@ const HeroSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref) 
 			className="relative flex h-dvh w-dvw justify-center text-center text-white"
 		>
 			<div className="bg-background/20 absolute top-0 left-0 -z-1 h-full w-full overflow-hidden"></div>
-			<div className="absolute top-0 left-0 -z-1 hidden h-full w-full md:block">
+			<div className="absolute top-0 left-0 z-10 hidden h-full w-full md:block">
 				<div
 					style={{
 						clipPath: "polygon(42% 78%, 47% 91%, 100% 91%, 100% 100%, 0 100%, 0 78%)",
