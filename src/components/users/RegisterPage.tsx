@@ -246,6 +246,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 					subject: "Welcome To SRISTI",
 				});
 				console.log(res);
+				showToast("Registration successful! Welcome to SRISTI", "success", "top-right");
 				if (result) {
 					if (env.PAGE_ACCESS) {
 						router.push("/payments/online");
@@ -264,6 +265,16 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 				) {
 					showToast(
 						"Mobile number already registered. Please use a different number.",
+						"error",
+						"top-right"
+					);
+				} else if (
+					error.message.includes(
+						' duplicate key value violates unique constraint "saved_user_data_username_key"'
+					)
+				) {
+					showToast(
+						"Username already taken. Please choose a different username.",
 						"error",
 						"top-right"
 					);

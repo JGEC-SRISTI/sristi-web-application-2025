@@ -15,6 +15,7 @@ import { TabNavigationSolo } from "@/components/events/TabNavigationSolo";
 import { TeamEventBanner } from "@/components/events/TeamFormation";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { useToast } from "@/components/ui/toast-1";
 import { db } from "@/constatnts/db-details";
 import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
@@ -39,6 +40,7 @@ const EventIdPage = () => {
 	const [timeUntilEvent, setTimeUntilEvent] = useState("");
 	const [openDialog, setOpenDialog] = useState(false);
 	const router = useRouter();
+	const { showToast } = useToast();
 
 	const eventId = Array.isArray(params.eventId) ? params.eventId[0] : params.eventId;
 
@@ -146,6 +148,11 @@ const EventIdPage = () => {
 				console.log(error);
 				throw error;
 			}
+			showToast(
+				`Successfully participated in the ${eventData?.title}!`,
+				"success",
+				"top-right"
+			);
 		} catch (err) {
 			console.error("Failed to participate:", err);
 			setIsParticipating(false);

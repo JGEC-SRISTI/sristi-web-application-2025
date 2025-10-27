@@ -19,6 +19,7 @@ import { useSafeUser } from "@/contexts/UserContext";
 import classNames from "classnames";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
+import { useToast } from "./toast-1";
 
 interface AccommodationFormProps {
 	title?: string;
@@ -76,7 +77,7 @@ export const AccommodationForm = ({
 		requireBedding: false,
 		agreement: false,
 	});
-
+	const { showToast } = useToast();
 	// Auto-populate form data when modal opens
 	useEffect(() => {
 		if (isModalOpen && safeUser && !isFormInitialized) {
@@ -125,7 +126,7 @@ export const AccommodationForm = ({
 		e.preventDefault();
 
 		if (!formData.agreement) {
-			alert("Please agree to the terms and conditions");
+			showToast("Please agree to the terms and conditions", "error", "top-right");
 			return;
 		}
 
@@ -147,8 +148,10 @@ export const AccommodationForm = ({
 			const result = await response.json();
 
 			if (result.success) {
-				alert(
-					"Accommodation application submitted successfully! We will contact you soon."
+				showToast(
+					"Accommodation application submitted successfully! We will contact you soon.",
+					"success",
+					"top-right"
 				);
 				setIsModalOpen(false);
 				setIsFormInitialized(false);
@@ -174,11 +177,11 @@ export const AccommodationForm = ({
 					agreement: false,
 				});
 			} else {
-				alert("Failed to submit application. Please try again.");
+				showToast("Failed to submit application. Please try again.", "error", "top-right");
 			}
 		} catch (error) {
 			console.error("Error submitting form:", error);
-			alert("Failed to submit application. Please try again.");
+			showToast("Failed to submit application. Please try again.", "error", "top-right");
 		} finally {
 			setIsSubmitting(false);
 		}
@@ -308,8 +311,10 @@ export const AccommodationForm = ({
 										) : (
 											<Button
 												onClick={() =>
-													alert(
-														"Please complete your registration first to apply for accommodation."
+													showToast(
+														"Please complete your registration first to apply for accommodation.",
+														"error",
+														"top-right"
 													)
 												}
 												className="w-full transform rounded-xl border border-red-400/20 bg-gradient-to-r from-red-600 to-red-500 py-3 text-base font-semibold text-white shadow-lg shadow-red-900/30 transition-all duration-300 hover:scale-105 hover:from-red-500 hover:to-red-400 hover:shadow-xl hover:shadow-red-900/40 sm:py-4 sm:text-lg"

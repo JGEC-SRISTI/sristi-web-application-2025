@@ -12,6 +12,7 @@ import { gsap } from "gsap";
 import { TextPlugin } from "gsap/TextPlugin";
 import { Loader2, Users, Shield, ArrowLeft, Binary } from "lucide-react";
 import Link from "next/link";
+import { useToast } from "../ui/toast-1";
 
 gsap.registerPlugin(TextPlugin);
 
@@ -29,7 +30,7 @@ const CreateTeamForm: React.FC = () => {
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string>("");
 	const [success, setSuccess] = useState<string>("");
-
+	const { showToast } = useToast();
 	useEffect(() => {
 		// Matrix-style title animation
 		if (titleRef.current) {
@@ -133,11 +134,11 @@ const CreateTeamForm: React.FC = () => {
 			}
 
 			setSuccess(`Team "${formData.team_name}" created successfully!`);
-
+			// showToast(`Redirecting`, "info", "top-right");
 			// Redirect to team page after short delay
 			setTimeout(() => {
 				router.push(`/teams/${result.data.team_id}`);
-			}, 2000);
+			}, 500);
 		} catch (error) {
 			console.error("Create team error:", error);
 			setError(error instanceof Error ? error.message : "Failed to create team");
