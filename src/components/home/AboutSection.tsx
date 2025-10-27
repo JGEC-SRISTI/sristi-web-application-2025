@@ -96,7 +96,7 @@ const AboutSection = forwardRef<HTMLElement, { id: string }>(({ id }, ref) => {
       // Removed 'text-center' to allow for better 'text-left' alignment inside
       className="relative flex h-screen min-h-[700px] w-screen flex-shrink-0 flex-col items-center justify-center gap-4 overflow-hidden font-[sharemono] text-white lg:flex-row lg:px-4 lg:py-20"
     >
-      <BGPattern className="bg-background" variant="grid" mask="none" />
+      {/* <BGPattern className="bg-background" variant="grid" mask="none" /> */}
 
       {/* ADD YOUR LOGO HERE. 
         I've used a placeholder. Replace 'logo-placeholder.png' with the path to your JGEC logo.

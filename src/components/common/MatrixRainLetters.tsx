@@ -96,7 +96,7 @@ const MatrixRainLetters = ({ alphabet }: { alphabet?: string }) => {
 		// <div className="fixed top-0 left-0 z-[-2] bg-transparent backdrop-blur-sm">
 		<canvas
 			ref={canvasRef}
-			className="matrix-canvas pointer-events-none fixed z-[-2] opacity-70 blur-sm"
+			className="matrix-canvas pointer-events-none fixed z-[-2] opacity-70 blur-xs"
 		></canvas>
 		// </div>
 	);
