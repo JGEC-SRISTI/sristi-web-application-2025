@@ -5,9 +5,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useEffect, useState, useRef } from "react";
 import { EventCard } from "@/components/common/EventCard";
 import { db } from "@/constatnts/db-details";
-import { set } from "zod";
 import Loading from "../loading";
-import { scale } from "framer-motion";
 
 function EventsClient() {
 	const [events, setEvents] = useState<Events[]>([]);
@@ -21,24 +19,66 @@ function EventsClient() {
 	const categories = useRef<string[]>([]).current;
 
 	useEffect(() => {
+		// Client-side cache to avoid repeated DB calls during the same session.
+		// Uses sessionStorage with a short TTL.
+		const CACHE_KEY = "events_cache_v1";
+		const CACHE_TTL = 1000 * 60 * 10; // 10 minutes
+
 		const fetchEvents = async () => {
 			setLoading(true);
-			const { data, error } = await supabase.from(db.tables.EVENT_TABLE).select("*");
-			if (error) {
-				console.log(error);
-				return;
+			try {
+				// Try cache first (only available in browser)
+				if (typeof window !== "undefined") {
+					const raw = sessionStorage.getItem(CACHE_KEY);
+					if (raw) {
+						const parsed = JSON.parse(raw);
+						if (
+							parsed?.ts &&
+							Date.now() - parsed.ts < CACHE_TTL &&
+							Array.isArray(parsed.data)
+						) {
+							const cachedData = parsed.data as Events[];
+							setEvents(cachedData);
+							categories.length = 0;
+							categories.push(...new Set(cachedData.map((e) => e.event_category)));
+							if (categories.length > 0 && !selectedCategory) {
+								setSelectedCategory(categories[0]);
+							}
+							setLoading(false);
+							return; // use cached data
+						}
+					}
+				}
+
+				// No valid cache -> fetch from DB
+				const { data, error } = await supabase.from(db.tables.EVENT_TABLE).select("*");
+				if (error) {
+					console.log(error);
+					setLoading(false);
+					return;
+				}
+				if (!data || data.length === 0) {
+					setEvents([]);
+					if (typeof window !== "undefined") sessionStorage.removeItem(CACHE_KEY);
+					setLoading(false);
+					return;
+				}
+				const eventsData = data as Events[];
+				setEvents(eventsData);
+				categories.length = 0;
+				categories.push(...new Set(eventsData.map((e) => e.event_category)));
+				if (categories.length > 0 && !selectedCategory) {
+					setSelectedCategory(categories[0]);
+				}
+				// store to cache for subsequent navigations in the same session
+				if (typeof window !== "undefined") {
+					sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+				}
+			} catch (err) {
+				console.error(err);
+			} finally {
+				setLoading(false);
 			}
-			if (!data || data.length === 0) {
-				setEvents([]);
-				return;
-			}
-			setEvents(data);
-			categories.length = 0;
-			categories.push(...new Set(data.map((e) => e.event_category)));
-			if (categories.length > 0 && !selectedCategory) {
-				setSelectedCategory(categories[0]);
-			}
-			setLoading(false);
 		};
 		fetchEvents();
 	}, []);
