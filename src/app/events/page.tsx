@@ -6,6 +6,7 @@ import { useEffect, useState, useRef } from "react";
 import { EventCard } from "@/components/common/EventCard";
 import { db } from "@/constatnts/db-details";
 import Loading from "../loading";
+import { set } from "zod";
 
 function EventsClient() {
 	const [events, setEvents] = useState<Events[]>([]);
@@ -151,7 +152,7 @@ function EventsClient() {
 			setTimeout(() => setIsAnimating(false), 500);
 		}
 	};
-
+	console.log(currentIndex);
 	const canGoPrevious = currentIndex > 0;
 	const canGoNext = currentIndex < filteredEvents.length - 1;
 
@@ -215,7 +216,9 @@ function EventsClient() {
 									return (
 										<button
 											key={index}
-											onClick={() => setCategoryCarouselIndex(index * 3)}
+											onClick={() => {
+												setCategoryCarouselIndex(index * 3);
+											}}
 											className={`relative flex items-center justify-center transition-all duration-200 focus:outline-none ${
 												active
 													? "h-9 w-9 scale-110 transform rounded-full bg-gradient-to-r from-green-400 to-emerald-400 shadow-lg shadow-green-500/50"
@@ -253,7 +256,10 @@ function EventsClient() {
 					{allCategories.map((cat, idx) => (
 						<button
 							key={cat}
-							onClick={() => setSelectedCategory(cat)}
+							onClick={() => {
+								setCurrentIndex(0);
+								setSelectedCategory(cat);
+							}}
 							className={`group relative overflow-hidden rounded-md border-2 px-4 py-2 font-mono text-sm font-medium transition-all duration-300 sm:px-5 sm:text-base ${
 								selectedCategory === cat
 									? "border-green-500 bg-green-600/50 text-white shadow-lg shadow-green-500/50"
