@@ -189,7 +189,8 @@ export const ParticipationKeyModal: React.FC<ParticipationKeyModalProps> = ({
 							</form>
 							<div className="mt-4 rounded-lg border border-green-500/30 bg-green-950/20 p-3 sm:mt-6 sm:p-4">
 								<p className="font-mono text-[10px] text-green-400/80 sm:text-xs">
-									<span className="text-green-500">&gt;</span> Don't have a key?
+									<span className="text-green-500">&gt;</span> Don&apos;t have a
+									key?
 								</p>
 								<p className="mt-1 font-mono text-[10px] break-all text-green-300/70 sm:text-xs">
 									Contact:{" "}
