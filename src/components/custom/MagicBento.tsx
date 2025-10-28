@@ -67,15 +67,31 @@ const cardData: BentoCardProps[] = [
 	},
 	{
 		color: "#060010",
-		title: "Verbatim",
+		title: "Miscellaneous",
 		description: "Showcase your literary and debating prowess in tech.",
 		label: "Literary",
+		link: "/events/category/MISCELLANEOUS"
 	},
 	{
 		color: "#060010",
-		title: "Techsibiton",
+		title: "Managerial",
 		description: "Exhibit your cutting-edge projects and innovations.",
 		label: "Showcase",
+		link: "/events/category/MANEGERIAL"
+	},
+	{
+		color: "#060010",
+		title: "On-site",
+		description: "Exhibit your cutting-edge projects and innovations.",
+		label: "Showcase",
+		link: "/events/category/ONSITE"
+	},
+	{
+		color: "#060010",
+		title: "Gamiacs",
+		description: "Exhibit your cutting-edge projects and innovations.",
+		label: "Showcase",
+		link: "/events/category/GAMIACS"
 	},
 ];
 
