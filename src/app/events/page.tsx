@@ -12,85 +12,82 @@ function EventsClient() {
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [isAnimating, setIsAnimating] = useState(false);
 	const [selectedCategory, setSelectedCategory] = useState<string>("");
-	const [loading, setLoading] = useState(false);
+	const [loadingCategories, setLoadingCategories] = useState(true);
+	const [loadingEvents, setLoadingEvents] = useState(true);
+
 	const [direction, setDirection] = useState<"left" | "right">("right");
 	const prevIndexRef = useRef(0);
 	const [categoryCarouselIndex, setCategoryCarouselIndex] = useState(0);
-	const categories = useRef<string[]>([]).current;
+	// const categories = useRef<string[]>([]).current;
+
+	const [categories, setCategories] = useState<string[]>([]);
 
 	useEffect(() => {
-		// Client-side cache to avoid repeated DB calls during the same session.
-		// Uses sessionStorage with a short TTL.
-		const CACHE_KEY = "events_cache_v1";
-		const CACHE_TTL = 1000 * 60 * 10; // 10 minutes
+		const fetchCategories = async () => {
+			const { data, error } = await supabase.rpc("get_distinct_categories");
+			if (error) {
+				console.error("Error fetching categories:", error);
+				setLoadingCategories(false);
+				return;
+			}
+			if (data?.length) {
+				setCategories(data);
+				setSelectedCategory(data[0]);
+			}
+			setLoadingCategories(false);
+		};
+		fetchCategories();
+	}, []);
 
-		const fetchEvents = async () => {
-			setLoading(true);
+	useEffect(() => {
+		if (!selectedCategory) return;
+		const fetchEventsByCategory = async () => {
+			setLoadingEvents(true);
+			const CACHE_KEY = `events_cache_v1_${selectedCategory}`;
+			const CACHE_TTL = 1000 * 60 * 10; // 10 min
+
 			try {
-				// Try cache first (only available in browser)
 				if (typeof window !== "undefined") {
 					const raw = sessionStorage.getItem(CACHE_KEY);
 					if (raw) {
 						const parsed = JSON.parse(raw);
-						if (
-							parsed?.ts &&
-							Date.now() - parsed.ts < CACHE_TTL &&
-							Array.isArray(parsed.data)
-						) {
-							const cachedData = parsed.data as Events[];
-							setEvents(cachedData);
-							categories.length = 0;
-							categories.push(...new Set(cachedData.map((e) => e.event_category)));
-							if (categories.length > 0 && !selectedCategory) {
-								setSelectedCategory(categories[0]);
-							}
-							setLoading(false);
-							return; // use cached data
+						const isValid = parsed?.ts && Date.now() - parsed.ts < CACHE_TTL;
+						if (isValid && Array.isArray(parsed.data)) {
+							setEvents(parsed.data);
+							setLoadingEvents(false);
+							return;
 						}
 					}
 				}
 
-				// No valid cache -> fetch from DB
-				const { data, error } = await supabase.from(db.tables.EVENT_TABLE).select("*");
-				if (error) {
-					console.log(error);
-					setLoading(false);
-					return;
-				}
-				if (!data || data.length === 0) {
-					setEvents([]);
-					if (typeof window !== "undefined") sessionStorage.removeItem(CACHE_KEY);
-					setLoading(false);
-					return;
-				}
-				const eventsData = data as Events[];
-				setEvents(eventsData);
-				categories.length = 0;
-				categories.push(...new Set(eventsData.map((e) => e.event_category)));
-				if (categories.length > 0 && !selectedCategory) {
-					setSelectedCategory(categories[0]);
-				}
-				// store to cache for subsequent navigations in the same session
+				const { data, error } = await supabase
+					.from(db.tables.EVENT_TABLE)
+					.select("*")
+					.eq("event_category", selectedCategory);
+
+				if (error) throw error;
+
+				setEvents(data || []);
 				if (typeof window !== "undefined") {
 					sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
 				}
 			} catch (err) {
-				console.error(err);
+				console.error("Error fetching events:", err);
+				setEvents([]);
 			} finally {
-				setLoading(false);
+				setLoadingEvents(false);
 			}
 		};
-		fetchEvents();
-	}, []);
 
-	const filteredEvents = selectedCategory
-		? events.filter((e) => e.event_category === selectedCategory)
-		: [];
-
-	useEffect(() => {
-		setCurrentIndex(0);
-		setIsAnimating(false);
+		fetchEventsByCategory();
 	}, [selectedCategory]);
+
+	const filteredEvents = events;
+
+	// useEffect(() => {
+	// 	setCurrentIndex(0);
+	// 	setIsAnimating(false);
+	// }, [selectedCategory]);
 
 	const getVisibleCards = () => {
 		if (filteredEvents.length === 0) return { left: null, center: null, right: null };
@@ -131,6 +128,7 @@ function EventsClient() {
 	const goToPrevious = () => {
 		if (currentIndex > 0 && !isAnimating) {
 			setIsAnimating(true);
+			setDirection("left");
 			setCurrentIndex((prevIndex) => prevIndex - 1);
 			setTimeout(() => setIsAnimating(false), 500);
 		}
@@ -139,6 +137,7 @@ function EventsClient() {
 	const goToNext = () => {
 		if (currentIndex < filteredEvents.length - 1 && !isAnimating) {
 			setIsAnimating(true);
+			setDirection("right");
 			setCurrentIndex((prevIndex) => prevIndex + 1);
 			setTimeout(() => setIsAnimating(false), 500);
 		}
@@ -147,6 +146,7 @@ function EventsClient() {
 	const goToIndex = (index: number) => {
 		if (index !== currentIndex && !isAnimating) {
 			setIsAnimating(true);
+			setDirection(index > currentIndex ? "right" : "left");
 			setCurrentIndex(index);
 			setTimeout(() => setIsAnimating(false), 500);
 		}
@@ -155,7 +155,7 @@ function EventsClient() {
 	const canGoPrevious = currentIndex > 0;
 	const canGoNext = currentIndex < filteredEvents.length - 1;
 
-	if (loading) {
+	if (loadingCategories || loadingEvents) {
 		return <Loading />;
 	}
 

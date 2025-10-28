@@ -15,7 +15,7 @@ export const TeamEventBanner: React.FC<TeamEventBannerProps> = ({
 }) => {
 	const router = useRouter();
 
-	if (!isPaid || teamCategory !== "team") {
+	if (teamCategory !== "team") {
 		return null;
 	}
 

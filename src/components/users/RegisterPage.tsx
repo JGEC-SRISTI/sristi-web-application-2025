@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { userForm } from "../../types/UserTypes";
 import { User } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
@@ -8,13 +8,13 @@ import { Input } from "../ui/input";
 import { Timeline } from "../ui/timeline";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import axios from "axios";
-import { registerUser } from "@/services/userService";
+import { registerUser, verifyParticipationKey } from "@/services/userService";
 import { supabase } from "@/lib/supabase/client";
 import { db } from "@/constatnts/db-details";
 import { useSafeUser } from "@/contexts/UserContext";
 import { env } from "@/constatnts/env";
 import { useToast } from "../ui/toast-1";
-import { en } from "zod/v4/locales";
+import { ParticipationKeyModal } from "../custom/ParticipationKeyModal";
 
 function debounce(func: Function, delay: number) {
 	let timeoutId: NodeJS.Timeout;
@@ -43,6 +43,7 @@ function toTitleCase(s: string) {
 
 const RegisterPage = ({ user }: { user: User | null }) => {
 	const router = useRouter();
+	const registerButtonRef = useRef<HTMLButtonElement>(null);
 	const [formData, setFormData] = useState<userForm>({
 		username: "",
 		firstName: "",
@@ -63,6 +64,8 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 	const [isLoadingColleges, setIsLoadingColleges] = useState(false);
 	const [isLoading, setIsLoading] = useState(false);
 	const [isRegisterting, setIsRegisterting] = useState(false);
+	const [showKeyModal, setShowKeyModal] = useState(false);
+	const [participationKey, setParticipationKey] = useState<string | undefined>(undefined);
 	const { user: RegisteredUser } = useSafeUser();
 	const { showToast } = useToast();
 	useEffect(() => {
@@ -205,10 +208,38 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 		setTimeout(() => setIsDropdownOpen(false), 200);
 	};
 
-	const handleRegister = async () => {
+	const handleParticipationKeySubmit = async (key: string) => {
+		try {
+			// Verify the key with backend before proceeding
+			const data = await verifyParticipationKey(key);
+			setParticipationKey(key);
+			setShowKeyModal(false);
+			data &&
+				showToast(
+					"Participation key verified! Proceeding with registration...",
+					"success",
+					"top-right"
+				);
+			// Trigger registration with the key
+			setTimeout(() => handleRegister(key), 500);
+		} catch (error) {
+			// Key verification failed, throw error to modal
+			throw new Error("Invalid or already used participation key");
+		}
+	};
+
+	const handleRegisterClick = () => {
+		// Show participation key modal first
+		setShowKeyModal(true);
+	};
+
+	const handleRegister = async (keyOverride?: string) => {
 		setIsRegisterting(true);
 
 		try {
+			if (!(formData.firstName && formData.lastName && formData.username)) {
+				showToast("Please fill in all required fields", "error", "top-right");
+			}
 			if (formData.mobileNumber.length !== 10) {
 				showToast("Please enter a valid 10-digit mobile number", "error", "top-right");
 				throw new Error("Invalid mobile number");
@@ -236,7 +267,8 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 						: "notJGEC",
 			};
 
-			const res = await registerUser(user, payload);
+			const keyToUse = keyOverride || participationKey;
+			const res = await registerUser(user, payload, keyToUse);
 
 			if (res) {
 				const result = await axios.post("/api/send-email", {
@@ -246,35 +278,55 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 					subject: "Welcome To SRISTI",
 				});
 				console.log(res);
-				showToast("Registration successful! Welcome to SRISTI", "success", "top-right");
-				if (result) {
-					if (env.PAGE_ACCESS) {
-						router.push("/payments/online");
-					} else {
-						router.push("/");
+
+				if (keyToUse) {
+					showToast(
+						"Registration successful with participation key! Welcome to SRISTI",
+						"success",
+						"top-right"
+					);
+					// If key was used, user is already paid, redirect to home
+					router.push("/");
+				} else {
+					showToast("Registration successful! Welcome to SRISTI", "success", "top-right");
+					if (result) {
+						if (env.PAGE_ACCESS) {
+							router.push("/payments/online");
+						} else {
+							router.push("/");
+						}
 					}
 				}
 			}
 		} catch (error) {
 			if (error instanceof Error) {
-				// env.ENV_STATE === "dev" && console.error("Registration error:", error);
+				env.ENV_STATE === "dev" && console.error("Registration error:", error);
+
+				// Check for duplicate constraints
 				if (
-					error.message.includes(
-						'duplicate key value violates unique constraint "saved_user_data_mobile_no_key"'
-					)
+					error.message.includes("mobile_no") ||
+					error.message.includes("Mobile number")
 				) {
 					showToast(
-						"Mobile number already registered. Please use a different number.",
+						"This mobile number is already registered. Please use a different number.",
 						"error",
 						"top-right"
 					);
 				} else if (
-					error.message.includes(
-						' duplicate key value violates unique constraint "saved_user_data_username_key"'
-					)
+					error.message.includes("username") ||
+					error.message.includes("Username")
 				) {
 					showToast(
-						"Username already taken. Please choose a different username.",
+						"This username is already taken. Please choose a different username.",
+						"error",
+						"top-right"
+					);
+				} else if (error.message.includes("participation key")) {
+					showToast(error.message, "error", "top-right");
+				} else {
+					// Generic error message
+					showToast(
+						"Registration failed. Please check your details and try again.",
 						"error",
 						"top-right"
 					);
@@ -381,32 +433,25 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 								<SelectItem value="2" className="matrix-dropdown-item">
 									2ND YEAR
 								</SelectItem>
-								<SelectItem value="3" className="matrix-dropdown-item">
-									3RD YEAR
+							</SelectContent>
+						</Select>
+						<Select
+							onValueChange={(value) =>
+								setFormData({ ...formData, yearOfPassing: parseInt(value) })
+							}
+						>
+							<SelectTrigger className="matrix-select w-full">
+								<SelectValue placeholder="SELECT YEAR OF PASSING" />
+							</SelectTrigger>
+							<SelectContent className="matrix-dropdown">
+								<SelectItem value="2028" className="matrix-dropdown-item">
+									2028
 								</SelectItem>
-								<SelectItem value="4" className="matrix-dropdown-item">
-									4TH YEAR
-								</SelectItem>
-								<SelectItem value="5" className="matrix-dropdown-item">
-									5TH YEAR
+								<SelectItem value="2029" className="matrix-dropdown-item">
+									2029
 								</SelectItem>
 							</SelectContent>
 						</Select>
-						<Input
-							type="number"
-							placeholder="YEAR OF PASSING (e.g., 2026)"
-							name="yearOfPassing"
-							value={formData.yearOfPassing === 0 ? "" : formData.yearOfPassing}
-							onChange={(e) =>
-								setFormData({
-									...formData,
-									yearOfPassing: parseInt(e.target.value) || 0,
-								})
-							}
-							min="2020"
-							max="2035"
-							className="matrix-input"
-						/>
 						<div className="relative">
 							<Select
 								onValueChange={handleCollegeSelect}
@@ -487,7 +532,8 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			content: (
 				<div className="flex h-20 w-full items-center justify-center md:h-40">
 					<Button
-						onClick={handleRegister}
+						ref={registerButtonRef}
+						onClick={handleRegisterClick}
 						disabled={isRegisterting}
 						className="matrix-button relative overflow-hidden rounded-none border-2 border-green-500 bg-black px-8 py-4 font-mono text-green-400 transition-all duration-300 hover:border-green-300 hover:text-black hover:shadow-lg hover:shadow-green-500/20 disabled:cursor-not-allowed disabled:opacity-50"
 					>
@@ -503,6 +549,14 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 
 	return (
 		<div className="min-h-screen bg-transparent">
+			{/* Participation Key Modal */}
+			<ParticipationKeyModal
+				isOpen={showKeyModal}
+				onClose={() => setShowKeyModal(false)}
+				onSubmit={handleParticipationKeySubmit}
+				isLoading={isRegisterting}
+			/>
+
 			{/* Main content */}
 			<div className="relative z-10">
 				{!user ? (

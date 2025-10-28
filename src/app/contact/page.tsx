@@ -10,7 +10,7 @@ function ContactPage() {
 	const { loading } = useSession();
 	if (loading) return <Loading />;
 	return (
-		<div className="grid grid-cols-1 items-center justify-center">
+		<div className="grid grid-cols-1 items-center justify-center md:mt-10">
 			<div className="mx-auto mt-20 max-w-7xl text-center font-mono">
 				<h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
 					Contact Us
@@ -19,8 +19,9 @@ function ContactPage() {
 					Have questions or need assistance? Reach out to our team at SRISTI.
 				</p>
 			</div>
-
-			<CodeEditorContact />
+			<div className="mt-15">
+				<CodeEditorContact />
+			</div>
 		</div>
 	);
 }

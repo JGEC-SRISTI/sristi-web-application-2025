@@ -114,19 +114,17 @@ export function ProfileButton() {
 					</Link>
 				</DropdownMenuItem>
 
-				{safeUser?.paid && (
-					<DropdownMenuItem
-						asChild
-						className="relative z-10 transition-colors duration-200 focus:bg-green-400/20 focus:text-green-300"
-					>
-						<Link href="/teams" className="flex cursor-pointer items-center py-2">
-							<Users className="mr-2 h-4 w-4 text-green-400" />
-							<span className="font-mono text-sm tracking-wide text-green-300">
-								MY_TEAMS
-							</span>
-						</Link>
-					</DropdownMenuItem>
-				)}
+				<DropdownMenuItem
+					asChild
+					className="relative z-10 transition-colors duration-200 focus:bg-green-400/20 focus:text-green-300"
+				>
+					<Link href="/teams" className="flex cursor-pointer items-center py-2">
+						<Users className="mr-2 h-4 w-4 text-green-400" />
+						<span className="font-mono text-sm tracking-wide text-green-300">
+							MY_TEAMS
+						</span>
+					</Link>
+				</DropdownMenuItem>
 
 				<DropdownMenuSeparator className="relative z-10 bg-green-400/30" />
 
