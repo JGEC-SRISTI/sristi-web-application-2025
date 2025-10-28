@@ -414,32 +414,13 @@ export const AccommodationForm = ({
 											</div>
 										</div>
 
-										{/* Apply Button */}
-										{safeUser?.first_name && safeUser?.email ? (
-											<Dialog
-												open={isModalOpen}
-												onOpenChange={setIsModalOpen}
-											>
-												<DialogTrigger asChild>
-													<Button className="w-full transform rounded-xl border border-green-400/20 bg-gradient-to-r from-green-600 to-green-500 py-3 text-base font-semibold text-white shadow-lg shadow-green-900/30 transition-all duration-300 hover:scale-105 hover:from-green-500 hover:to-green-400 hover:shadow-xl hover:shadow-green-900/40 sm:py-4 sm:text-lg">
-														Apply for Accommodation
-													</Button>
-												</DialogTrigger>
-											</Dialog>
-										) : (
-											<Button
-												onClick={() =>
-													showToast(
-														"Please complete your registration first to apply for accommodation.",
-														"error",
-														"top-right"
-													)
-												}
-												className="w-full transform rounded-xl border border-red-400/20 bg-gradient-to-r from-red-600 to-red-500 py-3 text-base font-semibold text-white shadow-lg shadow-red-900/30 transition-all duration-300 hover:scale-105 hover:from-red-500 hover:to-red-400 hover:shadow-xl hover:shadow-red-900/40 sm:py-4 sm:text-lg"
-											>
-												Registration Required
-											</Button>
-										)}
+										<Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+											<DialogTrigger asChild>
+												<Button className="w-full transform rounded-xl border border-green-400/20 bg-gradient-to-r from-green-600 to-green-500 py-3 text-base font-semibold text-white shadow-lg shadow-green-900/30 transition-all duration-300 hover:scale-105 hover:from-green-500 hover:to-green-400 hover:shadow-xl hover:shadow-green-900/40 sm:py-4 sm:text-lg">
+													Apply for Accommodation
+												</Button>
+											</DialogTrigger>
+										</Dialog>
 									</div>
 								</motion.div>
 							</div>
