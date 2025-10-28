@@ -8,7 +8,7 @@ import { Input } from "../ui/input";
 import { Timeline } from "../ui/timeline";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../ui/select";
 import axios from "axios";
-import { registerUser } from "@/services/userService";
+import { registerUser, verifyParticipationKey } from "@/services/userService";
 import { supabase } from "@/lib/supabase/client";
 import { db } from "@/constatnts/db-details";
 import { useSafeUser } from "@/contexts/UserContext";
@@ -209,15 +209,23 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 	};
 
 	const handleParticipationKeySubmit = async (key: string) => {
-		setParticipationKey(key);
-		setShowKeyModal(false);
-		showToast(
-			"Participation key verified! Proceeding with registration...",
-			"success",
-			"top-right"
-		);
-		// Trigger registration with the key
-		setTimeout(() => handleRegister(key), 500);
+		try {
+			// Verify the key with backend before proceeding
+			const data = await verifyParticipationKey(key);
+			setParticipationKey(key);
+			setShowKeyModal(false);
+			data &&
+				showToast(
+					"Participation key verified! Proceeding with registration...",
+					"success",
+					"top-right"
+				);
+			// Trigger registration with the key
+			setTimeout(() => handleRegister(key), 500);
+		} catch (error) {
+			// Key verification failed, throw error to modal
+			throw new Error("Invalid or already used participation key");
+		}
 	};
 
 	const handleRegisterClick = () => {
@@ -229,6 +237,9 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 		setIsRegisterting(true);
 
 		try {
+			if (!(formData.firstName && formData.lastName && formData.username)) {
+				showToast("Please fill in all required fields", "error", "top-right");
+			}
 			if (formData.mobileNumber.length !== 10) {
 				showToast("Please enter a valid 10-digit mobile number", "error", "top-right");
 				throw new Error("Invalid mobile number");
@@ -289,29 +300,36 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			}
 		} catch (error) {
 			if (error instanceof Error) {
-				// env.ENV_STATE === "dev" && console.error("Registration error:", error);
+				env.ENV_STATE === "dev" && console.error("Registration error:", error);
+
+				// Check for duplicate constraints
 				if (
-					error.message.includes(
-						'duplicate key value violates unique constraint "saved_user_data_mobile_no_key"'
-					)
+					error.message.includes("mobile_no") ||
+					error.message.includes("Mobile number")
 				) {
 					showToast(
-						"Mobile number already registered. Please use a different number.",
+						"This mobile number is already registered. Please use a different number.",
 						"error",
 						"top-right"
 					);
 				} else if (
-					error.message.includes(
-						' duplicate key value violates unique constraint "saved_user_data_username_key"'
-					)
+					error.message.includes("username") ||
+					error.message.includes("Username")
 				) {
 					showToast(
-						"Username already taken. Please choose a different username.",
+						"This username is already taken. Please choose a different username.",
 						"error",
 						"top-right"
 					);
 				} else if (error.message.includes("participation key")) {
 					showToast(error.message, "error", "top-right");
+				} else {
+					// Generic error message
+					showToast(
+						"Registration failed. Please check your details and try again.",
+						"error",
+						"top-right"
+					);
 				}
 			}
 		} finally {
@@ -415,32 +433,25 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 								<SelectItem value="2" className="matrix-dropdown-item">
 									2ND YEAR
 								</SelectItem>
-								<SelectItem value="3" className="matrix-dropdown-item">
-									3RD YEAR
+							</SelectContent>
+						</Select>
+						<Select
+							onValueChange={(value) =>
+								setFormData({ ...formData, yearOfPassing: parseInt(value) })
+							}
+						>
+							<SelectTrigger className="matrix-select w-full">
+								<SelectValue placeholder="SELECT YEAR OF PASSING" />
+							</SelectTrigger>
+							<SelectContent className="matrix-dropdown">
+								<SelectItem value="2028" className="matrix-dropdown-item">
+									2028
 								</SelectItem>
-								<SelectItem value="4" className="matrix-dropdown-item">
-									4TH YEAR
-								</SelectItem>
-								<SelectItem value="5" className="matrix-dropdown-item">
-									5TH YEAR
+								<SelectItem value="2029" className="matrix-dropdown-item">
+									2029
 								</SelectItem>
 							</SelectContent>
 						</Select>
-						<Input
-							type="number"
-							placeholder="YEAR OF PASSING (e.g., 2026)"
-							name="yearOfPassing"
-							value={formData.yearOfPassing === 0 ? "" : formData.yearOfPassing}
-							onChange={(e) =>
-								setFormData({
-									...formData,
-									yearOfPassing: parseInt(e.target.value) || 0,
-								})
-							}
-							min="2020"
-							max="2035"
-							className="matrix-input"
-						/>
 						<div className="relative">
 							<Select
 								onValueChange={handleCollegeSelect}
