@@ -32,6 +32,7 @@ export async function registerUser(user: User, formData: userForm) {
 			college: formData.collegeName,
 			gender: formData.gender,
 			package_type: "full",
+			participation_key:"trewyrew-erututyewrui-ewurewty"
 		},
 	]);
 
