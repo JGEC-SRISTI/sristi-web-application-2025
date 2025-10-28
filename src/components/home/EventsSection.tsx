@@ -41,7 +41,6 @@ const EventsSection = forwardRef<HTMLElement, { id: SectionId }>(({ id }, ref) =
 
 	return (
 		<section
-			ref={ref}
 			id={id}
 			className="relative flex min-h-screen w-screen flex-shrink-0 items-center justify-center overflow-hidden text-center font-[sharemono] text-white lg:px-4"
 		>
@@ -52,7 +51,9 @@ const EventsSection = forwardRef<HTMLElement, { id: SectionId }>(({ id }, ref) =
 				<div className="text-lg leading-relaxed">
 					<p>Stay tuned for our exciting events happening soon!</p>
 				</div>
+				<span ref={ref}></span>
 				<MagicBento glowColor="0, 255, 65" />
+
 				<MtxButton>
 					<Link href="/events" className="flex items-center gap-2">
 						View All Events <MoveRight />
