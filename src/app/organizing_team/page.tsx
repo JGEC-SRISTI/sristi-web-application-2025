@@ -10,6 +10,7 @@ import { env } from "@/constatnts/env";
 import Loading from "../loading";
 import { useSession } from "@/contexts/SessionContext";
 import { link } from "fs";
+import TeachersCarousel from "@/components/organizing_team/TeachersCarousel";
 // import Navbar from "../../components/common/Navbar";
 
 function TeamMembers() {
@@ -177,7 +178,7 @@ function TeamMembers() {
 			designation: "Outreach Head",
 			original: "/organizing-team/arunima-pradhan-org.jpg",
 			agent: "/organizing-team/arunima-pradhan-ag.png",
-			className: "object-cover object-left left-20",
+			className: "object-cover object-left ",
 			instagram: "https://www.instagram.com/arunimaa7145?igsh=MTU2ZXBnZzU3cm13Yg==",
 			facebook: "https://www.facebook.com/share/19sA1vAEEQ/",
 			linkedin:
@@ -336,7 +337,7 @@ function TeamMembers() {
 
 								{/* Use built-in Teamscarousel for mobile; show grid on sm+ */}
 								<div className="mt-8">
-									<Teamscarousel data={teachers} />
+									<TeachersCarousel data={teachers} />
 
 									<div className="mt-4 hidden grid-cols-1 gap-6 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
 										{teachers.map((team, index) => (
@@ -400,7 +401,12 @@ function TeamMembers() {
 						<div>
 							{/* Use built-in Teamscarousel for mobile; show grid on sm+ */}
 							<div className="mt-20">
-								<Teamscarousel data={filteredEvents} />
+								{selectedCategory === "Teachers Team" && (
+									<TeachersCarousel data={filteredEvents} />
+								)}
+								{selectedCategory === "Students Team" && (
+									<Teamscarousel data={filteredEvents} />
+								)}
 
 								<div className="mt-4 hidden grid-cols-1 gap-6 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
 									{filteredEvents.map((team, index) => (
