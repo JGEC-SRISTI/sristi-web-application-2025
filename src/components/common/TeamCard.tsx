@@ -1,6 +1,8 @@
 "use client";
 
+import { Facebook, Instagram, InstagramIcon, Linkedin } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useState, useEffect } from "react";
 
 // Updated 'Team' interface
@@ -9,6 +11,9 @@ export interface Team {
 	designation: string;
 	original: string; // Changed from 'image'
 	agent: string; // New field
+	instagram?: string;
+	linkedin?: string;
+	facebook?: string;
 }
 
 interface TeamCardProps {
@@ -84,6 +89,17 @@ const TeamCard: React.FC<TeamCardProps> = ({ team }) => {
 				<p className="mt-1 w-full text-[12px] break-words text-gray-400 sm:text-sm">
 					{team.designation}
 				</p>
+			</div>
+			<div className="mt-4 flex space-x-10">
+				<Link href={team.instagram || "#"} target="_blank" rel="noopener noreferrer">
+					<InstagramIcon className="h-5 w-5 text-gray-400 transition-colors duration-200 hover:text-white" />
+				</Link>
+				<Link href={team.linkedin || "#"} target="_blank" rel="noopener noreferrer">
+					<Linkedin className="h-5 w-5 text-gray-400 transition-colors duration-200 hover:text-white" />
+				</Link>
+				<Link href={team.facebook || "#"} target="_blank" rel="noopener noreferrer">
+					<Facebook className="h-5 w-5 text-gray-400 transition-colors duration-200 hover:text-white" />
+				</Link>
 			</div>
 		</div>
 	);
