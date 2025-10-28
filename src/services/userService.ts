@@ -16,7 +16,6 @@ export async function checkForAlreadyRegisteredUser(id: string) {
 	}
 	return false;
 }
-
 export async function verifyParticipationKey(key: string) {
 	const { data, error } = await supabase
 		.from("participation_keys")
@@ -31,7 +30,6 @@ export async function verifyParticipationKey(key: string) {
 
 	return data;
 }
-
 export async function registerUser(user: User, formData: userForm, participationKey?: string) {
 	// If participation key is provided, verify and mark as used
 	let isKeyValid = false;
@@ -43,7 +41,6 @@ export async function registerUser(user: User, formData: userForm, participation
 			throw new Error("Invalid or already used participation key");
 		}
 	}
-
 	const { error } = await supabase.from(db.tables.SAVED_USER_TABLE).insert([
 		{
 			id: user.id, // Store the Supabase User ID
@@ -67,7 +64,6 @@ export async function registerUser(user: User, formData: userForm, participation
 	if (error) {
 		throw new Error("Error Occurred in Register Service: " + error.message);
 	}
-
 	// If key was valid, mark it as used
 	if (isKeyValid && participationKey) {
 		const { error: updateError } = await supabase
@@ -79,6 +75,5 @@ export async function registerUser(user: User, formData: userForm, participation
 			console.error("Error updating participation key:", updateError);
 		}
 	}
-
 	return true;
 }
