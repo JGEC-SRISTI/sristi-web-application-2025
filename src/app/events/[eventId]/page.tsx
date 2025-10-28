@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast-1";
 import { db } from "@/constatnts/db-details";
+import { env } from "@/constatnts/env";
 import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import { supabase } from "@/lib/supabase/client";
@@ -50,28 +51,38 @@ const EventIdPage = () => {
 		const fetchEventData = async () => {
 			try {
 				setLoading(true);
-
-				const { data, error } = await supabase
+				console.log("called");
+				const eventPromise = supabase
 					.from(db.tables.EVENT_TABLE)
 					.select("*")
 					.eq("id", eventId)
 					.single();
-				if (error || !data) throw error || new Error("Event not found");
-				setEventData(data);
 
-				if (AuthenticatedUser) {
-					const { data: ParticipatingData, error: user_evenT_error } = await supabase
-						.from(db.tables.USER_EVENT_PAIRS)
-						.select("*")
-						.eq("user_id", AuthenticatedUser?.id)
-						.eq("event_id", eventId)
-						.maybeSingle();
+				const participationPromise = AuthenticatedUser
+					? supabase
+							.from(db.tables.USER_EVENT_PAIRS)
+							.select("*")
+							.eq("user_id", AuthenticatedUser?.id)
+							.eq("event_id", eventId)
+							.maybeSingle()
+					: Promise.resolve({ data: null, error: null });
 
-					if (user_evenT_error && user_evenT_error.code !== "PGRST116") {
-						console.log(user_evenT_error);
-						throw error;
-					}
-					if (ParticipatingData) setIsParticipating(ParticipatingData.isParticipating);
+				const [eventResult, participationResult] = await Promise.all([
+					eventPromise,
+					participationPromise,
+				]);
+
+				if (eventResult.error || !eventResult.data) {
+					throw eventResult.error || new Error("Event not found");
+				}
+				setEventData(eventResult.data);
+				if (participationResult.error && participationResult.error.code !== "PGRST116") {
+					env.ENV_STATE === "dev" && console.log(participationResult.error);
+					throw participationResult.error;
+				}
+
+				if (participationResult.data) {
+					setIsParticipating(participationResult.data.isParticipating);
 				}
 			} catch (error) {
 				console.error("Error fetching event:", error);

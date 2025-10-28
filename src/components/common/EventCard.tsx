@@ -27,8 +27,8 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 	const { user: SafeUser } = useSafeUser();
 	const { user: AutheicatedUser } = useSession();
 	const [isRegistered, setIsRegistered] = useState<boolean>(false);
-	const [allowed, setAllowed] = useState(false);
-	const [shouldCheck, setShouldCheck] = useState(false);
+	const [allowed, setAllowed] = useState(true);
+	const [shouldCheck, setShouldCheck] = useState(true);
 	const pathname = usePathname();
 	env.ENV_STATE === "dev" && console.log("Event Card Rendered for:", event.title);
 	const router = useRouter();
@@ -46,17 +46,17 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 		return true;
 	};
 
-	useEffect(() => {
-		if (!AutheicatedUser?.id) {
-			return;
-		}
+	// useEffect(() => {
+	// 	if (!AutheicatedUser?.id) {
+	// 		return;
+	// 	}
 
-		const isAllowed = async () => {
-			const res = await alreadyPaidForEvent(event.id, AutheicatedUser?.id);
-			setAllowed(res);
-		};
-		isAllowed();
-	}, [shouldCheck, event.id, AutheicatedUser]);
+	// 	const isAllowed = async () => {
+	// 		const res = await alreadyPaidForEvent(event.id, AutheicatedUser?.id);
+	// 		setAllowed(res);
+	// 	};
+	// 	isAllowed();
+	// }, [shouldCheck, event.id, AutheicatedUser]);
 
 	const handleEnter = () => {
 		setShouldCheck(true);
@@ -67,19 +67,19 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 		}
 	};
 
-	useEffect(() => {
-		const checkIfRegisteredForEvent = async () => {
-			if (!AutheicatedUser) return;
-			try {
-				const res = await alreadyRegistered(event.id);
-				setIsRegistered(res);
-			} catch (error) {
-				setIsRegistered(false);
-				env.ENV_STATE === "dev" && console.error("Error checking registration:", error);
-			}
-		};
-		checkIfRegisteredForEvent();
-	}, [AutheicatedUser, alreadyRegistered, SafeUser, event.id]);
+	// useEffect(() => {
+	// 	const checkIfRegisteredForEvent = async () => {
+	// 		if (!AutheicatedUser) return;
+	// 		try {
+	// 			const res = await alreadyRegistered(event.id);
+	// 			setIsRegistered(res);
+	// 		} catch (error) {
+	// 			setIsRegistered(false);
+	// 			env.ENV_STATE === "dev" && console.error("Error checking registration:", error);
+	// 		}
+	// 	};
+	// 	checkIfRegisteredForEvent();
+	// }, [AutheicatedUser, alreadyRegistered, SafeUser, event.id]);
 
 	useEffect(() => {
 		if (!SafeUser || !AutheicatedUser) return;
@@ -157,7 +157,7 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 			{/* Content Container */}
 			<div className="xs:p-4 relative flex h-full flex-col justify-end p-3 hover:bg-black/80 hover:backdrop-blur-lg sm:p-5 md:p-6">
 				{/* Title and Description - Terminal Text Style */}
-				<div className="xs:mb-3 mb-2 hidden opacity-100 transition-all duration-500 sm:mb-4 sm:translate-y-4 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 md:translate-y-6 lg:block">
+				<div className="xs:mb-3 mb-2 hidden opacity-100 transition-all duration-500 sm:mb-4 sm:translate-y-4 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 md:block md:translate-y-6">
 					<h3 className="xs:mb-2 xs:text-lg mb-1.5 font-mono text-base font-bold text-green-400 drop-shadow-[0_0_8px_rgba(0,255,0,0.6)] sm:mb-2 sm:text-xl sm:drop-shadow-[0_0_10px_rgba(0,255,0,0.7)] md:mb-3 md:text-2xl md:drop-shadow-[0_0_12px_rgba(0,255,0,0.8)]">
 						{">"} {event.title}
 					</h3>

@@ -14,43 +14,62 @@ function EventsClient() {
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [isAnimating, setIsAnimating] = useState(false);
 	const [selectedCategory, setSelectedCategory] = useState<string>("");
-	const [loading, setLoading] = useState(false);
+	const [loading, setLoading] = useState(true);
 	const [direction, setDirection] = useState<"left" | "right">("right");
 	const prevIndexRef = useRef(0);
 	const [categoryCarouselIndex, setCategoryCarouselIndex] = useState(0);
 	const categories = useRef<string[]>([]).current;
 
 	useEffect(() => {
-		const fetchEvents = async () => {
-			setLoading(true);
-			const { data, error } = await supabase.from(db.tables.EVENT_TABLE).select("*");
+		const fetchCategories = async () => {
+			const { data, error } = await supabase.rpc("get_distinct_categories");
 			if (error) {
 				console.log(error);
+				setLoading(false);
+			} else if (data && data.length > 0) {
+				categories.length = 0;
+				categories.push(...data);
+				setSelectedCategory(data[0]);
+			} else {
+				setLoading(false);
+			}
+		};
+		fetchCategories();
+	}, []);
+
+	useEffect(() => {
+		if (!selectedCategory) return;
+		const fetchEventsByCategory = async () => {
+			setLoading(true);
+			const { data, error } = await supabase
+				.from(db.tables.EVENT_TABLE)
+				.select("*")
+				.eq("event_category", selectedCategory);
+			if (error) {
+				console.log(error);
+				setEvents([]);
+				setLoading(false);
 				return;
 			}
 			if (!data || data.length === 0) {
 				setEvents([]);
+				setLoading(false);
 				return;
 			}
+			console.log("data");
 			setEvents(data);
-			categories.length = 0;
-			categories.push(...new Set(data.map((e) => e.event_category)));
-			if (categories.length > 0 && !selectedCategory) {
-				setSelectedCategory(categories[0]);
-			}
+			setCurrentIndex(0);
 			setLoading(false);
 		};
-		fetchEvents();
-	}, []);
-
-	const filteredEvents = selectedCategory
-		? events.filter((e) => e.event_category === selectedCategory)
-		: [];
-
-	useEffect(() => {
-		setCurrentIndex(0);
-		setIsAnimating(false);
+		fetchEventsByCategory();
 	}, [selectedCategory]);
+
+	const filteredEvents = events;
+
+	// useEffect(() => {
+	// 	setCurrentIndex(0);
+	// 	setIsAnimating(false);
+	// }, [selectedCategory]);
 
 	const getVisibleCards = () => {
 		if (filteredEvents.length === 0) return { left: null, center: null, right: null };
@@ -91,6 +110,7 @@ function EventsClient() {
 	const goToPrevious = () => {
 		if (currentIndex > 0 && !isAnimating) {
 			setIsAnimating(true);
+			setDirection("left");
 			setCurrentIndex((prevIndex) => prevIndex - 1);
 			setTimeout(() => setIsAnimating(false), 500);
 		}
@@ -99,6 +119,7 @@ function EventsClient() {
 	const goToNext = () => {
 		if (currentIndex < filteredEvents.length - 1 && !isAnimating) {
 			setIsAnimating(true);
+			setDirection("right");
 			setCurrentIndex((prevIndex) => prevIndex + 1);
 			setTimeout(() => setIsAnimating(false), 500);
 		}
@@ -107,6 +128,7 @@ function EventsClient() {
 	const goToIndex = (index: number) => {
 		if (index !== currentIndex && !isAnimating) {
 			setIsAnimating(true);
+			setDirection(index > currentIndex ? "right" : "left");
 			setCurrentIndex(index);
 			setTimeout(() => setIsAnimating(false), 500);
 		}
