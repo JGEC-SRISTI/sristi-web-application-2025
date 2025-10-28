@@ -646,6 +646,14 @@ const MagicBento: React.FC<BentoProps> = ({
               grid-column: 4;
               grid-row: 3;
             }
+            .card-responsive .card:nth-child(8) {
+              aspect-ratio: 5/2;
+			  grid-column: 3 /span 2;
+            }
+            .card-responsive .card:nth-child(7) {
+              aspect-ratio: 5/2;
+			  grid-column: 1 /span 2;
+            }
           }
           
           .card--border-glow::after {
