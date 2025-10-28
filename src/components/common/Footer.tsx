@@ -47,15 +47,6 @@ const Footer: React.FC = () => {
 				{/* Bottom Copyright Notice & Socials */}
 				<div className="flex flex-col items-center justify-between gap-6 text-sm opacity-70 md:flex-row">
 					{/* Copyright Info (Left) */}
-					<div className="text-center md:text-left">
-						<p>
-							&copy; {currentYear} SRISTI. All rights reserved. Kernel Version 2.0.25
-						</p>
-						<p>
-							TRANSMISSION ENDED...<span className="animate-pulse">_</span>
-						</p>
-					</div>
-
 					<div>
 						<button
 							type="button"
@@ -64,6 +55,14 @@ const Footer: React.FC = () => {
 						>
 							Terms & Conditions
 						</button>
+					</div>
+					<div className="text-center">
+						<p>
+							&copy; {currentYear} SRISTI. All rights reserved. Kernel Version 2.0.25
+						</p>
+						<p>
+							TRANSMISSION ENDED...<span className="animate-pulse">_</span>
+						</p>
 					</div>
 					<div className="flex items-center gap-4">
 						{/* Social Icons (Right) */}

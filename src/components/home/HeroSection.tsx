@@ -12,8 +12,8 @@ const HeroSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref) 
 			ref={ref}
 			className="relative flex h-dvh w-dvw justify-center text-center text-white"
 		>
-			<div className="bg-background/20 absolute top-0 left-0 -z-1 h-full w-full overflow-hidden"></div>
-			<div className="absolute top-0 left-0 -z-1 hidden h-full w-full md:block">
+			{/* <div className="bg-background/5 absolute top-0 left-0 -z-1 h-full w-full overflow-hidden"></div> */}
+			<div className="absolute top-0 left-0 z-10 hidden h-full w-full md:block">
 				<div
 					style={{
 						clipPath: "polygon(42% 78%, 47% 91%, 100% 91%, 100% 100%, 0 100%, 0 78%)",
@@ -41,7 +41,7 @@ const HeroSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref) 
 			<div className="absolute top-[75%] right-0 left-0 mx-auto flex h-[16%] w-full flex-col items-center justify-center gap-3 px-4 md:right-auto md:left-[47%] md:w-1/2 md:flex-row md:px-0">
 				{/* ^--- Changed to full-width, centered, flex-col on mobile.
                          Reverts to original layout on `md` screens. */}
-				<div className="text-center font-[sourcecode] text-xs sm:text-base md:text-left">
+				<div className="text-center text-lime-300 font-[sourcecode] text-xs sm:text-base md:text-left">
 					{/* ^--- Added text sizes and center alignment for mobile stack */}
 					<h1>Transmission Incoming</h1>
 					<h1>Event Horizon 26 NOV</h1>
@@ -49,10 +49,10 @@ const HeroSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref) 
 				<MatrixCountdown2 />
 			</div>
 
-			<div className="flex w-full max-w-6xl flex-col items-center justify-center px-4 lg:items-center lg:px-0">
+			<div className="raltive z-10 flex w-full max-w-6xl flex-col items-center justify-center px-4 lg:items-center lg:px-0">
 				<div className="flex flex-col space-y-4 lg:items-center">
 					<h1
-						className="text-center font-[bbh] text-xl md:text-3xl"
+						className="text-center font-[bbh] text-md md:text-3xl"
 						//  ^--- CHANGED: Added base `text-2xl`
 					>
 						Jalpaiguri Government Engineering College

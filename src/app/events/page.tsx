@@ -5,34 +5,36 @@ import { supabase } from "@/lib/supabase/client";
 import { useEffect, useState, useRef } from "react";
 import { EventCard } from "@/components/common/EventCard";
 import { db } from "@/constatnts/db-details";
-import { set } from "zod";
 import Loading from "../loading";
-import { scale } from "framer-motion";
 
 function EventsClient() {
 	const [events, setEvents] = useState<Events[]>([]);
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [isAnimating, setIsAnimating] = useState(false);
 	const [selectedCategory, setSelectedCategory] = useState<string>("");
-	const [loading, setLoading] = useState(true);
+	const [loadingCategories, setLoadingCategories] = useState(true);
+	const [loadingEvents, setLoadingEvents] = useState(true);
+
 	const [direction, setDirection] = useState<"left" | "right">("right");
 	const prevIndexRef = useRef(0);
 	const [categoryCarouselIndex, setCategoryCarouselIndex] = useState(0);
-	const categories = useRef<string[]>([]).current;
+	// const categories = useRef<string[]>([]).current;
+
+	const [categories, setCategories] = useState<string[]>([]);
 
 	useEffect(() => {
 		const fetchCategories = async () => {
 			const { data, error } = await supabase.rpc("get_distinct_categories");
 			if (error) {
-				console.log(error);
-				setLoading(false);
-			} else if (data && data.length > 0) {
-				categories.length = 0;
-				categories.push(...data);
-				setSelectedCategory(data[0]);
-			} else {
-				setLoading(false);
+				console.error("Error fetching categories:", error);
+				setLoadingCategories(false);
+				return;
 			}
+			if (data?.length) {
+				setCategories(data);
+				setSelectedCategory(data[0]);
+			}
+			setLoadingCategories(false);
 		};
 		fetchCategories();
 	}, []);
@@ -40,27 +42,43 @@ function EventsClient() {
 	useEffect(() => {
 		if (!selectedCategory) return;
 		const fetchEventsByCategory = async () => {
-			setLoading(true);
-			const { data, error } = await supabase
-				.from(db.tables.EVENT_TABLE)
-				.select("*")
-				.eq("event_category", selectedCategory);
-			if (error) {
-				console.log(error);
+			setLoadingEvents(true);
+			const CACHE_KEY = `events_cache_v1_${selectedCategory}`;
+			const CACHE_TTL = 1000 * 60 * 10; // 10 min
+
+			try {
+				if (typeof window !== "undefined") {
+					const raw = sessionStorage.getItem(CACHE_KEY);
+					if (raw) {
+						const parsed = JSON.parse(raw);
+						const isValid = parsed?.ts && Date.now() - parsed.ts < CACHE_TTL;
+						if (isValid && Array.isArray(parsed.data)) {
+							setEvents(parsed.data);
+							setLoadingEvents(false);
+							return;
+						}
+					}
+				}
+
+				const { data, error } = await supabase
+					.from(db.tables.EVENT_TABLE)
+					.select("*")
+					.eq("event_category", selectedCategory);
+
+				if (error) throw error;
+
+				setEvents(data || []);
+				if (typeof window !== "undefined") {
+					sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+				}
+			} catch (err) {
+				console.error("Error fetching events:", err);
 				setEvents([]);
-				setLoading(false);
-				return;
+			} finally {
+				setLoadingEvents(false);
 			}
-			if (!data || data.length === 0) {
-				setEvents([]);
-				setLoading(false);
-				return;
-			}
-			console.log("data");
-			setEvents(data);
-			setCurrentIndex(0);
-			setLoading(false);
 		};
+
 		fetchEventsByCategory();
 	}, [selectedCategory]);
 
@@ -137,12 +155,12 @@ function EventsClient() {
 	const canGoPrevious = currentIndex > 0;
 	const canGoNext = currentIndex < filteredEvents.length - 1;
 
-	if (loading) {
+	if (loadingCategories || loadingEvents) {
 		return <Loading />;
 	}
 
 	return (
-		<main className="mb-4 min-h-screen bg-transparent px-4 py-12 sm:px-6 lg:px-8">
+		<div className="mb-4 h-full bg-transparent px-4 py-20 sm:px-6 lg:px-8">
 			{/* Header Section */}
 			<div className="mx-auto max-w-7xl text-center">
 				<div className="animate-fade-in-up inline-block">
@@ -415,7 +433,7 @@ function EventsClient() {
 					</div>
 				)}
 			</div>
-		</main>
+		</div>
 	);
 }
 

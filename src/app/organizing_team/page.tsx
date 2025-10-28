@@ -19,47 +19,51 @@ function TeamMembers() {
 	const teachers: Team[] = [
 		// Row 1
 		{
-			name: "Teacher",
-			designation: "Member",
-			original: "/Teams/teacher.jpg",
+			name: "Dr. Sudip Mondal",
+			designation: "Co-ordinator",
+			original: "/teachers-team/sudip-mondal.jpeg",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
-			name: "Teacher",
+			name: "Smt. Gopa Mondal",
 			designation: "Member",
-			original: "/Teams/teacher.jpg",
+			original: "/teachers-team/gopa-mondal.jpeg",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
-			name: "Teacher",
+			name: "Dr. Samir Das",
 			designation: "Member",
-			original: "/Teams/teacher.jpg",
+			original: "/teachers-team/samir-das.jpg",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
-			name: "Teacher",
+			name: "Sri Somnath Dhibar",
 			designation: "Member",
-			original: "/Teams/teacher.jpg",
+			original: "/teachers-team/somnath-dhibar.png",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
-			name: "Teacher",
+			name: "Dr. Ayan Pramanick",
 			designation: "Member",
-			original: "/Teams/teacher.jpg",
-			agent: "/organizing-team/agent.jpg",
-		},
-
-		// Row 2
-		{
-			name: "Teacher",
-			designation: "Member",
-			original: "/Teams/teacher.jpg",
+			original: "/teachers-team/ayan-pramanick.jpeg",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
-			name: "Teacher",
+			name: "Dr. Sobhraj Halder",
 			designation: "Member",
-			original: "/Teams/teacher.jpg",
+			original: "/teachers-team/sobhraj-halder.jpeg",
+			agent: "/organizing-team/agent.jpg",
+		},
+		{
+			name: "Sri Ujjal Dey",
+			designation: "Member",
+			original: "/teachers-team/ujjal-dey.jpg",
+			agent: "/organizing-team/agent.jpg",
+		},
+		{
+			name: "Sri Debjyoti Chatterjee",
+			designation: "Member",
+			original: "/teachers-team/debjyoti-chatterjee.jpg",
 			agent: "/organizing-team/agent.jpg",
 		},
 	];
@@ -103,17 +107,18 @@ function TeamMembers() {
 			agent: "/organizing-team/avik-halder-ag.png",
 		},
 		{
-			name: "Aman Mishra",
-			designation: "Event Director",
-			original: "/organizing-team/aman-mishra-org.jpg",
-			agent: "/organizing-team/aman-mishra-ag.png",
-		},
-		{
 			name: "Ayantika Ghosh",
 			designation: "Sponsor Head",
 			original: "/organizing-team/ayantika-ghosh-org.jpg",
 			agent: "/organizing-team/ayantika-ghosh-ag.png",
 		},
+		{
+			name: "Aman Mishra",
+			designation: "Event Director",
+			original: "/organizing-team/aman-mishra-org.jpg",
+			agent: "/organizing-team/aman-mishra-ag.png",
+		},
+
 		{
 			name: "Samarjit Santra",
 			designation: "Sponsor Head",
@@ -188,7 +193,7 @@ function TeamMembers() {
 		},
 	];
 
-	const categories = ["Students Team"];
+	const categories = ["Students Team", "Teachers Team"];
 
 	const [selectedCategory, setSelectedCategory] = useState<string>("Students Team");
 
@@ -205,7 +210,7 @@ function TeamMembers() {
 					<h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
 						Our Team Members
 					</h1>
-					<p className="text-md mx-auto mt-4 w-fit text-gray-300 backdrop-blur-2xl">
+					<p className="text-md mt-4 text-gray-300">
 						Discover competitions, workshops, and seminars at{" "}
 						<span className="glow font-semibold">SRISTI Techfest</span>.
 					</p>
@@ -229,90 +234,104 @@ function TeamMembers() {
 				</div>
 
 				{/* 🔹 Team Grid */}
-				<div className="mx-auto mt-14 max-w-7xl space-y-20">
+				<div className="mx-auto mt-14 max-w-7xl">
 					{selectedCategory === "All" ? (
 						<>
 							{/* Teachers Section */}
-							<div>
+							<section>
 								<h2 className="mb-8 text-center text-2xl font-bold text-white">
 									Teachers Team
 								</h2>
-								<Teamscarousel data={teachers} />
-								<div className="hidden flex-wrap justify-center gap-8 md:flex">
-									{teachers.map((team, index) => (
-										<div
-											key={`teacher-${index}`}
-											className="flex w-full justify-center sm:w-1/2 md:w-1/3 lg:w-1/5"
-										>
+
+								{/* Use built-in Teamscarousel for mobile; show grid on sm+ */}
+								<div className="mt-8">
+									<Teamscarousel data={teachers} />
+
+									<div className="mt-4 hidden grid-cols-1 gap-6 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+										{teachers.map((team, index) => (
 											<Animated
+												key={`teacher-grid-${index}`}
 												initial={{ opacity: 0, y: 40 }}
 												whileInView={{ opacity: 1, y: 0 }}
 												transition={{
-													delay: index * 0.1,
+													delay: index * 0.06,
 													type: "spring",
 													stiffness: 120,
 												}}
 												viewport={{ once: true, amount: 0.3 }}
 											>
-												<TeamCard team={team} />
+												<div className="h-full w-full p-2">
+													<div className="h-full w-full">
+														<TeamCard team={team} />
+													</div>
+												</div>
 											</Animated>
-										</div>
-									))}
+										))}
+									</div>
 								</div>
-							</div>
+							</section>
 
 							{/* Students Section */}
-							<div className="mt-20">
+							<section className="mt-16">
 								<h2 className="mb-8 text-center text-2xl font-bold text-white">
 									Students Team
 								</h2>
-								<Teamscarousel data={students} />
-								<div className="hidden flex-wrap justify-center gap-8 md:flex">
-									{students.map((team, index) => (
-										<div
-											key={`student-${index}`}
-											className="flex w-full justify-center sm:w-1/2 md:w-1/3 lg:w-1/5"
-										>
+
+								{/* Use built-in Teamscarousel for mobile; show grid on sm+ */}
+								<div className="mt-8">
+									<Teamscarousel data={students} />
+
+									<div className="mt-4 hidden grid-cols-1 gap-6 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+										{students.map((team, index) => (
 											<Animated
+												key={`student-grid-${index}`}
 												initial={{ opacity: 0, y: 40 }}
 												whileInView={{ opacity: 1, y: 0 }}
 												transition={{
-													delay: index * 0.1,
+													delay: index * 0.06,
 													type: "spring",
 													stiffness: 120,
 												}}
 												viewport={{ once: true, amount: 0.3 }}
 											>
-												<TeamCard team={team} />
+												<div className="h-full w-full p-2">
+													<div className="h-full w-full">
+														<TeamCard team={team} />
+													</div>
+												</div>
 											</Animated>
-										</div>
-									))}
+										))}
+									</div>
 								</div>
-							</div>
+							</section>
 						</>
 					) : (
-						<div className="flex flex-wrap justify-center gap-8">
-							<Teamscarousel data={filteredEvents} />
-							<div className="hidden flex-wrap justify-center gap-8 md:flex">
-								{filteredEvents.map((team, index) => (
-									<div
-										key={`student-${index}`} // Note: key might not be unique if teams have same index
-										className="flex w-full justify-center sm:w-1/2 md:w-1/3 lg:w-1/5"
-									>
+						<div>
+							{/* Use built-in Teamscarousel for mobile; show grid on sm+ */}
+							<div className="mt-8">
+								<Teamscarousel data={filteredEvents} />
+
+								<div className="mt-4 hidden grid-cols-1 gap-6 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+									{filteredEvents.map((team, index) => (
 										<Animated
+											key={`filtered-grid-${index}`}
 											initial={{ opacity: 0, y: 40 }}
 											whileInView={{ opacity: 1, y: 0 }}
 											transition={{
-												delay: index * 0.1,
+												delay: index * 0.06,
 												type: "spring",
 												stiffness: 120,
 											}}
 											viewport={{ once: true, amount: 0.3 }}
 										>
-											<TeamCard team={team} />
+											<div className="h-full w-full p-2">
+												<div className="h-full w-full">
+													<TeamCard team={team} />
+												</div>
+											</div>
 										</Animated>
-									</div>
-								))}
+									))}
+								</div>
 							</div>
 						</div>
 					)}
