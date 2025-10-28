@@ -407,7 +407,7 @@ const gamiacs: EventNode[] = [
 				name: "Shuvadeep Biswas",
 				data: {
 					name: "Shuvadeep Biswas",
-					phone: "+91 8637507067",
+					phone: "+91 8317886730",
 					email: "sb2764@it.jgec.ac.in",
 					role: "Event Lead",
 				},

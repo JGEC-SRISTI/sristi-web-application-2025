@@ -472,43 +472,6 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 										onBlur={handleInputBlur}
 										className="matrix-input"
 									/>
-									{isLoadingColleges && collegeInput.length === 0 && (
-										<div className="absolute z-10 mt-1 w-full rounded border border-green-600 bg-black shadow-lg">
-											<div className="px-4 py-2 text-sm text-green-400">
-												LOADING INSTITUTIONS...
-											</div>
-										</div>
-									)}
-									{isDropdownOpen && collegeSuggestions.length > 0 && (
-										<div className="absolute z-10 mt-1 max-h-60 w-full overflow-y-auto rounded border border-green-600 bg-black shadow-lg">
-											<div className="border-b border-green-800 bg-green-900/20 px-3 py-2 text-xs text-green-300">
-												INSTITUTION DATABASE ({collegeSuggestions.length}{" "}
-												RESULTS)
-											</div>
-											{collegeSuggestions.map((suggestion, index) => (
-												<div
-													key={index}
-													className="matrix-dropdown-item cursor-pointer px-4 py-2 text-sm hover:bg-green-900/30"
-													onMouseDown={(e) => {
-														e.preventDefault();
-														handleSuggestionClick(suggestion);
-													}}
-												>
-													{suggestion}
-												</div>
-											))}
-										</div>
-									)}
-									{isDropdownOpen &&
-										collegeInput.trim().length >= 2 &&
-										collegeSuggestions.length === 0 && (
-											<div className="absolute z-10 mt-1 w-full rounded border border-green-600 bg-black shadow-lg">
-												<div className="px-4 py-2 text-sm text-green-400">
-													NO INSTITUTIONS FOUND: &quot;{collegeInput}
-													&quot; - PROCEED WITH MANUAL ENTRY
-												</div>
-											</div>
-										)}
 								</div>
 							)}
 						</div>
