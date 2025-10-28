@@ -65,7 +65,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 	const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
 
 	return (
-		<div className="bg- relative w-full overflow-hidden font-mono md:px-10" ref={containerRef}>
+		<div className="bg- relative w-full overflow-visible font-mono md:px-10" ref={containerRef}>
 			{/* Scanline effect */}
 			<div
 				className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-b from-transparent via-green-500/5 to-transparent"
@@ -129,7 +129,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 						</div>
 
 						<motion.div
-							className="glass-card relative w-full pr-4 pl-20 max-sm:pl-8 md:pl-4"
+							className="glass-card relative mt-20 w-full overflow-visible pr-4 pl-20 max-sm:pl-8 md:pl-4"
 							initial={{ opacity: 0, x: 50 }}
 							whileInView={{ opacity: 1, x: 0 }}
 							transition={{ duration: 0.5, delay: index * 0.1 }}
