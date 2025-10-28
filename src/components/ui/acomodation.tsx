@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -106,6 +107,8 @@ export const AccommodationForm = ({
 }: AccommodationFormProps) => {
 	const { user } = useSession();
 	const { user: safeUser } = useSafeUser();
+	const router = useRouter();
+	const { showToast } = useToast();
 
 	const [isModalOpen, setIsModalOpen] = useState(false);
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -127,7 +130,7 @@ export const AccommodationForm = ({
 		requireBedding: false,
 		agreement: false,
 	});
-	const { showToast } = useToast();
+
 	// Auto-populate form data when modal opens
 	useEffect(() => {
 		if (isModalOpen && safeUser && !isFormInitialized) {
@@ -174,6 +177,13 @@ export const AccommodationForm = ({
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
+
+		// Check if user is registered
+		if (!safeUser) {
+			showToast("Please complete registration first", "error", "top-right");
+			router.push("/users/register");
+			return;
+		}
 
 		// Validate required fields from profile
 		if (!formData.fullName.trim()) {

@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { userForm } from "../../types/UserTypes";
 import { User } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
@@ -14,7 +14,7 @@ import { db } from "@/constatnts/db-details";
 import { useSafeUser } from "@/contexts/UserContext";
 import { env } from "@/constatnts/env";
 import { useToast } from "../ui/toast-1";
-import { en } from "zod/v4/locales";
+import { ParticipationKeyModal } from "../custom/ParticipationKeyModal";
 
 function debounce(func: Function, delay: number) {
 	let timeoutId: NodeJS.Timeout;
@@ -43,6 +43,7 @@ function toTitleCase(s: string) {
 
 const RegisterPage = ({ user }: { user: User | null }) => {
 	const router = useRouter();
+	const registerButtonRef = useRef<HTMLButtonElement>(null);
 	const [formData, setFormData] = useState<userForm>({
 		username: "",
 		firstName: "",
@@ -63,6 +64,8 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 	const [isLoadingColleges, setIsLoadingColleges] = useState(false);
 	const [isLoading, setIsLoading] = useState(false);
 	const [isRegisterting, setIsRegisterting] = useState(false);
+	const [showKeyModal, setShowKeyModal] = useState(false);
+	const [participationKey, setParticipationKey] = useState<string | undefined>(undefined);
 	const { user: RegisteredUser } = useSafeUser();
 	const { showToast } = useToast();
 	useEffect(() => {
@@ -205,7 +208,20 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 		setTimeout(() => setIsDropdownOpen(false), 200);
 	};
 
-	const handleRegister = async () => {
+	const handleParticipationKeySubmit = async (key: string) => {
+		setParticipationKey(key);
+		setShowKeyModal(false);
+		showToast("Participation key verified! Proceeding with registration...", "success", "top-right");
+		// Trigger registration with the key
+		setTimeout(() => handleRegister(key), 500);
+	};
+
+	const handleRegisterClick = () => {
+		// Show participation key modal first
+		setShowKeyModal(true);
+	};
+
+	const handleRegister = async (keyOverride?: string) => {
 		setIsRegisterting(true);
 
 		try {
@@ -236,7 +252,8 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 						: "notJGEC",
 			};
 
-			const res = await registerUser(user, payload);
+			const keyToUse = keyOverride || participationKey;
+			const res = await registerUser(user, payload, keyToUse);
 
 			if (res) {
 				const result = await axios.post("/api/send-email", {
@@ -246,12 +263,19 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 					subject: "Welcome To SRISTI",
 				});
 				console.log(res);
-				showToast("Registration successful! Welcome to SRISTI", "success", "top-right");
-				if (result) {
-					if (env.PAGE_ACCESS) {
-						router.push("/payments/online");
-					} else {
-						router.push("/");
+				
+				if (keyToUse) {
+					showToast("Registration successful with participation key! Welcome to SRISTI", "success", "top-right");
+					// If key was used, user is already paid, redirect to home
+					router.push("/");
+				} else {
+					showToast("Registration successful! Welcome to SRISTI", "success", "top-right");
+					if (result) {
+						if (env.PAGE_ACCESS) {
+							router.push("/payments/online");
+						} else {
+							router.push("/");
+						}
 					}
 				}
 			}
@@ -278,6 +302,8 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 						"error",
 						"top-right"
 					);
+				} else if (error.message.includes("participation key")) {
+					showToast(error.message, "error", "top-right");
 				}
 			}
 		} finally {
@@ -487,7 +513,8 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			content: (
 				<div className="flex h-20 w-full items-center justify-center md:h-40">
 					<Button
-						onClick={handleRegister}
+						ref={registerButtonRef}
+						onClick={handleRegisterClick}
 						disabled={isRegisterting}
 						className="matrix-button relative overflow-hidden rounded-none border-2 border-green-500 bg-black px-8 py-4 font-mono text-green-400 transition-all duration-300 hover:border-green-300 hover:text-black hover:shadow-lg hover:shadow-green-500/20 disabled:cursor-not-allowed disabled:opacity-50"
 					>
@@ -503,6 +530,14 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 
 	return (
 		<div className="min-h-screen bg-transparent">
+			{/* Participation Key Modal */}
+			<ParticipationKeyModal
+				isOpen={showKeyModal}
+				onClose={() => setShowKeyModal(false)}
+				onSubmit={handleParticipationKeySubmit}
+				isLoading={isRegisterting}
+			/>
+
 			{/* Main content */}
 			<div className="relative z-10">
 				{!user ? (

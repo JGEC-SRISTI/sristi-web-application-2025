@@ -147,6 +147,13 @@ const EventIdPage = () => {
 
 	// handle partcipant
 	const handleSoloParticipate = async () => {
+		// Check if user is registered
+		if (!SafeUser) {
+			showToast("Please complete registration first", "error", "top-right");
+			router.push("/users/register");
+			return;
+		}
+
 		try {
 			setIsParticipating(true);
 			const { error } = await supabase.from(db.tables.USER_EVENT_PAIRS).upsert({
@@ -203,20 +210,18 @@ const EventIdPage = () => {
 							imageLoaded={imageLoaded}
 						/>
 
-						{SafeUser?.paid &&
-							!isParticipating &&
-							eventData.team_category === "solo" && (
-								<div className="p-6 backdrop-blur-sm">
-									<div className="flex flex-col items-center gap-3">
-										<MatrixButton
-											onClick={handleSoloParticipate}
-											icon={<User size={20} />}
-											label="PARTICIPATE_NOW"
-											variant="primary"
-										/>
-									</div>
+						{!isParticipating && eventData.team_category === "solo" && (
+							<div className="p-6 backdrop-blur-sm">
+								<div className="flex flex-col items-center gap-3">
+									<MatrixButton
+										onClick={handleSoloParticipate}
+										icon={<User size={20} />}
+										label="PARTICIPATE_NOW"
+										variant="primary"
+									/>
 								</div>
-							)}
+							</div>
+						)}
 					</div>
 
 					<div className="space-y-6">
