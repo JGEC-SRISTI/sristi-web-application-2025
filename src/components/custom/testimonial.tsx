@@ -74,7 +74,7 @@ const MAX_MESSAGES = 40;
 const MESSAGE_LIFETIME = 15000; // ms
 const MESSAGE_INTERVAL = 1200; // ms
 const POSITION_MARGIN = 6; // %
-const AUDIO_PROBABILITY = 1 / 3;
+const AUDIO_PROBABILITY = 1 / 10;
 const LEFTMOST_VERTICAL_STEP = 8; // %
 
 // Cryptographically secure random number generator (non-time-based)
@@ -91,8 +91,8 @@ function secureRandom(): number {
 
 // Generate a random position using crypto-based randomness
 function generateSecurePosition(): { top: string; left: string } {
-	const left = POSITION_MARGIN + secureRandom() * (100 - POSITION_MARGIN * 2);
-	const top = POSITION_MARGIN + secureRandom() * (90 - POSITION_MARGIN);
+	const left = POSITION_MARGIN + secureRandom() * (90 - POSITION_MARGIN * 2);
+	const top = POSITION_MARGIN + secureRandom() * (90 - POSITION_MARGIN * 2);
 	return {
 		top: `${top}%`,
 		left: `${left}%`,
@@ -119,13 +119,13 @@ const PopupTestimonials = React.forwardRef<HTMLElement, { id: SectionId; isActiv
 			}[]
 		>([]);
 
-		const audioRef = useRef<HTMLAudioElement | null>(null);
+		// const audioRef = useRef<HTMLAudioElement | null>(null);
 		const sectionRef = useRef<HTMLDivElement>(null);
 
 		// Sequential pointer for testimonials (loop through all messages)
 		const testimonialPtr = useRef(0);
 		// Counter for total messages created (for first 10 pattern)
-		const messageCountRef = useRef(0);
+		// const messageCountRef = useRef(0);
 		useImperativeHandle(ref, () => sectionRef.current!);
 
 		// useEffect(() => {
@@ -159,32 +159,24 @@ const PopupTestimonials = React.forwardRef<HTMLElement, { id: SectionId; isActiv
 						// Generate position based on message count
 						// First 4: leftmost descending, Next 4: random, After 8: all random
 						let position: { top: string; left: string };
-						const currentCount = messageCountRef.current;
+						// const currentCount = messageCountRef.current;
 
-						if (currentCount < 4) {
-							// First 4 messages: leftmost position, descending height
-							position = generateLeftmostPosition(currentCount);
-						} else if (currentCount < 8) {
-							// Next 4 messages (4-7): random position
-							position = generateSecurePosition();
-						} else {
-							// After first 8, all random
-							position = generateSecurePosition();
-						}
+						// After first 8, all random
+						position = generateSecurePosition();
 
-						messageCountRef.current += 1;
+						// messageCountRef.current += 1;
 
 						const newMessage = {
-							id: secureRandom() * 1e9 + Date.now(), // Use crypto random for ID
+							id: secureRandom(), // Use crypto random for ID
 							name: testimonials[tIndex].name,
 							text: testimonials[tIndex].text,
 							position,
 						};
 
-						if (audioRef.current && secureRandom() < AUDIO_PROBABILITY) {
-							const sound = audioRef.current.cloneNode() as HTMLAudioElement;
-							sound.play().catch(() => {});
-						}
+						// if (audioRef.current && secureRandom() < AUDIO_PROBABILITY) {
+						// 	const sound = audioRef.current.cloneNode() as HTMLAudioElement;
+						// 	sound.play().catch(() => {});
+						// }
 
 						// schedule auto-removal
 						const timeoutId = window.setTimeout(() => {
@@ -210,7 +202,7 @@ const PopupTestimonials = React.forwardRef<HTMLElement, { id: SectionId; isActiv
 				removalTimeoutsRef.current = [];
 				setMessages([]);
 				// Reset message count when section becomes inactive
-				messageCountRef.current = 0;
+				// messageCountRef.current = 0;
 			};
 		}, [isActive]); // Only dependency is the prop
 
@@ -221,11 +213,11 @@ const PopupTestimonials = React.forwardRef<HTMLElement, { id: SectionId; isActiv
 						<motion.div
 							key={msg.id}
 							exit={{ opacity: 0, scale: 0.9, y: 6 }}
-							className="absolute max-w-xs rounded-2xl border border-green-500 bg-black/90 p-3 text-white shadow-lg drop-shadow-md drop-shadow-green-500 backdrop-blur-sm"
+							className="absolute z-50 max-w-xs rounded-2xl border border-green-500 bg-black/90 p-3 text-white shadow-lg drop-shadow-md drop-shadow-green-500 backdrop-blur-sm"
 							style={{
 								top: msg.position.top,
 								left: msg.position.left,
-								transform: "translate(-50%, -50%)",
+								transform: "translate(-100%, -50%)",
 							}}
 							initial={{ opacity: 0, scale: 0.8, y: 10 }}
 							animate={{ opacity: 1, scale: 1, y: 0 }}
