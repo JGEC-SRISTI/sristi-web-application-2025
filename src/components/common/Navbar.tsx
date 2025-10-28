@@ -40,9 +40,15 @@ export type IconProps = React.HTMLAttributes<SVGElement>;
 export function Navbar() {
 	const pathname = usePathname();
 	const { user } = useSession();
+	const [path, setPath] = React.useState("Home");
 	const [hoveredItem, setHoveredItem] = React.useState<string | null>(null);
 	env.ENV_STATE === "dev" && console.log(user);
-
+	const handleTransfer = (targetPath: string, e: React.MouseEvent) => {
+		if (pathname === targetPath) {
+			e.preventDefault(); // stop Next.js link navigation
+			return;
+		}
+	};
 	return (
 		<>
 			{/* Main Header */}
@@ -98,11 +104,12 @@ export function Navbar() {
 									>
 										<NavigationMenuLink
 											href={item.path}
-											active={pathname === item.path}
-											aria-current={
-												pathname === item.path ? "page" : undefined
-											}
-											className={`${navigationMenuTriggerStyle()} relative overflow-hidden transition-all duration-300`}
+											onClick={(e) => handleTransfer(item.path, e)}
+											className={`${navigationMenuTriggerStyle()} relative overflow-hidden transition-all duration-300 ${
+												pathname === item.path ? "text-green-400" : ""
+											}`}
+											active={pathname === path}
+											aria-current={pathname === path ? "page" : undefined}
 										>
 											<span className="relative z-10">{item.name}</span>
 
@@ -134,7 +141,11 @@ export function Navbar() {
 							<DockIcon className="text-green-400" key={i}>
 								<Tooltip>
 									<TooltipTrigger asChild>
-										<Link href={item.path}>
+										<Link
+											href={item.path}
+											onClick={(e) => handleTransfer(item.path, e)}
+											className={`${pathname === item.path ? "scale-110 text-white" : ""}`}
+										>
 											<item.icon className="size-5" />
 										</Link>
 									</TooltipTrigger>
