@@ -52,7 +52,7 @@ const HeroSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref) 
 			<div className="raltive z-10 flex w-full max-w-6xl flex-col items-center justify-center px-4 lg:items-center lg:px-0">
 				<div className="flex flex-col space-y-4 lg:items-center">
 					<h1
-						className="text-center font-[bbh] text-xl md:text-3xl"
+						className="text-center font-[bbh] text-md md:text-3xl"
 						//  ^--- CHANGED: Added base `text-2xl`
 					>
 						Jalpaiguri Government Engineering College

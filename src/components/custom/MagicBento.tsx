@@ -68,29 +68,29 @@ const cardData: BentoCardProps[] = [
 	{
 		color: "#060010",
 		title: "Miscellaneous",
-		description: "Showcase your literary and debating prowess in tech.",
-		label: "Literary",
+		description: "",
+		label: "",
 		link: "/events/category/MISCELLANEOUS"
 	},
 	{
 		color: "#060010",
 		title: "Managerial",
-		description: "Exhibit your cutting-edge projects and innovations.",
-		label: "Showcase",
-		link: "/events/category/MANEGERIAL"
+		description: "enhancing managing, marketing and operation skills of individuals/groups",
+		label: "",
+		link: "/events/category/MANAGERIAL"
 	},
 	{
 		color: "#060010",
 		title: "On-site",
-		description: "Exhibit your cutting-edge projects and innovations.",
-		label: "Showcase",
+		description: " We propose to organize a sequence of entertaining and lively events for indulging the crowd actively during the fest days",
+		label: "",
 		link: "/events/category/ONSITE"
 	},
 	{
 		color: "#060010",
 		title: "Gamiacs",
-		description: "Exhibit your cutting-edge projects and innovations.",
-		label: "Showcase",
+		description: "Why fight when we cangame it out?",
+		label: "",
 		link: "/events/category/GAMIACS"
 	},
 ];
