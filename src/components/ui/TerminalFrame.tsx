@@ -906,7 +906,7 @@ const CodeEditorContact = () => {
 								value="social_media"
 								fileIcon={<span className="glow-text text-green-400">▸</span>}
 								onClick={() => {
-									window.open("https://sristi.tech", "_blank");
+									window.open("https://discord.gg/nhCcKdUD", "_blank");
 								}}
 							>
 								<p className="font-mono text-green-300">discord.sys</p>
@@ -956,7 +956,7 @@ const CodeEditorContact = () => {
 							<RabbitSVG className="h-8 w-8 md:h-10 md:w-10" />
 						)}
 					</Button>
-					{selectedFile && (
+					{selectedFile ? (
 						<div className="flex items-center gap-1 rounded border border-green-500/30 bg-green-500/10 px-2 py-1 md:gap-2 md:px-3">
 							<span className="glow-text text-sm text-green-400 md:text-base">▸</span>
 							<span className="max-w-[120px] truncate font-mono text-xs text-green-300 sm:max-w-none md:text-sm">
@@ -970,6 +970,13 @@ const CodeEditorContact = () => {
 							>
 								<X className="h-4 w-4 text-red-500" />
 							</Button>
+						</div>
+					) : (
+						<div className="flex items-center gap-1 px-2 py-1 md:gap-2 md:px-3">
+							<span className="glow-text text-sm text-green-400 md:text-base"></span>
+							<span className="ml-2 font-mono text-xs text-green-300 md:text-sm">
+								SRISTI_CONTACTS TERMINAL
+							</span>
 						</div>
 					)}
 				</div>
@@ -1095,7 +1102,9 @@ const CodeEditorContact = () => {
 
 							<div className="absolute bottom-0 w-full text-center text-xs text-green-500/70">
 								In Case of issues, reach out to{" "}
-								<span className="font-mono text-green-300">sristi@jgec.ac.in</span>
+								<span className="font-mono text-green-300">
+									<a href="mailto:support@sristi.tech">support@sristi.tech</a>
+								</span>
 							</div>
 						</div>
 					)}

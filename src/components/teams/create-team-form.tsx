@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/contexts/SessionContext";
+import { useSafeUser } from "@/contexts/UserContext";
 import type { CreateTeamForm as CreateTeamFormData } from "@/types/TeamTypes";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,6 +19,7 @@ gsap.registerPlugin(TextPlugin);
 
 const CreateTeamForm: React.FC = () => {
 	const { user } = useSession();
+	const { user: registeredUser } = useSafeUser();
 	const router = useRouter();
 	const titleRef = useRef<HTMLHeadingElement>(null);
 	const formRef = useRef<HTMLDivElement>(null);
@@ -107,6 +109,13 @@ const CreateTeamForm: React.FC = () => {
 
 		if (!user) {
 			setError("You must be logged in to create a team");
+			return;
+		}
+
+		// Check if user is registered
+		if (!registeredUser) {
+			showToast("Please complete registration first", "error", "top-right");
+			router.push("/users/register");
 			return;
 		}
 

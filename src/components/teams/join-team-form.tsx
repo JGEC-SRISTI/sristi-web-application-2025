@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useSession } from "@/contexts/SessionContext";
+import { useSafeUser } from "@/contexts/UserContext";
 import type { JoinTeamForm as JoinTeamFormData } from "@/types/TeamTypes";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,12 +14,15 @@ import { TextPlugin } from "gsap/TextPlugin";
 import { Loader2, Users, ArrowLeft, UserPlus, Binary, Shield } from "lucide-react";
 import Link from "next/link";
 import { isValidJoiningCodeFormat, normalizeJoiningCode } from "@/lib/teams/team-joining-code";
+import { useToast } from "../ui/toast-1";
 
 gsap.registerPlugin(TextPlugin);
 
 const JoinTeamForm: React.FC = () => {
 	const { user } = useSession();
+	const { user: registeredUser } = useSafeUser();
 	const router = useRouter();
+	const { showToast } = useToast();
 	const titleRef = useRef<HTMLHeadingElement>(null);
 	const formRef = useRef<HTMLDivElement>(null);
 
@@ -114,6 +118,13 @@ const JoinTeamForm: React.FC = () => {
 
 		if (!user) {
 			setError("You must be logged in to join a team");
+			return;
+		}
+
+		// Check if user is registered
+		if (!registeredUser) {
+			showToast("Please complete registration first", "error", "top-right");
+			router.push("/users/register");
 			return;
 		}
 
