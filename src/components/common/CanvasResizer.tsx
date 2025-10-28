@@ -10,7 +10,7 @@ const CanvasResizer = memo(() => {
 			if (canvasElements.length > 0) {
 				canvasElements[0].style.height = "120%";
 			}
-		}, 1000); // Delay to ensure canvas is rendered
+		}, 700); // Delay to ensure canvas is rendered
 
 		return () => clearTimeout(timer);
 	}, []);
