@@ -22,47 +22,55 @@ function TeamMembers() {
 			name: "Dr. Sudip Mondal",
 			designation: "Co-ordinator",
 			original: "/teachers-team/sudip-mondal.jpeg",
+			type: "faculty",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
 			name: "Smt. Gopa Mondal",
 			designation: "Member",
+			type: "faculty",
 			original: "/teachers-team/gopa-mondal.jpeg",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
 			name: "Dr. Samir Das",
 			designation: "Member",
+			type: "faculty",
 			original: "/teachers-team/samir-das.jpg",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
 			name: "Sri Somnath Dhibar",
 			designation: "Member",
+			type: "faculty",
 			original: "/teachers-team/somnath-dhibar.png",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
 			name: "Dr. Ayan Pramanick",
 			designation: "Member",
+			type: "faculty",
 			original: "/teachers-team/ayan-pramanick.jpeg",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
 			name: "Dr. Sobhraj Halder",
 			designation: "Member",
+			type: "faculty",
 			original: "/teachers-team/sobhraj-halder.jpeg",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
 			name: "Sri Ujjal Dey",
 			designation: "Member",
+			type: "faculty",
 			original: "/teachers-team/ujjal-dey.jpg",
 			agent: "/organizing-team/agent.jpg",
 		},
 		{
 			name: "Sri Debjyoti Chatterjee",
 			designation: "Member",
+			type: "faculty",
 			original: "/teachers-team/debjyoti-chatterjee.jpg",
 			agent: "/organizing-team/agent.jpg",
 		},
@@ -308,7 +316,7 @@ function TeamMembers() {
 					) : (
 						<div>
 							{/* Use built-in Teamscarousel for mobile; show grid on sm+ */}
-							<div className="mt-8">
+							<div className="mt-20">
 								<Teamscarousel data={filteredEvents} />
 
 								<div className="mt-4 hidden grid-cols-1 gap-6 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
