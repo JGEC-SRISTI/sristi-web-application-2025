@@ -44,41 +44,129 @@ function MePage() {
 
 	if (error) {
 		return (
-			<div className="mx-auto mt-8 max-w-md rounded-lg border border-red-400 bg-black p-6 font-mono">
-				<h2 className="matrix-glitch mb-2 text-xl font-semibold text-red-400">
-					SYSTEM_ERROR
-				</h2>
-				<p className="mb-4 text-red-300">DATA_STREAM_CORRUPTED: {error}</p>
-				<button
-					onClick={() => window.location.reload()}
-					className="matrix-button rounded border border-red-400 bg-black px-4 py-2 text-red-400 transition-all hover:bg-red-400 hover:text-black"
-				>
-					REBOOT_SYSTEM
-				</button>
+			<div className="flex min-h-screen items-center justify-center">
+				<div className="relative mx-auto max-w-md overflow-hidden rounded-lg border border-red-400 bg-black p-8 font-mono shadow-lg shadow-red-500/20 backdrop-blur-sm">
+					<div className="relative mb-6 overflow-hidden border-red-400 bg-black p-4 text-center">
+						<h2 className="matrix-text font-mono text-2xl font-bold text-red-400">
+							<span className="matrix-fall">[</span>
+							<span
+								className="matrix-fall rubik-glitch-regular"
+								style={{ animationDelay: "0.1s" }}
+							>
+								S
+							</span>
+							<span
+								className="matrix-fall rubik-glitch-regular"
+								style={{ animationDelay: "0.2s" }}
+							>
+								Y
+							</span>
+							<span
+								className="matrix-fall rubik-glitch-regular"
+								style={{ animationDelay: "0.3s" }}
+							>
+								S
+							</span>
+							<span
+								className="matrix-fall rubik-glitch-regular"
+								style={{ animationDelay: "0.4s" }}
+							>
+								T
+							</span>
+							<span
+								className="matrix-fall rubik-glitch-regular"
+								style={{ animationDelay: "0.5s" }}
+							>
+								E
+							</span>
+							<span
+								className="matrix-fall rubik-glitch-regular"
+								style={{ animationDelay: "0.6s" }}
+							>
+								M
+							</span>
+							<span className="matrix-fall" style={{ animationDelay: "0.7s" }}>
+								_
+							</span>
+							<span
+								className="matrix-fall rubik-glitch-regular"
+								style={{ animationDelay: "0.8s" }}
+							>
+								E
+							</span>
+							<span
+								className="matrix-fall rubik-glitch-regular"
+								style={{ animationDelay: "0.9s" }}
+							>
+								R
+							</span>
+							<span
+								className="matrix-fall rubik-glitch-regular"
+								style={{ animationDelay: "1.0s" }}
+							>
+								R
+							</span>
+							<span
+								className="matrix-fall rubik-glitch-regular"
+								style={{ animationDelay: "1.1s" }}
+							>
+								O
+							</span>
+							<span
+								className="matrix-fall rubik-glitch-regular"
+								style={{ animationDelay: "1.2s" }}
+							>
+								R
+							</span>
+							<span className="matrix-fall" style={{ animationDelay: "1.3s" }}>
+								]
+							</span>
+						</h2>
+					</div>
+					<p className="mb-6 text-center text-red-300">DATA_STREAM_CORRUPTED: {error}</p>
+					<button
+						onClick={() => window.location.reload()}
+						className="matrix-button w-full rounded border border-red-400 bg-black px-4 py-3 text-red-400 transition-all hover:bg-red-400 hover:text-black hover:shadow-lg hover:shadow-red-400/30"
+					>
+						REBOOT_SYSTEM
+					</button>
+				</div>
 			</div>
 		);
 	}
 
 	if (loading || AuthLoading || !isRegistered || !user) {
 		return (
-			<div className="mx-auto mt-20 grid max-w-md rounded-lg border border-blue-400 bg-black p-6 text-center font-mono">
-				<h2 className="matrix-glitch mb-2 text-xl font-semibold text-blue-400">
-					PROFILE_NOT_FOUND
-				</h2>
-				<p className="mb-4 text-blue-300">REGISTRATION_SEQUENCE_INCOMPLETE</p>
-				<div className="space-y-3">
-					<Link
-						href="/users/register"
-						className="matrix-button block w-full rounded border border-blue-400 bg-black px-4 py-2 text-blue-400 transition-all hover:bg-blue-400 hover:text-black"
-					>
-						INITIATE_REGISTRATION
-					</Link>
-					<Link
-						href="/"
-						className="matrix-button block w-full rounded border border-gray-400 bg-black px-4 py-2 text-gray-400 transition-all hover:bg-gray-400 hover:text-black"
-					>
-						RETURN_TO_HOME
-					</Link>
+			<div className="flex min-h-screen items-center justify-center">
+				<div className="relative mx-auto max-w-md overflow-hidden rounded-lg border border-[#00FF41] bg-black p-8 text-center font-mono shadow-lg shadow-blue-500/20 backdrop-blur-sm">
+					<div className="relative mb-6 overflow-hidden border-[#00FF41] bg-black p-4 text-center">
+						<h2 className="matrix-text font-mono text-2xl font-bold text-[#00FF41]">
+							<span className="matrix-fall">[</span>
+							<span className="rubik-glitch-regular text-sm md:text-lg">
+								PROFILE_NOT_FOUND
+							</span>
+							<span className="matrix-fall" style={{ animationDelay: "1.8s" }}>
+								]
+							</span>
+						</h2>
+					</div>
+					<p className="mb-6 text-sm text-[#00FF41] md:text-lg">
+						REGISTRATION_SEQUENCE_INCOMPLETE
+					</p>
+					<div className="space-y-3">
+						<Link
+							href="/users/register"
+							className="matrix-button block w-full rounded border border-[#00FF41] bg-black px-4 py-3 text-[#00FF41] transition-all hover:bg-[#00FF41] hover:text-black hover:shadow-lg hover:shadow-[#00FF41]/30"
+						>
+							INITIATE_REGISTRATION
+						</Link>
+						<Link
+							href="/"
+							className="matrix-button block w-full rounded border border-gray-400 bg-black px-4 py-3 text-gray-400 transition-all hover:bg-gray-400 hover:text-black hover:shadow-lg hover:shadow-gray-400/30"
+						>
+							RETURN_TO_HOME
+						</Link>
+					</div>
 				</div>
 			</div>
 		);

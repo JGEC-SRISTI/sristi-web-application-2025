@@ -65,14 +65,14 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 	const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
 
 	return (
-		<div className="bg- relative w-full overflow-hidden font-mono md:px-10" ref={containerRef}>
+		<div className="bg- relative w-full overflow-visible font-mono md:px-10" ref={containerRef}>
 			{/* Scanline effect */}
 			<div
 				className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-b from-transparent via-green-500/5 to-transparent"
 				style={{ animationDuration: "3s" }}
 			/>
 
-			<div className="relative mx-auto max-w-7xl px-4 py-20 md:px-8 lg:px-10">
+			<div className="relative mx-auto max-w-7xl px-4 py-4 md:px-8 md:py-20 lg:px-10">
 				<GlitchText className="mb-4 max-w-4xl text-lg font-bold text-green-400 md:text-4xl">
 					<motion.div
 						initial={{ opacity: 0, y: -20 }}
@@ -98,9 +98,9 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 				</motion.p>
 			</div>
 
-			<div ref={ref} className="relative mx-auto max-w-7xl pb-20">
+			<div ref={ref} className="relative mx-auto max-w-7xl pb-4">
 				{data.map((item, index) => (
-					<div key={index} className="flex justify-start pt-10 md:gap-10 md:pt-40">
+					<div key={index} className="flex justify-start md:gap-10 md:pt-40">
 						<div className="sticky top-40 z-40 flex max-w-xs flex-col items-center self-start md:w-full md:flex-row lg:max-w-sm">
 							<div className="absolute left-3 flex h-10 w-10 items-center justify-center rounded-full border-2 border-green-500 bg-black shadow-lg shadow-green-500/50 max-sm:hidden">
 								<motion.div
@@ -129,19 +129,19 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 						</div>
 
 						<motion.div
-							className="glass-card relative w-full pr-4 pl-20 max-sm:pl-8 md:pl-4"
+							className="glass-card relative mt-20 w-full overflow-visible pr-4 pl-20 max-sm:pl-6 md:pl-4"
 							initial={{ opacity: 0, x: 50 }}
 							whileInView={{ opacity: 1, x: 0 }}
 							transition={{ duration: 0.5, delay: index * 0.1 }}
 							viewport={{ once: true }}
 						>
-							<h3 className="mb-4 block text-left font-mono text-xl font-bold text-green-400 drop-shadow-[0_0_10px_rgba(0,255,0,0.5)] md:hidden">
+							<h3 className="mb-4 block pt-4 text-left font-mono text-xl font-bold text-green-400 drop-shadow-[0_0_10px_rgba(0,255,0,0.5)] md:hidden">
 								<span className="text-green-600">[</span>
 								{item.title}
 								<span className="text-green-600">]</span>
 							</h3>
 
-							<div className="p-4">{item.content}</div>
+							<div className="pb-4">{item.content}</div>
 						</motion.div>
 					</div>
 				))}

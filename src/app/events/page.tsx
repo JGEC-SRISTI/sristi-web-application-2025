@@ -184,7 +184,10 @@ function EventsClient() {
 							{visibleCategories.map((cat, idx) => (
 								<button
 									key={cat}
-									onClick={() => setSelectedCategory(cat)}
+									onClick={() => {
+										setCurrentIndex(0);
+										setSelectedCategory(cat);
+									}}
 									className={`group relative overflow-hidden rounded-md border-2 px-4 py-2 font-mono text-sm font-medium transition-all duration-300 sm:px-5 sm:text-base ${
 										selectedCategory === cat
 											? "border-green-500 bg-green-600/50 text-white shadow-lg shadow-green-500/50"

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "../ui/button";
 import { X } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 interface ParticipationKeyModalProps {
 	isOpen: boolean;
@@ -20,6 +21,7 @@ export const ParticipationKeyModal: React.FC<ParticipationKeyModalProps> = ({
 }) => {
 	const [participationKey, setParticipationKey] = useState("");
 	const [error, setError] = useState("");
+	const router = useRouter();
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
@@ -39,8 +41,10 @@ export const ParticipationKeyModal: React.FC<ParticipationKeyModalProps> = ({
 		try {
 			await onSubmit(participationKey);
 			setParticipationKey("");
+			router.push("/");
 		} catch (err) {
-			setError("Invalid or already used participation key");
+			console.log(err);
+			// setError("Invalid or already used participation key");
 		}
 	};
 
