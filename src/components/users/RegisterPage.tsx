@@ -211,7 +211,11 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 	const handleParticipationKeySubmit = async (key: string) => {
 		setParticipationKey(key);
 		setShowKeyModal(false);
-		showToast("Participation key verified! Proceeding with registration...", "success", "top-right");
+		showToast(
+			"Participation key verified! Proceeding with registration...",
+			"success",
+			"top-right"
+		);
 		// Trigger registration with the key
 		setTimeout(() => handleRegister(key), 500);
 	};
@@ -263,9 +267,13 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 					subject: "Welcome To SRISTI",
 				});
 				console.log(res);
-				
+
 				if (keyToUse) {
-					showToast("Registration successful with participation key! Welcome to SRISTI", "success", "top-right");
+					showToast(
+						"Registration successful with participation key! Welcome to SRISTI",
+						"success",
+						"top-right"
+					);
 					// If key was used, user is already paid, redirect to home
 					router.push("/");
 				} else {

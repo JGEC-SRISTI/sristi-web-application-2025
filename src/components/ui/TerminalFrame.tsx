@@ -906,7 +906,7 @@ const CodeEditorContact = () => {
 								value="social_media"
 								fileIcon={<span className="glow-text text-green-400">▸</span>}
 								onClick={() => {
-									window.open("https://sristi.tech", "_blank");
+									window.open("https://discord.gg/nhCcKdUD", "_blank");
 								}}
 							>
 								<p className="font-mono text-green-300">discord.sys</p>
@@ -1102,7 +1102,9 @@ const CodeEditorContact = () => {
 
 							<div className="absolute bottom-0 w-full text-center text-xs text-green-500/70">
 								In Case of issues, reach out to{" "}
-								<span className="font-mono text-green-300">sristi@jgec.ac.in</span>
+								<span className="font-mono text-green-300">
+									<a href="mailto:support@sristi.tech">support@sristi.tech</a>
+								</span>
 							</div>
 						</div>
 					)}
