@@ -92,11 +92,11 @@ const cardData: BentoCardProps[] = [
 	},
 	{
 		color: "#060010",
-		title: "Gamiacs",
-		description: "Why fight when we cangame it out?",
-		label: "Gamiacs",
-		image: "/Events/gamiac-event-bg.png",
-		link: "/events/category/GAMIACS",
+		title: "Gamics",
+		description: "Why fight when we can game it out?",
+		label: "Gamics",
+		image: "/Events/gamics-event-bg.png",
+		link: "/events/category/GAMICS",
 	},
 ];
 
