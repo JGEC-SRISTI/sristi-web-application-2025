@@ -15,6 +15,7 @@ import { useSafeUser } from "@/contexts/UserContext";
 import { env } from "@/constatnts/env";
 import { useToast } from "../ui/toast-1";
 import { ParticipationKeyModal } from "../custom/ParticipationKeyModal";
+import Loading from "@/app/loading";
 
 function debounce(func: Function, delay: number) {
 	let timeoutId: NodeJS.Timeout;
@@ -75,74 +76,74 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 		}
 	}, [RegisteredUser, router]);
 
-	const fetchAllColleges = useCallback(async () => {
-		setIsLoadingColleges(true);
-		try {
-			const { data, error } = await supabase
-				.from(db.tables.SAVED_USER_TABLE)
-				.select("college")
-				.not("college", "is", null)
-				.order("college");
+	// const fetchAllColleges = useCallback(async () => {
+	// 	setIsLoadingColleges(true);
+	// 	try {
+	// 		const { data, error } = await supabase
+	// 			.from(db.tables.SAVED_USER_TABLE)
+	// 			.select("college")
+	// 			.not("college", "is", null)
+	// 			.order("college");
 
-			if (error) {
-				env.ENV_STATE === "dev" && console.error("Error fetching colleges:", error);
-				return;
-			}
+	// 		if (error) {
+	// 			env.ENV_STATE === "dev" && console.error("Error fetching colleges:", error);
+	// 			return;
+	// 		}
 
-			const map = new Map<string, string>();
-			data.map((item) => item.college)
-				.filter(Boolean)
-				.forEach((raw) => {
-					const key = normalizeCollegeKey(raw as string);
-					if (!map.has(key)) {
-						map.set(key, toTitleCase((raw as string).trim()));
-					}
-				});
+	// 		const map = new Map<string, string>();
+	// 		data.map((item) => item.college)
+	// 			.filter(Boolean)
+	// 			.forEach((raw) => {
+	// 				const key = normalizeCollegeKey(raw as string);
+	// 				if (!map.has(key)) {
+	// 					map.set(key, toTitleCase((raw as string).trim()));
+	// 				}
+	// 			});
 
-			const colleges = Array.from(map.values());
-			setAllColleges(colleges);
-		} catch (error) {
-			env.ENV_STATE === "dev" && console.error("Error fetching all colleges:", error);
-		} finally {
-			setIsLoadingColleges(false);
-		}
-	}, []);
+	// 		const colleges = Array.from(map.values());
+	// 		setAllColleges(colleges);
+	// 	} catch (error) {
+	// 		env.ENV_STATE === "dev" && console.error("Error fetching all colleges:", error);
+	// 	} finally {
+	// 		setIsLoadingColleges(false);
+	// 	}
+	// }, []);
 
-	useEffect(() => {
-		fetchAllColleges();
-	}, [fetchAllColleges]);
+	// useEffect(() => {
+	// 	fetchAllColleges();
+	// }, [fetchAllColleges]);
 
-	const filterCollegeSuggestions = useCallback(
-		debounce((query: string) => {
-			if (query.length < 2) {
-				const popularColleges = allColleges
-					.filter((college) => college !== "Jalpaiguri Government Engineering College")
-					.slice(0, 8);
-				setCollegeSuggestions(popularColleges);
-				setIsDropdownOpen(popularColleges.length > 0);
-				return;
-			}
+	// const filterCollegeSuggestions = useCallback(
+	// 	debounce((query: string) => {
+	// 		if (query.length < 2) {
+	// 			const popularColleges = allColleges
+	// 				.filter((college) => college !== "Jalpaiguri Government Engineering College")
+	// 				.slice(0, 8);
+	// 			setCollegeSuggestions(popularColleges);
+	// 			setIsDropdownOpen(popularColleges.length > 0);
+	// 			return;
+	// 		}
 
-			const filtered = allColleges
-				.filter((college) =>
-					normalizeCollegeKey(college).includes(normalizeCollegeKey(query))
-				)
-				.slice(0, 10);
+	// 		const filtered = allColleges
+	// 			.filter((college) =>
+	// 				normalizeCollegeKey(college).includes(normalizeCollegeKey(query))
+	// 			)
+	// 			.slice(0, 10);
 
-			setCollegeSuggestions(filtered);
-			setIsDropdownOpen(true);
-		}, 200),
-		[allColleges]
-	);
+	// 		setCollegeSuggestions(filtered);
+	// 		setIsDropdownOpen(true);
+	// 	}, 200),
+	// 	[allColleges]
+	// );
 
-	useEffect(() => {
-		if (isOtherSelected) {
-			filterCollegeSuggestions(collegeInput);
-		} else {
-			setCollegeSuggestions([]);
-			setIsDropdownOpen(false);
-		}
-	}, [collegeInput, isOtherSelected, filterCollegeSuggestions]);
+	// useEffect(() => {
+	// 	if (isOtherSelected) {
+	// 		filterCollegeSuggestions(collegeInput);
+	// 	} else {
+	// 		setCollegeSuggestions([]);
+	// 		setIsDropdownOpen(false);
+	// 	}
+	// }, [collegeInput, isOtherSelected, filterCollegeSuggestions]);
 
 	if (!user) {
 		return (
@@ -210,6 +211,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 
 	const handleParticipationKeySubmit = async (key: string) => {
 		try {
+			setIsLoading(true);
 			// Verify the key with backend before proceeding
 			const data = await verifyParticipationKey(key);
 			setParticipationKey(key);
@@ -223,21 +225,80 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			// Trigger registration with the key
 			setTimeout(() => handleRegister(key), 500);
 		} catch (error) {
+			setIsLoading(false);
 			// Key verification failed, throw error to modal
+			showToast("Invalid or already used participation key", "error", "top-right");
 			throw new Error("Invalid or already used participation key");
+		}
+		// finally {
+		// 	setIsLoading(false);
+		// }
+	};
+
+	const handleRegisterClick = async () => {
+		if (!(formData.firstName && formData.lastName && formData.username)) {
+			showToast("Please fill in all required fields", "error", "top-right");
+		}
+		if (formData.mobileNumber.length !== 10) {
+			showToast("Please enter a valid 10-digit mobile number", "error", "top-right");
+			// throw new Error("Invalid mobile number");
+			return;
+		}
+		if (!formData.department) {
+			showToast("Please enter your department", "error", "top-right");
+			return;
+		}
+		if (formData.yearOfStudy === 0) {
+			showToast("Please select your year of study", "error", "top-right");
+			// throw new Error("Year of study not selected");
+			return;
+		}
+		if (formData.yearOfPassing === 0) {
+			showToast("Please enter your year of passing", "error", "top-right");
+			// throw new Error("Year of passing not entered");
+			return;
+		}
+		if (!formData.collegeName) {
+			showToast("Please select or enter a college name", "error", "top-right");
+			// throw new Error("College name not entered");
+			return;
+		}
+
+		try {
+			const { data, error } = await supabase
+				.from(db.tables.SAVED_USER_TABLE)
+				.select("mobile_no")
+				.eq("mobile_no", formData.mobileNumber)
+				.maybeSingle();
+
+			if (error) {
+				console.error("Error checking existing number:", error);
+				showToast("An error occurred. Please try again.", "error", "top-right");
+				return;
+			}
+
+			if (data) {
+				showToast(
+					"This mobile number is already registered. Please use a different number.",
+					"error",
+					"top-right"
+				);
+				return;
+			}
+
+			setShowKeyModal(true);
+		} catch (err) {
+			console.error("Mobile number validation failed:", err);
+			showToast("Something went wrong. Please try again.", "error", "top-right");
 		}
 	};
 
-	const handleRegisterClick = () => {
-		// Show participation key modal first
-		setShowKeyModal(true);
-	};
-
 	const handleRegister = async (keyOverride?: string) => {
-		setIsRegisterting(true);
-
 		try {
-			if (!(formData.firstName && formData.lastName && formData.username)) {
+			setIsRegisterting(true);
+			if (
+				!(formData.firstName && formData.lastName && formData.username && formData.gender)
+			) {
 				showToast("Please fill in all required fields", "error", "top-right");
 			}
 			if (formData.mobileNumber.length !== 10) {
@@ -286,7 +347,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 						"top-right"
 					);
 					// If key was used, user is already paid, redirect to home
-					router.push("/");
+					router.push("/users/me");
 				} else {
 					showToast("Registration successful! Welcome to SRISTI", "success", "top-right");
 					if (result) {
@@ -332,7 +393,6 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 					);
 				}
 			}
-		} finally {
 			setIsRegisterting(false);
 		}
 	};
@@ -509,7 +569,9 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			),
 		},
 	];
-
+	if (isLoading || isRegisterting) {
+		return <Loading />;
+	}
 	return (
 		<div className="min-h-screen bg-transparent">
 			{/* Participation Key Modal */}

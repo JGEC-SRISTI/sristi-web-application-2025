@@ -22,15 +22,14 @@ export async function verifyParticipationKey(key: string) {
 		.from("participation_keys")
 		.select(" id, is_used")
 		// .eq("is_used", false)
-		.eq("id", key)
-		.single();
-
+		.eq("id", key).single();
+		// console.log(data)
 	if (error || !data) {
-		console.log(`Participation key verification failed: ${key}|`, "\nError :", error);
+		env.ENV_STATE==="dev"&&console.log(`Participation key verification failed: ${key}|`, "\nError :", error);
 		throw new Error("Invalid or already used participation key");
 	}
 
-	console.log("Successfully find the key : ", data);
+	env.ENV_STATE==="dev"&&console.log("Successfully find the key : ", data);
 
 	return data;
 }
@@ -42,7 +41,7 @@ export async function registerUser(user: User, formData: userForm, participation
 			await verifyParticipationKey(participationKey);
 			isKeyValid = true;
 		} catch (error) {
-			console.log("Participation key verification failed:", error);
+			env.ENV_STATE==="dev"&&console.log("Participation key verification failed:", error);
 			throw new Error("Invalid or already used participation key");
 		}
 	}

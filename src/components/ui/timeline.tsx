@@ -141,7 +141,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 								<span className="text-green-600">]</span>
 							</h3>
 
-							<div className="pb-4">{item.content}</div>
+							<div className="pt-4 pb-4">{item.content}</div>
 						</motion.div>
 					</div>
 				))}

@@ -4,6 +4,7 @@ import { Facebook, Instagram, InstagramIcon, Linkedin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { memo } from "react";
+import CustomLink from "./CustomLink";
 
 export interface Team {
 	name: string;
@@ -51,15 +52,33 @@ const TeamCard: React.FC<TeamCardProps> = memo(({ team }) => {
 			</div>
 			{team.type !== "faculty" && (
 				<div className="mt-6 flex space-x-12 md:mt-4 md:space-x-10">
-					<Link href={team.instagram || "#"} target="_blank" rel="noopener noreferrer">
-						<InstagramIcon className="h-6 w-6 text-gray-400 transition-colors duration-200 hover:text-white md:h-5 md:w-5" />
-					</Link>
-					<Link href={team.linkedin || "#"} target="_blank" rel="noopener noreferrer">
-						<Linkedin className="h-6 w-6 text-gray-400 transition-colors duration-200 hover:text-white md:h-5 md:w-5" />
-					</Link>
-					<Link href={team.facebook || "#"} target="_blank" rel="noopener noreferrer">
-						<Facebook className="h-6 w-6 text-gray-400 transition-colors duration-200 hover:text-white md:h-5 md:w-5" />
-					</Link>
+					<CustomLink href={`team.instagram`} disabled={!team.instagram}>
+						<InstagramIcon
+							className={`h-6 w-6 ${
+								team.instagram
+									? "text-green-500 drop-shadow-[0_0_8px_rgba(34,197,94,0.7)] hover:text-white hover:drop-shadow-[0_0_12px_rgba(34,197,94,0.9)]"
+									: "cursor-not-allowed text-gray-400"
+							} transition-colors duration-200 hover:text-white md:h-5 md:w-5`}
+						/>
+					</CustomLink>
+					<CustomLink href={`team.linkedin`} disabled={!team.linkedin}>
+						<Linkedin
+							className={`h-6 w-6 ${
+								team.linkedin
+									? "text-green-500 drop-shadow-[0_0_8px_rgba(34,197,94,0.7)] hover:text-white hover:drop-shadow-[0_0_12px_rgba(34,197,94,0.9)]"
+									: "cursor-not-allowed text-gray-400"
+							} transition-colors duration-200 hover:text-white md:h-5 md:w-5`}
+						/>
+					</CustomLink>
+					<CustomLink href={`team.facebook`} disabled={!team.facebook}>
+						<Facebook
+							className={`h-6 w-6 ${
+								team.facebook
+									? "text-green-500 drop-shadow-[0_0_8px_rgba(34,197,94,0.7)] hover:text-white hover:drop-shadow-[0_0_12px_rgba(34,197,94,0.9)]"
+									: "cursor-not-allowed text-gray-400"
+							} transition-colors duration-200 hover:text-white md:h-5 md:w-5`}
+						/>
+					</CustomLink>
 				</div>
 			)}
 		</div>

@@ -41,7 +41,7 @@ export const ParticipationKeyModal: React.FC<ParticipationKeyModalProps> = ({
 		try {
 			await onSubmit(participationKey);
 			setParticipationKey("");
-			router.push("/");
+			// router.push("/");
 		} catch (err) {
 			console.log(err);
 			// setError("Invalid or already used participation key");

@@ -95,7 +95,7 @@ function TeamMembers() {
 				name: "Ankit Ghosh",
 				designation: "Chief Coordinator",
 				original: "/organizing-team/ankit-ghosh-org.jpg",
-				className: "object-cover object-top",
+				className: "object-cover ",
 				instagram: "https://www.instagram.com/the.devilincarnate?igsh=MW9oN2xyNWlpd2N3bQ==",
 				facebook: "https://www.facebook.com/share/17QHWgGbZJ/",
 				linkedin:
@@ -114,7 +114,7 @@ function TeamMembers() {
 				name: "Raj Sarkar",
 				designation: "Cashier",
 				original: "/organizing-team/raj-sarkar-org.jpg",
-				className: "object-cover object-top",
+				className: "object-cover ",
 				instagram: "https://www.instagram.com/raj_sarkar_36?igsh=d25hMGxlZGt3anR1",
 				facebook: "https://www.facebook.com/share/1ADY93CEez/",
 				linkedin:
