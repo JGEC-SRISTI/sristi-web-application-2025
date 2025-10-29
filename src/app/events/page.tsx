@@ -42,6 +42,11 @@ function EventsClient() {
 
 	useEffect(() => {
 		if (!selectedCategory) return;
+
+		// Reset carousel index when category changes
+		setCurrentIndex(0);
+		setIsAnimating(false);
+
 		const fetchEventsByCategory = async () => {
 			setLoadingEvents(true);
 			const CACHE_KEY = `events_cache_v1_${selectedCategory}`;
@@ -186,7 +191,6 @@ function EventsClient() {
 								<button
 									key={cat}
 									onClick={() => {
-										setCurrentIndex(0);
 										setSelectedCategory(cat);
 									}}
 									className={`group relative overflow-hidden rounded-md border-2 px-4 py-2 font-mono text-sm font-medium transition-all duration-300 sm:px-5 sm:text-base ${
@@ -257,7 +261,6 @@ function EventsClient() {
 						<button
 							key={cat}
 							onClick={() => {
-								setCurrentIndex(0);
 								setSelectedCategory(cat);
 							}}
 							className={`group relative overflow-hidden rounded-md border-2 px-4 py-2 font-mono text-sm font-medium transition-all duration-300 sm:px-5 sm:text-base ${

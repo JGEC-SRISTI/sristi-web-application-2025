@@ -70,28 +70,29 @@ const cardData: BentoCardProps[] = [
 		title: "Miscellaneous",
 		description: "",
 		label: "",
-		link: "/events/category/MISCELLANEOUS"
+		link: "/events/category/MISCELLANEOUS",
 	},
 	{
 		color: "#060010",
 		title: "Managerial",
 		description: "enhancing managing, marketing and operation skills of individuals/groups",
 		label: "",
-		link: "/events/category/MANAGERIAL"
+		link: "/events/category/MANAGERIAL",
 	},
 	{
 		color: "#060010",
 		title: "On-site",
-		description: " We propose to organize a sequence of entertaining and lively events for indulging the crowd actively during the fest days",
+		description:
+			" We propose to organize a sequence of entertaining and lively events for indulging the crowd actively during the fest days",
 		label: "",
-		link: "/events/category/ONSITE"
+		link: "/events/category/ONSITE",
 	},
 	{
 		color: "#060010",
 		title: "Gamiacs",
 		description: "Why fight when we cangame it out?",
 		label: "",
-		link: "/events/category/GAMIACS"
+		link: "/events/category/GAMIACS",
 	},
 ];
 
@@ -150,6 +151,7 @@ const ParticleCard: React.FC<{
 	clickEffect?: boolean;
 	clickedCard?: string;
 	enableMagnetism?: boolean;
+	onClick?: () => void;
 }> = ({
 	children,
 	className = "",
@@ -161,6 +163,7 @@ const ParticleCard: React.FC<{
 	clickEffect = false,
 	clickedCard = "",
 	enableMagnetism = false,
+	onClick,
 }) => {
 	const cardRef = useRef<HTMLDivElement>(null);
 	const particlesRef = useRef<HTMLDivElement[]>([]);
@@ -396,6 +399,7 @@ const ParticleCard: React.FC<{
 			ref={cardRef}
 			className={`${className} relative overflow-hidden`}
 			style={{ ...style, position: "relative", overflow: "hidden" }}
+			onClick={onClick}
 		>
 			{children}
 		</div>
@@ -592,6 +596,7 @@ const MagicBento: React.FC<BentoProps> = ({
 	clickEffect = true,
 	enableMagnetism = true,
 }) => {
+	const router = useRouter();
 	const gridRef = useRef<HTMLDivElement>(null);
 	const isMobile = useMobileDetection();
 	const shouldDisableAnimations = disableAnimations || isMobile;
@@ -613,35 +618,35 @@ const MagicBento: React.FC<BentoProps> = ({
             --purple-glow: rgba(132, 0, 255, 0.2);
             --purple-border: rgba(132, 0, 255, 0.8);
           }
-          
+
           .card-responsive {
             grid-template-columns: 1fr;
             width: 90%;
             margin: 0 auto;
             padding: 0.5rem;
           }
-          
+
           @media (min-width: 600px) {
             .card-responsive {
               grid-template-columns: repeat(2, 1fr);
             }
           }
-          
+
           @media (min-width: 1024px) {
             .card-responsive {
               grid-template-columns: repeat(4, 1fr);
             }
-            
+
             .card-responsive .card:nth-child(3) {
               grid-column: span 2;
               grid-row: span 2;
             }
-            
+
             .card-responsive .card:nth-child(4) {
               grid-column: 1 / span 2;
               grid-row: 2 / span 2;
             }
-            
+
             .card-responsive .card:nth-child(6) {
               grid-column: 4;
               grid-row: 3;
@@ -655,7 +660,7 @@ const MagicBento: React.FC<BentoProps> = ({
 			  grid-column: 1 /span 2;
             }
           }
-          
+
           .card--border-glow::after {
             content: '';
             position: absolute;
@@ -674,15 +679,15 @@ const MagicBento: React.FC<BentoProps> = ({
             transition: opacity 0.3s ease;
             z-index: 1;
           }
-          
+
           .card--border-glow:hover::after {
             opacity: 1;
           }
-          
+
           .card--border-glow:hover {
             box-shadow: 0 4px 20px rgba(46, 24, 78, 0.4), 0 0 30px rgba(${glowColor}, 0.2);
           }
-          
+
           .particle::before {
             content: '';
             position: absolute;
@@ -694,11 +699,11 @@ const MagicBento: React.FC<BentoProps> = ({
             border-radius: 50%;
             z-index: -1;
           }
-          
+
           .particle-container:hover {
             box-shadow: 0 4px 20px rgba(46, 24, 78, 0.2), 0 0 30px rgba(${glowColor}, 0.2);
           }
-          
+
           .text-clamp-1 {
             display: -webkit-box;
             -webkit-box-orient: vertical;
@@ -707,7 +712,7 @@ const MagicBento: React.FC<BentoProps> = ({
             overflow: hidden;
             text-overflow: ellipsis;
           }
-          
+
           .text-clamp-2 {
             display: -webkit-box;
             -webkit-box-orient: vertical;
@@ -716,7 +721,7 @@ const MagicBento: React.FC<BentoProps> = ({
             overflow: hidden;
             text-overflow: ellipsis;
           }
-          
+
           @media (max-width: 599px) {
             .card-responsive {
               grid-template-columns: 1fr;
@@ -724,7 +729,7 @@ const MagicBento: React.FC<BentoProps> = ({
               margin: 0 auto;
               padding: 0.5rem;
             }
-            
+
             .card-responsive .card {
               width: 100%;
               min-height: 180px;
@@ -777,6 +782,7 @@ const MagicBento: React.FC<BentoProps> = ({
 									clickEffect={clickEffect}
 									clickedCard={card.link || ""}
 									enableMagnetism={enableMagnetism}
+									onClick={() => router.push(card.link || "")}
 								>
 									<div className="particle-container bg-background/40 absolute inset-0 z-[-1] overflow-hidden rounded-[inherit]"></div>
 									<div className="card__header relative flex justify-between gap-3 text-white">
@@ -912,6 +918,7 @@ const MagicBento: React.FC<BentoProps> = ({
 									el.addEventListener("mouseleave", handleMouseLeave);
 									el.addEventListener("click", handleClick);
 								}}
+								onClick={() => router.push(card.link || "")}
 							>
 								<div className="card__header relative flex justify-between gap-3 text-white">
 									<span className="card__label text-base">{card.label}</span>

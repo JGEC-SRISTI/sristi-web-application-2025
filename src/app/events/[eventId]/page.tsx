@@ -279,47 +279,6 @@ const EventIdPage = () => {
 				</div>
 				<Dialog open={openDialog} onOpenChange={setOpenDialog}>
 					<DialogContent className="border-0 bg-black/50 backdrop-blur-md sm:max-w-md">
-						{/* <div className="relative z-10 flex flex-col space-y-6">
-							<div className="space-y-3 border-b border-green-500/30 pb-4 text-center">
-								<DialogTitle className="font-mono text-2xl font-bold tracking-wider text-green-400">
-									&gt; TEAM_ACCESS
-								</DialogTitle>
-								<p className="animate-pulse font-mono text-sm text-green-300/80">
-									// SELECT_INITIATION_PROTOCOL
-								</p>
-							</div>
-
-							<div className="flex flex-col space-y-4">
-								<Button
-									onClick={() => {
-										setLoading(true);
-										router.push("/teams/join");
-									}}
-									className="group h-12 rounded-none border border-green-500 bg-black/80 px-4 font-mono font-medium text-green-400 transition-all duration-300 hover:bg-green-500 hover:text-black hover:shadow-lg hover:shadow-green-500/50"
-								>
-									<Users className="mr-3 h-4 w-4 transition-transform group-hover:scale-110" />
-									<span className="tracking-wider">[JOIN_TEAM]</span>
-									<span className="ml-2 text-green-300 opacity-0 transition-opacity group-hover:opacity-100">
-										→
-									</span>
-								</Button>
-
-								<Button
-									onClick={() => {
-										setLoading(true);
-										router.push("/teams/create");
-									}}
-									variant="secondary"
-									className="group h-12 rounded-none border border-cyan-500 bg-black/80 px-4 font-mono font-medium text-cyan-400 transition-all duration-300 hover:bg-cyan-500 hover:text-black hover:shadow-lg hover:shadow-cyan-500/50"
-								>
-									<Plus className="mr-3 h-4 w-4 transition-transform group-hover:scale-110" />
-									<span className="tracking-wider">[CREATE_TEAM]</span>
-									<span className="ml-2 text-cyan-300 opacity-0 transition-opacity group-hover:opacity-100">
-										→
-									</span>
-								</Button>
-							</div>
-						</div> */}
 						<DialogTitle className="font-mono text-2xl font-bold tracking-wider text-green-400">
 							<div className="relative z-10 flex flex-col space-y-6">
 								&gt;Team participation feature coming soon!

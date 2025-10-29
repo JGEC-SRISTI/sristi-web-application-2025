@@ -5,7 +5,9 @@
 	"type": "module",
 	"scripts": {
 		"dev": "next dev --turbopack",
-		"build": "next build --turbopack",
+		"dev:webpack": "next dev",
+		"build": "next build",
+		"build:turbopack": "next build --turbopack",
 		"start": "next start",
 		"lint": "next lint",
 		"format": "prettier --write .",
