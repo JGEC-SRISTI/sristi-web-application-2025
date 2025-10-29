@@ -1,7 +1,7 @@
 import { UUID } from "uuidv7";
 
 export type TeamCategory = "solo" | "team";
-export type EventCategory = "MISCELLANEOUS" | "TECHNICAL" | "CIVILIZED" | "MANAGERIAL" | "AUTOMATION" | "AERONAUTICAL"|"GAMIACS"|"ONSITE";
+export type EventCategory = "MISCELLANEOUS" | "TECHNICAL" | "CIVILIZED" | "MANAGERIAL" | "AUTOMATION" | "AERONAUTICAL" | "GAMIACS" | "ONSITE";
 
 export interface EventRegister {
 	title: string;
@@ -22,6 +22,7 @@ export interface EventRegister {
 }
 
 export interface Events {
+	coverImage: any;
 	id: string;
 	title: string;
 	time: string;

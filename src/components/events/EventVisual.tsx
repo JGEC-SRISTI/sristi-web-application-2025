@@ -35,6 +35,7 @@ export const EventVisual = ({
 					src={image}
 					alt={title}
 					fill
+					priority
 					className={`object-cover transition-all duration-700 ${
 						imageLoaded ? "scale-100 opacity-100" : "scale-105 opacity-0"
 					}`}
@@ -43,6 +44,7 @@ export const EventVisual = ({
 					}}
 					sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"
 					onLoad={onImageLoad}
+					quality={85}
 				/>
 			</div>
 		</div>

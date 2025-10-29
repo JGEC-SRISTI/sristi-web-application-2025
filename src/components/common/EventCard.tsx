@@ -6,7 +6,7 @@ import { MoveRight, Lock, Unlock } from "lucide-react";
 import { Animated } from "../../Utils/Animation";
 import { useEventUtilities } from "../../hooks/useEventUtilities";
 import { useSafeUser } from "@/contexts/UserContext";
-import { useEffect, useState } from "react";
+import { useEffect, useState, memo } from "react";
 import { useSession } from "@/contexts/SessionContext";
 import Loading from "@/app/loading";
 import { usePathname, useRouter } from "next/navigation";
@@ -20,7 +20,7 @@ interface EventCardProps {
 	pricing?: boolean;
 }
 
-const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
+const EventCard: React.FC<EventCardProps> = memo(({ event, pricing = false }) => {
 	const { validateThatTheUserisNotJolite, alreadyRegistered } = useEventUtilities();
 	const [loading, setLoading] = useState(false);
 	const [loadpay, setLoadPay] = useState(false);
@@ -124,8 +124,10 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 					style={{
 						objectPosition: "center 35%",
 					}}
-					priority={false}
-					quality={90}
+					loading="lazy"
+					quality={75}
+					placeholder="blur"
+					blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzBkMGQwZCIvPjwvc3ZnPg=="
 				/>
 			</div>
 
@@ -226,6 +228,8 @@ const EventCard: React.FC<EventCardProps> = ({ event, pricing = false }) => {
 			</div>
 		</Animated>
 	);
-};
+});
+
+EventCard.displayName = "EventCard";
 
 export { EventCard };

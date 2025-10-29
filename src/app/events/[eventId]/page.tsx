@@ -4,6 +4,7 @@ import Loading from "@/app/loading";
 import { BrochureSection } from "@/components/events/BrochureSection";
 import { EventDetails } from "@/components/events/EventDetails";
 import { EventHeader } from "@/components/events/EventHeader";
+import { EventSkeleton } from "@/components/events/EventSkeleton";
 import { EventStats } from "@/components/events/EventStats";
 import { EventVisual } from "@/components/events/EventVisual";
 import { MatrixBackground } from "@/components/events/MatrixBackground";
@@ -51,7 +52,35 @@ const EventIdPage = () => {
 		const fetchEventData = async () => {
 			try {
 				setLoading(true);
-				console.log("called");
+
+				// Check cache first
+				const CACHE_KEY = `event_${eventId}`;
+				const CACHE_TTL = 1000 * 60 * 5; // 5 minutes
+
+				if (typeof window !== "undefined") {
+					const cached = sessionStorage.getItem(CACHE_KEY);
+					if (cached) {
+						const parsed = JSON.parse(cached);
+						if (parsed?.ts && Date.now() - parsed.ts < CACHE_TTL && parsed.data) {
+							setEventData(parsed.data);
+							setLoading(false);
+							// Still fetch participation in background
+							if (AuthenticatedUser) {
+								supabase
+									.from(db.tables.USER_EVENT_PAIRS)
+									.select("*")
+									.eq("user_id", AuthenticatedUser.id)
+									.eq("event_id", eventId)
+									.maybeSingle()
+									.then(({ data }) => {
+										if (data) setIsParticipating(data.isParticipating);
+									});
+							}
+							return;
+						}
+					}
+				}
+
 				const eventPromise = supabase
 					.from(db.tables.EVENT_TABLE)
 					.select("*")
@@ -75,7 +104,20 @@ const EventIdPage = () => {
 				if (eventResult.error || !eventResult.data) {
 					throw eventResult.error || new Error("Event not found");
 				}
+
 				setEventData(eventResult.data);
+
+				// Cache the event data
+				if (typeof window !== "undefined") {
+					sessionStorage.setItem(
+						CACHE_KEY,
+						JSON.stringify({
+							ts: Date.now(),
+							data: eventResult.data,
+						})
+					);
+				}
+
 				if (participationResult.error && participationResult.error.code !== "PGRST116") {
 					env.ENV_STATE === "dev" && console.log(participationResult.error);
 					throw participationResult.error;
@@ -177,7 +219,7 @@ const EventIdPage = () => {
 		}
 	};
 
-	if (loading) return <Loading />;
+	if (loading) return <EventSkeleton />;
 	if (!eventData) return <MatrixError onRetry={() => window.location.reload()} />;
 
 	return (
