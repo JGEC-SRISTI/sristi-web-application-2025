@@ -8,7 +8,8 @@ import MagicBento from "../custom/MagicBento";
 import MtxButton from "../custom/MtxButton";
 import Link from "next/link";
 import { MoveRight } from "lucide-react";
-import { SectionId } from "@/app/page";
+// import { SectionId } from "@/app/page";
+import { SectionId } from "@/constants/sections";
 
 gsap.registerPlugin(ScrollTrigger);
 

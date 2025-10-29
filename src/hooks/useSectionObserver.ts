@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, RefObject } from "react";
-import { SectionId } from "@/app/page"; // Assuming SectionId is exported
+// import { SectionId } from "@/app/page"; // Assuming SectionId is exported
+import { SectionId } from "@/constants/sections";
 
 export function useSectionObserver(
     sectionRefs: Record<SectionId, RefObject<HTMLElement | null>>

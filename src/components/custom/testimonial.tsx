@@ -10,7 +10,8 @@ import React, {
 	useMemo,
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { SectionId } from "@/app/page";
+// import { SectionId } from "@/app/page";
+import { SectionId } from "@/constants/sections";
 
 // Static testimonials array (won't change between renders)
 const testimonials = [

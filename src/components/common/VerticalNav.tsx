@@ -1,5 +1,5 @@
 // src/components/common/VerticalNav.tsx
-import { SectionId, SECTIONS } from "@/app/page"; // Adjust path as needed
+import { SectionId, SECTIONS } from "@/constants/sections";
 import React from "react";
 
 interface VerticalNavProps {

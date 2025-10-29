@@ -24,26 +24,8 @@ const ConsoleArtEffect = dynamic(() => import("@/components/home/ConsoleArtEffec
 import EventsSection from "@/components/home/EventsSection";
 import GallerySection from "@/components/home/GallerySection";
 import PopupTestimonials from "@/components/custom/testimonial";
+import { SectionId, SECTIONS } from "@/constants/sections";
 // import CodeEditorContact from "@/components/ui/TerminalFrame"; // This was commented out
-
-export type SectionId =
-	| "hero"
-	| "theme"
-	| "gallery"
-	| "about"
-	| "events"
-	| "testimonials"
-	| "contact";
-
-export const SECTIONS: { id: SectionId; title: string }[] = [
-	{ id: "hero", title: "Transmission" },
-	{ id: "theme", title: "Theme Reveal" },
-	{ id: "about", title: "About" },
-	{ id: "testimonials", title: "Testimonials" },
-	{ id: "events", title: "Events" },
-	{ id: "gallery", title: "Gallery" },
-	// { id: "contact", title: "Get In Touch" }, // Uncomment if you add contact section
-];
 
 function Homepage() {
 	const { user: AuthenticatedUser, signIn, loading } = useSession();
