@@ -1,5 +1,5 @@
 import { UUID } from "uuidv7";
-import { supabase } from "../supabase/client";
+import { supabaseAdmin } from "../supabase/admin";
 import { db } from "@/constatnts/db-details";
 
 export interface MyTeam {

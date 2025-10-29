@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase/client";
+import { supabaseAdminAdmin } from "@/lib/supabase/admin";
 import { db } from "@/constatnts/db-details";
 
 export async function POST(request: NextRequest) {
@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Check if team exists and get team info
-        const { data: team, error: teamError } = await supabase
+        const { data: team, error: teamError } = await supabaseAdmin
             .from(db.tables.TEAMS_TABLE)
             .select("team_id, team_name, total_members, leader_id")
             .eq("team_id", team_id)
@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
         }
 
         // CHECK: Prevent leaving if team is registered for any events
-        const { data: teamRegistrations, error: registrationError } = await supabase
+        const { data: teamRegistrations, error: registrationError } = await supabaseAdmin
             .from('teams_events_pair')
             .select('event_id, isParticipating')
             .eq('team_id', team_id)
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
         if (teamRegistrations && teamRegistrations.length > 0) {
             // Get event names for better error message
             const eventIds = teamRegistrations.map(reg => reg.event_id);
-            const { data: events } = await supabase
+            const { data: events } = await supabaseAdmin
                 .from(db.tables.EVENT_TABLE)
                 .select('title')
                 .in('id', eventIds);
@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Check if the user is actually a member of the team
-        const { data: membershipCheck, error: membershipError } = await supabase
+        const { data: membershipCheck, error: membershipError } = await supabaseAdmin
             .from(db.tables.TEAMS_USERS_TABLE)
             .select("users_id")
             .eq("team_id", team_id)
@@ -78,7 +78,7 @@ export async function POST(request: NextRequest) {
         if (team.leader_id === users_id) {
             // If leader is leaving and there are other members, transfer leadership
             if (team.total_members > 1) {
-                const { data: otherMembers, error: otherMembersError } = await supabase
+                const { data: otherMembers, error: otherMembersError } = await supabaseAdmin
                     .from(db.tables.TEAMS_USERS_TABLE)
                     .select("users_id")
                     .eq("team_id", team_id)
@@ -94,7 +94,7 @@ export async function POST(request: NextRequest) {
                 }
 
                 // Transfer leadership
-                const { error: leadershipError } = await supabase
+                const { error: leadershipError } = await supabaseAdmin
                     .from(db.tables.TEAMS_TABLE)
                     .update({ leader_id: otherMembers.users_id })
                     .eq("team_id", team_id);
@@ -104,7 +104,7 @@ export async function POST(request: NextRequest) {
                 }
             } else {
                 // If leader is the only member, delete the team
-                const { error: deleteTeamError } = await supabase
+                const { error: deleteTeamError } = await supabaseAdmin
                     .from(db.tables.TEAMS_TABLE)
                     .delete()
                     .eq("team_id", team_id);
@@ -114,7 +114,7 @@ export async function POST(request: NextRequest) {
                 }
 
                 // Remove membership (this should cascade delete, but let's be explicit)
-                await supabase
+                await supabaseAdmin
                     .from(db.tables.TEAMS_USERS_TABLE)
                     .delete()
                     .eq("team_id", team_id)
@@ -130,7 +130,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Remove user from team
-        const { error: leaveError } = await supabase
+        const { error: leaveError } = await supabaseAdmin
             .from(db.tables.TEAMS_USERS_TABLE)
             .delete()
             .eq("team_id", team_id)
@@ -141,7 +141,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Update team member count
-        const { error: updateError } = await supabase
+        const { error: updateError } = await supabaseAdmin
             .from(db.tables.TEAMS_TABLE)
             .update({ total_members: team.total_members - 1 })
             .eq("team_id", team_id);

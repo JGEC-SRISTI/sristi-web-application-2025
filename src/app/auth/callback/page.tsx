@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { supabase } from "@/lib/supabase/client";
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { apiClient } from "@/lib/api-client";
 import { useToast } from "@/components/ui/toast-1";
 
 function AuthCallbackPage() {
@@ -19,47 +19,50 @@ function AuthCallbackPage() {
 				console.log("URL params:", Object.fromEntries(urlParams));
 
 				// Try to get the current session first
-				const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+				try {
+					const sessionResponse: any = await apiClient.getSession();
 
-				if (sessionData.session) {
-					console.log("Existing session found:", sessionData.session.user.email);
-					setStatus("success");
+					if (sessionResponse.success && sessionResponse.data) {
+						console.log("Existing session found");
+						setStatus("success");
 
-					// Redirect to register page
-					setTimeout(() => {
-						router.push("/users/register");
-					}, 1500);
-					return;
+						// Redirect to register page
+						setTimeout(() => {
+							router.push("/users/register");
+						}, 1500);
+						return;
+					}
+				} catch (sessionError) {
+					console.log("No active session, checking auth callback");
 				}
 
 				// If no session, check for auth code/tokens in URL
 				if (urlParams.has("code") || window.location.hash) {
 					console.log("Processing auth callback...");
 
-					// Let Supabase handle the callback automatically
-					const { data, error } = await supabase.auth.getUser();
+					try {
+						const userResponse: any = await apiClient.getAuthUser();
 
-					if (error) {
+						if (userResponse.success && userResponse.data) {
+							console.log("Authentication successful");
+							setStatus("success");
+
+							// Redirect to register page after a short delay
+							setTimeout(() => {
+								router.push("/users/register");
+							}, 1500);
+						} else {
+							throw new Error("Authentication verification failed");
+						}
+					} catch (error: any) {
 						console.error("Auth callback error:", error);
-						setErrorMessage(error.message);
+						setErrorMessage(error.message || "Authentication failed");
 						setStatus("error");
 
 						setTimeout(() => {
 							router.push("/");
 						}, 3000);
 						return;
-					}
-
-					if (data.user) {
-						console.log("Authentication successful:", data.user.email);
-						setStatus("success");
-
-						// Redirect to register page after a short delay
-						setTimeout(() => {
-							router.push("/users/register");
-						}, 1500);
-					} else {
-						throw new Error("No user data received");
 					}
 				} else {
 					// No auth parameters, redirect to home

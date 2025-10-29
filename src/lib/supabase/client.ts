@@ -2,9 +2,11 @@ import { createBrowserClient } from "@supabase/ssr";
 import { env } from "@/constatnts/env";
 
 const supabase_url = env.SUPABASE_URL;
-const supabase_service_key = env.SUPABASE_SERVICE_ROLE_KEY;
+const supabase_anon_key = env.SUPABASE_ANON_KEY;
 
-export const supabase = createBrowserClient(supabase_url!, supabase_service_key!, {
+// Client-side Supabase client with ANON key only
+// For actual data operations, use API routes instead
+export const supabase = createBrowserClient(supabase_url!, supabase_anon_key!, {
 	auth: {
 		persistSession: true,
 		autoRefreshToken: true,

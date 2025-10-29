@@ -4,7 +4,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 import {
 	NavigationMenu,
@@ -48,6 +48,7 @@ const navItems = [
 export type IconProps = React.HTMLAttributes<SVGElement>;
 
 export function Navbar() {
+	const router = useRouter();
 	const pathname = usePathname();
 	const { user } = useSession();
 	const [path, setPath] = React.useState("Home");
@@ -75,6 +76,7 @@ export function Navbar() {
 									className="h-full w-full"
 									width={40}
 									height={60}
+									onClick={() => router.replace("jgec.ac.in")}
 								/>
 							</div>
 							<div className="flex items-center justify-center rounded-full object-cover transition-transform duration-300 hover:scale-110">

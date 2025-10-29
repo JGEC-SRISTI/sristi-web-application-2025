@@ -17,7 +17,7 @@ const EventsSection = forwardRef<HTMLElement, { id: SectionId }>(({ id }, ref) =
 	return (
 		<section
 			id={id}
-			className="relative flex min-h-screen w-full flex-shrink-0 items-center justify-center overflow-hidden px-4 text-center font-[sharemono] text-white sm:px-6 lg:px-4"
+			className="relative flex w-full flex-shrink-0 items-center justify-center overflow-hidden px-4 py-12 text-center font-[sharemono] text-white sm:px-6 sm:py-20 md:min-h-screen lg:px-4 [@media(min-width:375px)]:py-14 [@media(min-width:425px)]:py-16"
 		>
 			<div className="container mx-auto flex max-w-6xl flex-col items-center justify-center py-12 text-center sm:py-16 md:py-20">
 				<h2 className="mb-4 text-2xl font-bold tracking-widest uppercase sm:mb-6 sm:text-3xl md:text-4xl lg:text-5xl">

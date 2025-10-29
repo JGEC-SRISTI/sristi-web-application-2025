@@ -1,6 +1,6 @@
 import { UUID } from "uuidv7"
 import { db } from "@/constatnts/db-details";
-import { supabase } from "../supabase/client";
+import { supabaseAdmin } from "../supabase/admin";
 
 const joinTeam = async ({ users_id, joining_code }: {
     users_id: string,
@@ -18,7 +18,7 @@ const joinTeam = async ({ users_id, joining_code }: {
         throw new Error("Invalid joining code");
     }
 
-    const { data: teamUser, error: userError } = await supabase.from(db.tables.TEAMS_USERS_TABLE).insert([{
+    const { data: teamUser, error: userError } = await supabaseAdmin.from(db.tables.TEAMS_USERS_TABLE).insert([{
         team_id: team.team_id as UUID,
         users_id: users_id,
     }]).select().single();

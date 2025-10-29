@@ -271,7 +271,7 @@ const PopupTestimonials = React.forwardRef<HTMLElement, { id: SectionId; isActiv
 					{messages.map((msg) => (
 						<motion.div
 							key={msg.id}
-							className="absolute z-50 max-w-[85vw] rounded-2xl border border-green-500 bg-black/90 p-3 text-white shadow-lg drop-shadow-md drop-shadow-green-500 backdrop-blur-sm sm:max-w-xs"
+							className="absolute z-[999] max-w-[85vw] rounded-2xl border border-green-500 bg-black/90 p-3 text-white shadow-lg drop-shadow-md drop-shadow-green-500 backdrop-blur-sm sm:max-w-xs"
 							style={{
 								top: msg.position.top,
 								left: msg.position.left,

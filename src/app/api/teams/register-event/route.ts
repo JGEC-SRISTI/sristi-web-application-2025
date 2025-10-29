@@ -1,10 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
-import { createClient } from '@supabase/supabase-js';
-import { db } from "@/constatnts/db-details";
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-const supabase = createClient(supabaseUrl, supabaseKey);
+import { NextRequest, NextResponse } from 'next/server';
+import { supabaseAdmin } from '@/lib/supabase/admin';
+import { db } from '@/constatnts/db-details';
 
 export async function POST(request: NextRequest) {
     try {
@@ -22,7 +18,7 @@ export async function POST(request: NextRequest) {
 
 
         // Verify user is team leader
-        const { data: teamData, error: teamError } = await supabase
+        const { data: teamData, error: teamError } = await supabaseAdmin
             .from(db.tables.TEAMS_USERS_TABLE)
             .select('is_leader')
             .eq('team_id', team_id)
@@ -44,7 +40,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Check if team is already registered for this event
-        const { data: existingRegistration, error: checkError } = await supabase
+        const { data: existingRegistration, error: checkError } = await supabaseAdmin
             .from('teams_events_pair')
             .select('*')
             .eq('team_id', team_id)
@@ -62,7 +58,7 @@ export async function POST(request: NextRequest) {
             // Toggle registration status
             const newStatus = !existingRegistration.isParticipating;
 
-            const { error: updateError } = await supabase
+            const { error: updateError } = await supabaseAdmin
                 .from('teams_events_pair')
                 .update({ isParticipating: newStatus })
                 .eq('team_id', team_id)
@@ -84,7 +80,7 @@ export async function POST(request: NextRequest) {
             });
         } else {
             // Create new registration
-            const { error: insertError } = await supabase
+            const { error: insertError } = await supabaseAdmin
                 .from('teams_events_pair')
                 .insert({
                     team_id,

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase/client";
+import { supabaseAdminAdmin } from "@/lib/supabase/admin";
 import { db } from "@/constatnts/db-details";
 
 export async function POST(request: NextRequest) {
@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Verify the requester is the team leader
-        const { data: team, error: teamError } = await supabase
+        const { data: team, error: teamError } = await supabaseAdmin
             .from(db.tables.TEAMS_TABLE)
             .select("leader_id, total_members")
             .eq("team_id", team_id)
@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Check if team is registered for any events (prevent removal if registered)
-        const { data: registrations, error: regError } = await supabase
+        const { data: registrations, error: regError } = await supabaseAdmin
             .from('teams_events_pair')
             .select('event_id')
             .eq('team_id', team_id)
@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
         }
 
         // CHECK: Prevent member removal if team is registered for any events
-        const { data: teamRegistrations, error: registrationError } = await supabase
+        const { data: teamRegistrations, error: registrationError } = await supabaseAdmin
             .from('teams_events_pair')
             .select('event_id, isParticipating')
             .eq('team_id', team_id)
@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
         if (teamRegistrations && teamRegistrations.length > 0) {
             // Get event names for better error message
             const eventIds = teamRegistrations.map(reg => reg.event_id);
-            const { data: events } = await supabase
+            const { data: events } = await supabaseAdmin
                 .from(db.tables.EVENT_TABLE)
                 .select('title')
                 .in('id', eventIds);
@@ -99,7 +99,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Check if member exists in team
-        const { data: membership, error: membershipError } = await supabase
+        const { data: membership, error: membershipError } = await supabaseAdmin
             .from(db.tables.TEAMS_USERS_TABLE)
             .select("users_id")
             .eq("team_id", team_id)
@@ -114,7 +114,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Remove member from team
-        const { error: deleteError } = await supabase
+        const { error: deleteError } = await supabaseAdmin
             .from(db.tables.TEAMS_USERS_TABLE)
             .delete()
             .eq("team_id", team_id)
@@ -125,7 +125,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Update team member count
-        const { error: updateError } = await supabase
+        const { error: updateError } = await supabaseAdmin
             .from(db.tables.TEAMS_TABLE)
             .update({ total_members: team.total_members - 1 })
             .eq("team_id", team_id);
@@ -136,7 +136,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Remove member from any team events
-        const { error: eventRemovalError } = await supabase
+        const { error: eventRemovalError } = await supabaseAdmin
             .from(db.tables.USER_EVENT_PAIRS)
             .delete()
             .eq("team_id", team_id)

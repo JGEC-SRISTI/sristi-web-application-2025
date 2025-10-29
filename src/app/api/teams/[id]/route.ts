@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase/client";
+import { supabaseAdminAdmin } from "@/lib/supabase/admin";
 import { db } from "@/constatnts/db-details";
 import { TeamWithDetails, TeamMember, TeamResponse } from "@/types/TeamTypes";
 
@@ -20,7 +20,7 @@ export async function GET(
         }
 
         // Get team details
-        const { data: team, error: teamError } = await supabase
+        const { data: team, error: teamError } = await supabaseAdmin
             .from(db.tables.TEAMS_TABLE)
             .select("*")
             .eq("team_id", team_id)
@@ -35,7 +35,7 @@ export async function GET(
         }
 
         // Fetch team memberships
-        const { data: memberships, error: membershipError } = await supabase
+        const { data: memberships, error: membershipError } = await supabaseAdmin
             .from(db.tables.TEAMS_USERS_TABLE)
             .select("*")
             .eq("team_id", team_id);
@@ -53,7 +53,7 @@ export async function GET(
         let users: any[] = [];
 
         if (userIds.length > 0) {
-            const { data: userData, error: usersError } = await supabase
+            const { data: userData, error: usersError } = await supabaseAdmin
                 .from(db.tables.SAVED_USER_TABLE)
                 .select("id, first_name, last_name, email, mobile_no")
                 .in("id", userIds);
@@ -84,7 +84,7 @@ export async function GET(
         });
 
         // Fetch registered events for the team
-        const { data: registeredEvents, error: eventsError } = await supabase
+        const { data: registeredEvents, error: eventsError } = await supabaseAdmin
             .from(db.tables.TEAMS_EVENTS_PAIR)
             .select(`
                 event_id,

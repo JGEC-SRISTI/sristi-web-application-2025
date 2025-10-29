@@ -33,10 +33,10 @@ const accommodationSchema = z.object({
     userEmail: z.string().email().optional(),
 });
 
-// Load service account credentials from environment variable
+// Load service account credentials from environment variable (SERVER-ONLY)
 const credentials = {
-    client_email: process.env.NEXT_PUBLIC_GOOGLE_SHEETS_CLIENT_EMAIL as string,
-    private_key: (process.env.NEXT_PUBLIC_GOOGLE_SHEETS_PRIVATE_KEY as string).replace(/\\n/g, '\n'),
+    client_email: process.env.GOOGLE_SHEETS_CLIENT_EMAIL as string,
+    private_key: (process.env.GOOGLE_SHEETS_PRIVATE_KEY as string)?.replace(/\\n/g, '\n'),
 }
 
 const SCOPES = ["https://www.googleapis.com/auth/spreadsheets"];

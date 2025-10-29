@@ -1,14 +1,13 @@
-import { db } from "@/constatnts/db-details";
-import { supabase } from "@/lib/supabase/client";
+import { apiClient } from "@/lib/api-client";
 
-export async function alreadyPaidForEvent(eventId: string, userId: string) {
-	const { data, error } = await supabase
-		.from(db.tables.USER_EVENT_PAIRS)
-		.select("*")
-		.eq("user_id", userId)
-		.eq("event_id", eventId);
-	if (error) {
+async function alreadyPaidForEvent(userId: string, eventId: string): Promise<boolean> {
+	try {
+		const response: any = await apiClient.checkEventRegistration(userId, eventId);
+		return response.paid || false;
+	} catch (error) {
+		console.error("Error checking payment status:", error);
 		return false;
 	}
-	return data && data.length > 0;
 }
+
+export default alreadyPaidForEvent;

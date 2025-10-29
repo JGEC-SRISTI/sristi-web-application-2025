@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase/client";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 import { db } from "@/constatnts/db-details";
 import { JoinTeamForm, TeamResponse } from "@/types/TeamTypes";
 import { isValidJoiningCodeFormat, normalizeJoiningCode } from "@/lib/teams/team-joining-code";
@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Check if user exists
-        const { data: user, error: userError } = await supabase
+        const { data: user, error: userError } = await supabaseAdmin
             .from(db.tables.SAVED_USER_TABLE)
             .select("id, first_name, last_name, email")
             .eq("id", users_id)
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Find team by joining code
-        const { data: team, error: teamError } = await supabase
+        const { data: team, error: teamError } = await supabaseAdmin
             .from(db.tables.TEAMS_TABLE)
             .select("team_id, team_name, total_members, maximum_members, leader_id")
             .eq("access_code", normalizedCode)
@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Check if user is already in this team
-        const { data: existingMembership, error: membershipError } = await supabase
+        const { data: existingMembership, error: membershipError } = await supabaseAdmin
             .from(db.tables.TEAMS_USERS_TABLE)
             .select("team_id")
             .eq("team_id", team.team_id)
@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Add user to team
-        const { data: membership, error: joinError } = await supabase
+        const { data: membership, error: joinError } = await supabaseAdmin
             .from(db.tables.TEAMS_USERS_TABLE)
             .insert([{
                 team_id: team.team_id,
@@ -95,14 +95,14 @@ export async function POST(request: NextRequest) {
         }
 
         // Update team member count
-        const { error: updateError } = await supabase
+        const { error: updateError } = await supabaseAdmin
             .from(db.tables.TEAMS_TABLE)
             .update({ total_members: team.total_members + 1 })
             .eq("team_id", team.team_id);
 
         if (updateError) {
             // Rollback membership if update fails
-            await supabase
+            await supabaseAdmin
                 .from(db.tables.TEAMS_USERS_TABLE)
                 .delete()
                 .eq("team_id", team.team_id)

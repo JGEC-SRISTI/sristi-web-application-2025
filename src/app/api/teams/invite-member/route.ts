@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase/client";
+import { supabaseAdminAdmin } from "@/lib/supabase/admin";
 import { db } from "@/constatnts/db-details";
 
 export async function POST(request: NextRequest) {
@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Verify the inviter is a member of the team
-        const { data: inviterMembership, error: inviterError } = await supabase
+        const { data: inviterMembership, error: inviterError } = await supabaseAdmin
             .from(db.tables.TEAMS_USERS_TABLE)
             .select("id")
             .eq("team_id", team_id)
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Get team details
-        const { data: team, error: teamError } = await supabase
+        const { data: team, error: teamError } = await supabaseAdmin
             .from(db.tables.TEAMS_TABLE)
             .select("team_id, team_name, access_code, maximum_members, total_members")
             .eq("team_id", team_id)
@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Check if user exists
-        const { data: user, error: userError } = await supabase
+        const { data: user, error: userError } = await supabaseAdmin
             .from(db.tables.SAVED_USER_TABLE)
             .select("id, first_name, last_name")
             .eq("email", user_email)
@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Check if user is already in this team
-        const { data: existingMembership, error: membershipError } = await supabase
+        const { data: existingMembership, error: membershipError } = await supabaseAdmin
             .from(db.tables.TEAMS_USERS_TABLE)
             .select("team_id")
             .eq("team_id", team.team_id)
@@ -95,7 +95,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Get inviter details
-        const { data: inviter, error: inviterDetailsError } = await supabase
+        const { data: inviter, error: inviterDetailsError } = await supabaseAdmin
             .from(db.tables.SAVED_USER_TABLE)
             .select("first_name, last_name")
             .eq("id", inviter_id)

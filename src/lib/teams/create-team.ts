@@ -1,5 +1,5 @@
 import { db } from "@/constatnts/db-details";
-import { supabase } from "../supabase/client";
+import { supabaseAdmin } from "../supabase/admin";
 import { uuidv7 } from "uuidv7";
 import { generateTeamJoiningCode } from "./team-joining-code";
 
@@ -8,7 +8,7 @@ const createTeam = async (data: {
     maximum_members?: number,
     leader_id: string
 }) => {
-    const { data: team, error } = await supabase.from(db.tables.TEAMS_TABLE).insert([{
+    const { data: team, error } = await supabaseAdmin.from(db.tables.TEAMS_TABLE).insert([{
         team_id: uuidv7(),
         team_name: data.name,
         total_members: 1,
@@ -19,7 +19,7 @@ const createTeam = async (data: {
 
     if (error || !team) {
         console.error("Error creating team:", error);
-        throw new Error(error?.message || "Failed to create team");
+        throw new Error("Team creation failed due to a server error");
     }
 
     return team;

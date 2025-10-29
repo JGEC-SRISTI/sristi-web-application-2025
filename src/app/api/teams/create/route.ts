@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase/client";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 import { db } from "@/constatnts/db-details";
 import { createTeam } from "@/lib/teams/create-team";
 import { CreateTeamForm, TeamResponse } from "@/types/TeamTypes";
@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Check if user exists
-        const { data: user, error: userError } = await supabase
+        const { data: user, error: userError } = await supabaseAdmin
             .from(db.tables.SAVED_USER_TABLE)
             .select("id, first_name, last_name")
             .eq("id", leader_id)
@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
 
         if (userError || !user) {
             return NextResponse.json(
-                { success: false, error: "Invalid user ID" },
+                { success: false, error: "Unable to verify user credentials" },
                 { status: 400 }
             );
         }
@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
         });
 
         // Add leader to team members table
-        const { error: memberError } = await supabase
+        const { error: memberError } = await supabaseAdmin
             .from(db.tables.TEAMS_USERS_TABLE)
             .insert([{
                 team_id: team.team_id,
@@ -57,12 +57,12 @@ export async function POST(request: NextRequest) {
 
         if (memberError) {
             // If adding leader fails, clean up the team
-            await supabase
+            await supabaseAdmin
                 .from(db.tables.TEAMS_TABLE)
                 .delete()
                 .eq("team_id", team.team_id);
 
-            throw new Error("Failed to add leader to team");
+            throw new Error("Failed to complete team setup");
         }
 
         return NextResponse.json<TeamResponse>({

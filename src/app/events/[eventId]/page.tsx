@@ -224,13 +224,13 @@ const EventIdPage = () => {
 
 	return (
 		<div
-			className="xs:mt-20 xs:p-4 relative mt-16 min-h-screen overflow-hidden bg-black/10 p-3 font-mono text-green-400 sm:p-6"
+			className="relative mt-16 overflow-hidden bg-black/10 p-3 font-mono text-green-400 sm:p-6 md:mt-20 md:min-h-screen [@media(min-width:375px)]:p-4 [@media(min-width:425px)]:p-5"
 			onMouseMove={handleMouseMove}
 		>
 			{/* Interactive Background */}
 			{/* <MatrixBackground mousePosition={mousePosition} /> */}
 
-			<div className="xs:px-4 xs:py-6 relative z-20 container mx-auto px-2 py-4 sm:py-8">
+			<div className="relative z-20 mx-auto w-full max-w-[85%] py-4 sm:container sm:max-w-full sm:px-4 sm:py-6 md:py-8 [@media(min-width:375px)]:max-w-[87%] [@media(min-width:425px)]:max-w-[90%]">
 				<MatrixNavigation />
 
 				<EventHeader
@@ -243,8 +243,8 @@ const EventIdPage = () => {
 					// countdown={timeUntilEvent}
 				/>
 
-				<div className="xs:mb-8 xs:gap-6 mb-6 grid gap-4 sm:gap-8 lg:grid-cols-2">
-					<div className="xs:space-y-6 space-y-4">
+				<div className="mb-6 grid gap-4 sm:mb-8 sm:gap-8 lg:grid-cols-2 [@media(min-width:375px)]:gap-5 [@media(min-width:425px)]:gap-6">
+					<div className="space-y-4 sm:space-y-6 [@media(min-width:375px)]:space-y-5 [@media(min-width:425px)]:space-y-6">
 						<EventVisual
 							image={eventData.image || "/logo/sristi-logo.png"}
 							title={eventData.title}
@@ -253,7 +253,7 @@ const EventIdPage = () => {
 						/>
 
 						{!isParticipating && eventData.team_category === "solo" && (
-							<div className="xs:p-6 p-4 backdrop-blur-sm">
+							<div className="p-4 backdrop-blur-sm sm:p-6 [@media(min-width:375px)]:p-5 [@media(min-width:425px)]:p-6">
 								<div className="flex flex-col items-center gap-3">
 									<MatrixButton
 										onClick={handleSoloParticipate}
@@ -266,7 +266,7 @@ const EventIdPage = () => {
 						)}
 					</div>
 
-					<div className="xs:space-y-6 space-y-4">
+					<div className="space-y-4 sm:space-y-6 [@media(min-width:375px)]:space-y-5 [@media(min-width:425px)]:space-y-6">
 						<EventStats
 							date={eventData.date}
 							time={eventData.time}
@@ -281,7 +281,7 @@ const EventIdPage = () => {
 							<TabNavigationSolo activeTab={activeTab} onTabChange={setActiveTab} />
 						)}
 
-						<div className="terminal-frame xs:p-6 rounded-lg bg-black/60 p-4 backdrop-blur-sm">
+						<div className="terminal-frame rounded-lg bg-black/60 p-4 backdrop-blur-sm sm:p-6 [@media(min-width:375px)]:p-5 [@media(min-width:425px)]:p-6">
 							{activeTab === "details" && (
 								<EventDetails
 									description={eventData.description}

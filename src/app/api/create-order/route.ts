@@ -1,24 +1,28 @@
 import { NextRequest, NextResponse } from "next/server";
 import Razorpay from "razorpay";
 
-const key_id = process.env.RAZORPAY_KEY_ID as string;
-const key_secret = process.env.RAZORPAY_KEY_SECRET as string;
-
-if (!key_id || !key_secret) {
-	throw new Error("Razorpay keys are missing");
-}
-
-const razorpay = new Razorpay({
-	key_id,
-	key_secret,
-});
-
 export type OrderBody = {
 	amount: number;
 	currency: string;
 };
 
 export async function POST(request: NextRequest) {
+	const key_id = process.env.RAZORPAY_KEY_ID;
+	const key_secret = process.env.RAZORPAY_KEY_SECRET;
+
+	if (!key_id || !key_secret) {
+		console.error("Razorpay keys not configured");
+		return NextResponse.json(
+			{ error: "Payment service temporarily unavailable" },
+			{ status: 503 }
+		);
+	}
+
+	const razorpay = new Razorpay({
+		key_id,
+		key_secret,
+	});
+
 	try {
 		const { amount, currency }: OrderBody = await request.json();
 		if (!amount) {

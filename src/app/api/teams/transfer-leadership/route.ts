@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabase } from "@/lib/supabase/client";
+import { supabaseAdminAdmin } from "@/lib/supabase/admin";
 import { db } from "@/constatnts/db-details";
 
 export async function POST(request: NextRequest) {
@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Verify the requester is the current team leader
-        const { data: team, error: teamError } = await supabase
+        const { data: team, error: teamError } = await supabaseAdmin
             .from(db.tables.TEAMS_TABLE)
             .select("leader_id")
             .eq("team_id", team_id)
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
         // Verify new leader is a member of the team
         console.log("Checking membership for:", { team_id, new_leader_id }); // Debug log
 
-        const { data: membership, error: membershipError } = await supabase
+        const { data: membership, error: membershipError } = await supabaseAdmin
             .from(db.tables.TEAMS_USERS_TABLE)
             .select("*")
             .eq("team_id", team_id)
@@ -67,7 +67,7 @@ export async function POST(request: NextRequest) {
         }
 
         // Transfer leadership
-        const { error: updateError } = await supabase
+        const { error: updateError } = await supabaseAdmin
             .from(db.tables.TEAMS_TABLE)
             .update({ leader_id: new_leader_id })
             .eq("team_id", team_id);

@@ -1,5 +1,5 @@
 import { db } from "@/constatnts/db-details";
-import { supabase } from "../supabase/client";
+import { supabaseAdmin } from "../supabase/admin";
 
 const validateTeamId = async ({ team_id }: { team_id: string }) => {
     const { data, error } = await supabase
