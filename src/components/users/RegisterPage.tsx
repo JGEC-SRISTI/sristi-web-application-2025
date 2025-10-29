@@ -75,74 +75,74 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 		}
 	}, [RegisteredUser, router]);
 
-	const fetchAllColleges = useCallback(async () => {
-		setIsLoadingColleges(true);
-		try {
-			const { data, error } = await supabase
-				.from(db.tables.SAVED_USER_TABLE)
-				.select("college")
-				.not("college", "is", null)
-				.order("college");
+	// const fetchAllColleges = useCallback(async () => {
+	// 	setIsLoadingColleges(true);
+	// 	try {
+	// 		const { data, error } = await supabase
+	// 			.from(db.tables.SAVED_USER_TABLE)
+	// 			.select("college")
+	// 			.not("college", "is", null)
+	// 			.order("college");
 
-			if (error) {
-				env.ENV_STATE === "dev" && console.error("Error fetching colleges:", error);
-				return;
-			}
+	// 		if (error) {
+	// 			env.ENV_STATE === "dev" && console.error("Error fetching colleges:", error);
+	// 			return;
+	// 		}
 
-			const map = new Map<string, string>();
-			data.map((item) => item.college)
-				.filter(Boolean)
-				.forEach((raw) => {
-					const key = normalizeCollegeKey(raw as string);
-					if (!map.has(key)) {
-						map.set(key, toTitleCase((raw as string).trim()));
-					}
-				});
+	// 		const map = new Map<string, string>();
+	// 		data.map((item) => item.college)
+	// 			.filter(Boolean)
+	// 			.forEach((raw) => {
+	// 				const key = normalizeCollegeKey(raw as string);
+	// 				if (!map.has(key)) {
+	// 					map.set(key, toTitleCase((raw as string).trim()));
+	// 				}
+	// 			});
 
-			const colleges = Array.from(map.values());
-			setAllColleges(colleges);
-		} catch (error) {
-			env.ENV_STATE === "dev" && console.error("Error fetching all colleges:", error);
-		} finally {
-			setIsLoadingColleges(false);
-		}
-	}, []);
+	// 		const colleges = Array.from(map.values());
+	// 		setAllColleges(colleges);
+	// 	} catch (error) {
+	// 		env.ENV_STATE === "dev" && console.error("Error fetching all colleges:", error);
+	// 	} finally {
+	// 		setIsLoadingColleges(false);
+	// 	}
+	// }, []);
 
-	useEffect(() => {
-		fetchAllColleges();
-	}, [fetchAllColleges]);
+	// useEffect(() => {
+	// 	fetchAllColleges();
+	// }, [fetchAllColleges]);
 
-	const filterCollegeSuggestions = useCallback(
-		debounce((query: string) => {
-			if (query.length < 2) {
-				const popularColleges = allColleges
-					.filter((college) => college !== "Jalpaiguri Government Engineering College")
-					.slice(0, 8);
-				setCollegeSuggestions(popularColleges);
-				setIsDropdownOpen(popularColleges.length > 0);
-				return;
-			}
+	// const filterCollegeSuggestions = useCallback(
+	// 	debounce((query: string) => {
+	// 		if (query.length < 2) {
+	// 			const popularColleges = allColleges
+	// 				.filter((college) => college !== "Jalpaiguri Government Engineering College")
+	// 				.slice(0, 8);
+	// 			setCollegeSuggestions(popularColleges);
+	// 			setIsDropdownOpen(popularColleges.length > 0);
+	// 			return;
+	// 		}
 
-			const filtered = allColleges
-				.filter((college) =>
-					normalizeCollegeKey(college).includes(normalizeCollegeKey(query))
-				)
-				.slice(0, 10);
+	// 		const filtered = allColleges
+	// 			.filter((college) =>
+	// 				normalizeCollegeKey(college).includes(normalizeCollegeKey(query))
+	// 			)
+	// 			.slice(0, 10);
 
-			setCollegeSuggestions(filtered);
-			setIsDropdownOpen(true);
-		}, 200),
-		[allColleges]
-	);
+	// 		setCollegeSuggestions(filtered);
+	// 		setIsDropdownOpen(true);
+	// 	}, 200),
+	// 	[allColleges]
+	// );
 
-	useEffect(() => {
-		if (isOtherSelected) {
-			filterCollegeSuggestions(collegeInput);
-		} else {
-			setCollegeSuggestions([]);
-			setIsDropdownOpen(false);
-		}
-	}, [collegeInput, isOtherSelected, filterCollegeSuggestions]);
+	// useEffect(() => {
+	// 	if (isOtherSelected) {
+	// 		filterCollegeSuggestions(collegeInput);
+	// 	} else {
+	// 		setCollegeSuggestions([]);
+	// 		setIsDropdownOpen(false);
+	// 	}
+	// }, [collegeInput, isOtherSelected, filterCollegeSuggestions]);
 
 	if (!user) {
 		return (

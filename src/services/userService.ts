@@ -22,9 +22,8 @@ export async function verifyParticipationKey(key: string) {
 		.from("participation_keys")
 		.select(" id, is_used")
 		// .eq("is_used", false)
-		.eq("id", key)
-		.single();
-
+		.eq("id", key).single();
+		console.log(data)
 	if (error || !data) {
 		console.log(`Participation key verification failed: ${key}|`, "\nError :", error);
 		throw new Error("Invalid or already used participation key");
