@@ -130,7 +130,7 @@ export const AccommodationForm = ({
 		requireBedding: false,
 		agreement: false,
 	});
-
+	const [error, setError] = useState("");
 	// Auto-populate form data when modal opens
 	useEffect(() => {
 		if (isModalOpen && safeUser && !isFormInitialized) {
@@ -175,6 +175,10 @@ export const AccommodationForm = ({
 		}));
 	};
 
+	if (error) {
+		showToast(error, "error", "top-right");
+	}
+
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 
@@ -187,42 +191,46 @@ export const AccommodationForm = ({
 
 		// Validate required fields from profile
 		if (!formData.fullName.trim()) {
-			alert("Your profile is missing full name. Please update your profile first.");
+			setError("Your profile is missing full name. Please update your profile first.");
 			return;
 		}
 
 		if (!formData.email.trim()) {
-			alert("Your profile is missing email address. Please update your profile first.");
+			setError("Your profile is missing email address. Please update your profile first.");
 			return;
 		}
 
 		if (!formData.phone.trim()) {
-			alert("Your profile is missing phone number. Please update your profile first.");
+			setError("Your profile is missing phone number. Please update your profile first.");
 			return;
 		}
 
 		if (formData.phone.length < 10) {
-			alert("Your profile phone number is invalid. Please update your profile first.");
+			setError("Your profile phone number is invalid. Please update your profile first.");
 			return;
 		}
 
 		if (!formData.college.trim()) {
-			alert("Your profile is missing college information. Please update your profile first.");
+			setError(
+				"Your profile is missing college information. Please update your profile first."
+			);
 			return;
 		}
 
 		if (!formData.gender.trim()) {
-			alert("Your profile is missing gender information. Please update your profile first.");
+			setError(
+				"Your profile is missing gender information. Please update your profile first."
+			);
 			return;
 		}
 
 		if (!formData.checkInDate) {
-			alert("Please select a check-in date");
+			setError("Please select a check-in date");
 			return;
 		}
 
 		if (!formData.checkOutDate) {
-			alert("Please select a check-out date");
+			setError("Please select a check-out date");
 			return;
 		}
 
@@ -234,12 +242,12 @@ export const AccommodationForm = ({
 
 		// Allow today and future dates
 		if (checkIn < today) {
-			alert("Check-in date cannot be in the past");
+			setError("Check-in date cannot be in the past");
 			return;
 		}
 
 		if (checkOut <= checkIn) {
-			alert("Check-out date must be after check-in date");
+			setError("Check-out date must be after check-in date");
 			return;
 		}
 

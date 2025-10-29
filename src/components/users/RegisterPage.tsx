@@ -224,13 +224,67 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			setTimeout(() => handleRegister(key), 500);
 		} catch (error) {
 			// Key verification failed, throw error to modal
+			showToast("Invalid or already used participation key", "error", "top-right");
 			throw new Error("Invalid or already used participation key");
 		}
 	};
 
-	const handleRegisterClick = () => {
-		// Show participation key modal first
-		setShowKeyModal(true);
+	const handleRegisterClick = async () => {
+		if (!(formData.firstName && formData.lastName && formData.username)) {
+			showToast("Please fill in all required fields", "error", "top-right");
+		}
+		if (formData.mobileNumber.length !== 10) {
+			showToast("Please enter a valid 10-digit mobile number", "error", "top-right");
+			// throw new Error("Invalid mobile number");
+			return;
+		}
+		if (!formData.department) {
+			showToast("Please enter your department", "error", "top-right");
+			return;
+		}
+		if (formData.yearOfStudy === 0) {
+			showToast("Please select your year of study", "error", "top-right");
+			// throw new Error("Year of study not selected");
+			return;
+		}
+		if (formData.yearOfPassing === 0) {
+			showToast("Please enter your year of passing", "error", "top-right");
+			// throw new Error("Year of passing not entered");
+			return;
+		}
+		if (!formData.collegeName) {
+			showToast("Please select or enter a college name", "error", "top-right");
+			// throw new Error("College name not entered");
+			return;
+		}
+
+		try {
+			const { data, error } = await supabase
+				.from(db.tables.SAVED_USER_TABLE)
+				.select("mobile_no")
+				.eq("mobile_no", formData.mobileNumber)
+				.maybeSingle();
+
+			if (error) {
+				console.error("Error checking existing number:", error);
+				showToast("An error occurred. Please try again.", "error", "top-right");
+				return;
+			}
+
+			if (data) {
+				showToast(
+					"This mobile number is already registered. Please use a different number.",
+					"error",
+					"top-right"
+				);
+				return;
+			}
+
+			setShowKeyModal(true);
+		} catch (err) {
+			console.error("Mobile number validation failed:", err);
+			showToast("Something went wrong. Please try again.", "error", "top-right");
+		}
 	};
 
 	const handleRegister = async (keyOverride?: string) => {
@@ -286,7 +340,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 						"top-right"
 					);
 					// If key was used, user is already paid, redirect to home
-					router.push("/");
+					router.push("/users/me");
 				} else {
 					showToast("Registration successful! Welcome to SRISTI", "success", "top-right");
 					if (result) {
