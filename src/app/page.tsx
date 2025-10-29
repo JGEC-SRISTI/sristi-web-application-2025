@@ -270,7 +270,7 @@ function Homepage() {
 	}
 
 	return (
-		<div className="scrollbar-hide relative flex w-full flex-col items-center justify-start">
+		<div className="scrollbar-hide relative mb-10 flex w-full max-w-[100vw] flex-col items-center justify-start overflow-x-hidden md:mb-0">
 			{/* <ReactLenis root /> */}
 			<ConsoleArtEffect />
 			<VerticalNav activeSection={activeSection} onNavClick={scrollToSection} />

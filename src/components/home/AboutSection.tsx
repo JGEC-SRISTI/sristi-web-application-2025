@@ -97,7 +97,7 @@ const AboutSection = forwardRef<HTMLElement, { id: string }>(({ id }, ref) => {
 		<section
 			ref={ref}
 			id={id}
-			className="relative flex h-screen min-h-[700px] w-screen flex-shrink-0 flex-col items-center justify-center gap-4 overflow-hidden font-[sharemono] text-white lg:flex-row lg:px-4 lg:py-20"
+			className="relative flex h-screen min-h-[600px] w-full flex-shrink-0 flex-col items-center justify-center gap-4 overflow-hidden px-4 font-[sharemono] text-white sm:min-h-[700px] sm:px-6 lg:flex-row lg:px-4 lg:py-20"
 		>
 			<Image
 				src="/logo/college-logo.png"
@@ -107,41 +107,41 @@ const AboutSection = forwardRef<HTMLElement, { id: string }>(({ id }, ref) => {
 				className="absolute top-16 right-16 hidden h-24 w-24 opacity-80 lg:block"
 			/>
 
-			<div className="flex w-full max-w-6xl items-center justify-center py-16 lg:px-0">
+			<div className="flex w-full max-w-6xl items-center justify-center py-8 sm:py-12 lg:px-0 lg:py-16">
 				{isDesktop && <Cubes rippleColor="#05fd42" borderStyle="1px dashed #0f0" />}
 
-				<div className="container mx-auto flex flex-col justify-center px-4 text-left">
+				<div className="container mx-auto flex flex-col justify-center px-3 text-left sm:px-4">
 					<h2
-						className="mb-6 text-3xl font-bold tracking-widest uppercase md:text-5xl"
+						className="mb-4 text-2xl font-bold tracking-widest uppercase sm:mb-6 sm:text-3xl md:text-4xl lg:text-5xl"
 						style={{ textShadow: "0 0 8px #F4EE65, 0 0 12px #F4EE65" }}
 					>
 						<span>{typedHeading}</span>
 						<span
-							className={`blinking-cursor ml-2 inline-block h-9 w-4 bg-yellow-300 align-middle ${
+							className={`blinking-cursor ml-1 inline-block h-6 w-2 bg-yellow-300 align-middle sm:ml-2 sm:h-7 sm:w-3 md:h-8 md:w-3.5 lg:h-9 lg:w-4 ${
 								showHeadingCursor ? "opacity-100" : "opacity-0"
 							}`}
 						></span>
 					</h2>
 
-					<div className="max-w-3xl text-lg leading-relaxed text-green-400/90">
+					<div className="max-w-3xl text-sm leading-relaxed text-green-400/90 sm:text-base md:text-lg">
 						<p>
 							<span>{typedBody}</span>
 							<span
-								className={`blinking-cursor ml-1 inline-block h-6 w-3 bg-green-400 align-middle ${
+								className={`blinking-cursor ml-1 inline-block h-4 w-2 bg-green-400 align-middle sm:h-5 sm:w-2.5 md:h-6 md:w-3 ${
 									showBodyCursor ? "opacity-100" : "opacity-0"
 								}`}
 							></span>
 						</p>
 
 						<ul
-							className={`mt-6 list-none space-y-2 transition-opacity duration-1000 ${
+							className={`mt-4 list-none space-y-1.5 text-xs transition-opacity duration-1000 sm:mt-6 sm:space-y-2 sm:text-sm md:text-base ${
 								showList ? "opacity-100" : "opacity-0"
 							}`}
 						>
 							{listItems.map((item, index) => (
 								<li
 									key={index}
-									className="strong:font-bold strong:text-yellow-300 relative pl-6 before:absolute before:top-0 before:left-0 before:font-bold before:text-yellow-300 before:content-['>']"
+									className="strong:font-bold strong:text-yellow-300 relative pl-4 before:absolute before:top-0 before:left-0 before:font-bold before:text-yellow-300 before:content-['>'] sm:pl-6"
 									dangerouslySetInnerHTML={{ __html: item }}
 								/>
 							))}

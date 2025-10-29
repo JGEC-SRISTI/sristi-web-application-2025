@@ -10,7 +10,7 @@ const HeroSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref) 
 		<section
 			id={id}
 			ref={ref}
-			className="relative flex h-dvh w-dvw justify-center text-center text-white"
+			className="relative flex h-dvh w-full justify-center overflow-hidden pb-16 text-center text-white sm:pb-8 md:pb-0"
 		>
 			{/* <div className="bg-background/5 absolute top-0 left-0 -z-1 h-full w-full overflow-hidden"></div> */}
 			<div className="absolute top-0 left-0 z-10 hidden h-full w-full md:block">
@@ -38,38 +38,38 @@ const HeroSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref) 
 			</div>
 
 			{/* --- RESPONSIVE CHANGE --- */}
-			<div className="absolute top-[75%] right-0 left-0 mx-auto flex h-[16%] w-full flex-col items-center justify-center gap-3 px-4 md:right-auto md:left-[47%] md:w-1/2 md:flex-row md:px-0">
-				{/* ^--- Changed to full-width, centered, flex-col on mobile.
-                         Reverts to original layout on `md` screens. */}
-				<div className="text-center text-lime-300 font-[sourcecode] text-xs sm:text-base md:text-left">
-					{/* ^--- Added text sizes and center alignment for mobile stack */}
+			<div className="absolute top-[72%] right-0 left-0 mx-auto flex h-auto w-full flex-col items-center justify-center gap-2 px-4 sm:top-[75%] sm:gap-3 md:items-end lg:right-auto lg:left-[47%] lg:h-[16%] lg:w-1/2 lg:flex-row lg:items-center lg:px-0">
+				{/* ^--- Changed to full-width, centered, flex-col on mobile and tablet.
+                         Reverts to horizontal layout on `lg` screens (desktop). */}
+				<div className="text-center font-[sourcecode] text-[10px] text-lime-300 xs:text-xs sm:text-sm md:text-right lg:text-left lg:text-base">
+					{/* ^--- Center alignment for mobile, right align on tablet, left align on desktop */}
 					<h1>Transmission Incoming</h1>
 					<h1>Event Horizon 26 NOV</h1>
 				</div>
 				<MatrixCountdown2 />
 			</div>
 
-			<div className="raltive z-10 flex w-full max-w-6xl flex-col items-center justify-center px-4 lg:items-center lg:px-0">
-				<div className="flex flex-col space-y-4 lg:items-center">
+			<div className="relative z-10 flex w-full max-w-6xl flex-col items-center justify-center px-4 sm:px-6 lg:items-center lg:px-8">
+				<div className="flex flex-col space-y-3 sm:space-y-4 lg:items-center">
 					<h1
-						className="text-center font-[bbh] text-md md:text-3xl"
-						//  ^--- CHANGED: Added base `text-2xl`
+						className="xs:text-base text-center font-[bbh] text-sm sm:text-lg md:text-2xl lg:text-3xl"
+						//  ^--- CHANGED: Better mobile text progression
 					>
 						Jalpaiguri Government Engineering College
 					</h1>
 					<h1
-						className="font-[bbh] text-2xl text-zinc-300/75 md:text-3xl"
-						//  ^--- CHANGED: Added base `text-2xl`
+						className="xs:text-2xl font-[bbh] text-xl text-zinc-300/75 sm:text-2xl md:text-3xl"
+						//  ^--- CHANGED: Better mobile text progression
 					>
 						Presents
 					</h1>
 					<h1
-						className="text-center font-[melete] text-5xl font-bold text-lime-300 sm:text-5xl md:text-8xl lg:text-left"
-						//  ^--- CHANGED: Adjusted text ramp `text-4xl sm:text-5xl`
+						className="xs:text-5xl text-center font-[melete] text-4xl font-bold text-lime-300 sm:text-6xl md:text-7xl lg:text-left lg:text-8xl"
+						//  ^--- CHANGED: Smoother text ramp for small screens
 					>
 						<Text text="SRISTI" />
 						<span
-							className="font-[bbh] text-4xl font-semibold text-white sm:text-5xl"
+							className="xs:text-4xl font-[bbh] text-3xl font-semibold text-white sm:text-5xl xl:text-6xl"
 							//  ^--- CHANGED: Matched base text ramp
 						>
 							<Text text="2k25" />

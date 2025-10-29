@@ -14,23 +14,20 @@ const ThemeSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref)
 			id={id}
 			ref={ref}
 			// --- RESPONSIVE CHANGES ---
-			className="relative flex w-full flex-col items-center justify-center 
-                       overflow-hidden text-center font-[sharemono] text-white 
-                       px-4 py-4 lg:py-0
-                       lg:h-screen lg:w-screen lg:flex-shrink-0"
-            //  ^--- w-full & min-h-screen for mobile, lg:w-screen & lg:h-screen for desktop
+			className="relative flex w-full flex-col items-center justify-center overflow-hidden px-4 py-8 text-center font-[sharemono] text-white sm:py-10 lg:h-screen lg:w-screen lg:flex-shrink-0 lg:py-0"
+			//  ^--- w-full & min-h-screen for mobile, lg:w-screen & lg:h-screen for desktop
 		>
 			<BGPattern className="bg-background" variant="grid" mask="none" />
 
 			{/* --- RESPONSIVE CHANGE: Hide on mobile, show on desktop --- */}
-			<div ref={matrixTextRef} className="absolute top-1/2 left-4 -rotate-90 hidden lg:block">
+			<div ref={matrixTextRef} className="absolute top-1/2 left-4 hidden -rotate-90 lg:block">
 				<h1 className="text-3xl">Follow The White Rabbit ↴</h1>
 			</div>
 
 			<div className="mx-auto flex max-w-6xl items-center justify-center text-center">
-				<div ref={videoContainerRef} className="relative max-w-3xl space-y-6">
+				<div ref={videoContainerRef} className="relative max-w-3xl space-y-4 sm:space-y-6">
 					{/* --- RESPONSIVE CHANGE: Added mobile text size --- */}
-					<h1 className="mb-4 text-center font-[bbh] text-3xl tracking-wider text-lime-400 md:text-4xl">
+					<h1 className="mb-3 text-center font-[bbh] text-2xl tracking-wider text-lime-400 sm:mb-4 sm:text-3xl md:text-4xl">
 						Theme Reveal
 					</h1>
 					<HeroVideoDialog
@@ -41,13 +38,13 @@ const ThemeSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref)
 						thumbnailAlt="Hero Video"
 					/>
 					<HeroVideoDialog
-						className="hidden dark:block border-2 border-lime-400 rounded-md"
+						className="hidden rounded-md border-2 border-lime-400 dark:block"
 						animationStyle="from-center"
 						videoSrc="https://www.youtube.com/embed/TS3SBxpN_KQ?si=F9-PF-0_1qeB8qLF"
 						thumbnailSrc="thumbnails/sristi-2k25-thumb.jpg"
 						thumbnailAlt="Hero Video"
 					/>
-					<h1 className="mb-4 text-center font-[bbh] text-3xl tracking-wider md:text-4xl">
+					<h1 className="mb-3 text-center font-[bbh] text-2xl tracking-wider sm:mb-4 sm:text-3xl md:text-4xl">
 						Matrix Reloaded
 					</h1>
 				</div>
