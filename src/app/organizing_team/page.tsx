@@ -8,6 +8,7 @@ import { Navbar } from "@/components/common/Navbar";
 import { env } from "@/constatnts/env";
 import Loading from "../loading";
 import { useSession } from "@/contexts/SessionContext";
+import TeachersCarousel from "@/components/organizing_team/TeachersCarousel";
 
 // Lazy load the carousel component
 const Teamscarousel = lazy(() => import("@/components/organizing_team/Teamscarousel"));
@@ -394,7 +395,12 @@ function TeamMembers() {
 							{/* Use built-in Teamscarousel for mobile; show grid on sm+ */}
 							<div className="mt-20">
 								<Suspense fallback={<CarouselSkeleton />}>
-									<Teamscarousel data={filteredEvents} />
+									{selectedCategory === "Teachers Team" && (
+										<TeachersCarousel data={filteredEvents} />
+									)}
+									{selectedCategory === "Students Team" && (
+										<Teamscarousel data={filteredEvents} />
+									)}
 								</Suspense>
 
 								<div className="mt-4 hidden grid-cols-1 gap-6 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
