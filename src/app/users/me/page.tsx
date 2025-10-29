@@ -173,7 +173,7 @@ function MePage() {
 	}
 
 	return (
-		<div className="relative mx-auto mt-20 mb-20 max-w-2xl overflow-hidden rounded-lg border border-green-400 bg-black p-10 shadow-lg shadow-green-500/20 backdrop-blur-sm">
+		<div className="relative mx-auto mt-30 mb-15 max-w-2xl overflow-hidden rounded-lg border border-green-400 bg-black p-10 shadow-lg shadow-green-500/20 backdrop-blur-sm">
 			<div className="relative mb-6 overflow-hidden border-green-400 bg-black p-4">
 				<h2 className="matrix-text font-mono text-2xl font-bold text-green-400">
 					<span className="matrix-fall">[</span>
