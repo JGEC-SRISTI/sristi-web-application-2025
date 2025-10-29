@@ -15,6 +15,7 @@ import { useSafeUser } from "@/contexts/UserContext";
 import { env } from "@/constatnts/env";
 import { useToast } from "../ui/toast-1";
 import { ParticipationKeyModal } from "../custom/ParticipationKeyModal";
+import Loading from "@/app/loading";
 
 function debounce(func: Function, delay: number) {
 	let timeoutId: NodeJS.Timeout;
@@ -210,6 +211,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 
 	const handleParticipationKeySubmit = async (key: string) => {
 		try {
+			setIsLoading(true);
 			// Verify the key with backend before proceeding
 			const data = await verifyParticipationKey(key);
 			setParticipationKey(key);
@@ -223,10 +225,14 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			// Trigger registration with the key
 			setTimeout(() => handleRegister(key), 500);
 		} catch (error) {
+			setIsLoading(false);
 			// Key verification failed, throw error to modal
 			showToast("Invalid or already used participation key", "error", "top-right");
 			throw new Error("Invalid or already used participation key");
 		}
+		// finally {
+		// 	setIsLoading(false);
+		// }
 	};
 
 	const handleRegisterClick = async () => {
@@ -288,10 +294,11 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 	};
 
 	const handleRegister = async (keyOverride?: string) => {
-		setIsRegisterting(true);
-
 		try {
-			if (!(formData.firstName && formData.lastName && formData.username)) {
+			setIsRegisterting(true);
+			if (
+				!(formData.firstName && formData.lastName && formData.username && formData.gender)
+			) {
 				showToast("Please fill in all required fields", "error", "top-right");
 			}
 			if (formData.mobileNumber.length !== 10) {
@@ -386,7 +393,6 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 					);
 				}
 			}
-		} finally {
 			setIsRegisterting(false);
 		}
 	};
@@ -563,7 +569,9 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			),
 		},
 	];
-
+	if (isLoading || isRegisterting) {
+		return <Loading />;
+	}
 	return (
 		<div className="min-h-screen bg-transparent">
 			{/* Participation Key Modal */}
