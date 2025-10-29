@@ -14,15 +14,15 @@ export const EventVisual = ({
 	imageLoaded: boolean;
 }) => (
 	<div className="group relative mx-auto w-full max-w-md">
-		<div className="terminal-frame overflow-hidden rounded-xl bg-black/40 backdrop-blur-sm">
+		<div className="terminal-frame xs:rounded-xl overflow-hidden rounded-lg bg-black/40 backdrop-blur-sm">
 			{/* Loading State */}
 			{!imageLoaded && (
 				<div className="absolute inset-0 z-10 flex items-center justify-center bg-gradient-to-br from-green-900/20 to-black">
-					<div className="text-center">
-						<div className="mb-2 text-sm text-green-400/50 sm:text-base">
+					<div className="px-2 text-center">
+						<div className="xs:mb-2 xs:text-sm mb-1.5 text-xs text-green-400/50">
 							INITIALIZING_FEED
 						</div>
-						<div className="animate-pulse text-xs text-green-400/30 sm:text-sm">
+						<div className="xs:text-xs animate-pulse text-[10px] text-green-400/30">
 							DECRYPTING_IMAGE_DATA
 						</div>
 					</div>
@@ -35,6 +35,7 @@ export const EventVisual = ({
 					src={image}
 					alt={title}
 					fill
+					priority
 					className={`object-cover transition-all duration-700 ${
 						imageLoaded ? "scale-100 opacity-100" : "scale-105 opacity-0"
 					}`}
@@ -43,6 +44,7 @@ export const EventVisual = ({
 					}}
 					sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 1200px"
 					onLoad={onImageLoad}
+					quality={85}
 				/>
 			</div>
 		</div>

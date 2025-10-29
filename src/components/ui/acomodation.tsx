@@ -86,10 +86,10 @@ const DateInput: React.FC<DateInputProps> = ({
 				onChange={onChange}
 				required={required}
 				placeholder={placeholder}
-				className="h-9 cursor-pointer border-green-600/30 bg-black/60 pr-10 font-[sourcecode] text-xs text-white focus:border-green-400 sm:h-10 sm:text-sm"
+				className="xs:h-9 xs:pr-10 xs:text-xs h-8 cursor-pointer border-green-600/30 bg-black/60 pr-8 font-[sourcecode] text-[10px] text-white focus:border-green-400 sm:h-10 sm:text-sm"
 			/>
-			<div className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2">
-				<Calendar className="h-4 w-4 text-green-400" />
+			<div className="xs:right-3 pointer-events-none absolute top-1/2 right-2 -translate-y-1/2">
+				<Calendar className="xs:h-4 xs:w-4 h-3.5 w-3.5 text-green-400" />
 			</div>
 		</div>
 	);
@@ -130,7 +130,7 @@ export const AccommodationForm = ({
 		requireBedding: false,
 		agreement: false,
 	});
-
+	const [error, setError] = useState("");
 	// Auto-populate form data when modal opens
 	useEffect(() => {
 		if (isModalOpen && safeUser && !isFormInitialized) {
@@ -175,6 +175,10 @@ export const AccommodationForm = ({
 		}));
 	};
 
+	if (error) {
+		showToast(error, "error", "top-right");
+	}
+
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 
@@ -187,42 +191,46 @@ export const AccommodationForm = ({
 
 		// Validate required fields from profile
 		if (!formData.fullName.trim()) {
-			alert("Your profile is missing full name. Please update your profile first.");
+			setError("Your profile is missing full name. Please update your profile first.");
 			return;
 		}
 
 		if (!formData.email.trim()) {
-			alert("Your profile is missing email address. Please update your profile first.");
+			setError("Your profile is missing email address. Please update your profile first.");
 			return;
 		}
 
 		if (!formData.phone.trim()) {
-			alert("Your profile is missing phone number. Please update your profile first.");
+			setError("Your profile is missing phone number. Please update your profile first.");
 			return;
 		}
 
 		if (formData.phone.length < 10) {
-			alert("Your profile phone number is invalid. Please update your profile first.");
+			setError("Your profile phone number is invalid. Please update your profile first.");
 			return;
 		}
 
 		if (!formData.college.trim()) {
-			alert("Your profile is missing college information. Please update your profile first.");
+			setError(
+				"Your profile is missing college information. Please update your profile first."
+			);
 			return;
 		}
 
 		if (!formData.gender.trim()) {
-			alert("Your profile is missing gender information. Please update your profile first.");
+			setError(
+				"Your profile is missing gender information. Please update your profile first."
+			);
 			return;
 		}
 
 		if (!formData.checkInDate) {
-			alert("Please select a check-in date");
+			setError("Please select a check-in date");
 			return;
 		}
 
 		if (!formData.checkOutDate) {
-			alert("Please select a check-out date");
+			setError("Please select a check-out date");
 			return;
 		}
 
@@ -234,12 +242,12 @@ export const AccommodationForm = ({
 
 		// Allow today and future dates
 		if (checkIn < today) {
-			alert("Check-in date cannot be in the past");
+			setError("Check-in date cannot be in the past");
 			return;
 		}
 
 		if (checkOut <= checkIn) {
-			alert("Check-out date must be after check-in date");
+			setError("Check-out date must be after check-in date");
 			return;
 		}
 
@@ -308,7 +316,7 @@ export const AccommodationForm = ({
 	return (
 		<section
 			className={classNames(
-				"min-h-screen w-full px-4 py-4 sm:px-6 sm:py-6 md:px-8 md:py-8 lg:px-12 lg:py-12 xl:px-16",
+				"xs:px-4 xs:py-4 mb-20 min-h-screen w-full px-3 py-3 sm:px-6 sm:py-6 md:mb-0 md:px-8 md:py-8 lg:px-12 lg:py-12 xl:px-16",
 				className
 			)}
 		>
@@ -326,18 +334,18 @@ export const AccommodationForm = ({
 					transition={{ duration: 0.8, ease: "easeOut" }}
 				>
 					{/* Hero Section */}
-					<div className="relative overflow-hidden rounded-3xl border border-[#008F11]/30 bg-gradient-to-br from-black/75 via-black/90 to-green-900/20 shadow-2xl shadow-green-900/20 backdrop-blur-sm transition-all duration-500 hover:border-[#00FF41]/50 hover:shadow-[0_0_30px_rgba(0,255,65,0.4)]">
+					<div className="xs:rounded-3xl relative overflow-hidden rounded-2xl border border-[#008F11]/30 bg-gradient-to-br from-black/75 via-black/90 to-green-900/20 shadow-2xl shadow-green-900/20 backdrop-blur-sm transition-all duration-500 hover:border-[#00FF41]/50 hover:shadow-[0_0_30px_rgba(0,255,65,0.4)]">
 						{/* Background Pattern */}
 						<div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,255,65,0.05)_0%,transparent_50%)]" />
 
 						{/* Header Section */}
-						<div className="relative z-10 px-6 pt-8 pb-6 sm:px-8 sm:pt-12 sm:pb-8 md:px-12 md:pt-16 md:pb-10 lg:px-16 lg:pt-20 lg:pb-12">
-							<div className="space-y-4 text-center sm:space-y-6">
+						<div className="xs:px-6 xs:pt-8 xs:pb-6 relative z-10 px-3 pt-6 pb-4 sm:px-8 sm:pt-12 sm:pb-8 md:px-12 md:pt-16 md:pb-10 lg:px-16 lg:pt-20 lg:pb-12">
+							<div className="xs:space-y-4 space-y-3 text-center sm:space-y-6">
 								<motion.h1
 									initial={{ opacity: 0, y: 20 }}
 									animate={{ opacity: 1, y: 0 }}
 									transition={{ delay: 0.3, duration: 0.6 }}
-									className="font-[sourcecode] text-2xl leading-tight font-bold text-white sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl"
+									className="xs:text-2xl font-[sourcecode] text-xl leading-tight font-bold text-white sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl"
 								>
 									{title}
 								</motion.h1>
@@ -346,7 +354,7 @@ export const AccommodationForm = ({
 									initial={{ opacity: 0, y: 20 }}
 									animate={{ opacity: 1, y: 0 }}
 									transition={{ delay: 0.4, duration: 0.6 }}
-									className="mx-auto max-w-4xl text-sm leading-relaxed font-light text-gray-300 sm:text-base md:text-lg lg:text-xl"
+									className="xs:text-sm mx-auto max-w-4xl text-xs leading-relaxed font-light text-gray-300 sm:text-base md:text-lg lg:text-xl"
 								>
 									{description}
 								</motion.p>
@@ -354,8 +362,8 @@ export const AccommodationForm = ({
 						</div>
 
 						{/* Main Content Grid */}
-						<div className="relative z-10 px-6 pb-8 sm:px-8 sm:pb-12 md:px-12 md:pb-16 lg:px-16 lg:pb-20">
-							<div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+						<div className="xs:px-6 xs:pb-8 relative z-10 px-3 pb-6 sm:px-8 sm:pb-12 md:px-12 md:pb-16 lg:px-16 lg:pb-20">
+							<div className="xs:gap-8 grid gap-6 lg:grid-cols-12 lg:gap-12">
 								{/* Accommodation Features */}
 								<motion.div
 									initial={{ opacity: 0, x: -50 }}
@@ -363,11 +371,11 @@ export const AccommodationForm = ({
 									transition={{ delay: 0.5, duration: 0.6 }}
 									className="lg:col-span-7"
 								>
-									<div className="h-full rounded-2xl border border-green-600/30 bg-black/40 p-6 backdrop-blur-sm sm:p-8 md:p-10">
-										<h2 className="mb-6 font-[sourcecode] text-xl font-bold text-green-400 sm:text-2xl md:text-3xl">
+									<div className="xs:rounded-2xl xs:p-6 h-full rounded-xl border border-green-600/30 bg-black/40 p-4 backdrop-blur-sm sm:p-8 md:p-10">
+										<h2 className="xs:mb-6 xs:text-xl mb-4 font-[sourcecode] text-lg font-bold text-green-400 sm:text-2xl md:text-3xl">
 											What We Provide
 										</h2>
-										<div className="grid gap-4 sm:gap-5">
+										<div className="xs:gap-4 grid gap-3 sm:gap-5">
 											{accommodationInfo.info.map((feature, idx) => (
 												<motion.div
 													key={idx}
@@ -377,12 +385,12 @@ export const AccommodationForm = ({
 														delay: 0.6 + idx * 0.1,
 														duration: 0.5,
 													}}
-													className="group flex items-start gap-4"
+													className="group xs:gap-4 flex items-start gap-3"
 												>
-													<div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-green-400/40 bg-green-500/20 transition-all duration-300 group-hover:bg-green-500/30">
-														<div className="h-2 w-2 rounded-full bg-green-400" />
+													<div className="xs:h-6 xs:w-6 mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border border-green-400/40 bg-green-500/20 transition-all duration-300 group-hover:bg-green-500/30">
+														<div className="xs:h-2 xs:w-2 h-1.5 w-1.5 rounded-full bg-green-400" />
 													</div>
-													<p className="text-sm leading-relaxed text-gray-200 transition-colors duration-300 group-hover:text-white sm:text-base md:text-lg">
+													<p className="xs:text-sm text-xs leading-relaxed text-gray-200 transition-colors duration-300 group-hover:text-white sm:text-base md:text-lg">
 														{feature}
 													</p>
 												</motion.div>
@@ -398,13 +406,13 @@ export const AccommodationForm = ({
 									transition={{ delay: 0.6, duration: 0.6 }}
 									className="lg:col-span-5"
 								>
-									<div className="flex h-full flex-col rounded-2xl border border-green-600/30 bg-black/40 p-6 backdrop-blur-sm sm:p-8 md:p-10">
+									<div className="xs:rounded-2xl xs:p-6 flex h-full flex-col rounded-xl border border-green-600/30 bg-black/40 p-4 backdrop-blur-sm sm:p-8 md:p-10">
 										{/* Logo */}
-										<div className="mb-6 flex flex-1 justify-center">
+										<div className="xs:mb-6 mb-4 flex flex-1 justify-center">
 											<div className="group relative">
 												<div className="absolute inset-0 rounded-2xl bg-green-400/20 blur-xl transition-all duration-500 group-hover:bg-green-400/30" />
 												<Image
-													className="relative h-32 w-32 rounded-2xl border border-green-400/30 bg-black/60 object-contain p-4 transition-transform duration-500 group-hover:scale-105 sm:h-40 sm:w-40 md:h-48 md:w-48 lg:h-56 lg:w-56"
+													className="xs:h-32 xs:w-32 xs:p-4 relative h-24 w-24 rounded-2xl border border-green-400/30 bg-black/60 object-contain p-3 transition-transform duration-500 group-hover:scale-105 sm:h-40 sm:w-40 md:h-48 md:w-48 lg:h-56 lg:w-56"
 													width={224}
 													height={224}
 													src="/logo/sristi-logo.png"
@@ -416,7 +424,7 @@ export const AccommodationForm = ({
 
 										<Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
 											<DialogTrigger asChild>
-												<Button className="w-full transform rounded-xl border border-green-400/20 bg-gradient-to-r from-green-600 to-green-500 py-3 text-base font-semibold text-white shadow-lg shadow-green-900/30 transition-all duration-300 hover:scale-105 hover:from-green-500 hover:to-green-400 hover:shadow-xl hover:shadow-green-900/40 sm:py-4 sm:text-lg">
+												<Button className="xs:rounded-xl xs:py-3 xs:text-base w-full transform rounded-lg border border-green-400/20 bg-gradient-to-r from-green-600 to-green-500 py-2.5 text-sm font-semibold text-white shadow-lg shadow-green-900/30 transition-all duration-300 hover:scale-105 hover:from-green-500 hover:to-green-400 hover:shadow-xl hover:shadow-green-900/40 sm:py-4 sm:text-lg">
 													Apply for Accommodation
 												</Button>
 											</DialogTrigger>
@@ -431,20 +439,20 @@ export const AccommodationForm = ({
 							initial={{ opacity: 0, y: 50 }}
 							animate={{ opacity: 1, y: 0 }}
 							transition={{ delay: 0.7, duration: 0.6 }}
-							className="relative z-10 px-6 pb-8 sm:px-8 sm:pb-12 md:px-12 md:pb-16 lg:px-16 lg:pb-20"
+							className="xs:px-6 xs:pb-8 relative z-10 px-3 pb-6 sm:px-8 sm:pb-12 md:px-12 md:pb-16 lg:px-16 lg:pb-20"
 						>
-							<div className="rounded-2xl border border-green-600/30 bg-gradient-to-r from-black/60 via-black/40 to-black/60 p-6 backdrop-blur-sm sm:p-8 md:p-10">
+							<div className="xs:rounded-2xl xs:p-6 rounded-xl border border-green-600/30 bg-gradient-to-r from-black/60 via-black/40 to-black/60 p-4 backdrop-blur-sm sm:p-8 md:p-10">
 								{/* Contact Details */}
 								<div className="w-full">
-									<h3 className="mb-6 text-center font-[sourcecode] text-xl font-bold text-green-400 sm:text-2xl md:text-3xl">
+									<h3 className="xs:mb-6 xs:text-xl mb-4 text-center font-[sourcecode] text-lg font-bold text-green-400 sm:text-2xl md:text-3xl">
 										Contact Details
 									</h3>
-									<div className="mx-auto grid max-w-4xl gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+									<div className="xs:gap-4 mx-auto grid max-w-4xl gap-3 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
 										{/* Phone Contact 1 */}
-										<div className="group flex items-center gap-4 rounded-xl border border-green-600/20 bg-black/30 p-4 transition-all duration-300 hover:border-green-400/40">
-											<div className="flex h-10 w-10 items-center justify-center rounded-full border border-green-400/40 bg-green-500/20 transition-all duration-300 group-hover:bg-green-500/30">
+										<div className="group xs:gap-4 xs:rounded-xl xs:p-4 flex items-center gap-3 rounded-lg border border-green-600/20 bg-black/30 p-3 transition-all duration-300 hover:border-green-400/40">
+											<div className="xs:h-10 xs:w-10 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-green-400/40 bg-green-500/20 transition-all duration-300 group-hover:bg-green-500/30">
 												<svg
-													className="h-5 w-5 text-green-400"
+													className="xs:h-5 xs:w-5 h-4 w-4 text-green-400"
 													fill="none"
 													stroke="currentColor"
 													viewBox="0 0 24 24"
@@ -457,21 +465,21 @@ export const AccommodationForm = ({
 													/>
 												</svg>
 											</div>
-											<div>
-												<p className="text-sm text-gray-300">
+											<div className="min-w-0">
+												<p className="xs:text-sm truncate text-xs text-gray-300">
 													Sourasish Ghatak
 												</p>
-												<p className="font-medium text-white">
+												<p className="xs:text-sm truncate text-xs font-medium text-white sm:text-base">
 													+91-{contactInfo.phone1}
 												</p>
 											</div>
 										</div>
 
 										{/* Phone Contact 2 */}
-										<div className="group flex items-center gap-4 rounded-xl border border-green-600/20 bg-black/30 p-4 transition-all duration-300 hover:border-green-400/40">
-											<div className="flex h-10 w-10 items-center justify-center rounded-full border border-green-400/40 bg-green-500/20 transition-all duration-300 group-hover:bg-green-500/30">
+										<div className="group xs:gap-4 xs:rounded-xl xs:p-4 flex items-center gap-3 rounded-lg border border-green-600/20 bg-black/30 p-3 transition-all duration-300 hover:border-green-400/40">
+											<div className="xs:h-10 xs:w-10 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-green-400/40 bg-green-500/20 transition-all duration-300 group-hover:bg-green-500/30">
 												<svg
-													className="h-5 w-5 text-green-400"
+													className="xs:h-5 xs:w-5 h-4 w-4 text-green-400"
 													fill="none"
 													stroke="currentColor"
 													viewBox="0 0 24 24"
@@ -484,19 +492,21 @@ export const AccommodationForm = ({
 													/>
 												</svg>
 											</div>
-											<div>
-												<p className="text-sm text-gray-300">Ankit Ghosh</p>
-												<p className="font-medium text-white">
+											<div className="min-w-0">
+												<p className="xs:text-sm truncate text-xs text-gray-300">
+													Ankit Ghosh
+												</p>
+												<p className="xs:text-sm truncate text-xs font-medium text-white sm:text-base">
 													+91-{contactInfo.phone2}
 												</p>
 											</div>
 										</div>
 
 										{/* Email Contact */}
-										<div className="group flex items-center gap-4 rounded-xl border border-green-600/20 bg-black/30 p-4 transition-all duration-300 hover:border-green-400/40 md:col-span-2 lg:col-span-1">
-											<div className="flex h-10 w-10 items-center justify-center rounded-full border border-green-400/40 bg-green-500/20 transition-all duration-300 group-hover:bg-green-500/30">
+										<div className="group xs:gap-4 xs:rounded-xl xs:p-4 flex items-center gap-3 rounded-lg border border-green-600/20 bg-black/30 p-3 transition-all duration-300 hover:border-green-400/40 md:col-span-2 lg:col-span-1">
+											<div className="xs:h-10 xs:w-10 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-green-400/40 bg-green-500/20 transition-all duration-300 group-hover:bg-green-500/30">
 												<svg
-													className="h-5 w-5 text-green-400"
+													className="xs:h-5 xs:w-5 h-4 w-4 text-green-400"
 													fill="none"
 													stroke="currentColor"
 													viewBox="0 0 24 24"
@@ -509,13 +519,13 @@ export const AccommodationForm = ({
 													/>
 												</svg>
 											</div>
-											<div>
-												<p className="text-sm text-gray-300">
+											<div className="min-w-0">
+												<p className="xs:text-sm truncate text-xs text-gray-300">
 													Email Support
 												</p>
 												<a
 													href={`mailto:${contactInfo.email}`}
-													className="font-medium text-green-400 underline transition-colors duration-300 hover:text-green-300"
+													className="xs:text-sm block truncate text-xs font-medium text-green-400 underline transition-colors duration-300 hover:text-green-300 sm:text-base"
 												>
 													{contactInfo.email}
 												</a>
@@ -531,20 +541,20 @@ export const AccommodationForm = ({
 
 			{/* Accommodation Application Modal */}
 			<Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-				<DialogContent className="max-h-[95vh] w-[95vw] max-w-4xl overflow-y-scroll border-green-600/30 bg-black/95 p-0 font-[sourcecode] sm:max-h-[90vh] sm:w-full sm:max-w-3xl md:max-w-4xl">
+				<DialogContent className="xs:max-w-sm max-h-[95vh] w-[95vw] max-w-[280px] overflow-y-scroll border-green-600/30 bg-black/95 p-0 font-[sourcecode] sm:max-h-[90vh] sm:max-w-3xl md:max-w-4xl">
 					<div className="flex max-h-full flex-col">
-						<DialogHeader className="flex-shrink-0 border-b border-green-600/20 px-4 py-4 sm:px-6 sm:py-6">
-							<DialogTitle className="font-[sourcecode] text-xl font-bold text-green-400 sm:text-2xl">
+						<DialogHeader className="xs:px-4 xs:py-4 flex-shrink-0 border-b border-green-600/20 px-3 py-3 sm:px-6 sm:py-6">
+							<DialogTitle className="xs:text-xl font-[sourcecode] text-base font-bold text-green-400 sm:text-2xl">
 								Apply for Accommodation
 							</DialogTitle>
-							<DialogDescription className="text-sm text-gray-300 sm:text-base">
+							<DialogDescription className="xs:text-sm text-xs text-gray-300 sm:text-base">
 								Fill out the form below to apply for accommodation at SRISTI 2025.
 							</DialogDescription>
 						</DialogHeader>
 
 						{/* Scrollable Content */}
 						<div
-							className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-6"
+							className="xs:px-4 xs:py-4 flex-1 overflow-y-auto px-3 py-3 sm:px-6 sm:py-6"
 							style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
 						>
 							<style jsx>{`
@@ -553,11 +563,14 @@ export const AccommodationForm = ({
 								}
 							`}</style>
 
-							<form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+							<form
+								onSubmit={handleSubmit}
+								className="xs:space-y-4 space-y-3 sm:space-y-6"
+							>
 								{/* User Info Display */}
 								{safeUser && (
-									<div className="rounded-lg border border-green-600/20 bg-green-900/10 p-3 sm:p-4">
-										<div className="text-xs text-green-300 sm:text-sm">
+									<div className="xs:p-3 rounded-lg border border-green-600/20 bg-green-900/10 p-2.5 sm:p-4">
+										<div className="xs:text-xs text-[10px] text-green-300 sm:text-sm">
 											<p className="font-medium text-green-400">
 												Applying as:
 											</p>
@@ -576,16 +589,16 @@ export const AccommodationForm = ({
 
 								{/* Personal Information */}
 								{/* Accommodation Details */}
-								<div className="space-y-3 sm:space-y-4">
-									<h3 className="font-[sourcecode] text-base font-semibold text-green-400 sm:text-lg">
+								<div className="xs:space-y-3 space-y-2.5 sm:space-y-4">
+									<h3 className="xs:text-base font-[sourcecode] text-sm font-semibold text-green-400 sm:text-lg">
 										Accommodation Details
 									</h3>
 
-									<div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-2">
-										<div className="space-y-2">
+									<div className="xs:gap-3 grid grid-cols-1 gap-2.5 sm:gap-4 lg:grid-cols-2">
+										<div className="xs:space-y-2 space-y-1.5">
 											<Label
 												htmlFor="checkInDate"
-												className="text-sm text-green-300 sm:text-base"
+												className="xs:text-sm text-xs text-green-300 sm:text-base"
 											>
 												Check-in Date *
 											</Label>
@@ -599,10 +612,10 @@ export const AccommodationForm = ({
 											/>
 										</div>
 
-										<div className="space-y-2">
+										<div className="xs:space-y-2 space-y-1.5">
 											<Label
 												htmlFor="checkOutDate"
-												className="text-sm text-green-300 sm:text-base"
+												className="xs:text-sm text-xs text-green-300 sm:text-base"
 											>
 												Check-out Date *
 											</Label>
@@ -619,16 +632,16 @@ export const AccommodationForm = ({
 								</div>
 
 								{/* Emergency Contact */}
-								<div className="space-y-3 sm:space-y-4">
-									<h3 className="font-[sourcecode] text-base font-semibold text-green-400 sm:text-lg">
+								<div className="xs:space-y-3 space-y-2.5 sm:space-y-4">
+									<h3 className="xs:text-base font-[sourcecode] text-sm font-semibold text-green-400 sm:text-lg">
 										Emergency Contact
 									</h3>
 
-									<div className="grid grid-cols-1 gap-3 sm:gap-4 lg:grid-cols-2">
-										<div className="space-y-2">
+									<div className="xs:gap-3 grid grid-cols-1 gap-2.5 sm:gap-4 lg:grid-cols-2">
+										<div className="xs:space-y-2 space-y-1.5">
 											<Label
 												htmlFor="emergencyContactName"
-												className="text-sm text-green-300 sm:text-base"
+												className="xs:text-sm text-xs text-green-300 sm:text-base"
 											>
 												Emergency Contact Name
 											</Label>
@@ -638,15 +651,15 @@ export const AccommodationForm = ({
 												type="text"
 												value={formData.emergencyContactName}
 												onChange={handleInputChange}
-												className="h-9 border-green-600/30 bg-black/60 font-[sourcecode] text-xs text-white focus:border-green-400 sm:h-10 sm:text-sm"
+												className="xs:h-9 xs:text-xs h-8 border-green-600/30 bg-black/60 font-[sourcecode] text-[10px] text-white focus:border-green-400 sm:h-10 sm:text-sm"
 												placeholder="Emergency contact name"
 											/>
 										</div>
 
-										<div className="space-y-2">
+										<div className="xs:space-y-2 space-y-1.5">
 											<Label
 												htmlFor="emergencyContactPhone"
-												className="text-sm text-green-300 sm:text-base"
+												className="xs:text-sm text-xs text-green-300 sm:text-base"
 											>
 												Emergency Contact Phone
 											</Label>
@@ -656,7 +669,7 @@ export const AccommodationForm = ({
 												type="tel"
 												value={formData.emergencyContactPhone}
 												onChange={handleInputChange}
-												className="h-9 border-green-600/30 bg-black/60 font-[sourcecode] text-xs text-white focus:border-green-400 sm:h-10 sm:text-sm"
+												className="xs:h-9 xs:text-xs h-8 border-green-600/30 bg-black/60 font-[sourcecode] text-[10px] text-white focus:border-green-400 sm:h-10 sm:text-sm"
 												placeholder="Emergency contact phone"
 											/>
 										</div>
@@ -664,10 +677,10 @@ export const AccommodationForm = ({
 								</div>
 
 								{/* Special Requirements */}
-								<div className="space-y-2">
+								<div className="xs:space-y-2 space-y-1.5">
 									<Label
 										htmlFor="specialRequirements"
-										className="text-sm text-green-300 sm:text-base"
+										className="xs:text-sm text-xs text-green-300 sm:text-base"
 									>
 										Special Requirements
 									</Label>
@@ -676,14 +689,14 @@ export const AccommodationForm = ({
 										name="specialRequirements"
 										value={formData.specialRequirements}
 										onChange={handleInputChange}
-										className="min-h-[80px] border-green-600/30 bg-black/60 font-[sourcecode] text-xs text-white focus:border-green-400 sm:min-h-[100px] sm:text-sm"
+										className="xs:min-h-[80px] xs:text-xs min-h-[70px] border-green-600/30 bg-black/60 font-[sourcecode] text-[10px] text-white focus:border-green-400 sm:min-h-[100px] sm:text-sm"
 										placeholder="Any special requirements or medical conditions..."
 									/>
 								</div>
 
 								{/* Checkboxes */}
-								<div className="space-y-3 sm:space-y-4">
-									<div className="flex items-start space-x-3">
+								<div className="xs:space-y-3 space-y-2.5 sm:space-y-4">
+									<div className="xs:space-x-3 flex items-start space-x-2">
 										<input
 											type="checkbox"
 											id="requireBedding"
@@ -691,17 +704,17 @@ export const AccommodationForm = ({
 											checked={formData.requireBedding}
 											onChange={handleInputChange}
 											aria-label="I require bedding arrangement"
-											className="mt-0.5 h-4 w-4 rounded border-green-600 bg-black text-green-600 focus:ring-2 focus:ring-green-500"
+											className="xs:h-4 xs:w-4 mt-0.5 h-3.5 w-3.5 rounded border-green-600 bg-black text-green-600 focus:ring-2 focus:ring-green-500"
 										/>
 										<Label
 											htmlFor="requireBedding"
-											className="cursor-pointer text-xs text-green-300 sm:text-sm"
+											className="xs:text-xs cursor-pointer text-[10px] text-green-300 sm:text-sm"
 										>
 											I require bedding (mat/blanket) arrangement
 										</Label>
 									</div>
 
-									<div className="flex items-start space-x-3">
+									<div className="xs:space-x-3 flex items-start space-x-2">
 										<input
 											type="checkbox"
 											id="agreement"
@@ -710,11 +723,11 @@ export const AccommodationForm = ({
 											onChange={handleInputChange}
 											required
 											aria-label="Agreement to accommodation rules"
-											className="mt-0.5 h-4 w-4 rounded border-green-600 bg-black text-green-600 focus:ring-2 focus:ring-green-500"
+											className="xs:h-4 xs:w-4 mt-0.5 h-3.5 w-3.5 rounded border-green-600 bg-black text-green-600 focus:ring-2 focus:ring-green-500"
 										/>
 										<Label
 											htmlFor="agreement"
-											className="cursor-pointer text-xs leading-relaxed text-green-300 sm:text-sm"
+											className="xs:text-xs cursor-pointer text-[10px] leading-relaxed text-green-300 sm:text-sm"
 										>
 											I agree to abide by the hostel and fest accommodation
 											rules, maintain cleanliness, and respect the code of
@@ -726,13 +739,13 @@ export const AccommodationForm = ({
 						</div>
 
 						{/* Footer */}
-						<DialogFooter className="flex-shrink-0 border-t border-green-600/20 px-4 py-4 sm:px-6 sm:py-6">
+						<DialogFooter className="xs:px-4 xs:py-4 flex-shrink-0 border-t border-green-600/20 px-3 py-3 sm:px-6 sm:py-6">
 							<div className="flex w-full flex-col gap-2 sm:flex-row sm:justify-end sm:gap-3">
 								<Button
 									type="button"
 									variant="outline"
 									onClick={() => setIsModalOpen(false)}
-									className="h-9 border-green-600/30 font-[sourcecode] text-xs text-green-400 hover:bg-green-600/10 sm:h-10 sm:text-sm"
+									className="xs:h-9 xs:text-xs h-8 border-green-600/30 font-[sourcecode] text-[10px] text-green-400 hover:bg-green-600/10 sm:h-10 sm:text-sm"
 								>
 									Cancel
 								</Button>
@@ -740,7 +753,7 @@ export const AccommodationForm = ({
 									type="submit"
 									disabled={isSubmitting}
 									onClick={handleSubmit}
-									className="h-9 bg-gradient-to-r from-green-600 to-green-500 font-[sourcecode] text-xs text-white hover:from-green-500 hover:to-green-400 sm:h-10 sm:text-sm"
+									className="xs:h-9 xs:text-xs h-8 bg-gradient-to-r from-green-600 to-green-500 font-[sourcecode] text-[10px] text-white hover:from-green-500 hover:to-green-400 sm:h-10 sm:text-sm"
 								>
 									{isSubmitting ? "Submitting..." : "Submit Application"}
 								</Button>

@@ -17,6 +17,10 @@ export default function RootLayout({ children }: { children: Readonly<React.Reac
 	return (
 		<html lang="en" data-scroll-behavior="smooth" className="dark h-full w-full">
 			<head>
+				<meta
+					name="viewport"
+					content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes"
+				/>
 				<link rel="icon" href="/logo/sristi-logo.png" />
 				<link rel="preconnect" href="https://fonts.googleapis.com" />
 				<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -29,14 +33,16 @@ export default function RootLayout({ children }: { children: Readonly<React.Reac
 			<body
 				id="root"
 				className={classNames(
-					"inset-0 m-0 grid min-h-screen grid-cols-1 grid-rows-[auto_1fr_auto] overflow-x-hidden p-0"
+					"inset-0 m-0 grid min-h-screen w-full max-w-[100vw] grid-cols-1 grid-rows-[auto_1fr_auto] overflow-x-hidden p-0"
 				)}
 			>
 				<Providers>
 					<ToastProvider>
 						<MatrixRainLetters />
 						<Navbar />
-						<main className="relative min-h-[87vh] w-full">{children}</main>
+						<main className="relative min-h-[87vh] w-full overflow-x-hidden">
+							{children}
+						</main>
 						<Footer />
 					</ToastProvider>
 				</Providers>

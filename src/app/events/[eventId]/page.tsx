@@ -4,6 +4,7 @@ import Loading from "@/app/loading";
 import { BrochureSection } from "@/components/events/BrochureSection";
 import { EventDetails } from "@/components/events/EventDetails";
 import { EventHeader } from "@/components/events/EventHeader";
+import { EventSkeleton } from "@/components/events/EventSkeleton";
 import { EventStats } from "@/components/events/EventStats";
 import { EventVisual } from "@/components/events/EventVisual";
 import { MatrixBackground } from "@/components/events/MatrixBackground";
@@ -51,7 +52,35 @@ const EventIdPage = () => {
 		const fetchEventData = async () => {
 			try {
 				setLoading(true);
-				console.log("called");
+
+				// Check cache first
+				const CACHE_KEY = `event_${eventId}`;
+				const CACHE_TTL = 1000 * 60 * 5; // 5 minutes
+
+				if (typeof window !== "undefined") {
+					const cached = sessionStorage.getItem(CACHE_KEY);
+					if (cached) {
+						const parsed = JSON.parse(cached);
+						if (parsed?.ts && Date.now() - parsed.ts < CACHE_TTL && parsed.data) {
+							setEventData(parsed.data);
+							setLoading(false);
+							// Still fetch participation in background
+							if (AuthenticatedUser) {
+								supabase
+									.from(db.tables.USER_EVENT_PAIRS)
+									.select("*")
+									.eq("user_id", AuthenticatedUser.id)
+									.eq("event_id", eventId)
+									.maybeSingle()
+									.then(({ data }) => {
+										if (data) setIsParticipating(data.isParticipating);
+									});
+							}
+							return;
+						}
+					}
+				}
+
 				const eventPromise = supabase
 					.from(db.tables.EVENT_TABLE)
 					.select("*")
@@ -75,7 +104,20 @@ const EventIdPage = () => {
 				if (eventResult.error || !eventResult.data) {
 					throw eventResult.error || new Error("Event not found");
 				}
+
 				setEventData(eventResult.data);
+
+				// Cache the event data
+				if (typeof window !== "undefined") {
+					sessionStorage.setItem(
+						CACHE_KEY,
+						JSON.stringify({
+							ts: Date.now(),
+							data: eventResult.data,
+						})
+					);
+				}
+
 				if (participationResult.error && participationResult.error.code !== "PGRST116") {
 					env.ENV_STATE === "dev" && console.log(participationResult.error);
 					throw participationResult.error;
@@ -177,18 +219,18 @@ const EventIdPage = () => {
 		}
 	};
 
-	if (loading) return <Loading />;
+	if (loading) return <EventSkeleton />;
 	if (!eventData) return <MatrixError onRetry={() => window.location.reload()} />;
 
 	return (
 		<div
-			className="relative mt-20 min-h-screen overflow-hidden bg-black/10 p-6 font-mono text-green-400"
+			className="xs:mt-20 xs:p-4 relative mt-16 min-h-screen overflow-hidden bg-black/10 p-3 font-mono text-green-400 sm:p-6"
 			onMouseMove={handleMouseMove}
 		>
 			{/* Interactive Background */}
 			{/* <MatrixBackground mousePosition={mousePosition} /> */}
 
-			<div className="relative z-20 container mx-auto px-4 py-8">
+			<div className="xs:px-4 xs:py-6 relative z-20 container mx-auto px-2 py-4 sm:py-8">
 				<MatrixNavigation />
 
 				<EventHeader
@@ -201,8 +243,8 @@ const EventIdPage = () => {
 					// countdown={timeUntilEvent}
 				/>
 
-				<div className="mb-8 grid gap-8 lg:grid-cols-2">
-					<div className="space-y-6">
+				<div className="xs:mb-8 xs:gap-6 mb-6 grid gap-4 sm:gap-8 lg:grid-cols-2">
+					<div className="xs:space-y-6 space-y-4">
 						<EventVisual
 							image={eventData.image || "/logo/sristi-logo.png"}
 							title={eventData.title}
@@ -211,7 +253,7 @@ const EventIdPage = () => {
 						/>
 
 						{!isParticipating && eventData.team_category === "solo" && (
-							<div className="p-6 backdrop-blur-sm">
+							<div className="xs:p-6 p-4 backdrop-blur-sm">
 								<div className="flex flex-col items-center gap-3">
 									<MatrixButton
 										onClick={handleSoloParticipate}
@@ -224,7 +266,7 @@ const EventIdPage = () => {
 						)}
 					</div>
 
-					<div className="space-y-6">
+					<div className="xs:space-y-6 space-y-4">
 						<EventStats
 							date={eventData.date}
 							time={eventData.time}
@@ -239,7 +281,7 @@ const EventIdPage = () => {
 							<TabNavigationSolo activeTab={activeTab} onTabChange={setActiveTab} />
 						)}
 
-						<div className="terminal-frame rounded-lg bg-black/60 p-6 backdrop-blur-sm">
+						<div className="terminal-frame xs:p-6 rounded-lg bg-black/60 p-4 backdrop-blur-sm">
 							{activeTab === "details" && (
 								<EventDetails
 									description={eventData.description}
@@ -279,47 +321,6 @@ const EventIdPage = () => {
 				</div>
 				<Dialog open={openDialog} onOpenChange={setOpenDialog}>
 					<DialogContent className="border-0 bg-black/50 backdrop-blur-md sm:max-w-md">
-						{/* <div className="relative z-10 flex flex-col space-y-6">
-							<div className="space-y-3 border-b border-green-500/30 pb-4 text-center">
-								<DialogTitle className="font-mono text-2xl font-bold tracking-wider text-green-400">
-									&gt; TEAM_ACCESS
-								</DialogTitle>
-								<p className="animate-pulse font-mono text-sm text-green-300/80">
-									// SELECT_INITIATION_PROTOCOL
-								</p>
-							</div>
-
-							<div className="flex flex-col space-y-4">
-								<Button
-									onClick={() => {
-										setLoading(true);
-										router.push("/teams/join");
-									}}
-									className="group h-12 rounded-none border border-green-500 bg-black/80 px-4 font-mono font-medium text-green-400 transition-all duration-300 hover:bg-green-500 hover:text-black hover:shadow-lg hover:shadow-green-500/50"
-								>
-									<Users className="mr-3 h-4 w-4 transition-transform group-hover:scale-110" />
-									<span className="tracking-wider">[JOIN_TEAM]</span>
-									<span className="ml-2 text-green-300 opacity-0 transition-opacity group-hover:opacity-100">
-										→
-									</span>
-								</Button>
-
-								<Button
-									onClick={() => {
-										setLoading(true);
-										router.push("/teams/create");
-									}}
-									variant="secondary"
-									className="group h-12 rounded-none border border-cyan-500 bg-black/80 px-4 font-mono font-medium text-cyan-400 transition-all duration-300 hover:bg-cyan-500 hover:text-black hover:shadow-lg hover:shadow-cyan-500/50"
-								>
-									<Plus className="mr-3 h-4 w-4 transition-transform group-hover:scale-110" />
-									<span className="tracking-wider">[CREATE_TEAM]</span>
-									<span className="ml-2 text-cyan-300 opacity-0 transition-opacity group-hover:opacity-100">
-										→
-									</span>
-								</Button>
-							</div>
-						</div> */}
 						<DialogTitle className="font-mono text-2xl font-bold tracking-wider text-green-400">
 							<div className="relative z-10 flex flex-col space-y-6">
 								&gt;Team participation feature coming soon!
@@ -328,6 +329,8 @@ const EventIdPage = () => {
 					</DialogContent>
 				</Dialog>
 			</div>
+
+			<div className="mb-16 md:hidden" />
 		</div>
 	);
 };

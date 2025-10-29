@@ -2,7 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
 	reactStrictMode: true, // optional but recommended
-	experimental: { optimizeCss: false },
+	experimental: {
+		optimizeCss: false,
+		// Enable optimized package imports (works with both Webpack and Turbopack)
+		optimizePackageImports: ['lucide-react', 'framer-motion', '@radix-ui/react-icons'],
+	},
 	images: {
 		remotePatterns: [
 			{
@@ -15,6 +19,11 @@ const nextConfig: NextConfig = {
 				hostname: "lh3.googleusercontent.com",
 			},
 		],
+		// Image optimization settings (works with both bundlers)
+		formats: ['image/avif', 'image/webp'],
+		deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+		imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+		minimumCacheTTL: 60,
 	},
 
 	// Next.js automatically accepts connections from local network IPs in development

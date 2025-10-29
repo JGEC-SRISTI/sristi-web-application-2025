@@ -18,7 +18,7 @@ export const MatrixButton = ({
 	fullWidth?: boolean;
 }) => {
 	const className = `
-    flex items-center justify-center px-6 py-3 font-mono text-sm font-bold rounded-lg transition-all duration-300 border backdrop-blur-sm
+    flex items-center justify-center px-4 xs:px-6 py-2.5 xs:py-3 font-mono text-xs xs:text-sm font-bold rounded-lg transition-all duration-300 border backdrop-blur-sm
     ${fullWidth ? "w-full" : ""}
     ${
 		variant === "primary"

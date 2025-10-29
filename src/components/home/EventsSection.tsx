@@ -13,42 +13,16 @@ import { SectionId } from "@/app/page";
 gsap.registerPlugin(ScrollTrigger);
 
 const EventsSection = forwardRef<HTMLElement, { id: SectionId }>(({ id }, ref) => {
-	// useEffect(() => {
-	//   const sectionEl = ref && "current" in ref ? ref.current : null;
-	//   if (!sectionEl) return;
-
-	//   // create ScrollTrigger and use the element's height for the end value
-	//   const st = ScrollTrigger.create({
-	//     trigger: sectionEl,
-	//     start: "bottom bottom",
-	//     pin: true,
-	//     end: () => `+=${sectionEl.getBoundingClientRect().height}px`,
-	//     pinSpacing: false,
-	//     markers: false,
-	//   });
-
-	//   // ensure ScrollTrigger recalculates when the section size changes
-	//   const ro = new ResizeObserver(() => {
-	//     ScrollTrigger.refresh();
-	//   });
-	//   ro.observe(sectionEl);
-
-	//   return () => {
-	//     st.kill();
-	//     ro.disconnect();
-	//   };
-	// }, [ref]);
-
 	return (
 		<section
 			id={id}
-			className="relative flex min-h-screen w-screen flex-shrink-0 items-center justify-center overflow-hidden text-center font-[sharemono] text-white lg:px-4"
+			className="relative flex min-h-screen w-full flex-shrink-0 items-center justify-center overflow-hidden px-4 text-center font-[sharemono] text-white sm:px-6 lg:px-4"
 		>
-			<div className="container mx-auto flex max-w-6xl flex-col items-center justify-center py-20 text-center">
-				<h2 className="mb-6 text-3xl font-bold tracking-widest uppercase md:text-5xl">
+			<div className="container mx-auto flex max-w-6xl flex-col items-center justify-center py-12 text-center sm:py-16 md:py-20">
+				<h2 className="mb-4 text-2xl font-bold tracking-widest uppercase sm:mb-6 sm:text-3xl md:text-4xl lg:text-5xl">
 					Upcoming Events
 				</h2>
-				<div className="text-lg leading-relaxed">
+				<div className="text-sm leading-relaxed sm:text-base md:text-lg">
 					<p>Stay tuned for our exciting events happening soon!</p>
 				</div>
 				<span ref={ref}></span>

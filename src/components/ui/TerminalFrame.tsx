@@ -179,6 +179,22 @@ const managerial: EventNode[] = [
 		],
 	},
 	{
+		id: "trade_rush",
+		name: "Trade Rush",
+		heads: [
+			{
+				id: "narayan",
+				name: "Narayan Paul",
+				data: {
+					name: "Narayan Paul",
+					phone: "+91 9851318831",
+					email: "np2762@ee.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
 		id: "stratedgex",
 		name: "Stratedgex",
 		heads: [
@@ -229,22 +245,7 @@ const miscellaneous: EventNode[] = [
 			},
 		],
 	},
-	{
-		id: "trade_rush",
-		name: "Trade Rush",
-		heads: [
-			{
-				id: "narayan",
-				name: "Narayan Paul",
-				data: {
-					name: "Narayan Paul",
-					phone: "+91 9851318831",
-					email: "np2762@ee.jgec.ac.in",
-					role: "Event Lead",
-				},
-			},
-		],
-	},
+
 	{
 		id: "seance",
 		name: "Seance",
@@ -272,6 +273,22 @@ const miscellaneous: EventNode[] = [
 					name: "Ankit Saha",
 					phone: "+91 9062090523",
 					email: "as2703@ee.jgec.ac.in",
+					role: "Event Lead",
+				},
+			},
+		],
+	},
+	{
+		id: "circuitrix",
+		name: "Circuitrix",
+		heads: [
+			{
+				id: "sounak",
+				name: "Sounak Chaudhury",
+				data: {
+					name: "Sounak Chaudhury",
+					phone: "+91 9831816534",
+					email: "sc2701@ee.jgec.ac.in",
 					role: "Event Lead",
 				},
 			},
@@ -407,7 +424,7 @@ const gamiacs: EventNode[] = [
 				name: "Shuvadeep Biswas",
 				data: {
 					name: "Shuvadeep Biswas",
-					phone: "+91 8637507067",
+					phone: "+91 8317886730",
 					email: "sb2764@it.jgec.ac.in",
 					role: "Event Lead",
 				},
@@ -529,22 +546,7 @@ const automation: EventNode[] = [
 			},
 		],
 	},
-	{
-		id: "circuitrix",
-		name: "Circuitrix",
-		heads: [
-			{
-				id: "sounak",
-				name: "Sounak Chaudhury",
-				data: {
-					name: "Sounak Chaudhury",
-					phone: "+91 9831816534",
-					email: "sc2701@ee.jgec.ac.in",
-					role: "Event Lead",
-				},
-			},
-		],
-	},
+
 	{
 		id: "takeshis_castle",
 		name: "Takeshi's Castle",
@@ -652,7 +654,7 @@ const CodeEditorContact = () => {
 	};
 
 	return (
-		<div className="relative mx-auto mt-5 mb-15 flex h-[400px] w-[90%] max-w-full overflow-hidden rounded-lg border border-green-500 bg-black px-4 shadow-lg shadow-green-500/20 sm:px-6 md:mt-20 md:mb-20 md:h-[550px] md:max-w-5xl">
+		<div className="relative mx-auto mt-5 mb-15 flex h-[400px] w-[90%] max-w-full overflow-hidden rounded-lg border border-green-500 bg-black px-4 shadow-lg shadow-green-500/20 sm:px-6 md:h-[550px] md:max-w-5xl">
 			{sidebarOpen && (
 				<div
 					className="fixed inset-0 z-20 bg-black/70 md:hidden"

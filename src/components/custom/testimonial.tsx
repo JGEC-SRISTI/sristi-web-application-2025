@@ -1,6 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef, useState, useImperativeHandle, memo } from "react";
+import React, {
+	useEffect,
+	useRef,
+	useState,
+	useImperativeHandle,
+	memo,
+	useCallback,
+	useMemo,
+} from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { SectionId } from "@/app/page";
 
@@ -77,33 +85,84 @@ const POSITION_MARGIN = 6; // %
 const AUDIO_PROBABILITY = 1 / 10;
 const LEFTMOST_VERTICAL_STEP = 8; // %
 
+// Mobile-specific constants
+const MOBILE_BREAKPOINT = 640; // Max width for mobile in px (sm breakpoint)
+const MOBILE_LEFT_WALL_PROBABILITY = 0.4; // 40% on left wall
+const MOBILE_LEFT_WALL_MARGIN = 2; // % from left edge
+const MOBILE_TOP_MARGIN = 10; // % from top/bottom
+const MOBILE_BOTTOM_MARGIN = 10;
+const MOBILE_LEFT_WALL_DIVISIONS = 8; // Divide left wall into 8 sections for even distribution
+
+// Pre-calculate available height for mobile left wall (optimization)
+const MOBILE_AVAILABLE_HEIGHT = 100 - MOBILE_TOP_MARGIN - MOBILE_BOTTOM_MARGIN;
+const MOBILE_SECTION_HEIGHT = MOBILE_AVAILABLE_HEIGHT / MOBILE_LEFT_WALL_DIVISIONS;
+
+// Pre-calculate desktop position range (optimization)
+const DESKTOP_HORIZONTAL_RANGE = 90 - POSITION_MARGIN * 2;
+const DESKTOP_VERTICAL_RANGE = 90 - POSITION_MARGIN * 2;
+const MOBILE_VERTICAL_RANGE = 100 - MOBILE_TOP_MARGIN - MOBILE_BOTTOM_MARGIN;
+
 // Cryptographically secure random number generator (non-time-based)
 // Uses Web Crypto API for true randomness instead of Math.random()
+// Memoized for reuse
+let cryptoArray: Uint32Array | null = null;
 function secureRandom(): number {
-	if (typeof window !== "undefined" && window.crypto && window.crypto.getRandomValues) {
-		const array = new Uint32Array(1);
-		window.crypto.getRandomValues(array);
-		return array[0] / (0xffffffff + 1); // Normalize to [0, 1)
+	if (typeof window !== "undefined" && window.crypto?.getRandomValues) {
+		if (!cryptoArray) cryptoArray = new Uint32Array(1);
+		window.crypto.getRandomValues(cryptoArray);
+		return cryptoArray[0] / 0x100000000; // Optimized division
 	}
-	// Fallback to Math.random() if crypto not available
 	return Math.random();
 }
 
-// Generate a random position using crypto-based randomness
-function generateSecurePosition(): { top: string; left: string } {
-	const left = POSITION_MARGIN + secureRandom() * (90 - POSITION_MARGIN * 2);
-	const top = POSITION_MARGIN + secureRandom() * (90 - POSITION_MARGIN * 2);
+// Check if device is mobile
+function isMobileDevice(): boolean {
+	if (typeof window === "undefined") return false;
+	return window.innerWidth <= MOBILE_BREAKPOINT;
+}
+
+// Generate random position for mobile (40% on left wall with even distribution, rest random)
+// Optimized with pre-calculated constants
+function generateMobilePosition(messageCount: number): {
+	top: string;
+	left: string;
+	isLeftWall: boolean;
+} {
+	const isLeftWall = secureRandom() < MOBILE_LEFT_WALL_PROBABILITY;
+
+	if (isLeftWall) {
+		// Position on left wall with even distribution (optimized calculations)
+		const sectionIndex = messageCount % MOBILE_LEFT_WALL_DIVISIONS;
+		const sectionStart = MOBILE_TOP_MARGIN + sectionIndex * MOBILE_SECTION_HEIGHT;
+		const top = sectionStart + secureRandom() * MOBILE_SECTION_HEIGHT;
+
+		return {
+			top: `${top}%`,
+			left: `${MOBILE_LEFT_WALL_MARGIN}%`,
+			isLeftWall: true,
+		};
+	}
+
+	// Random position across the screen (optimized calculation)
 	return {
-		top: `${top}%`,
-		left: `${left}%`,
+		top: `${MOBILE_TOP_MARGIN + secureRandom() * MOBILE_VERTICAL_RANGE}%`,
+		left: `${POSITION_MARGIN + secureRandom() * DESKTOP_HORIZONTAL_RANGE}%`,
+		isLeftWall: false,
 	};
 }
 
-// Generate leftmost position with descending height (for first 4 messages)
-function generateLeftmostPosition(index: number): { top: string; left: string } {
-	const top = POSITION_MARGIN + index * LEFTMOST_VERTICAL_STEP;
+// Generate a random position using crypto-based randomness (optimized)
+function generateSecurePosition(): { top: string; left: string } {
 	return {
-		top: `${Math.min(top, 90 - POSITION_MARGIN)}%`, // Clamp to avoid going off screen
+		top: `${POSITION_MARGIN + secureRandom() * DESKTOP_VERTICAL_RANGE}%`,
+		left: `${POSITION_MARGIN + secureRandom() * DESKTOP_HORIZONTAL_RANGE}%`,
+	};
+}
+
+// Generate leftmost position with descending height (unused but kept for compatibility)
+function generateLeftmostPosition(index: number): { top: string; left: string } {
+	return {
+		top: `${POSITION_MARGIN + index * LEFTMOST_VERTICAL_STEP}%`,
 		left: `${POSITION_MARGIN}%`,
 	};
 }
@@ -119,92 +178,91 @@ const PopupTestimonials = React.forwardRef<HTMLElement, { id: SectionId; isActiv
 			}[]
 		>([]);
 
-		// const audioRef = useRef<HTMLAudioElement | null>(null);
 		const sectionRef = useRef<HTMLDivElement>(null);
-
-		// Sequential pointer for testimonials (loop through all messages)
 		const testimonialPtr = useRef(0);
-		// Counter for total messages created (for first 10 pattern)
-		// const messageCountRef = useRef(0);
-		useImperativeHandle(ref, () => sectionRef.current!);
-
-		// useEffect(() => {
-		// 	// initialize audio once (lazy load)
-		// 	audioRef.current = new Audio("/sounds/notification-02.mp3");
-		// 	audioRef.current.volume = 0.3;
-		// 	return () => {
-		// 		// release reference
-		// 		audioRef.current = null;
-		// 	};
-		// }, []);
-
-		// timeouts for auto-removal of messages
+		const leftWallCountRef = useRef(0);
 		const removalTimeoutsRef = useRef<number[]>([]);
+		const isMobile = useRef(false);
 
-		// ✨ This useEffect now depends only on the `isActive` prop
+		useImperativeHandle(ref, () => sectionRef.current!, []);
+
+		// Memoize mobile check to avoid repeated calls
+		useEffect(() => {
+			isMobile.current = isMobileDevice();
+
+			const handleResize = () => {
+				isMobile.current = isMobileDevice();
+			};
+
+			window.addEventListener("resize", handleResize);
+			return () => window.removeEventListener("resize", handleResize);
+		}, []);
+
+		// Memoized message removal function
+		const scheduleRemoval = useCallback((messageId: number) => {
+			const timeoutId = window.setTimeout(() => {
+				setMessages((cur) => cur.filter((m) => m.id !== messageId));
+			}, MESSAGE_LIFETIME) as unknown as number;
+			removalTimeoutsRef.current.push(timeoutId);
+		}, []);
+
+		// ✨ Optimized message generation
 		useEffect(() => {
 			let interval: ReturnType<typeof setInterval> | null = null;
 
 			if (isActive) {
-				// Section is active, start the interval
 				interval = setInterval(() => {
 					setMessages((prev) => {
-						// If we have too many messages, drop the oldest to keep UI snappy
-						const capped = prev.length >= MAX_MESSAGES;
-
-						// pick next testimonial sequentially (loop through all)
+						// pick next testimonial sequentially
 						const tIndex = testimonialPtr.current % testimonials.length;
-						testimonialPtr.current += 1;
+						testimonialPtr.current++;
 
-						// Generate position based on message count
-						// First 4: leftmost descending, Next 4: random, After 8: all random
+						// Generate position based on device type
 						let position: { top: string; left: string };
-						// const currentCount = messageCountRef.current;
 
-						// After first 8, all random
-						position = generateSecurePosition();
-
-						// messageCountRef.current += 1;
+						if (isMobile.current) {
+							const mobilePos = generateMobilePosition(leftWallCountRef.current);
+							position = { top: mobilePos.top, left: mobilePos.left };
+							if (mobilePos.isLeftWall) leftWallCountRef.current++;
+						} else {
+							position = generateSecurePosition();
+						}
 
 						const newMessage = {
-							id: secureRandom(), // Use crypto random for ID
+							id: secureRandom(),
 							name: testimonials[tIndex].name,
 							text: testimonials[tIndex].text,
 							position,
 						};
 
-						// if (audioRef.current && secureRandom() < AUDIO_PROBABILITY) {
-						// 	const sound = audioRef.current.cloneNode() as HTMLAudioElement;
-						// 	sound.play().catch(() => {});
-						// }
+						scheduleRemoval(newMessage.id);
 
-						// schedule auto-removal
-						const timeoutId = window.setTimeout(() => {
-							setMessages((cur) => cur.filter((m) => m.id !== newMessage.id));
-						}, MESSAGE_LIFETIME) as unknown as number;
-						removalTimeoutsRef.current.push(timeoutId);
-
-						const next = capped
+						// Keep only MAX_MESSAGES
+						return prev.length >= MAX_MESSAGES
 							? [...prev.slice(1), newMessage]
 							: [...prev, newMessage];
-						return next;
 					});
 				}, MESSAGE_INTERVAL);
 			}
 
-			// Cleanup: clear interval when component unmounts or `isActive` becomes false
 			return () => {
-				if (interval) {
-					clearInterval(interval);
-				}
-				// clear all pending removal timeouts when isActive toggles off
+				if (interval) clearInterval(interval);
 				removalTimeoutsRef.current.forEach((id) => clearTimeout(id));
 				removalTimeoutsRef.current = [];
 				setMessages([]);
-				// Reset message count when section becomes inactive
-				// messageCountRef.current = 0;
+				leftWallCountRef.current = 0;
 			};
-		}, [isActive]); // Only dependency is the prop
+		}, [isActive, scheduleRemoval]);
+
+		// Memoized animation variants for better performance
+		const animationVariants = useMemo(
+			() => ({
+				initial: { opacity: 0, scale: 0.8, y: 10 },
+				animate: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.25 } },
+				exit: { opacity: 0, scale: 0.9, y: 6, transition: { duration: 0.2 } },
+			}),
+			[]
+		);
 
 		return (
 			<div ref={sectionRef} className="relative h-screen w-screen flex-shrink-0">
@@ -212,23 +270,21 @@ const PopupTestimonials = React.forwardRef<HTMLElement, { id: SectionId; isActiv
 					{messages.map((msg) => (
 						<motion.div
 							key={msg.id}
-							exit={{ opacity: 0, scale: 0.9, y: 6 }}
-							className="absolute z-50 max-w-xs rounded-2xl border border-green-500 bg-black/90 p-3 text-white shadow-lg drop-shadow-md drop-shadow-green-500 backdrop-blur-sm"
+							className="absolute z-50 max-w-[85vw] rounded-2xl border border-green-500 bg-black/90 p-3 text-white shadow-lg drop-shadow-md drop-shadow-green-500 backdrop-blur-sm sm:max-w-xs"
 							style={{
 								top: msg.position.top,
 								left: msg.position.left,
-								transform: "translate(-100%, -50%)",
+								transform: "translate(-50%, -50%)",
 							}}
-							initial={{ opacity: 0, scale: 0.8, y: 10 }}
-							animate={{ opacity: 1, scale: 1, y: 0 }}
-							transition={{ duration: 0.4 }}
+							variants={animationVariants}
+							initial="initial"
+							animate="animate"
+							exit="exit"
 						>
 							<p className="mb-1 font-mono text-xs font-semibold text-green-400 sm:text-sm">
 								{msg.name}
 							</p>
-							<p className="font-mono text-sm leading-snug sm:text-base">
-								{msg.text}
-							</p>
+							<p className="font-mono text-xs leading-snug sm:text-sm">{msg.text}</p>
 						</motion.div>
 					))}
 				</AnimatePresence>

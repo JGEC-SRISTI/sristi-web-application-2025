@@ -23,12 +23,14 @@ import {
 	Binary,
 	Shield,
 } from "lucide-react";
+import RegisterButton from "@/components/auth/register-button";
+import { GlitchText } from "@/components/common/glitch-text";
 
 gsap.registerPlugin(TextPlugin);
 
 export default function MyTeamsPage() {
 	const router = useRouter();
-	const { session, loading: sessionLoading } = useSession();
+	const { session, user, loading: sessionLoading } = useSession();
 	const titleRef = useRef<HTMLHeadingElement>(null);
 	const [teams, setTeams] = useState<MyTeam[]>([]);
 	const [loading, setLoading] = useState(true);
@@ -36,10 +38,15 @@ export default function MyTeamsPage() {
 	const [searchQuery, setSearchQuery] = useState<string>("");
 
 	useEffect(() => {
-		if (!sessionLoading && session?.user?.id) {
-			fetchMyTeams();
+		if (!sessionLoading) {
+			if (session?.user?.id && user) {
+				fetchMyTeams();
+			} else {
+				// No session, stop loading immediately
+				setLoading(false);
+			}
 		}
-	}, [session, sessionLoading]);
+	}, [session, user, sessionLoading]);
 
 	useEffect(() => {
 		// Matrix-style title animation
@@ -104,14 +111,14 @@ export default function MyTeamsPage() {
 	const createdTeams = filteredTeams.filter((team) => team.is_leader);
 	const joinedTeams = filteredTeams.filter((team) => !team.is_leader);
 
-	if (sessionLoading || loading) {
+	if (loading) {
 		return (
 			<div
-				className="flex min-h-screen items-center justify-center"
+				className="flex h-full items-center justify-center"
 				style={{ background: "transparent" }}
 			>
-				<Card className="border-2 border-[#00FF41] bg-[#0D0D0D]/80 p-8 shadow-[0_0_20px_rgba(0,255,65,0.5)] backdrop-blur-sm">
-					<CardContent className="flex items-center space-x-4">
+				<Card className="glass-card grid max-w-[85%] place-items-center border-2 border-[#00FF41] p-8 shadow-[0_0_20px_rgba(0,255,65,0.5)] backdrop-blur-sm md:max-w-md">
+					<CardContent className="inset-0 flex justify-around space-x-4 p-0">
 						<Loader2 className="h-6 w-6 animate-spin text-[#00FF41]" />
 						<span className="font-mono text-lg text-white">
 							Loading team database...
@@ -122,28 +129,25 @@ export default function MyTeamsPage() {
 		);
 	}
 
-	if (!session?.user) {
+	if (!session?.user || !user) {
 		return (
 			<div
-				className="flex min-h-screen items-center justify-center"
+				className="flex h-full items-center justify-center"
 				style={{ background: "transparent" }}
 			>
-				<Card className="border-2 border-[#00FF41] bg-[#0D0D0D]/80 p-8 shadow-[0_0_20px_rgba(0,255,65,0.5)] backdrop-blur-sm">
+				<Card className="glass-card border-2 border-[#00FF41] p-8 shadow-[0_0_20px_rgba(0,255,65,0.5)] backdrop-blur-sm">
 					<CardContent className="text-center">
 						<Shield className="mx-auto mb-4 h-12 w-12 animate-pulse text-[#00FF41]" />
-						<h2 className="mb-4 font-mono text-xl font-semibold text-gray-300">
-							ACCESS_DENIED
-						</h2>
+						<GlitchText>
+							<h2 className="mb-4 font-mono text-xl font-semibold text-gray-300">
+								ACCESS_DENIED
+							</h2>
+						</GlitchText>
 						<p className="mb-6 font-mono text-gray-400">
 							Authentication required to access team database.
 						</p>
-						<Button
-							onClick={() => router.push("/auth")}
-							className="border border-[#00FF41] bg-transparent font-mono text-[#00FF41] transition-all duration-300 hover:bg-[#00FF41]/10 hover:shadow-[0_0_15px_rgba(0,255,65,0.6)]"
-						>
-							<Binary className="mr-2 h-4 w-4" />
-							AUTHENTICATE
-						</Button>
+						<div className="mt-4"></div>
+						<RegisterButton />
 					</CardContent>
 				</Card>
 			</div>
@@ -194,7 +198,7 @@ export default function MyTeamsPage() {
 						<CardContent className="p-6">
 							<div className="flex flex-col items-center justify-between gap-4 md:flex-row">
 								{/* Search */}
-								<div className="relative max-w-md flex-1">
+								<div className="relative w-full max-w-md sm:flex-1">
 									<Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 transform text-[#00FF41]" />
 									<Input
 										placeholder="search_teams..."
@@ -205,7 +209,7 @@ export default function MyTeamsPage() {
 								</div>
 
 								{/* Action Buttons */}
-								<div className="flex gap-3">
+								<div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
 									<Button
 										onClick={() => router.push("/teams/create")}
 										className="group relative overflow-hidden rounded-none border border-[#008F11] bg-transparent font-mono text-[#00FF41] transition-all duration-300 hover:border-[#00FF41] hover:text-white hover:shadow-[0_0_15px_rgba(0,255,65,0.6)]"
@@ -240,7 +244,7 @@ export default function MyTeamsPage() {
 							<p className="mb-6 font-mono text-gray-400">
 								Initialize first team entity or connect to existing network.
 							</p>
-							<div className="flex justify-center gap-4">
+							<div className="flex flex-col justify-center gap-4 sm:flex-row">
 								<Button
 									onClick={() => router.push("/teams/create")}
 									className="group relative overflow-hidden rounded-none border border-[#008F11] bg-transparent font-mono text-[#00FF41] transition-all duration-300 hover:border-[#00FF41] hover:text-white hover:shadow-[0_0_15px_rgba(0,255,65,0.6)]"
