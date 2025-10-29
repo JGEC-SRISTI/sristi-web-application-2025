@@ -23,7 +23,7 @@ import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
 import { supabase } from "@/lib/supabase/client";
 import { Events } from "@/types/EventTypes";
-import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
+import alreadyPaidForEvent from "@/Utils/alreadyPaidForEvent";
 import { FileText, Plus, Share2, User, Users } from "lucide-react";
 
 import { redirect, useParams, useRouter, useSearchParams } from "next/navigation";

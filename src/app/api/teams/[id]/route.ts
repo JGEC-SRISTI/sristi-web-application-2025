@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { supabaseAdminAdmin } from "@/lib/supabase/admin";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 import { db } from "@/constatnts/db-details";
 import { TeamWithDetails, TeamMember, TeamResponse } from "@/types/TeamTypes";
 

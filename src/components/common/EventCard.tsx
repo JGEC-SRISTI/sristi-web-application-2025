@@ -10,7 +10,7 @@ import { useEffect, useState, memo } from "react";
 import { useSession } from "@/contexts/SessionContext";
 import Loading from "@/app/loading";
 import { usePathname, useRouter } from "next/navigation";
-import { alreadyPaidForEvent } from "@/Utils/alreadyPaidForEvent";
+import alreadyPaidForEvent from "@/Utils/alreadyPaidForEvent";
 import { Events } from "@/types/EventTypes";
 import IndividualEventPaymentButton from "../payment/IndividualEventPaymentButton";
 import { env } from "@/constatnts/env";

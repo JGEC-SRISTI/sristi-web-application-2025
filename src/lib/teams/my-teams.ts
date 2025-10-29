@@ -14,7 +14,7 @@ export interface MyTeam {
 }
 
 const fetchMyTeams = async ({ user_id }: { user_id: UUID }): Promise<MyTeam[]> => {
-    const { data: teamMemberships, error } = await supabase
+    const { data: teamMemberships, error } = await supabaseAdmin
         .from(db.tables.TEAMS_USERS_TABLE)
         .select(`
             team_id,

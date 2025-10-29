@@ -8,7 +8,7 @@ const joinTeam = async ({ users_id, joining_code }: {
 }) => {
 
     const { data: team, error } = await
-        supabase
+        supabaseAdmin
             .from(db.tables.TEAMS_TABLE)
             .select("team_id, total_members, maximum_members")
             .eq("access_code", joining_code)
