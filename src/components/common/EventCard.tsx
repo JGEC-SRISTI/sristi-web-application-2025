@@ -167,12 +167,11 @@ const EventCard: React.FC<EventCardProps> = memo(({ event, pricing = false }) =>
 						{event.description}
 					</p>
 				</div>
-
 				{/* Access Protocol Link - Terminal Command Style */}
 				<div className="flex justify-center transition-all duration-500 sm:justify-start sm:group-hover:translate-y-0">
 					{event.id && (
 						<Link
-							href={`${pathname}/${event.id}`}
+							href={`/events/${event.id}`}
 							className="group/link xs:max-w-[220px] xs:gap-2 xs:px-4 xs:py-2.5 xs:text-xs inline-flex w-full max-w-[200px] items-center justify-center gap-1.5 rounded border border-green-500/40 bg-black/80 px-3 py-2 font-mono text-[10px] font-bold text-green-400 backdrop-blur-md transition-all duration-300 hover:gap-2 hover:border-green-400/60 hover:bg-green-500/20 hover:text-green-300 hover:shadow-lg hover:shadow-green-500/30 sm:w-auto sm:max-w-none sm:px-5 sm:py-2.5 sm:text-xs md:px-6 md:py-3 md:text-sm"
 						>
 							<span>RUN ACCESS_PROTOCOL</span>
@@ -182,8 +181,7 @@ const EventCard: React.FC<EventCardProps> = memo(({ event, pricing = false }) =>
 							/>
 						</Link>
 					)}
-				</div>
-
+				</div>{" "}
 				{/* Payment Section - System Access Controls */}
 				{pricing && (
 					<div className="xs:mt-3 mt-2 opacity-100 transition-all duration-500 sm:mt-3 sm:translate-y-4 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 md:mt-4 md:translate-y-6">

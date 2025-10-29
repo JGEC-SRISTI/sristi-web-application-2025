@@ -53,7 +53,7 @@ const TeamCard: React.FC<TeamCardProps> = memo(({ team }) => {
 			</div>
 			{team.type !== "faculty" && (
 				<div className="mt-6 flex space-x-12 md:mt-4 md:space-x-10">
-					<CustomLink href={`team.instagram`} disabled={!team.instagram}>
+					<CustomLink href={`${team.instagram}`} disabled={!team.instagram}>
 						<InstagramIcon
 							className={`h-6 w-6 ${
 								team.instagram
@@ -62,7 +62,7 @@ const TeamCard: React.FC<TeamCardProps> = memo(({ team }) => {
 							} transition-colors duration-200 hover:text-white md:h-5 md:w-5`}
 						/>
 					</CustomLink>
-					<CustomLink href={`team.linkedin`} disabled={!team.linkedin}>
+					<CustomLink href={`${team.linkedin}`} disabled={!team.linkedin}>
 						<Linkedin
 							className={`h-6 w-6 ${
 								team.linkedin
@@ -71,7 +71,7 @@ const TeamCard: React.FC<TeamCardProps> = memo(({ team }) => {
 							} transition-colors duration-200 hover:text-white md:h-5 md:w-5`}
 						/>
 					</CustomLink>
-					<CustomLink href={`team.facebook`} disabled={!team.facebook}>
+					<CustomLink href={`${team.facebook}`} disabled={!team.facebook}>
 						<Facebook
 							className={`h-6 w-6 ${
 								team.facebook

@@ -7,10 +7,7 @@ interface VerticalNavProps {
 	onNavClick: (sectionId: SectionId) => void;
 }
 
-const VerticalNav: React.FC<VerticalNavProps> = ({
-	activeSection,
-	onNavClick,
-}) => {
+const VerticalNav: React.FC<VerticalNavProps> = ({ activeSection, onNavClick }) => {
 	return (
 		<nav
 			className="fixed top-[10%] right-0 z-50 hidden h-screen w-60 pt-24 font-[sourcecode] md:block"
@@ -64,9 +61,7 @@ const VerticalNav: React.FC<VerticalNavProps> = ({
 						>
 							{/* 1. Prefix Symbol */}
 							{/* `w-4` ensures alignment whether '>' is present or not */}
-							<span className="mr-2 inline-block w-4 text-right">
-								{prefixSymbol}
-							</span>
+							<span className="mr-2 inline-block w-4 text-right">{prefixSymbol}</span>
 
 							{/* 2. Brackets & Title */}
 							<span className={`transition-colors ${bracketClasses}`}>[</span>

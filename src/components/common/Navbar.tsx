@@ -13,7 +13,17 @@ import {
 	NavigationMenuList,
 	navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { Calendar, Handshake, Home, Info, Mail, UserCheck, Users } from "lucide-react";
+import {
+	Calendar,
+	Handshake,
+	Home,
+	Info,
+	Mail,
+	UserCheck,
+	Users,
+	Sparkles,
+	Hotel,
+} from "lucide-react";
 import RegisterButton from "../auth/register-button";
 import { useSession } from "@/contexts/SessionContext";
 import Image from "next/image";
@@ -26,13 +36,13 @@ import { env } from "@/constatnts/env";
 const navItems = [
 	{ name: "Home", path: "/", icon: Home },
 	// { name: "About", path: "/about", icon: Info },
-	{ name: "Events", path: "/events", icon: Calendar },
+	{ name: "Events", path: "/events", icon: Sparkles },
 	// { name: "Teams", path: "/teams", icon: Users },
-	{ name: "Organizing Team", path: "/organizing_team", icon: UserCheck },
+	{ name: "Organizing Team", path: "/organizing_team", icon: Users },
 	// { name: "Pricing", path: "/pricing", icon: Users },
 	// { name: "Sponsers", path: "/sponsors", icon: Handshak
 	{ name: "Contact", path: "/contact", icon: Mail },
-	{ name: "Accommodation", path: "/accomodation", icon: Users },
+	{ name: "Accommodation", path: "/accomodation", icon: Hotel },
 ] as const;
 
 export type IconProps = React.HTMLAttributes<SVGElement>;
