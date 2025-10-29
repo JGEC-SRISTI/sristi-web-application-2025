@@ -316,18 +316,18 @@ function EventsClient() {
 					/* Mini loading skeleton when switching categories */
 					<div className="flex min-h-[500px] items-center justify-center">
 						<div className="w-full max-w-md animate-pulse">
-							<div className="h-[500px] rounded-2xl border border-green-400/30 bg-green-400/10">
+							<div className="h-[500px] rounded-2xl border border-gray-700 bg-gray-800/50">
 								<div className="flex h-full flex-col p-6">
-									<div className="mb-4 h-48 rounded-lg bg-green-400/20"></div>
-									<div className="mb-3 h-8 w-3/4 rounded bg-green-400/20"></div>
+									<div className="mb-4 h-48 rounded-lg bg-gray-700/60"></div>
+									<div className="mb-3 h-8 w-3/4 rounded bg-gray-700/60"></div>
 									<div className="flex-1 space-y-2">
-										<div className="h-4 w-full rounded bg-green-400/10"></div>
-										<div className="h-4 w-5/6 rounded bg-green-400/10"></div>
-										<div className="h-4 w-4/6 rounded bg-green-400/10"></div>
+										<div className="h-4 w-full rounded bg-gray-800/40"></div>
+										<div className="h-4 w-5/6 rounded bg-gray-800/40"></div>
+										<div className="h-4 w-4/6 rounded bg-gray-800/40"></div>
 									</div>
 									<div className="mt-4 flex gap-2">
-										<div className="h-10 flex-1 rounded-lg bg-green-400/20"></div>
-										<div className="h-10 w-20 rounded-lg bg-green-400/10"></div>
+										<div className="h-10 flex-1 rounded-lg bg-gray-700/60"></div>
+										<div className="h-10 w-20 rounded-lg bg-gray-700/50"></div>
 									</div>
 								</div>
 							</div>

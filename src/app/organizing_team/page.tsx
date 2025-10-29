@@ -6,7 +6,7 @@ import TeamCard, { Team } from "../../components/common/TeamCard";
 import { Animated } from "@/Utils/Animation";
 import { Navbar } from "@/components/common/Navbar";
 import { env } from "@/constatnts/env";
-import Loading from "../loading";
+import OrganizingTeamSkeleton from "@/components/organizing_team/OrganizingTeamSkeleton";
 import { useSession } from "@/contexts/SessionContext";
 import TeachersCarousel from "@/components/organizing_team/TeachersCarousel";
 
@@ -280,7 +280,7 @@ function TeamMembers() {
 
 	env.ENV_STATE === "dev" && console.log(filteredEvents);
 
-	if (loading) return <Loading />;
+	if (loading) return <OrganizingTeamSkeleton />;
 
 	return (
 		<>
