@@ -196,7 +196,7 @@ function EventsClient() {
 									className={`group relative overflow-hidden rounded-md border-2 px-4 py-2 font-mono text-sm font-medium transition-all duration-300 sm:px-5 sm:text-base ${
 										selectedCategory === cat
 											? "border-green-500 bg-green-600/50 text-white shadow-lg shadow-green-500/50"
-											: "border-gray-700 bg-[#0D0D0D]/60 text-gray-300 hover:border-green-500/50 hover:bg-gray-700 hover:text-white"
+											: "glass-card"
 									}`}
 									style={{
 										animation: `fadeInUp 0.6s ease-out ${idx * 0.1}s both`,
@@ -225,11 +225,14 @@ function EventsClient() {
 											}}
 											className={`relative flex items-center justify-center transition-all duration-200 focus:outline-none ${
 												active
-													? "h-9 w-9 scale-110 transform rounded-full bg-gradient-to-r from-green-400 to-emerald-400 shadow-lg shadow-green-500/50"
-													: "h-8 w-8 rounded-full bg-gray-600 hover:bg-gray-500"
+													? "h-9 w-9 scale-110 transform bg-gradient-to-r from-green-400 to-emerald-400 shadow-lg shadow-green-500/50"
+													: "glass-card h-8 w-8"
 											}`}
 											aria-label={`Go to category group ${index + 1}`}
 											aria-current={active ? "true" : "false"}
+											style={{
+												borderRadius: "50%",
+											}}
 										>
 											{/* visible index inside the circular button */}
 											<span
@@ -266,7 +269,7 @@ function EventsClient() {
 							className={`group relative overflow-hidden rounded-md border-2 px-4 py-2 font-mono text-sm font-medium transition-all duration-300 sm:px-5 sm:text-base ${
 								selectedCategory === cat
 									? "border-green-500 bg-green-600/50 text-white shadow-lg shadow-green-500/50"
-									: "border-gray-700 bg-[#0D0D0D]/60 text-gray-300 hover:border-green-500/50 hover:bg-gray-700 hover:text-white"
+									: "glass-card"
 							}`}
 							style={{
 								animation: `fadeInUp 0.6s ease-out ${idx * 0.1}s both`,

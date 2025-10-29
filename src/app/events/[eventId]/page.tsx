@@ -182,13 +182,13 @@ const EventIdPage = () => {
 
 	return (
 		<div
-			className="relative mt-20 min-h-screen overflow-hidden bg-black/10 p-6 font-mono text-green-400"
+			className="xs:mt-20 xs:p-4 relative mt-16 min-h-screen overflow-hidden bg-black/10 p-3 font-mono text-green-400 sm:p-6"
 			onMouseMove={handleMouseMove}
 		>
 			{/* Interactive Background */}
 			{/* <MatrixBackground mousePosition={mousePosition} /> */}
 
-			<div className="relative z-20 container mx-auto px-4 py-8">
+			<div className="xs:px-4 xs:py-6 relative z-20 container mx-auto px-2 py-4 sm:py-8">
 				<MatrixNavigation />
 
 				<EventHeader
@@ -201,8 +201,8 @@ const EventIdPage = () => {
 					// countdown={timeUntilEvent}
 				/>
 
-				<div className="mb-8 grid gap-8 lg:grid-cols-2">
-					<div className="space-y-6">
+				<div className="xs:mb-8 xs:gap-6 mb-6 grid gap-4 sm:gap-8 lg:grid-cols-2">
+					<div className="xs:space-y-6 space-y-4">
 						<EventVisual
 							image={eventData.image || "/logo/sristi-logo.png"}
 							title={eventData.title}
@@ -211,7 +211,7 @@ const EventIdPage = () => {
 						/>
 
 						{!isParticipating && eventData.team_category === "solo" && (
-							<div className="p-6 backdrop-blur-sm">
+							<div className="xs:p-6 p-4 backdrop-blur-sm">
 								<div className="flex flex-col items-center gap-3">
 									<MatrixButton
 										onClick={handleSoloParticipate}
@@ -224,7 +224,7 @@ const EventIdPage = () => {
 						)}
 					</div>
 
-					<div className="space-y-6">
+					<div className="xs:space-y-6 space-y-4">
 						<EventStats
 							date={eventData.date}
 							time={eventData.time}
@@ -239,7 +239,7 @@ const EventIdPage = () => {
 							<TabNavigationSolo activeTab={activeTab} onTabChange={setActiveTab} />
 						)}
 
-						<div className="terminal-frame rounded-lg bg-black/60 p-6 backdrop-blur-sm">
+						<div className="terminal-frame xs:p-6 rounded-lg bg-black/60 p-4 backdrop-blur-sm">
 							{activeTab === "details" && (
 								<EventDetails
 									description={eventData.description}
@@ -287,6 +287,8 @@ const EventIdPage = () => {
 					</DialogContent>
 				</Dialog>
 			</div>
+
+			<div className="mb-16 md:hidden" />
 		</div>
 	);
 };

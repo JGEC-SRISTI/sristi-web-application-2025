@@ -137,12 +137,12 @@ function MePage() {
 
 	if (loading || AuthLoading || !isRegistered || !user) {
 		return (
-			<div className="flex min-h-screen items-center justify-center">
-				<div className="relative mx-auto max-w-md overflow-hidden rounded-lg border border-[#00FF41] bg-black p-8 text-center font-mono shadow-lg shadow-blue-500/20 backdrop-blur-sm">
-					<div className="relative mb-6 overflow-hidden border-[#00FF41] bg-black p-4 text-center">
-						<h2 className="matrix-text font-mono text-2xl font-bold text-[#00FF41]">
+			<div className="flex min-h-screen items-center justify-center px-4">
+				<div className="glass-card xs:p-6 relative mx-auto w-full max-w-[95%] overflow-hidden rounded-lg border border-[#00FF41] bg-black p-4 text-center font-mono shadow-lg shadow-blue-500/20 backdrop-blur-sm sm:p-8 md:max-w-md">
+					<div className="xs:mb-6 xs:p-4 relative mb-4 overflow-hidden border-[#00FF41] p-3 text-center">
+						<h2 className="matrix-text xs:text-xl font-mono text-lg font-bold text-[#00FF41] sm:text-2xl">
 							<span className="matrix-fall">[</span>
-							<span className="rubik-glitch-regular text-sm md:text-lg">
+							<span className="rubik-glitch-regular xs:text-sm text-xs md:text-lg">
 								PROFILE_NOT_FOUND
 							</span>
 							<span className="matrix-fall" style={{ animationDelay: "1.8s" }}>
@@ -150,19 +150,19 @@ function MePage() {
 							</span>
 						</h2>
 					</div>
-					<p className="mb-6 text-sm text-[#00FF41] md:text-lg">
+					<p className="xs:mb-6 xs:text-sm mb-4 text-xs text-[#00FF41] md:text-lg">
 						REGISTRATION_SEQUENCE_INCOMPLETE
 					</p>
-					<div className="space-y-3">
+					<div className="xs:space-y-3 space-y-2">
 						<Link
 							href="/users/register"
-							className="matrix-button block w-full rounded border border-[#00FF41] bg-black px-4 py-3 text-[#00FF41] transition-all hover:bg-[#00FF41] hover:text-black hover:shadow-lg hover:shadow-[#00FF41]/30"
+							className="matrix-button xs:px-4 xs:py-3 xs:text-sm block w-full rounded border border-[#00FF41] bg-black px-3 py-2 text-xs text-[#00FF41] transition-all hover:bg-[#00FF41] hover:text-black hover:shadow-lg hover:shadow-[#00FF41]/30"
 						>
 							INITIATE_REGISTRATION
 						</Link>
 						<Link
 							href="/"
-							className="matrix-button block w-full rounded border border-gray-400 bg-black px-4 py-3 text-gray-400 transition-all hover:bg-gray-400 hover:text-black hover:shadow-lg hover:shadow-gray-400/30"
+							className="matrix-button xs:px-4 xs:py-3 xs:text-sm block w-full rounded border border-gray-400 bg-black px-3 py-2 text-xs text-gray-400 transition-all hover:bg-gray-400 hover:text-black hover:shadow-lg hover:shadow-gray-400/30"
 						>
 							RETURN_TO_HOME
 						</Link>

@@ -20,14 +20,17 @@
 	font-family: sharemono;
 	src: url(/fonts/ShareTechMono-Regular.ttf) format("truetype");
 }
+
 @font-face {
 	font-family: bbh;
 	src: url(/fonts/bbh.ttf) format("truetype");
 }
+
 @font-face {
 	font-family: nero;
 	src: url(/fonts/Nero.otf) format("opentype");
 }
+
 @font-face {
 	font-family: melete;
 	src: url(/fonts/Melete-Regular.otf) format("opentype");
@@ -283,15 +286,15 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-    transition: background-color .5s ease;
-    --b: 1px;
-    --c: #9AE600;
-    --w: 8px;
-    border: var(--b) solid #0000;
-    --_g: #0000 90deg,var(--c) 0;
-    --_p: var(--w) var(--w) border-box no-repeat;
-    background: conic-gradient(from 90deg at top var(--b) left var(--b),var(--_g)) 0 0 / var(--_p),conic-gradient(from 180deg at top var(--b) right var(--b),var(--_g)) 100% 0 / var(--_p),conic-gradient(from 0deg at bottom var(--b) left var(--b),var(--_g)) 0 100% / var(--_p),conic-gradient(from -90deg at bottom var(--b) right var(--b),var(--_g)) 100% 100% / var(--_p);
-    transition-duration: .3s
+	transition: background-color .5s ease;
+	--b: 1px;
+	--c: #9AE600;
+	--w: 8px;
+	border: var(--b) solid #0000;
+	--_g: #0000 90deg, var(--c) 0;
+	--_p: var(--w) var(--w) border-box no-repeat;
+	background: conic-gradient(from 90deg at top var(--b) left var(--b), var(--_g)) 0 0 / var(--_p), conic-gradient(from 180deg at top var(--b) right var(--b), var(--_g)) 100% 0 / var(--_p), conic-gradient(from 0deg at bottom var(--b) left var(--b), var(--_g)) 0 100% / var(--_p), conic-gradient(from -90deg at bottom var(--b) right var(--b), var(--_g)) 100% 100% / var(--_p);
+	transition-duration: .3s
 }
 
 /*  */
@@ -347,6 +350,17 @@
 
 .terminal-text {
 	text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+.glass-card {
+	background: rgba(0, 20, 0, 0.3);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border: 1px solid rgba(0, 255, 0, 0.3);
+	border-radius: 8px;
+	box-shadow:
+		0 8px 32px rgba(0, 255, 0, 0.1),
+		inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .glitch {
@@ -607,245 +621,265 @@
 }
 
 .glass-card {
-  background: rgba(0, 20, 0, 0.2);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(0, 255, 0, 0.3);
-  border-radius: 8px;
-  box-shadow: 
-    0 8px 32px rgba(0, 255, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  position: relative;
-  overflow: hidden;
+	background: rgba(0, 20, 0, 0.2);
+	-webkit-backdrop-filter: blur(12px);
+	backdrop-filter: blur(12px);
+	border: 1px solid rgba(0, 255, 0, 0.3);
+	border-radius: 8px;
+	box-shadow:
+		0 8px 32px rgba(0, 255, 0, 0.1),
+		inset 0 1px 0 rgba(255, 255, 255, 0.2);
+	position: relative;
+	overflow: hidden;
 }
 
+
 .glass-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(0, 255, 0, 0.1),
-    transparent
-  );
-  transition: left 0.5s;
+	content: '';
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(90deg,
+			transparent,
+			rgba(0, 255, 0, 0.1),
+			transparent);
+	transition: left 0.5s;
 }
 
 .glass-card:hover::before {
-  left: 100%;
+	left: 100%;
 }
 
 /* Embla Carousel Styles */
 .embla {
-  overflow: hidden;
-  position: relative;
+	overflow: hidden;
+	position: relative;
 }
 
 .embla__container {
-  display: flex;
-  transition: transform 0.3s ease-in-out;
+	display: flex;
+	transition: transform 0.3s ease-in-out;
 }
 
 .embla__slide {
-  flex: 0 0 100%;
-  min-width: 0;
-  transition: opacity 0.3s ease-in-out;
+	flex: 0 0 100%;
+	min-width: 0;
+	transition: opacity 0.3s ease-in-out;
 }
 
 /* Ensure EventCard is visible */
 .event-card-container {
-  position: relative;
-  z-index: 20;
+	position: relative;
+	z-index: 20;
 }
 
 /* Glassmorphism effect for better readability */
 .glass-effect {
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(0, 255, 65, 0.3);
+	background: rgba(0, 0, 0, 0.7);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	border: 1px solid rgba(0, 255, 65, 0.3);
 }
 
 @layer utilities {
-  @keyframes slideInFromLeft {
-    from {
-      opacity: 0;
-      transform: translateX(-40px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
+	@keyframes slideInFromLeft {
+		from {
+			opacity: 0;
+			transform: translateX(-40px);
+		}
 
-  @keyframes slideInFromRight {
-    from {
-      opacity: 0;
-      transform: translateX(40px);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
+		to {
+			opacity: 1;
+			transform: translateX(0);
+		}
+	}
 
-  @keyframes slideOutToLeft {
-    from {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    to {
-      opacity: 0;
-      transform: translateX(-40px);
-    }
-  }
+	@keyframes slideInFromRight {
+		from {
+			opacity: 0;
+			transform: translateX(40px);
+		}
 
-  @keyframes slideOutToRight {
-    from {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    to {
-      opacity: 0;
-      transform: translateX(40px);
-    }
-  }
+		to {
+			opacity: 1;
+			transform: translateX(0);
+		}
+	}
 
-  @keyframes scaleIn {
-    from {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
+	@keyframes slideOutToLeft {
+		from {
+			opacity: 1;
+			transform: translateX(0);
+		}
 
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+		to {
+			opacity: 0;
+			transform: translateX(-40px);
+		}
+	}
 
-  @keyframes pulse-glow {
-    0%,
-    100% {
-      box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
-    }
-    50% {
-      box-shadow: 0 0 30px rgba(34, 197, 94, 0.5);
-    }
-  }
+	@keyframes slideOutToRight {
+		from {
+			opacity: 1;
+			transform: translateX(0);
+		}
 
-  .animate-slide-in-left {
-    animation: slideInFromLeft 0.5s ease-out;
-  }
+		to {
+			opacity: 0;
+			transform: translateX(40px);
+		}
+	}
 
-  .animate-slide-in-right {
-    animation: slideInFromRight 0.5s ease-out;
-  }
+	@keyframes scaleIn {
+		from {
+			opacity: 0;
+			transform: scale(0.95);
+		}
 
-  .animate-slide-out-left {
-    animation: slideOutToLeft 0.5s ease-in;
-  }
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
 
-  .animate-slide-out-right {
-    animation: slideOutToRight 0.5s ease-in;
-  }
+	@keyframes fadeInUp {
+		from {
+			opacity: 0;
+			transform: translateY(20px);
+		}
 
-  .animate-scale-in {
-    animation: scaleIn 0.4s ease-out;
-  }
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
 
-  .animate-fade-in-up {
-    animation: fadeInUp 0.6s ease-out;
-  }
+	@keyframes pulse-glow {
 
-  .animate-pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite;
-  }
+		0%,
+		100% {
+			box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+		}
+
+		50% {
+			box-shadow: 0 0 30px rgba(34, 197, 94, 0.5);
+		}
+	}
+
+	.animate-slide-in-left {
+		animation: slideInFromLeft 0.5s ease-out;
+	}
+
+	.animate-slide-in-right {
+		animation: slideInFromRight 0.5s ease-out;
+	}
+
+	.animate-slide-out-left {
+		animation: slideOutToLeft 0.5s ease-in;
+	}
+
+	.animate-slide-out-right {
+		animation: slideOutToRight 0.5s ease-in;
+	}
+
+	.animate-scale-in {
+		animation: scaleIn 0.4s ease-out;
+	}
+
+	.animate-fade-in-up {
+		animation: fadeInUp 0.6s ease-out;
+	}
+
+	.animate-pulse-glow {
+		animation: pulse-glow 2s ease-in-out infinite;
+	}
 }
 
 .rubik-glitch-regular {
-  font-family: "Rubik Glitch", system-ui;
-  font-weight: 400;
-  font-style: normal;
+	font-family: "Rubik Glitch", system-ui;
+	font-weight: 400;
+	font-style: normal;
 }
+
 .rubik-glitch-bold {
-  font-family: "Rubik Glitch", system-ui;
-  font-weight: 700;
-  font-style: normal;
+	font-family: "Rubik Glitch", system-ui;
+	font-weight: 700;
+	font-style: normal;
 }
+
 .metal-mania-regular {
-  font-family: "Metal Mania", system-ui;
-  font-weight: 400;
-  font-style: normal;
+	font-family: "Metal Mania", system-ui;
+	font-weight: 400;
+	font-style: normal;
 }
 
 .doto-regular {
-  font-family: "Doto", sans-serif;
-  font-optical-sizing:auto;
-  font-weight: 800;
-  font-style: normal;
-  font-variation-settings:
-    "ROND" 100;
+	font-family: "Doto", sans-serif;
+	font-optical-sizing: auto;
+	font-weight: 800;
+	font-style: normal;
+	font-variation-settings:
+		"ROND" 100;
 }
 
 .rubik-pixels-regular {
-  font-family: "Rubik Pixels", system-ui;
-  font-weight: 400;
-  font-style: normal;
+	font-family: "Rubik Pixels", system-ui;
+	font-weight: 400;
+	font-style: normal;
 }
+
 .saira-stencil-one-regular {
-  font-family: "Saira Stencil One", sans-serif;
-  font-weight: 400;
-  font-style: normal;
+	font-family: "Saira Stencil One", sans-serif;
+	font-weight: 400;
+	font-style: normal;
 }
 
 .noto-sans-jp-regular {
-  font-family: "Noto Sans JP", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 600;
-  font-style: normal;
+	font-family: "Noto Sans JP", sans-serif;
+	font-optical-sizing: auto;
+	font-weight: 600;
+	font-style: normal;
 }
 
 .grenze-gotisch-regular {
-  font-family: "Grenze Gotisch", serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-style: normal;
+	font-family: "Grenze Gotisch", serif;
+	font-optical-sizing: auto;
+	font-weight: 400;
+	font-style: normal;
 }
 
 /* Add to your global CSS */
 .preserve-3d {
-  transform-style: preserve-3d;
+	transform-style: preserve-3d;
 }
 
 .backface-hidden {
-  backface-visibility: hidden;
+	backface-visibility: hidden;
 }
 
 .rotate-y-180 {
-  transform: rotateY(180deg);
+	transform: rotateY(180deg);
 }
 
 
 @keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+
+	0%,
+	100% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0;
+	}
 }
 
 .blinking-cursor {
-  animation: blink 1s steps(1) infinite;
+	animation: blink 1s steps(1) infinite;
 }
+
 /* Smooth transitions for the flip */
 /* * {
   transition: transform 0.5s ease-in-out;
