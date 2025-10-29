@@ -61,6 +61,14 @@ export class APIClient {
         return this.request('/events/list');
     }
 
+    async getEventCategories() {
+        return this.request('/events/categories');
+    }
+
+    async getEventsByCategory(category: string) {
+        return this.request(`/events/by-category?category=${encodeURIComponent(category)}`);
+    }
+
     async getEvent(eventId: string) {
         return this.request(`/events/get?eventId=${eventId}`);
     }

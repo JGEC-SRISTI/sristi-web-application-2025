@@ -1,7 +1,7 @@
 "use client";
 
 import type { Events } from "@/types/EventTypes";
-import { supabase } from "@/lib/supabase/client";
+import { apiClient } from "@/lib/api-client";
 import { useEffect, useState, useRef } from "react";
 import { EventCard } from "@/components/common/EventCard";
 import { db } from "@/constatnts/db-details";
@@ -27,17 +27,17 @@ function EventsClient() {
 
 	useEffect(() => {
 		const fetchCategories = async () => {
-			const { data, error } = await supabase.rpc("get_distinct_categories");
-			if (error) {
+			try {
+				const response: any = await apiClient.getEventCategories();
+				if (response.success && response.data?.length) {
+					setCategories(response.data);
+					setSelectedCategory(response.data[0]);
+				}
+			} catch (error) {
 				console.error("Error fetching categories:", error);
+			} finally {
 				setLoadingCategories(false);
-				return;
 			}
-			if (data?.length) {
-				setCategories(data);
-				setSelectedCategory(data[0]);
-			}
-			setLoadingCategories(false);
 		};
 		fetchCategories();
 	}, []);
@@ -68,14 +68,12 @@ function EventsClient() {
 					}
 				}
 
-				const { data, error } = await supabase
-					.from(db.tables.EVENT_TABLE)
-					.select("*")
-					.eq("event_category", selectedCategory);
+				const response: any = await apiClient.getEventsByCategory(selectedCategory);
 
-				if (error) throw error;
+				if (!response.success) throw new Error(response.message);
 
-				setEvents(data || []);
+				const data = response.data || [];
+				setEvents(data);
 				if (typeof window !== "undefined") {
 					sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
 				}
