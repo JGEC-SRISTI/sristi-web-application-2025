@@ -15,6 +15,7 @@ export interface Team {
 	instagram?: string;
 	linkedin?: string;
 	facebook?: string;
+	className?: string; // Optional className for image positioning
 }
 
 interface TeamCardProps {
