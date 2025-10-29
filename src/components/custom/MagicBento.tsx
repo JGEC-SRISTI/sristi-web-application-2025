@@ -69,14 +69,16 @@ const cardData: BentoCardProps[] = [
 		color: "#060010",
 		title: "Miscellaneous",
 		description: "",
-		label: "",
+		image: "/Events/misc-event-bg.png",
+		label: "Miscellaneous",
 		link: "/events/category/MISCELLANEOUS",
 	},
 	{
 		color: "#060010",
 		title: "Managerial",
 		description: "enhancing managing, marketing and operation skills of individuals/groups",
-		label: "",
+		label: "Managerial",
+		image: "/Events/managerial-event-bg.png",
 		link: "/events/category/MANAGERIAL",
 	},
 	{
@@ -84,14 +86,16 @@ const cardData: BentoCardProps[] = [
 		title: "On-site",
 		description:
 			" We propose to organize a sequence of entertaining and lively events for indulging the crowd actively during the fest days",
-		label: "",
+		label: "On-site",
+		image: "/Events/onsite-event-bg.png",
 		link: "/events/category/ONSITE",
 	},
 	{
 		color: "#060010",
 		title: "Gamiacs",
 		description: "Why fight when we cangame it out?",
-		label: "",
+		label: "Gamiacs",
+		image: "/Events/gamiac-event-bg.png",
 		link: "/events/category/GAMIACS",
 	},
 ];
@@ -652,11 +656,11 @@ const MagicBento: React.FC<BentoProps> = ({
               grid-row: 3;
             }
             .card-responsive .card:nth-child(8) {
-              aspect-ratio: 5/2;
+              aspect-ratio: 4/3;
 			  grid-column: 3 /span 2;
             }
             .card-responsive .card:nth-child(7) {
-              aspect-ratio: 5/2;
+              aspect-ratio: 4/3;
 			  grid-column: 1 /span 2;
             }
           }
