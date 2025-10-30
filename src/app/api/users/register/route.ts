@@ -4,10 +4,26 @@ import { db } from '@/constatnts/db-details';
 
 export async function POST(request: NextRequest) {
     try {
-        const body = await request.json();
-        const { authId, name, email, phone, institution, roll, whatsapp, image } = body;
+      const body = await request.json();
+      
+        const { id,
+			username,
+			first_name,
+			last_name,
+			email,
+			mobile_no,
+			department,
+			yearOfStudy,
+			year_of_passing,
+			college,
+			gender,
+			package_type,
+			paid,
+			amount_to_be_paid,
+			participation_key
+        } = body;
 
-        if (!authId || !name || !email) {
+        if (!id || !username || !email) {
             return NextResponse.json(
                 { success: false, message: 'Required fields are missing' },
                 { status: 400 }
@@ -18,7 +34,7 @@ export async function POST(request: NextRequest) {
         const { data: existingUser } = await supabaseAdmin
             .from(db.tables.SAVED_USER_TABLE)
             .select('id')
-            .eq('id', authId)
+            .eq('id', id)
             .single();
 
         if (existingUser) {
@@ -31,14 +47,21 @@ export async function POST(request: NextRequest) {
         const { data, error } = await supabaseAdmin
             .from(db.tables.SAVED_USER_TABLE)
             .insert([{
-                auth_id: authId,
-                name,
-                email,
-                phone,
-                institution,
-                roll,
-                whatsapp,
-                image
+              id,
+			username,
+			first_name,
+			last_name,
+			email,
+			mobile_no,
+			department,
+			yearOfStudy,
+			year_of_passing,
+			college,
+			gender,
+			package_type,
+			paid,
+			amount_to_be_paid,
+			participation_key
             }])
             .select()
             .single();
@@ -51,7 +74,7 @@ export async function POST(request: NextRequest) {
             );
         }
 
-        return NextResponse.json({ success: true, data });
+        return NextResponse.json({ success: true, data },{ status: 200 });
     } catch (error) {
         console.error('Unexpected error:', error);
         return NextResponse.json(

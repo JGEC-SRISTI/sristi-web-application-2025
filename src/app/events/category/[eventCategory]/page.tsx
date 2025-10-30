@@ -9,6 +9,7 @@ import { set } from "zod";
 import Loading from "@/app/loading";
 import { scale } from "framer-motion";
 import { useParams, useSearchParams } from "next/navigation";
+import { apiClient } from "@/lib/api-client";
 
 function EventsClient() {
 	const [events, setEvents] = useState<Events[]>([]);
@@ -28,16 +29,20 @@ function EventsClient() {
 	useEffect(() => {
 		const fetchEvents = async () => {
 			setLoading(true);
-			const { data, error } = await supabase
-				.from(db.tables.EVENT_TABLE)
-				.select("*")
-				.eq("event_category", eventCategory || "MISCELLANEOUS");
-			if (error) {
-				console.log(error);
+			const resEventCategory: any = await apiClient.getEventsByCategory(
+				eventCategory || "MISCELLANEOUS"
+			);
+			console.log(resEventCategory);
+			const data = resEventCategory.data;
+
+			if (resEventCategory.success === false) {
+				setEvents([]);
+				setLoading(false);
 				return;
 			}
 			if (!data || data.length === 0) {
 				setEvents([]);
+				setLoading(false);
 				return;
 			}
 			setEvents(data);

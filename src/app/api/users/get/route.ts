@@ -17,11 +17,11 @@ export async function GET(request: NextRequest) {
 
         const { data: user, error } = await supabaseAdmin
             .from(db.tables.SAVED_USER_TABLE)
-            .select('*')
+            .select('id')
             .eq('id', userId)
             .single();
 
-        if (error) {
+        if (error && error.code!=='PGRST116') {
             console.error('User fetch error:', error);
             return NextResponse.json(
                 { success: false, message: 'Unable to retrieve user information' },

@@ -33,7 +33,7 @@ export const EventVisual = ({
 			<div className="relative aspect-[4/5] max-h-fit w-full sm:aspect-[4/5]">
 				<Image
 					src={image}
-					alt={title}
+					alt={title || "Event Image"}
 					fill
 					priority
 					className={`object-cover transition-all duration-700 ${

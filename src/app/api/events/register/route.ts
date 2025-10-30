@@ -34,8 +34,9 @@ export async function POST(request: NextRequest) {
             .insert([{
                 user_id: userId,
                 event_id: eventId,
-                payment_status: 'pending',
-                registration_date: new Date().toISOString()
+                isParticipating: true,
+                // payment_status: 'pending',
+                // registration_date: new Date().toISOString()
             }])
             .select()
             .single();
