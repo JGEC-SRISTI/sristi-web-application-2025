@@ -11,10 +11,12 @@ import { MatrixButton } from "@/components/events/MatrixButton";
 import { MatrixError } from "@/components/events/MatrixEventError";
 import { MatrixNavigation } from "@/components/events/MatrixNavigation";
 import { TabNavigation } from "@/components/events/TabNavigation";
+import { TabNavigationSolo } from "@/components/events/TabNavigationSolo";
 import { Button } from "@/components/ui/button";
 import { db } from "@/constatnts/db-details";
 import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
+import { apiClient } from "@/lib/api-client";
 import { supabase } from "@/lib/supabase/client";
 import { Events } from "@/types/EventTypes";
 import alreadyPaidForEvent from "@/Utils/alreadyPaidForEvent";
@@ -44,27 +46,26 @@ const EventIdPage = () => {
 		const fetchEventData = async () => {
 			try {
 				setLoading(true);
+				const eventdata: any = await apiClient.getEvent(eventId);
+				if (eventdata.success === false) {
+					throw new Error(eventdata.message);
+				}
 
-				const { data, error } = await supabase
-					.from(db.tables.EVENT_TABLE)
-					.select("*")
-					.eq("id", eventId)
-					.single();
-				if (error || !data) throw error || new Error("Event not found");
+				const data = eventdata.data;
 				setEventData(data);
 
 				if (AuthenticatedUser) {
-					const { data: ParticipatingData, error: user_evenT_error } = await supabase
-						.from(db.tables.USER_EVENT_PAIRS)
-						.select("*")
-						.eq("user_id", AuthenticatedUser?.id)
-						.eq("event_id", eventId)
-						.maybeSingle();
-
-					if (user_evenT_error && user_evenT_error.code !== "PGRST116") {
-						console.log(user_evenT_error);
-						throw error;
+					const participationRes: any = await apiClient.checkEventRegistration(
+						AuthenticatedUser.id,
+						eventId
+					);
+					if (participationRes.success === false) {
+						setIsParticipating(false);
+						return;
 					}
+
+					const ParticipatingData = participationRes.data;
+
 					if (ParticipatingData) setIsParticipating(ParticipatingData.isParticipating);
 				}
 			} catch (error) {
@@ -76,41 +77,41 @@ const EventIdPage = () => {
 		if (eventId && !sessionLoading) fetchEventData();
 	}, [eventId, AuthenticatedUser?.id, sessionLoading]);
 
-	useEffect(() => {
-		if (!eventData?.date) return;
+	// useEffect(() => {
+	// 	if (!eventData?.date) return;
 
-		const updateCountdown = () => {
-			const eventDate = new Date(`${eventData.date}T09:0:0`);
-			const now = new Date();
-			const diff = eventDate.getTime() - now.getTime();
+	// 	const updateCountdown = () => {
+	// 		const eventDate = new Date(`${eventData.date}T09:0:0`);
+	// 		const now = new Date();
+	// 		const diff = eventDate.getTime() - now.getTime();
 
-			if (diff <= 0) {
-				setTimeUntilEvent("LIVE_NOW");
-				return;
-			}
+	// 		if (diff <= 0) {
+	// 			setTimeUntilEvent("LIVE_NOW");
+	// 			return;
+	// 		}
 
-			const totalSeconds = Math.floor(diff / 1000);
-			const days = Math.floor(totalSeconds / (3600 * 24));
-			const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
-			const minutes = Math.floor((totalSeconds % 3600) / 60);
+	// 		const totalSeconds = Math.floor(diff / 1000);
+	// 		const days = Math.floor(totalSeconds / (3600 * 24));
+	// 		const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+	// 		const minutes = Math.floor((totalSeconds % 3600) / 60);
 
-			let formatted = [];
-			if (days > 0) formatted.push(`${days}d`);
-			if (hours > 0 || days > 0) formatted.push(`${hours}h`);
-			if (minutes > 0 || hours > 0 || days > 0) formatted.push(`${minutes}m`);
+	// 		let formatted = [];
+	// 		if (days > 0) formatted.push(`${days}d`);
+	// 		if (hours > 0 || days > 0) formatted.push(`${hours}h`);
+	// 		if (minutes > 0 || hours > 0 || days > 0) formatted.push(`${minutes}m`);
 
-			setTimeUntilEvent(formatted.join(" "));
-		};
+	// 		setTimeUntilEvent(formatted.join(" "));
+	// 	};
 
-		updateCountdown();
-		const interval = setInterval(updateCountdown, 60000);
-		return () => clearInterval(interval);
-	}, [eventData?.date]);
+	// 	updateCountdown();
+	// 	const interval = setInterval(updateCountdown, 60000);
+	// 	return () => clearInterval(interval);
+	// }, [eventData?.date]);
 
 	// Mouse tracking for interactive background
-	const handleMouseMove = useCallback((e: React.MouseEvent) => {
-		setMousePosition({ x: e.clientX, y: e.clientY });
-	}, []);
+	// const handleMouseMove = useCallback((e: React.MouseEvent) => {
+	// 	setMousePosition({ x: e.clientX, y: e.clientY });
+	// }, []);
 
 	const handleShare = async () => {
 		if (navigator.share && eventData) {
@@ -154,7 +155,7 @@ const EventIdPage = () => {
 	return (
 		<div
 			className="relative mt-20 min-h-screen overflow-hidden bg-black/10 p-6 font-mono text-green-400"
-			onMouseMove={handleMouseMove}
+			// onMouseMove={handleMouseMove}
 		>
 			{/* Interactive Background */}
 			{/* <MatrixBackground mousePosition={mousePosition} /> */}
@@ -203,7 +204,12 @@ const EventIdPage = () => {
 							category={eventData.event_category}
 						/>
 
-						<TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
+						{eventData.team_category === "team" && (
+							<TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
+						)}
+						{eventData.team_category === "solo" && (
+							<TabNavigationSolo activeTab={activeTab} onTabChange={setActiveTab} />
+						)}
 
 						<div className="terminal-frame rounded-lg bg-black/60 p-6 backdrop-blur-sm">
 							{activeTab === "details" && (
