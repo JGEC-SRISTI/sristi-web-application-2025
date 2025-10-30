@@ -95,7 +95,7 @@ const cardData: BentoCardProps[] = [
 		title: "Gamics",
 		description: "Why fight when we can game it out?",
 		label: "Gamics",
-		image: "/Events/gamics-event-bg.png",
+		image: "/Events/gamiac-bg.png",
 		link: "/events/category/GAMICS",
 	},
 ];
