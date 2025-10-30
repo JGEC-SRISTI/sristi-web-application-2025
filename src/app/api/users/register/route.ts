@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
         const { data: existingUser } = await supabaseAdmin
             .from(db.tables.SAVED_USER_TABLE)
             .select('id')
-            .eq('auth_id', authId)
+            .eq('id', authId)
             .single();
 
         if (existingUser) {

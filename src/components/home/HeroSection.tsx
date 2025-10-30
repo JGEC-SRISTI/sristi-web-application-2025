@@ -41,7 +41,7 @@ const HeroSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref) 
 			<div className="absolute top-[72%] right-0 left-0 mx-auto flex h-auto w-full flex-col items-center justify-center gap-2 px-4 sm:top-[75%] sm:gap-3 md:items-end lg:right-auto lg:left-[47%] lg:h-[16%] lg:w-1/2 lg:flex-row lg:items-center lg:px-0">
 				{/* ^--- Changed to full-width, centered, flex-col on mobile and tablet.
                          Reverts to horizontal layout on `lg` screens (desktop). */}
-				<div className="text-center font-[sourcecode] text-[10px] text-lime-300 xs:text-xs sm:text-sm md:text-right lg:text-left lg:text-base">
+				<div className="xs:text-xs text-center font-[sourcecode] text-[10px] text-lime-300 sm:text-sm md:text-right lg:text-left lg:text-base">
 					{/* ^--- Center alignment for mobile, right align on tablet, left align on desktop */}
 					<h1>Transmission Incoming</h1>
 					<h1>Event Horizon 26 NOV</h1>
@@ -64,7 +64,7 @@ const HeroSection = React.forwardRef<HTMLElement, { id: string }>(({ id }, ref) 
 						Presents
 					</h1>
 					<h1
-						className="xs:text-5xl text-center font-[melete] text-4xl font-bold text-lime-300 sm:text-6xl md:text-7xl lg:text-left lg:text-8xl"
+						className="xs:text-5xl text-center font-[melete] text-4xl font-bold text-lime-300 sm:text-6xl md:text-6xl lg:text-left lg:text-7xl"
 						//  ^--- CHANGED: Smoother text ramp for small screens
 					>
 						<Text text="SRISTI" />
