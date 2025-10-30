@@ -11,6 +11,7 @@ import useGetLocation from "@/hooks/useCheckLocation";
 import { useSession } from "@/contexts/SessionContext";
 import Loading from "@/app/loading";
 import Link from "next/link";
+import { apiClient } from "@/lib/api-client";
 
 function EventsClient() {
 	const [userEvents, setUserEvents] = useState<Events[]>([]);
@@ -27,18 +28,21 @@ function EventsClient() {
 				return;
 			}
 
-			setLoading(true);
 			setError(null);
 
 			try {
-				const { data: userEventData, error: userEventError } = await supabase
-					.from(db.tables.POSSIBLE_EVENTS_USERS_PAIR)
-					.select("event_id")
-					.eq("user_id", user.id)
-					.eq("isParticipating", true);
+				setLoading(true);
+				const userEventResult: any = await apiClient.getUserEvents(user.id);
+				console.log(userEventResult);
 
-				if (userEventError) {
-					console.error("Error fetching user events:", userEventError);
+				// const { data: userEventData, error: userEventError } = await supabase
+				// 	.from(db.tables.POSSIBLE_EVENTS_USERS_PAIR)
+				// 	.select("event_id")
+				// 	.eq("user_id", user.id)
+				// 	.eq("isParticipating", true);
+				const userEventData = userEventResult.data;
+				if (userEventResult.success === false) {
+					console.error("Error fetching user events:", userEventResult.message);
 					setError("Failed to fetch your events");
 					return;
 				}
@@ -47,20 +51,22 @@ function EventsClient() {
 					return;
 				}
 
-				const eventIds = userEventData.map((ue) => ue.event_id);
-				const { data, error: eventsError } = await supabase
-					.from(db.tables.EVENT_TABLE)
-					.select("*")
-					.in("id", eventIds);
+				const eventIds = userEventData.map((ue: any) => ue.event_id);
 
-				if (eventsError) {
-					console.error("Error fetching event details:", eventsError);
+				const eventsArrayRes: any = await apiClient.getEventsArray(eventIds);
+				console.log(eventsArrayRes);
+				if (eventsArrayRes.success === false) {
+					console.error("Error fetching event details:", eventsArrayRes.message);
 					setError("Failed to fetch event details");
 					return;
 				}
 
-				setUserEvents(data || []);
-			} catch (err) {
+				setUserEvents(eventsArrayRes.data || []);
+			} catch (err: any) {
+				if (err.status === 404) {
+					setUserEvents([]);
+					return;
+				}
 				console.error("Unexpected error:", err);
 				setError("An unexpected error occurred");
 			} finally {

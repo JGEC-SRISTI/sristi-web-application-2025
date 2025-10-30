@@ -21,6 +21,7 @@ import { db } from "@/constatnts/db-details";
 import { env } from "@/constatnts/env";
 import { useSession } from "@/contexts/SessionContext";
 import { useSafeUser } from "@/contexts/UserContext";
+import { apiClient } from "@/lib/api-client";
 import { supabase } from "@/lib/supabase/client";
 import { Events } from "@/types/EventTypes";
 import alreadyPaidForEvent from "@/Utils/alreadyPaidForEvent";
@@ -66,42 +67,30 @@ const EventIdPage = () => {
 							setLoading(false);
 							// Still fetch participation in background
 							if (AuthenticatedUser) {
-								supabase
-									.from(db.tables.USER_EVENT_PAIRS)
-									.select("*")
-									.eq("user_id", AuthenticatedUser.id)
-									.eq("event_id", eventId)
-									.maybeSingle()
-									.then(({ data }) => {
-										if (data) setIsParticipating(data.isParticipating);
-									});
+								alreadyPaidForEvent(AuthenticatedUser.id, eventId).then(
+									(result) => {
+										env.ENV_STATE === "dev" &&
+											env.ENV_STATE === "dev" &&
+											console.log(result);
+										setIsParticipating(result);
+									}
+								);
 							}
+							setLoading(false);
 							return;
 						}
 					}
 				}
+				// env.ENV_STATE === "dev" && console.log("📡 Fetching event data for", eventId);
 
-				const eventPromise = supabase
-					.from(db.tables.EVENT_TABLE)
-					.select("*")
-					.eq("id", eventId)
-					.single();
-
-				const participationPromise = AuthenticatedUser
-					? supabase
-							.from(db.tables.USER_EVENT_PAIRS)
-							.select("*")
-							.eq("user_id", AuthenticatedUser?.id)
-							.eq("event_id", eventId)
-							.maybeSingle()
-					: Promise.resolve({ data: null, error: null });
-
-				const [eventResult, participationResult] = await Promise.all([
-					eventPromise,
-					participationPromise,
+				const [eventResult, participationResult]: [any, any] = await Promise.all([
+					apiClient.getEvent(eventId),
+					alreadyPaidForEvent(AuthenticatedUser?.id || "", eventId),
 				]);
+				// env.ENV_STATE === "dev" && console.log("✅ getEvent response:", eventResult);
+				// env.ENV_STATE === "dev" && console.log("✅ participation response:", participationResult);
 
-				if (eventResult.error || !eventResult.data) {
+				if (!eventResult) {
 					throw eventResult.error || new Error("Event not found");
 				}
 
@@ -118,16 +107,18 @@ const EventIdPage = () => {
 					);
 				}
 
-				if (participationResult.error && participationResult.error.code !== "PGRST116") {
-					env.ENV_STATE === "dev" && console.log(participationResult.error);
-					throw participationResult.error;
-				}
-
-				if (participationResult.data) {
-					setIsParticipating(participationResult.data.isParticipating);
+				// if (participationResult.error && participationResult.error.code !== "PGRST116") {
+				// 	env.ENV_STATE === "dev" && console.log(participationResult.error);
+				// 	throw participationResult.error;
+				// }
+				env.ENV_STATE === "dev" && console.log(participationResult);
+				if (participationResult) {
+					setIsParticipating(participationResult);
 				}
 			} catch (error) {
 				console.error("Error fetching event:", error);
+				setLoading(false);
+				// setEventData(undefined);
 			} finally {
 				setLoading(false);
 			}
@@ -135,41 +126,41 @@ const EventIdPage = () => {
 		if (eventId && !sessionLoading) fetchEventData();
 	}, [eventId, AuthenticatedUser?.id, sessionLoading]);
 
-	useEffect(() => {
-		if (!eventData?.date) return;
+	// useEffect(() => {
+	// 	if (!eventData?.date) return;
 
-		const updateCountdown = () => {
-			const eventDate = new Date(`${eventData.date}T09:0:0`);
-			const now = new Date();
-			const diff = eventDate.getTime() - now.getTime();
+	// 	const updateCountdown = () => {
+	// 		const eventDate = new Date(`${eventData.date}T09:0:0`);
+	// 		const now = new Date();
+	// 		const diff = eventDate.getTime() - now.getTime();
 
-			if (diff <= 0) {
-				setTimeUntilEvent("LIVE_NOW");
-				return;
-			}
+	// 		if (diff <= 0) {
+	// 			setTimeUntilEvent("LIVE_NOW");
+	// 			return;
+	// 		}
 
-			const totalSeconds = Math.floor(diff / 1000);
-			const days = Math.floor(totalSeconds / (3600 * 24));
-			const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
-			const minutes = Math.floor((totalSeconds % 3600) / 60);
+	// 		const totalSeconds = Math.floor(diff / 1000);
+	// 		const days = Math.floor(totalSeconds / (3600 * 24));
+	// 		const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+	// 		const minutes = Math.floor((totalSeconds % 3600) / 60);
 
-			let formatted = [];
-			if (days > 0) formatted.push(`${days}d`);
-			if (hours > 0 || days > 0) formatted.push(`${hours}h`);
-			if (minutes > 0 || hours > 0 || days > 0) formatted.push(`${minutes}m`);
+	// 		let formatted = [];
+	// 		if (days > 0) formatted.push(`${days}d`);
+	// 		if (hours > 0 || days > 0) formatted.push(`${hours}h`);
+	// 		if (minutes > 0 || hours > 0 || days > 0) formatted.push(`${minutes}m`);
 
-			setTimeUntilEvent(formatted.join(" "));
-		};
+	// 		setTimeUntilEvent(formatted.join(" "));
+	// 	};
 
-		updateCountdown();
-		const interval = setInterval(updateCountdown, 60000);
-		return () => clearInterval(interval);
-	}, [eventData?.date]);
+	// 	updateCountdown();
+	// 	const interval = setInterval(updateCountdown, 60000);
+	// 	return () => clearInterval(interval);
+	// }, [eventData?.date]);
 
 	// Mouse tracking for interactive background
-	const handleMouseMove = useCallback((e: React.MouseEvent) => {
-		setMousePosition({ x: e.clientX, y: e.clientY });
-	}, []);
+	// const handleMouseMove = useCallback((e: React.MouseEvent) => {
+	// 	setMousePosition({ x: e.clientX, y: e.clientY });
+	// }, []);
 
 	const handleShare = async () => {
 		if (navigator.share && eventData) {
@@ -180,7 +171,7 @@ const EventIdPage = () => {
 					url: window.location.href,
 				});
 			} catch (error) {
-				console.log("Share failed:", error);
+				env.ENV_STATE === "dev" && console.log("Share failed:", error);
 			}
 		} else {
 			navigator.clipboard.writeText(window.location.href);
@@ -198,15 +189,14 @@ const EventIdPage = () => {
 
 		try {
 			setIsParticipating(true);
-			const { error } = await supabase.from(db.tables.USER_EVENT_PAIRS).upsert({
-				user_id: AuthenticatedUser?.id,
-				event_id: eventId,
-				isParticipating: true,
-			});
+			const participateRes: any = await apiClient.registerForEvent(
+				AuthenticatedUser?.id || "",
+				eventId || ""
+			);
 
-			if (error) {
-				console.log(error);
-				throw error;
+			if (participateRes.success === false) {
+				env.ENV_STATE === "dev" && console.log(participateRes.error);
+				throw participateRes.error;
 			}
 			showToast(
 				`Successfully participated in the ${eventData?.title}!`,
@@ -218,15 +208,25 @@ const EventIdPage = () => {
 			setIsParticipating(false);
 		}
 	};
+	// env.ENV_STATE === "dev" && console.log("Event Page Render Checkpoints:", eventData);
+	// console.log({
+	// 	sessionLoading,
+	// 	loading,
+	// 	eventDataEmpty: !eventData,
+	// 	eventIdEmpty: !eventId,
+	// 	isParticipating,
+	// 	imageLoaded,
+	// });
 
-	if (loading) return <EventSkeleton />;
+	const isLoading =
+		sessionLoading || loading || !eventData || !eventId || isParticipating === undefined;
+	// !imageLoaded;
+
+	if (isLoading) return <EventSkeleton />;
 	if (!eventData) return <MatrixError onRetry={() => window.location.reload()} />;
 
 	return (
-		<div
-			className="relative mt-16 overflow-hidden bg-black/10 p-3 font-mono text-green-400 sm:p-6 md:mt-20 md:min-h-screen [@media(min-width:375px)]:p-4 [@media(min-width:425px)]:p-5"
-			onMouseMove={handleMouseMove}
-		>
+		<div className="relative mt-16 overflow-hidden bg-black/10 p-3 font-mono text-green-400 sm:p-6 md:mt-20 md:min-h-screen [@media(min-width:375px)]:p-4 [@media(min-width:425px)]:p-5">
 			{/* Interactive Background */}
 			{/* <MatrixBackground mousePosition={mousePosition} /> */}
 

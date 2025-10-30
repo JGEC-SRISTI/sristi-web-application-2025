@@ -21,8 +21,7 @@ export async function GET(request: NextRequest) {
                 event:${db.tables.EVENT_TABLE}(*)
             `)
             .eq('user_id', userId)
-            .order('registration_date', { ascending: false });
-
+            
         if (error) {
             console.error('User events fetch error:', error);
             return NextResponse.json(

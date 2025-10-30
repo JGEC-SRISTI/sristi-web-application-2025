@@ -13,7 +13,7 @@ import { supabase } from "@/lib/supabase/client";
 import { safeUserData, validateUserData } from "@/Utils/UserValidation";
 import { db } from "@/constatnts/db-details";
 import { env } from "@/constatnts/env";
-
+import axios, { AxiosError } from "axios";
 const initialState: UserState = {
 	user: null,
 	loading: false,
@@ -90,31 +90,17 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 				payload: true,
 			});
 
-			const { data, error } = await supabase
-				.from(db.tables.SAVED_USER_TABLE)
-				.select("*")
-				.eq("id", user.id)
-				.single();
-			if (error?.code === "PGRST116") {
-				// No rows found
-				dispatch({
-					type: "SET_IS_REGISTERED",
-					payload: false,
-				});
-				dispatch({
-					type: "SET_USER",
-					payload: null,
-				});
-				return;
-			}
-			if (error) {
-				throw error;
-			}
+			const userData = await axios.get("/api/users/by-auth", {
+				params: { authId: user.id },
+			});
 
+			if (userData.data.success === false) {
+				throw new Error("Error fetching user data");
+			}
 			// Check if user exists in the table
-			if (data) {
-				if (validateUserData(data)) {
-					const safeData = safeUserData(data);
+			if (userData.data.success && userData.data.data) {
+				if (validateUserData(userData.data.data)) {
+					const safeData = safeUserData(userData.data.data);
 					if (safeData) {
 						dispatch({
 							type: "SET_USER",
@@ -159,6 +145,20 @@ export const UserProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 				});
 			}
 		} catch (error) {
+			if (axios.isAxiosError(error)) {
+				if (error.response?.status === 404 || error.response?.data.code === "PGRST116") {
+					// No rows found
+					dispatch({
+						type: "SET_IS_REGISTERED",
+						payload: false,
+					});
+					dispatch({
+						type: "SET_USER",
+						payload: null,
+					});
+					return;
+				}
+			}
 			const errorMessage =
 				error instanceof Error
 					? error.message

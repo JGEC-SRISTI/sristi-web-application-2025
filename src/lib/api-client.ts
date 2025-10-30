@@ -94,6 +94,9 @@ export class APIClient {
     async getUserEvents(userId: string) {
         return this.request(`/events/user-events?userId=${userId}`);
     }
+    async getEventsArray(eventIds:string[]){
+        return this.request(`/events/getEventsArr?eventArr=${JSON.stringify(eventIds)}`);
+    }
 
     // Auth API methods
     async getSession() {

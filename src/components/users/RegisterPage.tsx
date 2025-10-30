@@ -265,19 +265,12 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 		}
 
 		try {
-			const { data, error } = await supabase
-				.from(db.tables.SAVED_USER_TABLE)
-				.select("mobile_no")
-				.eq("mobile_no", formData.mobileNumber)
-				.maybeSingle();
+			// Check if mobile number already exists
+			const { data } = await axios.get("/api/users/checkPhone", {
+				params: { phone: formData.mobileNumber },
+			});
 
-			if (error) {
-				console.error("Error checking existing number:", error);
-				showToast("An error occurred. Please try again.", "error", "top-right");
-				return;
-			}
-
-			if (data) {
+			if (data.exists) {
 				showToast(
 					"This mobile number is already registered. Please use a different number.",
 					"error",
@@ -330,7 +323,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 
 			const keyToUse = keyOverride || participationKey;
 			const res = await registerUser(user, payload, keyToUse);
-
+			console.log(res);
 			if (res) {
 				const result = await axios.post("/api/send-email", {
 					firstname: formData.firstName,

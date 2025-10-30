@@ -28,15 +28,16 @@ export async function POST(request: NextRequest) {
                 { status: 409 }
             );
         }
-
+console.log(existing)
         const { data, error } = await supabaseAdmin
             .from(db.tables.USER_EVENT_PAIRS)
-            .insert([{
+            .insert({
                 user_id: userId,
                 event_id: eventId,
-                payment_status: 'pending',
-                registration_date: new Date().toISOString()
-            }])
+                isParticipating: true,
+                // payment_status: 'pending',
+                // registration_date: new Date().toISOString()
+            })
             .select()
             .single();
 

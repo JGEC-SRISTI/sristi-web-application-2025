@@ -17,13 +17,14 @@ export async function GET(request: NextRequest) {
         const { data: user, error } = await supabaseAdmin
             .from(db.tables.SAVED_USER_TABLE)
             .select('*')
-            .eq('auth_id', authId)
+            .eq('id', authId)
             .single();
 
         if (error) {
             if (error.code === 'PGRST116') {
+            
                 return NextResponse.json(
-                    { success: false, message: 'User profile not found' },
+                    { success: false, message: 'User profile not found',code:'PGRST116' },
                     { status: 404 }
                 );
             }
