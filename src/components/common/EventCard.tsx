@@ -31,6 +31,7 @@ const EventCard: React.FC<EventCardProps> = memo(({ event, pricing = false }) =>
 	const [shouldCheck, setShouldCheck] = useState(true);
 	const pathname = usePathname();
 	env.ENV_STATE === "dev" && console.log("Event Card Rendered for:", event.title);
+	env.ENV_STATE === "dev" && console.log(pathname);
 	const router = useRouter();
 
 	const canPayForEvent = () => {
@@ -171,7 +172,7 @@ const EventCard: React.FC<EventCardProps> = memo(({ event, pricing = false }) =>
 				<div className="flex justify-center transition-all duration-500 sm:justify-start sm:group-hover:translate-y-0">
 					{event.id && (
 						<Link
-							href={`/events/${event.id}`}
+							href={`/${pathname.startsWith("/events") ? "events" : "my-events"}/${event.id}`}
 							className="group/link xs:max-w-[220px] xs:gap-2 xs:px-4 xs:py-2.5 xs:text-xs inline-flex w-full max-w-[200px] items-center justify-center gap-1.5 rounded border border-green-500/40 bg-black/80 px-3 py-2 font-mono text-[10px] font-bold text-green-400 backdrop-blur-md transition-all duration-300 hover:gap-2 hover:border-green-400/60 hover:bg-green-500/20 hover:text-green-300 hover:shadow-lg hover:shadow-green-500/30 sm:w-auto sm:max-w-none sm:px-5 sm:py-2.5 sm:text-xs md:px-6 md:py-3 md:text-sm"
 						>
 							<span>RUN ACCESS_PROTOCOL</span>

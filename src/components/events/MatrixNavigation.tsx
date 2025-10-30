@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 export const MatrixNavigation = () => {
 	const [path, setPath] = useState("");
 	const pathname = usePathname();
-	// console.log(pathname);
+	console.log(pathname);
 	// console.log(pathname.includes("/my-events"));
 	useEffect(() => {
 		if (pathname.includes("my-events")) {

@@ -69,6 +69,9 @@ const EventIdPage = () => {
 							if (AuthenticatedUser) {
 								alreadyPaidForEvent(AuthenticatedUser.id, eventId).then(
 									(result) => {
+										env.ENV_STATE === "dev" &&
+											env.ENV_STATE === "dev" &&
+											console.log(result);
 										setIsParticipating(result);
 									}
 								);
@@ -78,14 +81,14 @@ const EventIdPage = () => {
 						}
 					}
 				}
-				console.log("📡 Fetching event data for", eventId);
+				// env.ENV_STATE === "dev" && console.log("📡 Fetching event data for", eventId);
 
 				const [eventResult, participationResult]: [any, any] = await Promise.all([
 					apiClient.getEvent(eventId),
 					alreadyPaidForEvent(AuthenticatedUser?.id || "", eventId),
 				]);
-				console.log("✅ getEvent response:", eventResult);
-				console.log("✅ participation response:", participationResult);
+				// env.ENV_STATE === "dev" && console.log("✅ getEvent response:", eventResult);
+				// env.ENV_STATE === "dev" && console.log("✅ participation response:", participationResult);
 
 				if (!eventResult) {
 					throw eventResult.error || new Error("Event not found");
@@ -108,7 +111,7 @@ const EventIdPage = () => {
 				// 	env.ENV_STATE === "dev" && console.log(participationResult.error);
 				// 	throw participationResult.error;
 				// }
-
+				env.ENV_STATE === "dev" && console.log(participationResult);
 				if (participationResult) {
 					setIsParticipating(participationResult);
 				}
@@ -168,7 +171,7 @@ const EventIdPage = () => {
 					url: window.location.href,
 				});
 			} catch (error) {
-				console.log("Share failed:", error);
+				env.ENV_STATE === "dev" && console.log("Share failed:", error);
 			}
 		} else {
 			navigator.clipboard.writeText(window.location.href);
@@ -190,8 +193,9 @@ const EventIdPage = () => {
 				AuthenticatedUser?.id || "",
 				eventId || ""
 			);
-			if (participateRes.error) {
-				console.log(participateRes.error);
+
+			if (participateRes.success === false) {
+				env.ENV_STATE === "dev" && console.log(participateRes.error);
 				throw participateRes.error;
 			}
 			showToast(
@@ -204,7 +208,7 @@ const EventIdPage = () => {
 			setIsParticipating(false);
 		}
 	};
-	console.log("Event Page Render Checkpoints:", eventData);
+	// env.ENV_STATE === "dev" && console.log("Event Page Render Checkpoints:", eventData);
 	// console.log({
 	// 	sessionLoading,
 	// 	loading,
