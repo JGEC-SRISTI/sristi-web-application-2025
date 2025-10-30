@@ -191,7 +191,7 @@ function EventsClient() {
 	const showContent = !loadingCategories && categories.length > 0;
 
 	return (
-		<div className="mb-4 h-full bg-transparent px-4 py-20 sm:px-6 lg:px-8">
+		<div className="mb-4 h-full overflow-hidden bg-transparent px-4 py-20 sm:px-6 lg:px-8">
 			{/* Header Section */}
 			<div className="mx-auto max-w-7xl text-center">
 				<div className="animate-fade-in-up inline-block">
