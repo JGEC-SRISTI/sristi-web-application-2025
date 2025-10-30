@@ -173,7 +173,7 @@ function MePage() {
 	}
 
 	return (
-		<div className="relative mx-auto my-8 max-w-[95%] overflow-hidden rounded-lg border border-green-400 bg-black p-4 shadow-lg shadow-green-500/20 backdrop-blur-sm sm:my-12 sm:p-6 md:my-16 md:max-w-2xl md:p-8 lg:p-10 [@media(min-width:375px)]:max-w-[92%] [@media(min-width:375px)]:p-5 [@media(min-width:425px)]:max-w-[90%]">
+		<div className="relative mx-auto mt-30 mb-15 max-w-4xl overflow-hidden rounded-lg border border-green-400 bg-black p-6 shadow-lg shadow-green-500/20 backdrop-blur-sm">
 			<div className="relative mb-4 overflow-hidden border-green-400 bg-black p-3 sm:mb-6 sm:p-4 [@media(min-width:375px)]:mb-5">
 				<h2 className="matrix-text text-center font-mono text-lg font-bold text-green-400 sm:text-left sm:text-2xl [@media(min-width:375px)]:text-xl [@media(min-width:425px)]:text-xl">
 					<span className="matrix-fall">[</span>
