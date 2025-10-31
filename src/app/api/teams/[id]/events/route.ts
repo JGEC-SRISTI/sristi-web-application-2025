@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/constatnts/db-details";
-import { supabase } from "@/lib/supabase/client";
-
+import { supabaseAdmin as supabase } from "@/lib/supabase/admin";
+// import { supabase } from "@/lib/supabase/client";
+// supabaseAdmin
 // Enhanced UUID validation for all UUID versions
 function isValidUUID(uuid: string): boolean {
     const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

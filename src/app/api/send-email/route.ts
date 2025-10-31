@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
 		console.log(error);
 		return NextResponse.json(
 			{ error: "An error occurred while sending the email" },
-			{ status: 500 }
+			{ status: 409 }
 		);
 	}
 }

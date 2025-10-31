@@ -14,6 +14,7 @@ import alreadyPaidForEvent from "@/Utils/alreadyPaidForEvent";
 import { Events } from "@/types/EventTypes";
 import IndividualEventPaymentButton from "../payment/IndividualEventPaymentButton";
 import { env } from "@/constatnts/env";
+import { Button } from "../ui/button";
 
 interface EventCardProps {
 	event: Events;
@@ -24,6 +25,7 @@ const EventCard: React.FC<EventCardProps> = memo(({ event, pricing = false }) =>
 	const { validateThatTheUserisNotJolite, alreadyRegistered } = useEventUtilities();
 	const [loading, setLoading] = useState(false);
 	const [loadpay, setLoadPay] = useState(false);
+	const [clicked, setClicked] = useState(false);
 	const { user: SafeUser } = useSafeUser();
 	const { user: AutheicatedUser } = useSession();
 	const [isRegistered, setIsRegistered] = useState<boolean>(false);
@@ -60,6 +62,7 @@ const EventCard: React.FC<EventCardProps> = memo(({ event, pricing = false }) =>
 	// }, [shouldCheck, event.id, AutheicatedUser]);
 
 	const handleEnter = () => {
+		setClicked(true);
 		setShouldCheck(true);
 		if (allowed || SafeUser?.paid) {
 			router.push(`/events/${event.id}`);
@@ -170,17 +173,29 @@ const EventCard: React.FC<EventCardProps> = memo(({ event, pricing = false }) =>
 				</div>
 				{/* Access Protocol Link - Terminal Command Style */}
 				<div className="flex justify-center transition-all duration-500 sm:justify-start sm:group-hover:translate-y-0">
-					{event.id && (
-						<Link
-							href={`/${pathname.startsWith("/events") ? "events" : "my-events"}/${event.id}`}
-							className="group/link xs:max-w-[220px] xs:gap-2 xs:px-4 xs:py-2.5 xs:text-xs inline-flex w-full max-w-[200px] items-center justify-center gap-1.5 rounded border border-green-500/40 bg-black/80 px-3 py-2 font-mono text-[10px] font-bold text-green-400 backdrop-blur-md transition-all duration-300 hover:gap-2 hover:border-green-400/60 hover:bg-green-500/20 hover:text-green-300 hover:shadow-lg hover:shadow-green-500/30 sm:w-auto sm:max-w-none sm:px-5 sm:py-2.5 sm:text-xs md:px-6 md:py-3 md:text-sm"
-						>
-							<span>RUN ACCESS_PROTOCOL</span>
-							<MoveRight
-								size={14}
-								className="xs:size-4 transition-transform duration-300 group-hover/link:translate-x-1 sm:size-[16px] md:size-[18px]"
-							/>
-						</Link>
+					{clicked ? (
+						<div>
+							<Button
+								disabled
+								className="xs:max-w-[220px] xs:gap-2 xs:px-4 xs:py-2.5 xs:text-xs inline-flex w-full max-w-[200px] items-center justify-center gap-1.5 rounded border border-green-500/40 bg-black/80 px-3 py-2 font-mono text-[10px] font-bold text-green-400 backdrop-blur-md transition-all duration-300 sm:w-auto sm:max-w-none sm:px-5 sm:py-2.5 sm:text-xs md:px-6 md:py-3 md:text-sm"
+							>
+								<span className="animate-pulse">INITIATING_PROTOCOL...</span>
+							</Button>
+						</div>
+					) : (
+						event.id && (
+							<Link
+								onClick={() => setClicked(true)}
+								href={`/${pathname.startsWith("/events") ? "events" : "my-events"}/${event.id}`}
+								className="group/link xs:max-w-[220px] xs:gap-2 xs:px-4 xs:py-2.5 xs:text-xs inline-flex w-full max-w-[200px] items-center justify-center gap-1.5 rounded border border-green-500/40 bg-black/80 px-3 py-2 font-mono text-[10px] font-bold text-green-400 backdrop-blur-md transition-all duration-300 hover:gap-2 hover:border-green-400/60 hover:bg-green-500/20 hover:text-green-300 hover:shadow-lg hover:shadow-green-500/30 sm:w-auto sm:max-w-none sm:px-5 sm:py-2.5 sm:text-xs md:px-6 md:py-3 md:text-sm"
+							>
+								<span>RUN ACCESS_PROTOCOL</span>
+								<MoveRight
+									size={14}
+									className="xs:size-4 transition-transform duration-300 group-hover/link:translate-x-1 sm:size-[16px] md:size-[18px]"
+								/>
+							</Link>
+						)
 					)}
 				</div>{" "}
 				{/* Payment Section - System Access Controls */}

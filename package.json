@@ -40,6 +40,8 @@
 		"@supabase/supabase-js": "2.75.0",
 		"@tabler/icons-react": "^3.35.0",
 		"@types/three": "^0.180.0",
+		"@upstash/ratelimit": "^2.0.6",
+		"@upstash/redis": "^1.35.6",
 		"class-variance-authority": "^0.7.1",
 		"classnames": "^2.5.1",
 		"clsx": "^2.1.1",
