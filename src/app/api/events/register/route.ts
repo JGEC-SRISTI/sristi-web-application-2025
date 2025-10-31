@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
                 { status: 409 }
             );
         }
-console.log(existing)
+
         const { data, error } = await supabaseAdmin
             .from(db.tables.USER_EVENT_PAIRS)
             .insert({

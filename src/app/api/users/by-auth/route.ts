@@ -7,7 +7,7 @@ import {Redis} from "@upstash/redis"
 
 const rateLimit= new Ratelimit({
     redis: Redis.fromEnv(),
-    limiter:Ratelimit.slidingWindow(5,"3600 s"),
+    limiter:Ratelimit.slidingWindow(5,"10 s"),
     analytics:true,
     prefix:"sristi_api_users_get"
 })

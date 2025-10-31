@@ -10,8 +10,7 @@ export async function GET(request:NextRequest){
         const { data, error } = await supabaseAdmin
 					.from(db.tables.EVENT_TABLE)
 					.select("*")
-					.in("id", evnetIds);
-                  
+					.in("id", evnetIds);                 
         if (error) {
             console.error('Events fetch error:', error);
             return NextResponse.json(

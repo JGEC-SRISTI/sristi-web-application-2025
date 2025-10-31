@@ -353,6 +353,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 				}
 			}
 		} catch (error) {
+			console.log(error);
 			if (error instanceof Error) {
 				env.ENV_STATE === "dev" && console.error("Registration error:", error);
 
@@ -377,6 +378,12 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 					);
 				} else if (error.message.includes("participation key")) {
 					showToast(error.message, "error", "top-right");
+				} else if (error.message.includes("409")) {
+					showToast(
+						"User Registered Successfully. Failed to send Email. Please Reload the page to your dashboard.",
+						"error",
+						"top-right"
+					);
 				} else {
 					// Generic error message
 					showToast(
