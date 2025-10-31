@@ -401,15 +401,15 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 		{
 			title: "IDENTITY PROTOCOL",
 			content: (
-				<form>
-					<div className="grid grid-cols-1 gap-6">
+				<form className="w-full max-w-full">
+					<div className="grid w-full grid-cols-1 gap-3 sm:gap-6">
 						<Input
 							type="text"
 							placeholder="USERNAME"
 							name="username"
 							value={formData.username}
 							onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-							className="matrix-input"
+							className="matrix-input w-full max-w-full"
 						/>
 						<Input
 							type="text"
@@ -419,7 +419,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 							onChange={(e) =>
 								setFormData({ ...formData, firstName: e.target.value })
 							}
-							className="matrix-input"
+							className="matrix-input w-full max-w-full"
 						/>
 						<Input
 							type="text"
@@ -427,7 +427,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 							name="lastName"
 							value={formData.lastName}
 							onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-							className="matrix-input"
+							className="matrix-input w-full max-w-full"
 						/>
 						<Input
 							type="tel"
@@ -437,7 +437,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 							onChange={(e) =>
 								setFormData({ ...formData, mobileNumber: e.target.value })
 							}
-							className="matrix-input"
+							className="matrix-input w-full max-w-full"
 						/>
 						<Select
 							onValueChange={(value) =>
@@ -447,7 +447,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 								})
 							}
 						>
-							<SelectTrigger className="matrix-select w-full">
+							<SelectTrigger className="matrix-select w-full max-w-full">
 								<SelectValue placeholder="SELECT GENDER" />
 							</SelectTrigger>
 							<SelectContent className="matrix-dropdown">
@@ -466,8 +466,8 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 		{
 			title: "ACADEMIC PROFILE",
 			content: (
-				<form>
-					<div className="grid grid-cols-1 gap-6">
+				<form className="w-full max-w-full">
+					<div className="grid w-full grid-cols-1 gap-3 sm:gap-6">
 						<Input
 							type="text"
 							placeholder="DEPARTMENT"
@@ -476,14 +476,14 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 							onChange={(e) =>
 								setFormData({ ...formData, department: e.target.value })
 							}
-							className="matrix-input"
+							className="matrix-input w-full max-w-full"
 						/>
 						<Select
 							onValueChange={(value) =>
 								setFormData({ ...formData, yearOfStudy: parseInt(value) })
 							}
 						>
-							<SelectTrigger className="matrix-select w-full">
+							<SelectTrigger className="matrix-select w-full max-w-full">
 								<SelectValue placeholder="SELECT YEAR OF STUDY" />
 							</SelectTrigger>
 							<SelectContent className="matrix-dropdown">
@@ -493,6 +493,12 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 								<SelectItem value="2" className="matrix-dropdown-item">
 									2ND YEAR
 								</SelectItem>
+								<SelectItem value="3" className="matrix-dropdown-item">
+									3RD YEAR
+								</SelectItem>
+								<SelectItem value="4" className="matrix-dropdown-item">
+									4TH YEAR
+								</SelectItem>
 							</SelectContent>
 						</Select>
 						<Select
@@ -500,10 +506,16 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 								setFormData({ ...formData, yearOfPassing: parseInt(value) })
 							}
 						>
-							<SelectTrigger className="matrix-select w-full">
+							<SelectTrigger className="matrix-select w-full max-w-full">
 								<SelectValue placeholder="SELECT YEAR OF PASSING" />
 							</SelectTrigger>
 							<SelectContent className="matrix-dropdown">
+								<SelectItem value="2026" className="matrix-dropdown-item">
+									2026
+								</SelectItem>
+								<SelectItem value="2027" className="matrix-dropdown-item">
+									2027
+								</SelectItem>
 								<SelectItem value="2028" className="matrix-dropdown-item">
 									2028
 								</SelectItem>
@@ -517,7 +529,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 								onValueChange={handleCollegeSelect}
 								value={isOtherSelected ? "other" : formData.collegeName}
 							>
-								<SelectTrigger className="matrix-select w-full">
+								<SelectTrigger className="matrix-select w-full max-w-full">
 									<SelectValue placeholder="SELECT COLLEGE" />
 								</SelectTrigger>
 								<SelectContent className="matrix-dropdown">
@@ -533,7 +545,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 								</SelectContent>
 							</Select>
 							{isOtherSelected && (
-								<div className="relative mt-3">
+								<div className="relative mt-3 w-full max-w-full">
 									<Input
 										type="text"
 										placeholder="SEARCH COLLEGE NAME..."
@@ -541,7 +553,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 										onChange={(e) => handleCollegeInputChange(e.target.value)}
 										onFocus={handleInputFocus}
 										onBlur={handleInputBlur}
-										className="matrix-input"
+										className="matrix-input w-full max-w-full"
 									/>
 								</div>
 							)}
@@ -553,14 +565,14 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 		{
 			title: "SYSTEM INTEGRATION",
 			content: (
-				<div className="flex h-20 w-full items-center justify-center md:h-40">
+				<div className="flex h-20 w-full max-w-full items-center justify-center md:h-40">
 					<Button
 						ref={registerButtonRef}
 						onClick={handleRegisterClick}
 						disabled={isRegisterting}
-						className="matrix-button relative overflow-hidden rounded-none border-2 border-green-500 bg-black px-8 py-4 font-mono text-green-400 transition-all duration-300 hover:border-green-300 hover:text-black hover:shadow-lg hover:shadow-green-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+						className="matrix-button relative w-full max-w-full overflow-hidden rounded-none border-2 border-green-500 bg-black px-4 py-3 font-mono text-green-400 transition-all duration-300 hover:border-green-300 hover:text-black hover:shadow-lg hover:shadow-green-500/20 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-8 sm:py-4"
 					>
-						<span className="text-sm font-bold tracking-wider">
+						<span className="text-xs font-bold tracking-wider sm:text-sm">
 							{isRegisterting ? "INITIALIZING PROFILE..." : "EXECUTE REGISTRATION"}
 						</span>
 						<div className="matrix-button-glitch"></div>
@@ -596,7 +608,7 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 						</div>
 					</div>
 				) : (
-					<div className="container mx-auto px-4 py-8">
+					<div className="container mx-auto w-full max-w-[98%] px-0 py-8 sm:max-w-full sm:px-4">
 						<Timeline data={data} />
 					</div>
 				)}
@@ -629,11 +641,41 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 					font-family: "Courier New", monospace;
 					font-weight: bold;
 					transition: all 0.3s ease;
+					width: 100%;
+					max-width: 100%;
+					padding: 10px 14px;
+					font-size: 12px;
+					min-height: 40px;
+				}
+
+				@media (min-width: 375px) {
+					.matrix-input {
+						padding: 12px 16px;
+						font-size: 13px;
+						min-height: 42px;
+					}
+				}
+
+				@media (min-width: 425px) {
+					.matrix-input {
+						padding: 14px 18px;
+						font-size: 14px;
+						min-height: 44px;
+					}
+				}
+
+				@media (min-width: 640px) {
+					.matrix-input {
+						padding: 16px 20px;
+						font-size: 15px;
+						min-height: 48px;
+					}
 				}
 
 				.matrix-input::placeholder {
 					color: #00ff00;
 					opacity: 0.7;
+					font-size: inherit;
 				}
 
 				.matrix-input:focus {
@@ -648,18 +690,80 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 					color: #00ff00;
 					font-family: "Courier New", monospace;
 					font-weight: bold;
+					width: 100%;
+					max-width: 100%;
+					padding: 10px 14px;
+					font-size: 12px;
+					min-height: 40px;
+				}
+
+				@media (min-width: 375px) {
+					.matrix-select {
+						padding: 12px 16px;
+						font-size: 13px;
+						min-height: 42px;
+					}
+				}
+
+				@media (min-width: 425px) {
+					.matrix-select {
+						padding: 14px 18px;
+						font-size: 14px;
+						min-height: 44px;
+					}
+				}
+
+				@media (min-width: 640px) {
+					.matrix-select {
+						padding: 16px 20px;
+						font-size: 15px;
+						min-height: 48px;
+					}
 				}
 
 				.matrix-dropdown {
 					background: rgba(0, 0, 0, 0.95);
 					border: 1px solid #00ff00;
 					color: #00ff00;
+					font-size: 12px;
+				}
+
+				@media (min-width: 375px) {
+					.matrix-dropdown {
+						font-size: 13px;
+					}
+				}
+
+				@media (min-width: 425px) {
+					.matrix-dropdown {
+						font-size: 14px;
+					}
+				}
+
+				@media (min-width: 640px) {
+					.matrix-dropdown {
+						font-size: 15px;
+					}
 				}
 
 				.matrix-dropdown-item {
 					font-family: "Courier New", monospace;
 					font-weight: bold;
 					color: #00ff00;
+					padding: 8px 12px;
+					font-size: inherit;
+				}
+
+				@media (min-width: 375px) {
+					.matrix-dropdown-item {
+						padding: 10px 14px;
+					}
+				}
+
+				@media (min-width: 425px) {
+					.matrix-dropdown-item {
+						padding: 12px 16px;
+					}
 				}
 
 				.matrix-dropdown-item:hover {
@@ -672,9 +776,39 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 					border: 2px solid #00ff00;
 					color: #00ff00;
 					font-family: "Courier New", monospace;
-					padding: 12px 24px;
+					padding: 10px 16px;
+					font-size: 11px;
 					transition: all 0.3s ease;
 					position: relative;
+					width: 100%;
+					max-width: 100%;
+					min-height: 44px;
+				}
+
+				@media (min-width: 375px) {
+					.matrix-button {
+						padding: 12px 20px;
+						font-size: 12px;
+						min-height: 48px;
+					}
+				}
+
+				@media (min-width: 425px) {
+					.matrix-button {
+						padding: 14px 24px;
+						font-size: 13px;
+						min-height: 52px;
+					}
+				}
+
+				@media (min-width: 640px) {
+					.matrix-button {
+						padding: 16px 28px;
+						font-size: 14px;
+						min-height: 56px;
+						width: auto;
+						max-width: none;
+					}
 				}
 
 				.matrix-button:hover:not(:disabled) {
