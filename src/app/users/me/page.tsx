@@ -41,7 +41,7 @@ function MePage() {
 			</div>
 		);
 	}
-
+	console.log(error);
 	if (error) {
 		return (
 			<div className="flex min-h-screen items-center justify-center">
@@ -123,7 +123,16 @@ function MePage() {
 							</span>
 						</h2>
 					</div>
-					<p className="mb-6 text-center text-red-300">DATA_STREAM_CORRUPTED: {error}</p>
+					{!error.includes("429") && (
+						<p className="mb-6 text-center text-red-300">
+							DATA_STREAM_CORRUPTED: {error}
+						</p>
+					)}
+					{error.includes("429") && (
+						<p className="mb-6 text-center text-red-300">
+							DATA_STREAM_CORRUPTED: Rate limit exceeded
+						</p>
+					)}
 					<button
 						onClick={() => window.location.reload()}
 						className="matrix-button w-full rounded border border-red-400 bg-black px-4 py-3 text-red-400 transition-all hover:bg-red-400 hover:text-black hover:shadow-lg hover:shadow-red-400/30"
@@ -429,13 +438,13 @@ function MePage() {
 						VERIFICATION_PENDING
 					</span>
 				)}
-				<button
+				{/* <button
 					onClick={() => refetchUser()}
 					className="matrix-button w-full rounded border border-blue-400 bg-black px-3 py-2 font-mono text-xs text-blue-400 transition-all hover:bg-blue-400 hover:text-black hover:shadow-lg hover:shadow-blue-400/30 sm:w-auto sm:px-4 sm:text-sm [@media(min-width:375px)]:text-xs [@media(min-width:425px)]:text-sm"
 					style={{ animationDelay: "1.7s" }}
 				>
 					REFRESH_DATA
-				</button>
+				</button> */}
 			</div>
 			<div className="mt-3 text-center text-[10px] text-gray-400 sm:mt-4 sm:text-sm [@media(min-width:375px)]:mt-3.5 [@media(min-width:375px)]:text-xs [@media(min-width:425px)]:text-xs">
 				In-case of any doubts or queries, please reach out to{" "}
