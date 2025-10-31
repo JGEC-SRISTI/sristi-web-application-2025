@@ -3,14 +3,14 @@ import Brevo from "@getbrevo/brevo";
 import { NextRequest, NextResponse } from "next/server";
 const brevo_key = process.env.BREVO_API_KEY as string;
 const senderEmailId = process.env.BREVO_VERIFIED_SENDER as string;
-const sristi_url = process.env.BASE_URL as string;
+// const sristi_url = process.env.BASE_URL as string;
 
 export async function POST(req: NextRequest) {
 	const { firstname, lastname, toEmail, subject } = await req.json();
 	const htmlContent = renderEmailTemplate("registerConfirmation", {
 		firstname,
 		lastname,
-		dashboardLink: `https://www.sristi.tech/users/me`,	
+		dashboardLink: `https://www.sristi.tech/users/me`,
 	});
 	// VALIDATIOJN
 	if (!toEmail || !subject) {
