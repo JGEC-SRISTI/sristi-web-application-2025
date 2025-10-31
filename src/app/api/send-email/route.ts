@@ -40,13 +40,24 @@ export async function POST(req: NextRequest) {
 	try {
 		const response = await client.sendTransacEmail(sendSmtpEmial);
 		// console.log(response);
-		console.log("Success");
-		return NextResponse.json({ success: true });
+		console.log("Email sent successfully to:", toEmail);
+		return NextResponse.json({
+			success: true,
+			message: "Email sent successfully"
+		});
 	} catch (error) {
-		console.log(error);
+		// Log detailed error for debugging
+		console.error("Email sending failed:", error);
+		console.error("Failed to send email to:", toEmail);
+
+		// Return error but with proper status that won't block client flow
 		return NextResponse.json(
-			{ error: "An error occurred while sending the email" },
-			{ status: 409 }
+			{
+				success: false,
+				error: "An error occurred while sending the email",
+				// Don't expose detailed error to client for security
+			},
+			{ status: 500 } // Changed from 409 to 500 (proper server error code)
 		);
 	}
 }

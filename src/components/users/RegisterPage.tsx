@@ -325,13 +325,21 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 			const res = await registerUser(user, payload, keyToUse);
 			console.log(res);
 			if (res) {
-				const result = await axios.post("/api/send-email", {
-					firstname: formData.firstName,
-					lastname: formData.lastName,
-					toEmail: user?.email,
-					subject: "Welcome To SRISTI",
-				});
-				console.log(res);
+				// Try to send email, but don't block registration if it fails
+				try {
+					await axios.post("/api/send-email", {
+						firstname: formData.firstName,
+						lastname: formData.lastName,
+						toEmail: user?.email,
+						subject: "Welcome To SRISTI",
+					});
+					console.log("Welcome email sent successfully");
+				} catch (emailError) {
+					// Log error but don't block registration flow
+					console.error("Failed to send welcome email:", emailError);
+					// Optionally show a subtle warning to user
+					// showToast("Registration successful! (Email notification could not be sent)", "warning", "top-right");
+				}
 
 				if (keyToUse) {
 					showToast(
@@ -343,12 +351,10 @@ const RegisterPage = ({ user }: { user: User | null }) => {
 					router.push("/users/me");
 				} else {
 					showToast("Registration successful! Welcome to SRISTI", "success", "top-right");
-					if (result) {
-						if (env.PAGE_ACCESS) {
-							router.push("/payments/online");
-						} else {
-							router.push("/");
-						}
+					if (env.PAGE_ACCESS) {
+						router.push("/payments/online");
+					} else {
+						router.push("/");
 					}
 				}
 			}
