@@ -42,7 +42,7 @@ export async function POST(request: NextRequest) {
 
         // Check if team is registered for any events (prevent removal if registered)
         const { data: registrations, error: regError } = await supabaseAdmin
-            .from('teams_events_pair')
+            .from(db.tables.TEAMS_EVENTS_PAIR)
             .select('event_id')
             .eq('team_id', team_id)
             .eq('isParticipating', true);
@@ -68,7 +68,7 @@ export async function POST(request: NextRequest) {
 
         // CHECK: Prevent member removal if team is registered for any events
         const { data: teamRegistrations, error: registrationError } = await supabaseAdmin
-            .from('teams_events_pair')
+            .from(db.tables.TEAMS_EVENTS_PAIR)
             .select('event_id, isParticipating')
             .eq('team_id', team_id)
             .eq('isParticipating', true);

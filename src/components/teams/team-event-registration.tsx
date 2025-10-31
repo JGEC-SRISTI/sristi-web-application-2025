@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, Trophy, Users } from "lucide-react";
+import { useToast } from "@/components/ui/toast-1";
 
 // Types
 interface TeamEvent {
@@ -19,8 +20,10 @@ interface TeamEvent {
 	registeredAt?: string;
 	team_eligibility?: {
 		current_members: number;
+		maximum_members: number;
 		required_members: number;
-		has_enough_members: boolean;
+		is_team_full: boolean;
+		matches_event_size: boolean;
 		supports_teams: boolean;
 		can_register: boolean;
 		eligibility_reason: string;
@@ -35,6 +38,7 @@ interface Team {
 	team_name: string;
 	access_code: string;
 	total_members: number;
+	maximum_members: number;
 	is_leader: boolean;
 }
 
@@ -56,6 +60,7 @@ export default function TeamEventRegistration({
 	const [error, setError] = useState<string>("");
 	const [success, setSuccess] = useState<string>("");
 	const [registering, setRegistering] = useState<string | null>(null);
+	const { showToast } = useToast();
 
 	useEffect(() => {
 		fetchRealEvents();
@@ -89,6 +94,7 @@ export default function TeamEventRegistration({
 
 	const handleEventRegistration = async (eventId: string) => {
 		if (!isLeader) {
+			showToast("Only team leaders can register for events", "error", "top-right");
 			setError("Only team leaders can register for events");
 			return;
 		}
@@ -110,15 +116,20 @@ export default function TeamEventRegistration({
 				}),
 			});
 
-			if (!response.ok) {
-				throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-			}
-
 			const result = await response.json();
 
 			if (!result.success) {
+				// Show toast for user-friendly error message
+				showToast(result.error || "Failed to register for event", "error", "top-right");
 				throw new Error(result.error || "Failed to register for event");
 			}
+
+			// Show success toast
+			showToast(
+				result.message || `Successfully updated registration for team "${team.team_name}"`,
+				"success",
+				"top-right"
+			);
 
 			setSuccess(
 				result.message || `Successfully updated registration for team "${team.team_name}"`
@@ -164,10 +175,10 @@ export default function TeamEventRegistration({
 				</div>
 				<p className="mb-3 text-sm">{error}</p>
 				<Button
-					onClick={() => window.location.reload()}
+					onClick={fetchRealEvents}
 					className="rounded-none bg-red-600/80 px-4 py-2 font-mono text-xs text-white hover:bg-red-700"
 				>
-					RELOAD PAGE
+					RETRY
 				</Button>
 			</div>
 		);
@@ -280,28 +291,52 @@ export default function TeamEventRegistration({
 									<div className="mb-2 text-gray-300">Team Status:</div>
 									<div className="space-y-1">
 										<div className="flex justify-between">
-											<span className="text-gray-400">Members:</span>
+											<span className="text-gray-400">Current/Max:</span>
 											<span
 												className={
-													event.team_eligibility.has_enough_members
+													event.team_eligibility.is_team_full
 														? "text-green-400"
 														: "text-yellow-400"
 												}
 											>
 												{event.team_eligibility.current_members}/
-												{event.team_eligibility.required_members}
+												{event.team_eligibility.maximum_members}
 											</span>
 										</div>
 										<div className="flex justify-between">
-											<span className="text-gray-400">Team Support:</span>
+											<span className="text-gray-400">Required:</span>
 											<span
 												className={
-													event.team_eligibility.supports_teams
+													event.team_eligibility.matches_event_size
 														? "text-green-400"
 														: "text-red-400"
 												}
 											>
-												{event.team_eligibility.supports_teams
+												{event.team_eligibility.required_members}
+											</span>
+										</div>
+										<div className="flex justify-between">
+											<span className="text-gray-400">Team Full:</span>
+											<span
+												className={
+													event.team_eligibility.is_team_full
+														? "text-green-400"
+														: "text-yellow-400"
+												}
+											>
+												{event.team_eligibility.is_team_full ? "Yes" : "No"}
+											</span>
+										</div>
+										<div className="flex justify-between">
+											<span className="text-gray-400">Size Match:</span>
+											<span
+												className={
+													event.team_eligibility.matches_event_size
+														? "text-green-400"
+														: "text-red-400"
+												}
+											>
+												{event.team_eligibility.matches_event_size
 													? "Yes"
 													: "No"}
 											</span>

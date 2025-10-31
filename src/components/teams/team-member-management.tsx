@@ -6,6 +6,7 @@ import { TeamMember, TeamWithDetails } from "@/types/TeamTypes";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { useToast } from "@/components/ui/toast-1";
 import { gsap } from "gsap";
 import { TextPlugin } from "gsap/TextPlugin";
 import {
@@ -30,6 +31,7 @@ interface TeamMemberManagementProps {
 
 const TeamMemberManagement: React.FC<TeamMemberManagementProps> = ({ team, onTeamUpdate }) => {
 	const { user } = useSession();
+	const { showToast } = useToast();
 
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState<string>("");
@@ -39,7 +41,7 @@ const TeamMemberManagement: React.FC<TeamMemberManagementProps> = ({ team, onTea
 
 	const handleRemoveMember = async (memberId: string, memberName: string) => {
 		if (!isLeader) {
-			setError("Only team leaders can remove members");
+			showToast("Only team leaders can remove members", "error", "top-right");
 			return;
 		}
 
@@ -65,9 +67,11 @@ const TeamMemberManagement: React.FC<TeamMemberManagementProps> = ({ team, onTea
 			const result = await response.json();
 
 			if (!result.success) {
+				showToast(result.error || "Failed to remove member", "error", "top-right");
 				throw new Error(result.error || "Failed to remove member");
 			}
 
+			showToast(`${memberName} has been removed from the team`, "success", "top-right");
 			setSuccess(`${memberName} has been removed from the team`);
 			onTeamUpdate?.();
 		} catch (error) {
