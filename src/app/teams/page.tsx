@@ -179,7 +179,7 @@ export default function MyTeamsPage() {
 	}
 
 	return (
-		<div className="min-h-screen px-4 py-8" style={{ background: "transparent" }}>
+		<div className="h-full px-4 py-8" style={{ background: "transparent" }}>
 			<div className="mx-auto max-w-6xl">
 				{/* Header */}
 				<div className="mb-8 text-center">
@@ -187,9 +187,6 @@ export default function MyTeamsPage() {
 						ref={titleRef}
 						className="mb-2 flex h-12 items-center justify-center font-mono text-4xl font-bold text-[#00FF41]"
 					></h1>
-					<p className="font-mono text-lg text-gray-400">
-						Central command for all team entities
-					</p>
 				</div>
 
 				{/* Actions and Search */}
