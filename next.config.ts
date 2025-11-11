@@ -21,11 +21,9 @@ const nextConfig: NextConfig = {
 		],
 		// Disable image optimization to avoid Vercel limits
 		unoptimized: true,
-		// Image optimization settings (disabled when unoptimized: true)
-		// formats: ['image/avif', 'image/webp'],
-		// deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-		// imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-		// minimumCacheTTL: 60,
+		// Keep size configurations for proper responsive behavior
+		deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+		imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
 	},
 
 	// Next.js automatically accepts connections from local network IPs in development

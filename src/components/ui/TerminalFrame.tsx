@@ -432,22 +432,6 @@ const gamiacs: EventNode[] = [
 		],
 	},
 	{
-		id: "bgmi",
-		name: "BGMI",
-		heads: [
-			{
-				id: "subham",
-				name: "Subham Raul",
-				data: {
-					name: "Subham Raul",
-					phone: "+91 7439675245",
-					email: "sr2760@cse.jgec.ac.in",
-					role: "Event Lead",
-				},
-			},
-		],
-	},
-	{
 		id: "free_fire",
 		name: "Free Fire",
 		heads: [
@@ -458,22 +442,6 @@ const gamiacs: EventNode[] = [
 					name: "Faizan Khan",
 					phone: "+91 7209950069",
 					email: "fk2726@me.jgec.ac.in",
-					role: "Event Lead",
-				},
-			},
-		],
-	},
-	{
-		id: "valorant",
-		name: "Valorant",
-		heads: [
-			{
-				id: "shirshak",
-				name: "Shirshak Pal",
-				data: {
-					name: "Shirshak Pal",
-					phone: "+91 9123835048",
-					email: "sp2759@it.jgec.ac.in",
 					role: "Event Lead",
 				},
 			},
@@ -519,12 +487,12 @@ const automation: EventNode[] = [
 		name: "Robowar",
 		heads: [
 			{
-				id: "md",
-				name: "Md Toufique",
+				id: "biswadip",
+				name: "Biswadip Adak",
 				data: {
-					name: "Md Toufique",
-					phone: "+91 9093408662",
-					email: "mt2755@ece.jgec.ac.in",
+					name: "Biswadip Adak",
+					phone: "+91 9775416981",
+					email: "ba2721@ece.jgec.ac.in",
 					role: "Event Lead",
 				},
 			},
@@ -535,12 +503,12 @@ const automation: EventNode[] = [
 		name: "Mazemarize",
 		heads: [
 			{
-				id: "biswadip",
-				name: "Biswadip Adak",
+				id: "ansuman",
+				name: "Ansuman Majhi",
 				data: {
-					name: "Biswadip Adak",
-					phone: "+91 9775416981",
-					email: "ba2721@ece.jgec.ac.in",
+					name: "Ansuman Majhi",
+					phone: "+91 9832921336",
+					email: "am2723@ece.jgec.ac.in",
 					role: "Event Lead",
 				},
 			},

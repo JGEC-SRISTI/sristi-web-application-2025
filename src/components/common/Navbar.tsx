@@ -51,15 +51,8 @@ export function Navbar() {
 	const router = useRouter();
 	const pathname = usePathname();
 	const { user } = useSession();
-	const [path, setPath] = React.useState("Home");
 	const [hoveredItem, setHoveredItem] = React.useState<string | null>(null);
 	env.ENV_STATE === "dev" && console.log(user);
-	const handleTransfer = (targetPath: string, e: React.MouseEvent) => {
-		if (pathname === targetPath) {
-			e.preventDefault(); // stop Next.js link navigation
-			return;
-		}
-	};
 	return (
 		<>
 			{/* Main Header */}
@@ -69,36 +62,33 @@ export function Navbar() {
 					<div className="flex items-center gap-3 md:gap-4">
 						{/* Desktop Logos */}
 						<div className="hidden items-center gap-3 md:flex">
-							<div className="flex items-center justify-center rounded-full object-cover transition-transform duration-300 hover:scale-110">
+							<div className="relative h-[60px] w-[40px] overflow-hidden rounded-full transition-transform duration-300 hover:scale-110">
 								<Image
 									src="/logo/college-logo3.png"
 									alt="Logo"
-									className="h-full w-full"
-									width={40}
-									height={60}
+									fill
+									className="object-contain"
 									onClick={() => router.replace("jgec.ac.in")}
 								/>
 							</div>
-							<div className="flex items-center justify-center rounded-full object-cover transition-transform duration-300 hover:scale-110">
+							<div className="relative h-[40px] w-[80px] overflow-hidden rounded-full transition-transform duration-300 hover:scale-110">
 								<Image
 									src="/logo/sristi-logo.png"
 									alt="Logo"
-									className="h-full w-full"
-									width={80}
-									height={40}
+									fill
+									className="object-contain"
 								/>
 							</div>
 						</div>
 
 						{/* Mobile Logo */}
 						<div className="flex items-center gap-2 md:hidden">
-							<div className="flex items-center justify-center rounded-full object-cover transition-transform duration-300 active:scale-95">
+							<div className="relative h-[30px] w-[60px] overflow-hidden rounded-full transition-transform duration-300 active:scale-95">
 								<Image
 									src="/logo/sristi-logo.png"
 									alt="Logo"
-									className="h-full w-full"
-									width={60}
-									height={30}
+									fill
+									className="object-contain"
 								/>
 							</div>
 						</div>
@@ -114,24 +104,28 @@ export function Navbar() {
 										onMouseEnter={() => setHoveredItem(item.path)}
 										onMouseLeave={() => setHoveredItem(null)}
 									>
-										<NavigationMenuLink
-											href={item.path}
-											onClick={(e) => handleTransfer(item.path, e)}
-											className={`${navigationMenuTriggerStyle()} relative overflow-hidden transition-all duration-300 ${
-												pathname === item.path ? "text-green-400" : ""
-											}`}
-											active={pathname === path}
-											aria-current={pathname === path ? "page" : undefined}
-										>
-											<span className="relative z-10">{item.name}</span>
-
-											{/* Animated underline — expands only on this link's hover */}
-											<span
-												className={`absolute bottom-1 left-1/2 h-[2px] -translate-x-1/2 bg-[#00FF41] transition-all duration-500 ease-out ${
-													hoveredItem === item.path ? "w-[85%]" : "w-0"
+										<Link href={item.path} passHref legacyBehavior>
+											<NavigationMenuLink
+												className={`${navigationMenuTriggerStyle()} relative overflow-hidden transition-all duration-300 ${
+													pathname === item.path ? "text-green-400" : ""
 												}`}
-											/>
-										</NavigationMenuLink>
+												active={pathname === item.path}
+												aria-current={
+													pathname === item.path ? "page" : undefined
+												}
+											>
+												<span className="relative z-10">{item.name}</span>
+
+												{/* Animated underline — expands only on this link's hover */}
+												<span
+													className={`absolute bottom-1 left-1/2 h-[2px] -translate-x-1/2 bg-[#00FF41] transition-all duration-500 ease-out ${
+														hoveredItem === item.path
+															? "w-[85%]"
+															: "w-0"
+													}`}
+												/>
+											</NavigationMenuLink>
+										</Link>
 									</NavigationMenuItem>
 								))}
 							</NavigationMenuList>
@@ -155,7 +149,6 @@ export function Navbar() {
 									<TooltipTrigger asChild>
 										<Link
 											href={item.path}
-											onClick={(e) => handleTransfer(item.path, e)}
 											className={`${pathname === item.path ? "scale-110 text-white" : ""}`}
 										>
 											<item.icon className="size-5" />
