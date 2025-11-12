@@ -65,15 +65,18 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 	const opacityTransform = useTransform(scrollYProgress, [0, 0.1], [0, 1]);
 
 	return (
-		<div className="bg- relative w-full overflow-visible font-mono md:px-10" ref={containerRef}>
+		<div
+			className="bg- relative w-full max-w-full overflow-visible px-0 font-mono sm:px-4 md:px-10"
+			ref={containerRef}
+		>
 			{/* Scanline effect */}
 			<div
 				className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-b from-transparent via-green-500/5 to-transparent"
 				style={{ animationDuration: "3s" }}
 			/>
 
-			<div className="relative mx-auto max-w-7xl px-4 py-4 md:px-8 md:py-20 lg:px-10">
-				<GlitchText className="mb-4 max-w-4xl text-lg font-bold text-green-400 md:text-4xl">
+			<div className="relative mx-auto w-full max-w-[98%] px-0 py-4 sm:max-w-full sm:px-4 md:max-w-7xl md:px-8 md:py-20 lg:px-10">
+				<GlitchText className="mb-4 w-full max-w-full px-2 text-base font-bold text-green-400 sm:px-0 sm:text-lg md:max-w-4xl md:text-4xl">
 					<motion.div
 						initial={{ opacity: 0, y: -20 }}
 						animate={{ opacity: 1, y: 0 }}
@@ -84,7 +87,7 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 				</GlitchText>
 
 				<motion.p
-					className="max-w-sm text-sm font-light tracking-wide text-green-300/80 md:text-base"
+					className="w-full max-w-full px-2 text-xs font-light tracking-wide text-green-300/80 sm:px-0 sm:text-sm md:max-w-sm md:text-base"
 					initial={{ opacity: 0 }}
 					animate={{ opacity: 1 }}
 					transition={{ delay: 0.3, duration: 0.8 }}
@@ -98,9 +101,15 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 				</motion.p>
 			</div>
 
-			<div ref={ref} className="relative mx-auto max-w-7xl pb-4">
+			<div
+				ref={ref}
+				className="relative mx-auto flex w-full max-w-[98%] flex-col items-center pb-4 sm:max-w-full md:max-w-7xl"
+			>
 				{data.map((item, index) => (
-					<div key={index} className="flex justify-start md:gap-10 md:pt-40">
+					<div
+						key={index}
+						className="flex w-full max-w-full justify-start md:gap-10 md:pt-40"
+					>
 						<div className="sticky top-40 z-40 flex max-w-xs flex-col items-center self-start md:w-full md:flex-row lg:max-w-sm">
 							<div className="absolute left-3 flex h-10 w-10 items-center justify-center rounded-full border-2 border-green-500 bg-black shadow-lg shadow-green-500/50 max-sm:hidden">
 								<motion.div
@@ -129,19 +138,18 @@ export const Timeline = ({ data }: { data: TimelineEntry[] }) => {
 						</div>
 
 						<motion.div
-							className="glass-card relative mt-20 w-full overflow-visible pr-4 pl-20 max-sm:pl-6 md:pl-4"
+							className="glass-card relative mt-20 w-full max-w-full overflow-visible px-2 py-2 sm:px-4 sm:pr-4 sm:pl-20 md:pl-4"
 							initial={{ opacity: 0, x: 50 }}
 							whileInView={{ opacity: 1, x: 0 }}
 							transition={{ duration: 0.5, delay: index * 0.1 }}
 							viewport={{ once: true }}
 						>
-							<h3 className="mb-4 block pt-4 text-left font-mono text-xl font-bold text-green-400 drop-shadow-[0_0_10px_rgba(0,255,0,0.5)] md:hidden">
+							<h3 className="mb-4 block pt-4 text-left font-mono text-base font-bold text-green-400 drop-shadow-[0_0_10px_rgba(0,255,0,0.5)] sm:text-xl md:hidden">
 								<span className="text-green-600">[</span>
 								{item.title}
 								<span className="text-green-600">]</span>
-							</h3>
-
-							<div className="pt-4 pb-4">{item.content}</div>
+							</h3>{" "}
+							<div className="w-full max-w-full pt-4 pb-4">{item.content}</div>
 						</motion.div>
 					</div>
 				))}

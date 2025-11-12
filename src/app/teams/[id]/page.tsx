@@ -10,6 +10,7 @@ import TeamMemberManagement from "@/components/teams/team-member-management";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Users, Calendar, Settings, ArrowLeft, Loader2 } from "lucide-react";
+import RegisterButton from "@/components/auth/register-button";
 
 type TabType = "overview" | "events" | "members";
 
@@ -107,12 +108,7 @@ export default function TeamManagementPage() {
 						<p className="mb-6 font-mono text-gray-400">
 							Authentication required to view team data.
 						</p>
-						<Button
-							onClick={() => router.push("/auth")}
-							className="border border-[#00FF41] bg-transparent font-mono text-[#00FF41] transition-all duration-300 hover:bg-[#00FF41]/10 hover:shadow-[0_0_15px_rgba(0,255,65,0.6)]"
-						>
-							AUTHENTICATE
-						</Button>
+						<RegisterButton />
 					</CardContent>
 				</Card>
 			</div>

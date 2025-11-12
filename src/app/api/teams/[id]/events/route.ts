@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/constatnts/db-details";
-import { supabaseAdmin as supabase } from "@/lib/supabase/admin";
-// import { supabase } from "@/lib/supabase/client";
-// supabaseAdmin
+
+import { supabaseAdmin } from "@/lib/supabase/admin";
+
 // Enhanced UUID validation for all UUID versions
 function isValidUUID(uuid: string): boolean {
     const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -12,6 +12,13 @@ function isValidUUID(uuid: string): boolean {
 /**
  * GET /api/teams/[id]/events
  * Retrieves all events with team eligibility information
+ *
+ * BUSINESS LOGIC:
+ * - Team leader can see ALL events where event.team_size == team.maximum_members
+ * - Registration is only allowed when:
+ *   1. team.total_members == team.maximum_members (team is full)
+ *   2. team.total_members == event.team_size (size matches)
+ *   3. team.maximum_members == event.team_size (capacity matches)
  *
  * Database Schema Used:
  * - teams: team_id (PK), team_name, total_members, maximum_members, leader_id
@@ -40,7 +47,7 @@ export async function GET(
 
         // STEP 1: Get team information
         console.log('Step 1: Fetching team info...');
-        const { data: team, error: teamError } = await supabase
+        const { data: team, error: teamError } = await supabaseAdmin
             .from(db.tables.TEAMS_TABLE)
             .select(`
                 team_id,
@@ -67,28 +74,13 @@ export async function GET(
             maxMembers: team.maximum_members
         });
 
-        // STEP 2: Get all events
-        console.log('Step 2: Fetching all events...');
-        const { data: events, error: eventsError } = await supabase
+        // STEP 2: Get all team events that match the team's maximum capacity
+        console.log('Step 2: Fetching team events...');
+        const { data: events, error: eventsError } = await supabaseAdmin
             .from(db.tables.EVENT_TABLE)
-            .select(`
-                id,
-                title,
-                description,
-                date,
-                time,
-                team_size,
-                team_category,
-                event_lead,
-                event_lead_contact,
-                cost,
-                event_category,
-                created_at,
-                image,
-                slug,
-                brochure,
-                lead_id
-            `)
+            .select('*')
+            .eq("team_category", "team")
+            .eq("team_size", team.maximum_members)
             .order('created_at', { ascending: false });
 
         if (eventsError) {
@@ -104,27 +96,12 @@ export async function GET(
         console.log(`Events fetched: ${events?.length || 0} total events`);
         if (events && events.length > 0) {
             console.log('First event sample:', JSON.stringify(events[0], null, 2));
-        } else {
-            console.log('⚠️ No events found - checking why...');
-
-            // Debug: Try a simple select all query
-            const { data: debugEvents, error: debugError } = await supabase
-                .from(db.tables.EVENT_TABLE)
-                .select('*')
-                .limit(3);
-
-            console.log('Debug - simple query result:');
-            console.log('Count:', debugEvents?.length || 0);
-            console.log('Error:', debugError);
-            if (debugEvents && debugEvents.length > 0) {
-                console.log('Sample event:', JSON.stringify(debugEvents[0], null, 2));
-            }
         }
 
         // STEP 3: Get team registrations
         console.log('Step 3: Fetching team registrations...');
-        const { data: registrations, error: regError } = await supabase
-            .from('teams_events_pair')
+        const { data: registrations, error: regError } = await supabaseAdmin
+            .from(db.tables.TEAMS_EVENTS_PAIR)
             .select(`
                 event_id,
                 isParticipating,
@@ -147,15 +124,27 @@ export async function GET(
             // Eligibility calculations
             const requiredMembers = event.team_size || 1;
             const currentMembers = team.total_members || 0;
-            const hasEnoughMembers = currentMembers >= requiredMembers;
+            const maxMembers = team.maximum_members || 0;
+
+            // CRITICAL CHECKS:
+            // 1. Team must be completely filled (total_members == maximum_members)
+            // 2. Team size must match event requirement exactly
+            const isTeamFull = currentMembers === maxMembers;
+            const matchesEventSize = currentMembers === requiredMembers && maxMembers === requiredMembers;
             const supportsTeams = event.team_category === 'team';
-            const canRegister = hasEnoughMembers && supportsTeams;
+            const canRegister = isTeamFull && matchesEventSize && supportsTeams;
 
             let eligibilityReason = '';
             if (!supportsTeams) {
                 eligibilityReason = `Event type '${event.team_category}' - teams not supported`;
-            } else if (!hasEnoughMembers) {
-                eligibilityReason = `Requires ${requiredMembers} members, team has ${currentMembers}`;
+            } else if (!isTeamFull) {
+                eligibilityReason = `Team not full: ${currentMembers}/${maxMembers} members. Add ${maxMembers - currentMembers} more member(s)`;
+            } else if (!matchesEventSize) {
+                if (currentMembers !== requiredMembers) {
+                    eligibilityReason = `Team size (${currentMembers}) doesn't match event requirement (${requiredMembers})`;
+                } else if (maxMembers !== requiredMembers) {
+                    eligibilityReason = `Team capacity (${maxMembers}) doesn't match event requirement (${requiredMembers})`;
+                }
             } else {
                 eligibilityReason = 'Team meets all requirements';
             }
@@ -181,8 +170,10 @@ export async function GET(
                 // Team eligibility
                 team_eligibility: {
                     current_members: currentMembers,
+                    maximum_members: maxMembers,
                     required_members: requiredMembers,
-                    has_enough_members: hasEnoughMembers,
+                    is_team_full: isTeamFull,
+                    matches_event_size: matchesEventSize,
                     supports_teams: supportsTeams,
                     can_register: canRegister,
                     eligibility_reason: eligibilityReason,
@@ -234,6 +225,13 @@ export async function GET(
 /**
  * POST /api/teams/[id]/events
  * Registers/unregisters a team for an event
+ *
+ * VALIDATION CHECKS:
+ * 1. User must be team leader
+ * 2. Event must support team registration
+ * 3. Team must be full (total_members == maximum_members)
+ * 4. Team size must match event requirement exactly
+ * 5. No team member can already be registered for this event through another team
  */
 export async function POST(
     request: NextRequest,
@@ -266,9 +264,9 @@ export async function POST(
         }
 
         // STEP 1: Verify team exists and get info
-        const { data: team, error: teamError } = await supabase
+        const { data: team, error: teamError } = await supabaseAdmin
             .from(db.tables.TEAMS_TABLE)
-            .select('team_id, team_name, total_members, leader_id')
+            .select('team_id, team_name, total_members, maximum_members, leader_id')
             .eq('team_id', teamId)
             .single();
 
@@ -281,7 +279,7 @@ export async function POST(
 
         // STEP 2: Verify user is team member and check leadership
         // Check if user is in teams_users_pair table
-        const { data: membership, error: membershipError } = await supabase
+        const { data: membership, error: membershipError } = await supabaseAdmin
             .from(db.tables.TEAMS_USERS_TABLE)
             .select('team_role, users_id')
             .eq('team_id', teamId)
@@ -317,7 +315,7 @@ export async function POST(
         });
 
         // STEP 3: Verify event exists and get requirements
-        const { data: event, error: eventError } = await supabase
+        const { data: event, error: eventError } = await supabaseAdmin
             .from(db.tables.EVENT_TABLE)
             .select('id, title, team_category, team_size, cost')
             .eq('id', event_id)
@@ -339,15 +337,124 @@ export async function POST(
         }
 
         const requiredMembers = event.team_size || 1;
-        if (team.total_members < requiredMembers) {
+
+        // CRITICAL: Team must be completely filled and match event requirements
+        // 1. Team must have maximum_members == total_members (team is full)
+        // 2. Team size must match event.team_size exactly
+        if (team.total_members !== team.maximum_members) {
             return NextResponse.json({
                 success: false,
-                error: `Team needs ${requiredMembers} members for "${event.title}". Current: ${team.total_members}`
+                error: `Team must be full to register. Current members: ${team.total_members}, Maximum: ${team.maximum_members}. Please add ${team.maximum_members - team.total_members} more member(s).`
             }, { status: 400 });
         }
 
+        if (team.total_members !== requiredMembers) {
+            return NextResponse.json({
+                success: false,
+                error: `Team size must be exactly ${requiredMembers} members for "${event.title}". Your team has ${team.total_members} members. Maximum allowed: ${team.maximum_members}.`
+            }, { status: 400 });
+        }
+
+        if (team.maximum_members !== requiredMembers) {
+            return NextResponse.json({
+                success: false,
+                error: `Team's maximum capacity (${team.maximum_members}) doesn't match event requirement (${requiredMembers} members). Please create a new team with maximum ${requiredMembers} members.`
+            }, { status: 400 });
+        }
+
+        // Get all team members first for duplicate check
+        const { data: teamMembers, error: membersError } = await supabaseAdmin
+            .from(db.tables.TEAMS_USERS_TABLE)
+            .select('users_id')
+            .eq('team_id', teamId);
+
+        if (membersError) {
+            console.error('Error fetching team members:', membersError);
+            return NextResponse.json({
+                success: false,
+                error: `Failed to fetch team members: ${membersError.message}`
+            }, { status: 500 });
+        }
+
+        // STEP 4.5: Check if any team member is already registered for this event through another team
+        try {
+            if (teamMembers && teamMembers.length > 0) {
+                const memberIds = teamMembers.map(m => m.users_id);
+
+                // Check if any member already has a registration for this event
+                const { data: existingUserRegs, error: userRegsError } = await supabaseAdmin
+                    .from(db.tables.POSSIBLE_EVENTS_USERS_PAIR)
+                    .select('user_id, isParticipating')
+                    .eq('event_id', event_id)
+                    .eq('isParticipating', true)
+                    .in('user_id', memberIds);
+
+                if (userRegsError) {
+                    console.error('Error checking user registrations:', userRegsError);
+                    // Continue - don't block registration on this check
+                } else if (existingUserRegs && existingUserRegs.length > 0) {
+                    // Check if these users are registered through a DIFFERENT team
+                    const registeredUserIds = existingUserRegs.map(reg => reg.user_id);
+
+                    // Get team registrations for this event
+                    const { data: otherTeamRegs, error: otherTeamError } = await supabaseAdmin
+                        .from(db.tables.TEAMS_EVENTS_PAIR)
+                        .select('team_id, isParticipating')
+                        .eq('event_id', event_id)
+                        .eq('isParticipating', true)
+                        .neq('team_id', teamId); // Exclude current team
+
+                    if (otherTeamError) {
+                        console.error('Error checking other team registrations:', otherTeamError);
+                        // Continue - don't block registration on this check
+                    } else if (otherTeamRegs && otherTeamRegs.length > 0) {
+                        const otherTeamIds = otherTeamRegs.map(reg => reg.team_id);
+
+                        // Check if any of our team members are in those other teams
+                        const { data: conflictingMembers, error: conflictError } = await supabaseAdmin
+                            .from(db.tables.TEAMS_USERS_TABLE)
+                            .select('users_id, team_id')
+                            .in('team_id', otherTeamIds)
+                            .in('users_id', registeredUserIds);
+
+                        if (conflictError) {
+                            console.error('Error checking conflicting members:', conflictError);
+                            // Continue - don't block registration on this check
+                        } else if (conflictingMembers && conflictingMembers.length > 0) {
+                            // Get user details for better error message
+                            const conflictingUserIds = [...new Set(conflictingMembers.map(m => m.users_id))];
+                            const { data: conflictingUsers, error: usersError } = await supabaseAdmin
+                                .from(db.tables.SAVED_USER_TABLE)
+                                .select('id, first_name, last_name')
+                                .in('id', conflictingUserIds);
+
+                            if (usersError) {
+                                console.error('Error fetching conflicting user details:', usersError);
+                                // Use generic message if we can't get user names
+                                return NextResponse.json({
+                                    success: false,
+                                    error: `Cannot register: Some team members are already registered for "${event.title}" through another team. Each member can only register for an event once.`
+                                }, { status: 400 });
+                            }
+
+                            const userNames = conflictingUsers?.map(u => `${u.first_name} ${u.last_name}`).join(', ') || 'Some team members';
+
+                            return NextResponse.json({
+                                success: false,
+                                error: `Cannot register: ${userNames} ${conflictingUsers && conflictingUsers.length === 1 ? 'is' : 'are'} already registered for "${event.title}" through another team. Each member can only register for an event once.`
+                            }, { status: 400 });
+                        }
+                    }
+                }
+            }
+        } catch (duplicateCheckError) {
+            console.error('Error in duplicate registration check:', duplicateCheckError);
+            // Log but don't block registration - this is a safety check
+            // The database constraints should also prevent duplicates
+        }
+
         // STEP 5: Handle registration
-        const { data: existingReg, error: checkError } = await supabase
+        const { data: existingReg, error: checkError } = await supabaseAdmin
             .from(db.tables.TEAMS_EVENTS_PAIR)
             .select('isParticipating')
             .eq('team_id', teamId)
@@ -364,26 +471,13 @@ export async function POST(
             }, { status: 500 });
         }
 
-        // Get all team members
-        const { data: teamMembers, error: membersError } = await supabase
-            .from(db.tables.TEAMS_USERS_TABLE)
-            .select('users_id')
-            .eq('team_id', teamId);
-
-        if (membersError) {
-            return NextResponse.json({
-                success: false,
-                error: `Failed to fetch team members: ${membersError.message}`
-            }, { status: 500 });
-        }
-
         if (existingReg) {
             // Update existing registration
             const newStatus = action === 'register' ? true :
                 action === 'unregister' ? false :
                     !existingReg.isParticipating;
 
-            const { error: updateError } = await supabase
+            const { error: updateError } = await supabaseAdmin
                 .from(db.tables.TEAMS_EVENTS_PAIR)
                 .update({
                     isParticipating: newStatus
@@ -408,7 +502,7 @@ export async function POST(
                         isParticipating: true
                     }));
 
-                    const { error: participationError } = await supabase
+                    const { error: participationError } = await supabaseAdmin
                         .from(db.tables.POSSIBLE_EVENTS_USERS_PAIR)
                         .upsert(memberParticipationData, {
                             onConflict: 'user_id,event_id',
@@ -421,7 +515,7 @@ export async function POST(
                 } else {
                     // Remove all team members from participation
                     const memberIds = teamMembers.map(member => member.users_id);
-                    const { error: removeError } = await supabase
+                    const { error: removeError } = await supabaseAdmin
                         .from(db.tables.POSSIBLE_EVENTS_USERS_PAIR)
                         .delete()
                         .eq('event_id', event_id)
@@ -437,7 +531,7 @@ export async function POST(
             message = `Team "${team.team_name}" ${newStatus ? 'registered for' : 'unregistered from'} "${event.title}"`;
         } else {
             // Create new registration
-            const { error: insertError } = await supabase
+            const { error: insertError } = await supabaseAdmin
                 .from(db.tables.TEAMS_EVENTS_PAIR)
                 .insert({
                     team_id: teamId,
@@ -460,7 +554,7 @@ export async function POST(
                     isParticipating: true
                 }));
 
-                const { error: participationError } = await supabase
+                const { error: participationError } = await supabaseAdmin
                     .from(db.tables.POSSIBLE_EVENTS_USERS_PAIR)
                     .upsert(memberParticipationData, {
                         onConflict: 'user_id,event_id',

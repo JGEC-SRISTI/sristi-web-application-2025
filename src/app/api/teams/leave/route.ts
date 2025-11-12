@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
 
         // CHECK: Prevent leaving if team is registered for any events
         const { data: teamRegistrations, error: registrationError } = await supabaseAdmin
-            .from('teams_events_pair')
+            .from(db.tables.TEAMS_EVENTS_PAIR)
             .select('event_id, isParticipating')
             .eq('team_id', team_id)
             .eq('isParticipating', true);

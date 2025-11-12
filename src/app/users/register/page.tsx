@@ -22,14 +22,14 @@ const UserRegisterPage = () => {
 	if (!user) {
 		return (
 			<div className="relative min-h-screen overflow-hidden bg-transparent">
-				<div className="relative z-10 flex min-h-screen items-center justify-center">
-					<div className="glass-card mx-4 max-w-md p-8 text-center">
+				<div className="relative z-10 flex min-h-screen items-center justify-center px-4">
+					<div className="glass-card w-[85%] max-w-md p-6 text-center sm:w-full sm:p-8">
 						<GlitchText>
-							<div className="font-mono text-xl font-bold text-green-400">
+							<div className="font-mono text-lg font-bold text-green-400 sm:text-xl">
 								&gt; ACCESS_DENIED
 							</div>
 						</GlitchText>
-						<div className="mt-4 font-mono text-green-300">
+						<div className="mt-4 font-mono text-sm text-green-300 sm:text-base">
 							<span className="text-green-500">&gt;&gt;</span> PLEASE LOG IN TO ACCESS
 							REGISTRATION PROTOCOL
 						</div>
@@ -44,7 +44,7 @@ const UserRegisterPage = () => {
 	return (
 		<div className="relative min-h-screen w-full overflow-hidden">
 			<div className="relative z-10">
-				<div className="container mx-auto px-4 py-8">
+				<div className="container mx-auto px-2 py-8 sm:px-4">
 					<RegisterPage user={user} />
 				</div>
 			</div>

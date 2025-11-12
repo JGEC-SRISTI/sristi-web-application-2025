@@ -137,40 +137,58 @@ const ToastComponent: React.FC<Toast> = ({ message, type }) => {
 	const typeConfig = {
 		success: {
 			icon: CircleCheck,
-			bgColor: "bg-green-50",
-			textColor: "text-green-800",
-			borderColor: "border-green-200",
+			accentColor: "rgba(0, 255, 65, 0.8)", // Matrix green
+			borderColor: "border-[#00FF41]/50",
+			iconColor: "text-[#00FF41]",
+			glowColor: "shadow-[0_0_20px_rgba(0,255,65,0.3)]",
 		},
 		error: {
 			icon: AlertCircle,
-			bgColor: "bg-red-50",
-			textColor: "text-red-800",
-			borderColor: "border-red-200",
+			accentColor: "rgba(255, 50, 50, 0.8)", // Red
+			borderColor: "border-red-500/50",
+			iconColor: "text-red-400",
+			glowColor: "shadow-[0_0_20px_rgba(255,50,50,0.3)]",
 		},
 		warning: {
 			icon: AlertTriangle,
-			bgColor: "bg-yellow-50",
-			textColor: "text-yellow-800",
-			borderColor: "border-yellow-200",
+			accentColor: "rgba(255, 200, 0, 0.8)", // Yellow/Orange
+			borderColor: "border-yellow-500/50",
+			iconColor: "text-yellow-400",
+			glowColor: "shadow-[0_0_20px_rgba(255,200,0,0.3)]",
 		},
 		info: {
 			icon: Info,
-			bgColor: "bg-blue-50",
-			textColor: "text-blue-800",
-			borderColor: "border-blue-200",
+			accentColor: "rgba(0, 200, 255, 0.8)", // Cyan
+			borderColor: "border-cyan-500/50",
+			iconColor: "text-cyan-400",
+			glowColor: "shadow-[0_0_20px_rgba(0,200,255,0.3)]",
 		},
 	};
 
-	const { icon: Icon, bgColor, textColor, borderColor } = typeConfig[type];
+	const { icon: Icon, borderColor, iconColor, glowColor } = typeConfig[type];
 
 	return (
 		<div
-			className={`${bgColor} ${borderColor} flex max-w-full items-center justify-between rounded-lg border p-4 shadow-lg`}
+			className={`glass-card ${borderColor} ${glowColor} flex max-w-full items-center justify-between space-x-3 p-4 font-mono transition-all duration-300 hover:scale-[1.02]`}
 		>
 			<div className="flex items-center space-x-3">
-				<Icon className={`${textColor} h-5 w-5`} />
-				<p className={`${textColor} font-medium`}>{message}</p>
+				<div className={`flex-shrink-0 ${iconColor} animate-pulse`}>
+					<Icon className="h-5 w-5" strokeWidth={2.5} />
+				</div>
+				<p className="text-sm leading-snug font-medium text-gray-100">{message}</p>
 			</div>
+			{/* Animated accent line */}
+			<div
+				className={`absolute bottom-0 left-0 h-[2px] w-full ${
+					type === "success"
+						? "bg-[#00FF41]"
+						: type === "error"
+							? "bg-red-500"
+							: type === "warning"
+								? "bg-yellow-500"
+								: "bg-cyan-500"
+				} animate-pulse opacity-70`}
+			/>
 		</div>
 	);
 };

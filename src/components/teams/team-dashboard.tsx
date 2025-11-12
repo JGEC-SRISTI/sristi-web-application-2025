@@ -5,6 +5,7 @@ import { useSession } from "@/contexts/SessionContext";
 import { TeamWithDetails, TeamMember } from "@/types/TeamTypes";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useToast } from "@/components/ui/toast-1";
 import { gsap } from "gsap";
 import { TextPlugin } from "gsap/TextPlugin";
 import {
@@ -40,6 +41,7 @@ interface TeamDashboardProps {
 const TeamDashboard: React.FC<TeamDashboardProps> = ({ teamId, team, onTeamUpdate }) => {
 	const { user } = useSession();
 	const router = useRouter();
+	const { showToast } = useToast();
 	const titleRef = useRef<HTMLHeadingElement>(null);
 
 	const [loading, setLoading] = useState(false);
@@ -108,8 +110,11 @@ const TeamDashboard: React.FC<TeamDashboardProps> = ({ teamId, team, onTeamUpdat
 			const result = await response.json();
 
 			if (!result.success) {
+				showToast(result.error || "Failed to leave team", "error", "top-right");
 				throw new Error(result.error || "Failed to leave team");
 			}
+
+			showToast("You have successfully left the team", "success", "top-right");
 
 			// Call the update callback if provided
 			if (onTeamUpdate) {
