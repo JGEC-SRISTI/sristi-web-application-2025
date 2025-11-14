@@ -17,7 +17,7 @@ const Page = () => {
 	const startIndex = 3 + (currentPage - 1) * ITEMS_PER_PAGE;
 	const visiblePlayers = leaderboardData.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
-	const handlePageChange = (page) => {
+	const handlePageChange = (page: number) => {
 		if (page >= 1 && page <= totalPages) setCurrentPage(page);
 	};
 
