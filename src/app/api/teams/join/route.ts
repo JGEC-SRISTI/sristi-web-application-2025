@@ -111,12 +111,112 @@ export async function POST(request: NextRequest) {
             throw new Error("Failed to update team member count");
         }
 
+        // AUTO-REGISTER NEW MEMBER FOR TEAM EVENTS
+        // Get all events the team is registered for
+        const { data: teamEvents, error: teamEventsError } = await supabaseAdmin
+            .from(db.tables.TEAMS_EVENTS_PAIR)
+            .select('event_id')
+            .eq('team_id', team.team_id)
+            .eq('isParticipating', true);
+
+        let autoRegisteredEvents: string[] = [];
+        let blockedEvents: string[] = [];
+
+        if (teamEvents && teamEvents.length > 0) {
+            const eventIds = teamEvents.map(te => te.event_id);
+
+            // Check if user is already registered for any of these events
+            const { data: existingRegistrations, error: existingRegError } = await supabaseAdmin
+                .from(db.tables.POSSIBLE_EVENTS_USERS_PAIR)
+                .select('event_id, isParticipating')
+                .eq('user_id', users_id)
+                .in('event_id', eventIds)
+                .eq('isParticipating', true);
+
+            if (existingRegError) {
+                console.error('Error checking existing registrations:', existingRegError);
+            }
+
+            const existingEventIds = new Set(existingRegistrations?.map(r => r.event_id) || []);
+
+            // Filter events: only register for events user is NOT already registered for
+            const eventsToRegister = eventIds.filter(eventId => !existingEventIds.has(eventId));
+            const alreadyRegistered = eventIds.filter(eventId => existingEventIds.has(eventId));
+
+            if (alreadyRegistered.length > 0) {
+                // User is already registered for some events - this is a conflict
+                // Get event details for better error message
+                const { data: conflictEvents } = await supabaseAdmin
+                    .from(db.tables.EVENT_TABLE)
+                    .select('id, title')
+                    .in('id', alreadyRegistered);
+
+                blockedEvents = conflictEvents?.map(e => e.title) || [];
+            }
+
+            // If user is already registered for ALL team events, block the join
+            if (eventsToRegister.length === 0 && alreadyRegistered.length > 0) {
+                // Rollback the membership
+                await supabaseAdmin
+                    .from(db.tables.TEAMS_USERS_TABLE)
+                    .delete()
+                    .eq("team_id", team.team_id)
+                    .eq("users_id", users_id);
+
+                // Rollback member count
+                await supabaseAdmin
+                    .from(db.tables.TEAMS_TABLE)
+                    .update({ total_members: team.total_members })
+                    .eq("team_id", team.team_id);
+
+                return NextResponse.json({
+                    success: false,
+                    error: `Cannot join team: You are already registered for the following event(s) that this team is participating in: ${blockedEvents.join(', ')}. Each member can only register for an event once.`
+                }, { status: 400 });
+            }
+
+            // Register user for events they're not already in
+            if (eventsToRegister.length > 0) {
+                const registrationData = eventsToRegister.map(eventId => ({
+                    user_id: users_id,
+                    event_id: eventId,
+                    isParticipating: true
+                }));
+
+                const { error: regError } = await supabaseAdmin
+                    .from(db.tables.POSSIBLE_EVENTS_USERS_PAIR)
+                    .upsert(registrationData, {
+                        onConflict: 'user_id,event_id',
+                        ignoreDuplicates: false
+                    });
+
+                if (regError) {
+                    console.error('Failed to auto-register for team events:', regError);
+                    // Don't block join, but log the error
+                } else {
+                    // Get event titles for success message
+                    const { data: registeredEvents } = await supabaseAdmin
+                        .from(db.tables.EVENT_TABLE)
+                        .select('id, title')
+                        .in('id', eventsToRegister);
+
+                    autoRegisteredEvents = registeredEvents?.map(e => e.title) || [];
+                }
+            }
+        }
+
+        const message = autoRegisteredEvents.length > 0
+            ? `Successfully joined ${team.team_name}. You have been automatically registered for ${autoRegisteredEvents.length} team event(s): ${autoRegisteredEvents.join(', ')}.`
+            : `Successfully joined ${team.team_name}`;
+
         return NextResponse.json({
             success: true,
             data: {
                 team_id: team.team_id,
                 team_name: team.team_name,
-                message: `Successfully joined ${team.team_name}`
+                message,
+                auto_registered_events: autoRegisteredEvents,
+                blocked_events: blockedEvents
             }
         });
 

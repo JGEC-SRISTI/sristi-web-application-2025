@@ -15,10 +15,9 @@ function isValidUUID(uuid: string): boolean {
  *
  * BUSINESS LOGIC:
  * - Team leader can see ALL events where event.team_size == team.maximum_members
- * - Registration is only allowed when:
- *   1. team.total_members == team.maximum_members (team is full)
- *   2. team.total_members == event.team_size (size matches)
- *   3. team.maximum_members == event.team_size (capacity matches)
+ * - Registration is allowed when:
+ *   1. team.maximum_members == event.team_size (team capacity matches event requirement)
+ *      (teams don't need to be fully filled to register; incomplete teams are allowed)
  *
  * Database Schema Used:
  * - teams: team_id (PK), team_name, total_members, maximum_members, leader_id
@@ -127,24 +126,25 @@ export async function GET(
             const maxMembers = team.maximum_members || 0;
 
             // CRITICAL CHECKS:
-            // 1. Team must be completely filled (total_members == maximum_members)
-            // 2. Team size must match event requirement exactly
-            const isTeamFull = currentMembers === maxMembers;
-            const matchesEventSize = currentMembers === requiredMembers && maxMembers === requiredMembers;
+            // Registration rule change: allow incomplete teams to register as long as
+            // the team's maximum capacity matches the event requirement. We no longer
+            // require the team to be fully filled (total_members === maximum_members).
+            const isTeamFull = currentMembers === maxMembers; // still useful for messaging
             const supportsTeams = event.team_category === 'team';
-            const canRegister = isTeamFull && matchesEventSize && supportsTeams;
+            const matchesEventSize = maxMembers === requiredMembers;
+            // canRegister: teams can register if the event supports teams and the
+            // team's maximum capacity matches the event's required team size.
+            const canRegister = supportsTeams && matchesEventSize;
 
             let eligibilityReason = '';
             if (!supportsTeams) {
                 eligibilityReason = `Event type '${event.team_category}' - teams not supported`;
+            } else if (!supportsTeams || maxMembers !== requiredMembers) {
+                // capacity mismatch
+                eligibilityReason = `Team capacity (${maxMembers}) doesn't match event requirement (${requiredMembers})`;
             } else if (!isTeamFull) {
-                eligibilityReason = `Team not full: ${currentMembers}/${maxMembers} members. Add ${maxMembers - currentMembers} more member(s)`;
-            } else if (!matchesEventSize) {
-                if (currentMembers !== requiredMembers) {
-                    eligibilityReason = `Team size (${currentMembers}) doesn't match event requirement (${requiredMembers})`;
-                } else if (maxMembers !== requiredMembers) {
-                    eligibilityReason = `Team capacity (${maxMembers}) doesn't match event requirement (${requiredMembers})`;
-                }
+                // capacity matches but team not full — allow registration but inform remaining slots
+                eligibilityReason = `Team capacity matches (${maxMembers}). Team has ${currentMembers}/${maxMembers} members — ${maxMembers - currentMembers} slot(s) available. Registration allowed.`;
             } else {
                 eligibilityReason = 'Team meets all requirements';
             }
@@ -229,9 +229,8 @@ export async function GET(
  * VALIDATION CHECKS:
  * 1. User must be team leader
  * 2. Event must support team registration
- * 3. Team must be full (total_members == maximum_members)
- * 4. Team size must match event requirement exactly
- * 5. No team member can already be registered for this event through another team
+ * 3. Team's maximum_members must match the event.team_size (teams can be incomplete)
+ * 4. No team member can already be registered for this event through another team
  */
 export async function POST(
     request: NextRequest,
@@ -338,27 +337,14 @@ export async function POST(
 
         const requiredMembers = event.team_size || 1;
 
-        // CRITICAL: Team must be completely filled and match event requirements
-        // 1. Team must have maximum_members == total_members (team is full)
-        // 2. Team size must match event.team_size exactly
-        if (team.total_members !== team.maximum_members) {
-            return NextResponse.json({
-                success: false,
-                error: `Team must be full to register. Current members: ${team.total_members}, Maximum: ${team.maximum_members}. Please add ${team.maximum_members - team.total_members} more member(s).`
-            }, { status: 400 });
-        }
-
-        if (team.total_members !== requiredMembers) {
-            return NextResponse.json({
-                success: false,
-                error: `Team size must be exactly ${requiredMembers} members for "${event.title}". Your team has ${team.total_members} members. Maximum allowed: ${team.maximum_members}.`
-            }, { status: 400 });
-        }
-
+        // CRITICAL: Registration rule changed — teams do NOT need to be fully filled.
+        // We require that the team's maximum capacity matches the event requirement.
+        // If maximum_members matches event.team_size, allow registration even if
+        // total_members < maximum_members.
         if (team.maximum_members !== requiredMembers) {
             return NextResponse.json({
                 success: false,
-                error: `Team's maximum capacity (${team.maximum_members}) doesn't match event requirement (${requiredMembers} members). Please create a new team with maximum ${requiredMembers} members.`
+                error: `Team's maximum capacity (${team.maximum_members}) doesn't match event requirement (${requiredMembers} members). Please create or update a team with maximum ${requiredMembers} members.`
             }, { status: 400 });
         }
 

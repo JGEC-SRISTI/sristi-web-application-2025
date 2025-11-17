@@ -24,9 +24,10 @@ const CreateTeamForm: React.FC = () => {
 	const titleRef = useRef<HTMLHeadingElement>(null);
 	const formRef = useRef<HTMLDivElement>(null);
 
-	const [formData, setFormData] = useState<CreateTeamFormData>({
+	// allow maximum_members to be initially empty (undefined) so the input shows blank
+	const [formData, setFormData] = useState<{ team_name: string; maximum_members?: number }>({
 		team_name: "",
-		maximum_members: 4,
+		maximum_members: undefined,
 	});
 
 	const [loading, setLoading] = useState(false);
@@ -72,9 +73,15 @@ const CreateTeamForm: React.FC = () => {
 
 	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const { name, value } = e.target;
-		setFormData((prev: CreateTeamFormData) => ({
+		setFormData((prev) => ({
 			...prev,
-			[name]: name === "maximum_members" ? parseInt(value) || 2 : value,
+			// if maximum_members is empty string, keep it undefined so the field stays blank
+			[name]:
+				name === "maximum_members"
+					? value === ""
+						? undefined
+						: Math.max(2, Math.min(10, parseInt(value) || 2))
+					: value,
 		}));
 		// Clear errors when user starts typing
 		if (error) setError("");
@@ -96,8 +103,14 @@ const CreateTeamForm: React.FC = () => {
 			return false;
 		}
 
-		if (formData.maximum_members < 2 || formData.maximum_members > 20) {
-			setError("Maximum members must be between 2 and 20");
+		// maximum_members must be provided and between 2 and 10
+		if (
+			formData.maximum_members === undefined ||
+			formData.maximum_members === null ||
+			formData.maximum_members < 2 ||
+			formData.maximum_members > 10
+		) {
+			setError("Maximum members must be between 2 and 10");
 			return false;
 		}
 
@@ -265,14 +278,18 @@ const CreateTeamForm: React.FC = () => {
 									name="maximum_members"
 									type="number"
 									min="2"
-									max="20"
-									value={formData.maximum_members}
+									max="10"
+									// show empty when undefined
+									value={
+										formData.maximum_members === undefined
+											? ""
+											: formData.maximum_members
+									}
 									onChange={handleInputChange}
 									className="h-12 rounded-none border border-[#008F11] bg-black/50 font-mono text-white transition-all duration-300 placeholder:text-gray-500 focus:border-[#00FF41] focus:ring-[#00FF41]/20"
-									required
 								/>
 								<div className="font-mono text-xs text-gray-500">
-									Range: [2-20] entities (including leader)
+									Range: [2-10] entities (including leader)
 								</div>
 							</div>
 
