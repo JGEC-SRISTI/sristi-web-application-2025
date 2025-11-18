@@ -3,7 +3,8 @@
 import React, { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Calendar, MapPin, Trophy, Users } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Calendar, MapPin, Trophy, Users, Search, X } from "lucide-react";
 import { useToast } from "@/components/ui/toast-1";
 
 // Types
@@ -60,6 +61,7 @@ export default function TeamEventRegistration({
 	const [error, setError] = useState<string>("");
 	const [success, setSuccess] = useState<string>("");
 	const [registering, setRegistering] = useState<string | null>(null);
+	const [searchQuery, setSearchQuery] = useState<string>("");
 	const { showToast } = useToast();
 
 	useEffect(() => {
@@ -145,6 +147,21 @@ export default function TeamEventRegistration({
 		}
 	};
 
+	// Filter events based on search query
+	const filteredEvents = events.filter((event) => {
+		const query = searchQuery.toLowerCase();
+		return (
+			event.title.toLowerCase().includes(query) ||
+			event.description?.toLowerCase().includes(query) ||
+			event.venue?.toLowerCase().includes(query) ||
+			event.team_category.toLowerCase().includes(query)
+		);
+	});
+
+	const handleClearSearch = () => {
+		setSearchQuery("");
+	};
+
 	if (loading) {
 		return (
 			<div className="flex items-center justify-center py-12">
@@ -212,6 +229,35 @@ export default function TeamEventRegistration({
 				</div>
 			</div>
 
+			{/* Search Bar */}
+			<div className="rounded-none border border-[#00FF41]/30 bg-black/40 p-4">
+				<div className="relative">
+					<Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#00FF41]" />
+					<Input
+						type="text"
+						placeholder="search_events... (title, venue, category)"
+						value={searchQuery}
+						onChange={(e) => setSearchQuery(e.target.value)}
+						className="rounded-none border border-[#008F11] bg-black/50 py-2 pr-10 pl-10 font-mono text-sm text-white placeholder:text-gray-500 focus:border-[#00FF41] focus:ring-[#00FF41]/20"
+					/>
+					{searchQuery && (
+						<button
+							onClick={handleClearSearch}
+							className="absolute top-1/2 right-3 -translate-y-1/2 text-gray-400 transition-colors hover:text-[#00FF41]"
+							aria-label="Clear search"
+						>
+							<X className="h-4 w-4" />
+						</button>
+					)}
+				</div>
+				{searchQuery && (
+					<div className="mt-2 font-mono text-xs text-gray-400">
+						Found {filteredEvents.length} event{filteredEvents.length !== 1 ? "s" : ""}{" "}
+						matching &quot;{searchQuery}&quot;
+					</div>
+				)}
+			</div>
+
 			{/* Status Messages */}
 			{success && (
 				<div className="rounded-none border border-green-500/50 bg-green-900/20 p-4 font-mono text-green-300">
@@ -235,7 +281,7 @@ export default function TeamEventRegistration({
 
 			{/* Events Matrix Grid */}
 			<div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-				{events.map((event, index) => (
+				{filteredEvents.map((event, index) => (
 					<Card
 						key={event.id}
 						className={`rounded-none border bg-black/60 font-mono transition-all duration-300 ${
@@ -361,18 +407,40 @@ export default function TeamEventRegistration({
 													REGISTERED
 												</span>
 											</div>
-											<div className="font-mono text-xs text-gray-500">
-												LOCKED
-											</div>
+											{isLeader && (
+												<div className="font-mono text-xs text-yellow-400">
+													ACTIVE
+												</div>
+											)}
 										</div>
 										<div className="rounded-none border border-[#00FF41]/30 bg-[#00FF41]/10 p-2">
 											<div className="text-center font-mono text-xs text-[#00FF41]">
 												✓ TEAM PARTICIPATION CONFIRMED
 											</div>
 											<div className="mt-1 text-center font-mono text-xs text-gray-400">
-												Registration locked for all members
+												All team members registered
 											</div>
 										</div>
+										{isLeader && (
+											<Button
+												onClick={() => handleEventRegistration(event.id)}
+												disabled={registering === event.id}
+												className={`h-8 w-full rounded-none font-mono text-xs transition-all duration-200 ${
+													registering === event.id
+														? "cursor-not-allowed bg-gray-700 text-gray-400"
+														: "bg-red-600 text-white hover:bg-red-700 hover:shadow-md hover:shadow-red-600/30"
+												}`}
+											>
+												{registering === event.id ? (
+													<div className="flex items-center space-x-2">
+														<div className="h-2 w-2 animate-bounce rounded-full bg-gray-400"></div>
+														<span>PROCESSING...</span>
+													</div>
+												) : (
+													">> UNREGISTER TEAM"
+												)}
+											</Button>
+										)}
 									</div>
 								) : (
 									<div className="space-y-2">
@@ -436,6 +504,7 @@ export default function TeamEventRegistration({
 				))}
 			</div>
 
+			{/* No Results Messages */}
 			{events.length === 0 && (
 				<div className="rounded-none border border-gray-700/50 bg-black/40 py-16 text-center">
 					<div className="space-y-4">
@@ -457,6 +526,26 @@ export default function TeamEventRegistration({
 							System will auto-refresh when new team events become available for
 							registration.
 						</p>
+					</div>
+				</div>
+			)}
+
+			{events.length > 0 && filteredEvents.length === 0 && (
+				<div className="rounded-none border border-yellow-500/50 bg-yellow-900/20 py-16 text-center">
+					<div className="space-y-4">
+						<Search className="mx-auto h-12 w-12 text-yellow-400/60" />
+						<div className="font-mono text-sm tracking-wider text-yellow-400">
+							{`>>> NO MATCHES FOUND <<<`}
+						</div>
+						<p className="mx-auto max-w-md font-mono text-xs text-gray-400">
+							No events match your search query: &quot;{searchQuery}&quot;
+						</p>
+						<Button
+							onClick={handleClearSearch}
+							className="rounded-none border border-yellow-500 bg-transparent font-mono text-xs text-yellow-400 transition-all duration-300 hover:bg-yellow-500/10 hover:shadow-[0_0_10px_rgba(255,255,0,0.4)]"
+						>
+							CLEAR_SEARCH
+						</Button>
 					</div>
 				</div>
 			)}

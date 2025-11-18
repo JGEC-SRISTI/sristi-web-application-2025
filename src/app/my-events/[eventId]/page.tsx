@@ -133,15 +133,12 @@ const EventIdPage = () => {
 	const handleParticipate = async () => {
 		try {
 			setIsParticipating(true);
-			const { error } = await supabase.from(db.tables.USER_EVENT_PAIRS).upsert({
-				user_id: AuthenticatedUser?.id,
-				event_id: eventId,
-				isParticipating: true,
-			});
-
-			if (error) {
-				console.log(error);
-				throw error;
+			if (!AuthenticatedUser?.id) throw new Error("User not authenticated");
+			const userId = AuthenticatedUser.id as string;
+			const res: any = await apiClient.registerForEvent(userId, eventId as string);
+			if (res?.success === false) {
+				console.error("Registration failed", res.error || res.message);
+				throw new Error(res.error || res.message || "Registration failed");
 			}
 		} catch (err) {
 			console.error("Failed to participate:", err);

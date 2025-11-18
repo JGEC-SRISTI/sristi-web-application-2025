@@ -216,7 +216,7 @@ export default function TeamManagementPage() {
 
 	return (
 		<div
-			className="min-h-screen px-2 py-4 sm:px-4 sm:py-8"
+			className="min-h-screen px-2 py-4 pb-20 sm:px-4 sm:py-8 md:pb-8"
 			style={{ background: "transparent" }}
 		>
 			<div className="mx-auto max-w-6xl">

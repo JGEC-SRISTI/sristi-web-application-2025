@@ -199,7 +199,7 @@ const CreateTeamForm: React.FC = () => {
 	}
 
 	return (
-		<div className="min-h-screen p-4" style={{ background: "transparent" }}>
+		<div className="min-h-screen p-4 pb-20 md:pb-4" style={{ background: "transparent" }}>
 			<div className="mx-auto max-w-2xl pt-8">
 				{/* Back button */}
 				<Button

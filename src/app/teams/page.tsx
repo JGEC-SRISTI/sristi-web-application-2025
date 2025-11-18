@@ -179,7 +179,7 @@ export default function MyTeamsPage() {
 	}
 
 	return (
-		<div className="h-full px-4 py-8" style={{ background: "transparent" }}>
+		<div className="h-full px-4 py-8 pb-20 md:pb-8" style={{ background: "transparent" }}>
 			<div className="mx-auto max-w-6xl">
 				{/* Header */}
 				<div className="mb-8 text-center">
