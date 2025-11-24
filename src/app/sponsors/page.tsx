@@ -64,7 +64,7 @@ export default function SponsorsPage() {
 						Become a Sponsor
 					</h2>
 
-					<p className="mx-auto mb-8 max-w-xl text-lime-500">
+					<p className="mx-auto mb-8 max-w-xl text-primary/60">
 						Join hands with us to power an unforgettable tech experience.
 					</p>
 
@@ -84,8 +84,8 @@ export default function SponsorsPage() {
 
 							<div className="mt-6 flex flex-col gap-4">
 								{[
-									{ name: "Sourasish Ghatak", phone: "+91 9876543210" },
-									{ name: "Ankit Ghosh", phone: "+91 9123456780" },
+									{ name: "Sourasish Ghatak", phone: "+91 8420102512" },
+									{ name: "Ankit Ghosh", phone: "+91 8100466692" },
 								].map((c) => (
 									<div
 										key={c.phone}
@@ -103,9 +103,9 @@ export default function SponsorsPage() {
 												onClick={() =>
 													navigator.clipboard.writeText(c.phone)
 												}
-												className="flex items-center gap-2 rounded bg-lime-400 px-3 py-1.5 font-semibold text-black transition-all hover:scale-105 hover:bg-lime-300"
+												className="flex items-center gap-2 border border-lime-300 px-3 py-1.5 font-semibold transition-all hover:scale-105 hover:bg-lime-300 hover:text-black"
 											>
-												<Copy size={18} />
+												<Copy size={16} />
 												Copy
 											</button>
 										</div>
