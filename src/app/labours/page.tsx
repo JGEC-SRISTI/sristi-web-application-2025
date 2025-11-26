@@ -48,7 +48,7 @@ export default function TeamsPage() {
 
 			<div className="flex min-h-screen w-full flex-col items-center justify-center px-6 py-10 font-mono text-green-400">
 				<h1 className="mb-10 text-center font-[bbh] text-5xl font-bold tracking-widest text-green-500">
-					MATRIX LABOURS
+					WEB LABOURS
 				</h1>
 
 				<div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-3">
@@ -58,11 +58,11 @@ export default function TeamsPage() {
 							className={`relative flex flex-col items-center rounded-xl border border-green-700 bg-black p-6 transition-transform ${index === 1 ? "scale-110" : "hover:scale-105"}`}
 						>
 							<Image
-								width={128}
-								height={128}
-								src="/Teams/mala.png"
+								width={428}
+								height={428}
+								src="/Teams/garland-2.png"
 								alt="Decorative Element"
-								className="absolute top-14 left-1/2 z-10 -translate-x-1/2 transform opacity-70"
+								className="absolute top-[37%] left-1/2 z-10 -translate-x-1/2 -translate-y-1/2 transform opacity-90"
 							/>
 							<Image
 								width={128}
@@ -71,7 +71,7 @@ export default function TeamsPage() {
 								alt={member.name}
 								className="h-32 w-32 rounded-full border border-green-600 object-cover"
 							/>
-							<h2 className="mt-8 font-[sourcecode] text-2xl tracking-wide text-green-400">
+							<h2 className="mt-10 font-[sourcecode] text-2xl tracking-wide text-green-400">
 								{member.name}
 							</h2>
 						</div>
