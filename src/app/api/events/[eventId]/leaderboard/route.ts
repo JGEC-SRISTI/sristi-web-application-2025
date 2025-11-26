@@ -34,7 +34,7 @@ export async function GET(
         `)
         .eq("event_id", eventId)
         .eq("isParticipating", true)
-        .order("earned_points", { ascending: false });
+        .order("raw_field_points", { ascending: false });
 
       if (error) throw error;
 
@@ -76,7 +76,7 @@ export async function GET(
       `)
       .eq("event_id", eventId)
       .eq("isParticipating", true)
-      .order("earned_points", { ascending: false });
+      .order("raw_field_points", { ascending: false });
 
     if (teamError) throw teamError;
 
