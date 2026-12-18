@@ -16,3 +16,7 @@ public/Events
 package-lock.json
 yarn.lock
 pnpm-lock.yaml
+
+## Ignore IDE files
+.idea
+.vscode
